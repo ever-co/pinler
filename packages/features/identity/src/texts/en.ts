@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
-// The sentences of the old sign-in card, reset page and account pages, word for word.
+// Sign-in, password reset and account pages.
 export default {
-  eyebrow: 'Search and answer intelligence',
-  intro: 'Research workspace',
-  introText: 'Investigate rankings, inspect citations, and prepare evidence-backed plans for your site.',
+  intro: 'Open Marketing Platform',
+  introText: 'See how people find you in search and AI answers. Find places to list your product and track the results.',
   titleSignIn: 'Sign in to your workspace',
   titleSignUp: 'Create an account',
   titleMagic: 'Email me a sign-in link',

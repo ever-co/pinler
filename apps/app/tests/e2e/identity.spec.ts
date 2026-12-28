@@ -11,10 +11,9 @@ const title = (page: Page) => page.locator('#login-heading');
 test('a workspace key signs in at the address the person asked for', async ({ page, openAs }) => {
   const address = '/projects/green-bikes/runs/run-7?from=mail#brief-2';
   await openAs('nobody', address);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Research workspace');
-  await expect(page.locator('.login-intro')).toContainText('Search and answer intelligence');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Open Marketing Platform');
   await expect(page.locator('.login-intro')).toContainText(
-    'Investigate rankings, inspect citations, and prepare evidence-backed plans for your site.',
+    'See how people find you in search and AI answers. Find places to list your product and track the results.',
   );
   await expect(title(page)).toHaveText('Connect to your workspace');
   await expect(card(page)).toContainText('Use the access key issued by your Pinler administrator.');

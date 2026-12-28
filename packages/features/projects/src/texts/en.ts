@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 export default {
   details: 'Project details',
+  purpose: 'Add a site to see how it appears in search and AI answers.',
+  nameExample: 'Green Bikes',
+  audience: 'Choose the market and language of the people you want to reach.',
+  marketHint: 'Country code, such as US or DE',
+  languageHint: 'Language code, such as en or de',
   request: 'Your request: {request}',
   siteKnown: 'Check the details, then create the project. Ever SI opens with your request once it exists.',
   siteUnknown: 'Which site should Pinler study for it? Ever SI opens with your request once the project exists.',

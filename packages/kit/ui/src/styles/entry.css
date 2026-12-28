@@ -89,4 +89,151 @@
       padding: 16px;
     }
   }
+
+  /* The account controls stay first on the left. The introduction becomes a short header on phones. */
+  .welcome-page {
+    --ring: var(--brand-ring);
+    --entry-gutter: clamp(24px, 4vw, 64px);
+    position: relative;
+    padding: 0;
+    background: var(--sidebar);
+  }
+  .welcome-page .login-brand,
+  .welcome-page > button {
+    position: absolute;
+    top: 28px;
+  }
+  .welcome-page .login-brand {
+    inset-inline-start: var(--entry-gutter);
+  }
+  .welcome-page > button {
+    inset-inline-end: calc(50% + var(--entry-gutter));
+  }
+  .welcome-page .login-grid {
+    flex: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: 'form intro';
+    gap: 0;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+  .welcome-page .login-form {
+    grid-area: form;
+    justify-self: center;
+    width: 100%;
+    max-width: min(384px, 100% - var(--entry-gutter) * 2);
+    padding: 0;
+    margin-block: 100px 64px;
+    border: 0;
+    background: transparent;
+  }
+  .welcome-page .login-form > h2 {
+    font-size: clamp(24px, 2.2vw, 30px);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    margin-bottom: 8px;
+  }
+  .welcome-page .login-form :is(input, button:not(.text-button), .button-link) {
+    min-height: 44px;
+    border-radius: 8px;
+  }
+  .welcome-page .login-intro {
+    grid-area: intro;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px var(--entry-gutter) 88px;
+    background: var(--entry-backdrop);
+    color: var(--entry-ink);
+    text-align: center;
+  }
+  .welcome-page .rule {
+    width: min(100%, 480px);
+    height: auto;
+    aspect-ratio: 8 / 5;
+    margin: 0 0 28px;
+    background:
+      url('/icon.svg') center / 14% auto no-repeat,
+      url('./reach.svg') center / contain no-repeat;
+  }
+  .welcome-page .login-intro h1 {
+    margin: 0;
+    max-width: 16ch;
+    font-size: clamp(40px, 4.1vw, 64px);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .welcome-page .login-intro p:last-child {
+    margin-top: 20px;
+    color: inherit;
+    font-weight: 400;
+    opacity: 0.8;
+    font-size: clamp(16px, 1.25vw, 20px);
+    line-height: 1.6;
+    max-width: 40ch;
+    text-wrap: pretty;
+  }
+  .welcome-page .login-intro blockquote {
+    color: var(--text);
+    text-align: start;
+  }
+  @media (max-width: theme(--breakpoint-frame)) {
+    .welcome-page {
+      --entry-gutter: 20px;
+      padding: 20px var(--entry-gutter) 40px;
+    }
+    .welcome-page .login-brand {
+      position: static;
+    }
+    .welcome-page > button {
+      top: 18px;
+      inset-inline-end: var(--entry-gutter);
+    }
+    .welcome-page .login-grid {
+      flex: none;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'intro' 'form';
+      max-width: 408px;
+      margin: 40px auto 0;
+      gap: 28px;
+    }
+    .welcome-page .login-intro {
+      padding: 0;
+      background: transparent;
+      color: var(--text);
+      align-items: start;
+      text-align: start;
+    }
+    .welcome-page .rule {
+      display: none;
+    }
+    .welcome-page .login-intro h1 {
+      font-size: clamp(23px, 6.7vw, 32px);
+      max-width: none;
+      line-height: 1.2;
+    }
+    .welcome-page .login-intro p:last-child {
+      margin-top: 12px;
+      color: var(--secondary);
+      opacity: 1;
+      font-size: 15px;
+    }
+    .welcome-page .login-form {
+      width: 100%;
+      max-width: none;
+      padding-block-start: 24px;
+      border-top: 1px solid var(--border);
+      border-radius: 0;
+      margin: 0;
+    }
+    .welcome-page .login-form > h2 {
+      font-size: 21px;
+      margin-bottom: 0;
+    }
+  }
 }

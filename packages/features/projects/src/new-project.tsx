@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { sharedKeys } from '@ever-pinler/contract-feature';
-import { ErrorMessage } from '@ever-pinler/kit-ui';
+import { ErrorMessage, Icon } from '@ever-pinler/kit-ui';
 import { createProject, type NewProject as NewProjectFields, type Project } from '@ever-pinler/runtime-api-client';
 import { mutation, useCache } from '@ever-pinler/runtime-data';
 import { keepRequest, pendingRequest, siteInRequest } from '@ever-pinler/runtime-start-request';
@@ -49,7 +49,7 @@ export default function NewProject() {
   return (
     <section class={`panel form-panel ${styles.form}`}>
       <h2>{text('details')}</h2>
-      <Show when={request}>
+      <Show when={request} fallback={<p class={styles.purpose}>{text('purpose')}</p>}>
         {(asked) => (
           <div class="notice">
             <p>{text('request', { request: asked() })}</p>
@@ -65,7 +65,14 @@ export default function NewProject() {
       >
         <label>
           {text('name')}
-          <input name="name" required autocomplete="off" maxlength={longestName} defaultValue={site} />
+          <input
+            name="name"
+            placeholder={text('nameExample')}
+            required
+            autocomplete="off"
+            maxlength={longestName}
+            defaultValue={site}
+          />
         </label>
         <label>
           {text('domain')}
@@ -78,19 +85,29 @@ export default function NewProject() {
             defaultValue={site}
           />
         </label>
-        <div class="form-row">
-          <label>
-            {text('market')}
-            <input name="market" defaultValue="US" required />
-          </label>
-          <label>
-            {text('language')}
-            <input name="language" defaultValue="en" required />
-          </label>
-        </div>
+        <fieldset class={styles.audience}>
+          <legend>{text('audience')}</legend>
+          <div class="form-row">
+            <div>
+              <label>
+                {text('market')}
+                <input name="market" defaultValue="US" aria-describedby="project-market" required />
+              </label>
+              <small id="project-market">{text('marketHint')}</small>
+            </div>
+            <div>
+              <label>
+                {text('language')}
+                <input name="language" defaultValue="en" aria-describedby="project-language" required />
+              </label>
+              <small id="project-language">{text('languageHint')}</small>
+            </div>
+          </div>
+        </fieldset>
         <ErrorMessage error={create.error()} />
         <button type="submit" class="primary" disabled={create.working()}>
           {create.working() ? text('creating') : text('create')}
+          <Icon name="arrow-right" />
         </button>
       </form>
     </section>

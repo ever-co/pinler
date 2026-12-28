@@ -67,7 +67,7 @@ const neutrals = [...surfaces, 'text', 'secondary', 'muted', 'border', 'ink', 'o
 
 test('both sets hold the same colours, and the dark one is written twice alike', () => {
   expect(colourNames.sort()).toEqual(Object.keys(dark).sort());
-  expect(colourNames).toHaveLength(15);
+  expect(colourNames).toHaveLength(18);
   expect(properties(chosenDarkBlock)).toEqual(dark);
   expect(schemeOf(lightBlock)).toBe('light');
   expect(schemeOf(systemDarkBlock)).toBe('dark');
@@ -84,6 +84,10 @@ test.each(Object.keys(sets))('the words of every role read on every surface in %
   }
   expect(contrast(set['on-ink'] ?? '', set.ink ?? ''), 'on-ink on ink').toBeGreaterThanOrEqual(4.5);
   expect(contrast(set.ring ?? '', set.bg ?? ''), 'ring on bg').toBeGreaterThanOrEqual(3);
+  expect(contrast(set['entry-ink'] ?? '', set['entry-backdrop'] ?? ''), 'login introduction').toBeGreaterThanOrEqual(7);
+  for (const ground of surfaces) {
+    expect(contrast(set['brand-ring'] ?? '', set[ground] ?? ''), 'brand ring on ' + ground).toBeGreaterThanOrEqual(3);
+  }
 });
 
 test.each(Object.keys(sets))('the surfaces, borders and words are grey in %s, never tinted', (name) => {

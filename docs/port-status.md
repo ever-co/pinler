@@ -14,7 +14,7 @@ Written by `node tools/port-status.mjs` from the tables in `port/`. Do not edit 
 | Pages | 26 | 2 | 20 | 4 | 0 |
 | Sections | 19 | 5 | 14 | 0 | 0 |
 | Jobs | 17 | 6 | 7 | 4 | 0 |
-| Texts | 4690 | 963 | 3558 | 154 | 15 |
+| Texts | 4690 | 963 | 3551 | 161 | 15 |
 | Limits | 1051 | 226 | 702 | 116 | 7 |
 | Settings | 153 | 73 | 75 | 4 | 1 |
 | Columns | 666 | 144 | 501 | 21 | 0 |
