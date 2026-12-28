@@ -164,3 +164,26 @@ pub(crate) fn playbook(catalogue: &Catalogue, id: &str) -> Result<Playbook, Prob
     let found = catalogue.get(id).cloned();
     found.ok_or_else(crate::refusals::no_destination)
 }
+
+#[cfg(test)]
+pub(crate) mod golden {
+    use std::sync::{Arc, LazyLock, PoisonError};
+
+    use ever_pinler_destinations::{Catalogue, Source};
+    use ever_pinler_golden_cases::legacy_destinations;
+
+    use super::READ;
+
+    pub(crate) static SHIPPED: LazyLock<Arc<Catalogue>> = LazyLock::new(|| {
+        let sources = legacy_destinations(Source::value).expect("the recorded destinations");
+        Arc::new(Catalogue::load(sources).expect("valid playbooks"))
+    });
+
+    /// Give the demo its recorded candidates under a cache key used only by this test.
+    pub(crate) fn for_demo() -> String {
+        let place = "test:recorded-demo-destinations".to_owned();
+        let mut read = READ.lock().unwrap_or_else(PoisonError::into_inner);
+        read.insert((place.clone(), String::new()), Ok(Arc::clone(&SHIPPED)));
+        place
+    }
+}

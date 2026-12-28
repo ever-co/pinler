@@ -1,6 +1,6 @@
 {
   "note": "Words the public docs, the agent skill and the website do not say. tools/lib/held-phrases.mjs reads this file; the website keeps a copy.",
-  "privateRepositories": ["github.com/ever-co/pinler-catalog"],
+  "privateRepositories": [],
   "phrases": [
     { "pattern": "\\b(?:Rust|SolidJS|SeaORM|axum|Tokio|nextest)\\b", "reason": "Readers learn what Pinler does, not what it is built with." },
     { "pattern": "\\bdesktop app(?:lication)?s?\\b", "flags": "i", "reason": "There is no desktop app to download." },

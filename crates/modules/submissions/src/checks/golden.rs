@@ -2,10 +2,7 @@
 //! What a check decides against what the old check answered and wrote: `tests/golden/submissions/check-*.json`. The old
 //! harness gave the reads as answers, so the decisions are run on them here; the module tests run the reads.
 
-use std::collections::BTreeMap;
-use std::fs;
-use std::path::{Path, PathBuf};
-use std::sync::{LazyLock, Mutex, PoisonError};
+use std::sync::{Mutex, PoisonError};
 
 use ever_pinler_core::async_trait;
 use ever_pinler_core::contract::{Answer, write_json};
@@ -26,6 +23,7 @@ use time::OffsetDateTime;
 use time::format_description::well_known::Rfc3339;
 
 use super::{Decision, Lost, NOT_SENT, Reading, decide, followed, followed_change, removal};
+use crate::catalogue::golden::SHIPPED;
 use crate::outside::fetched;
 use crate::tables::kinds::State;
 
@@ -36,35 +34,6 @@ const CHANGED: &str = "The submission changed meanwhile. Read it again.";
 /// The profile the old check read: its name, the words a page names it by, and its addresses.
 const NAME: &str = "Pg Bridge";
 const ADDRESSES: [&str; 2] = ["pg-bridge.example.com", "github.com/example-org/pg-bridge"];
-
-/// The sites of the destinations the old code shipped, by id.
-static SITES: LazyLock<BTreeMap<String, String>> = LazyLock::new(|| {
-    let folder =
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../packages/destinations/catalog");
-    let mut files = Vec::new();
-    json_files(&folder, &mut files);
-    let mut sites = BTreeMap::new();
-    for file in files {
-        let text = fs::read_to_string(&file).unwrap_or_default();
-        let value: Value = serde_json::from_str(&text).unwrap_or(Value::Null);
-        if let (Some(id), Some(url)) = (value["id"].as_str(), value["url"].as_str()) {
-            sites.insert(id.to_owned(), url.to_owned());
-        }
-    }
-    sites
-});
-
-fn json_files(folder: &Path, found: &mut Vec<PathBuf>) {
-    let entries = fs::read_dir(folder).into_iter().flatten().flatten();
-    for entry in entries {
-        let path = entry.path();
-        if path.is_dir() {
-            json_files(&path, found);
-        } else if path.extension().is_some_and(|ending| ending == "json") {
-            found.push(path);
-        }
-    }
-}
 
 fn state_of(row: &Value) -> State {
     let word = row["state"].as_str().unwrap_or_default().to_owned();
@@ -254,7 +223,9 @@ fn checked(row: &Value, situation: &Value, origin: Option<&str>) -> Result<Value
     let asked = CheckAsked {
         change: followed_change(&row["change"], destination),
         receipt,
-        site: SITES.get(destination).cloned(),
+        site: SHIPPED
+            .get(destination)
+            .map(|playbook| playbook.url.clone()),
         product: Some(ListingTerms {
             name: NAME.to_owned(),
             terms,

@@ -216,14 +216,7 @@ fn close_run(written: &mut String, run: &mut String) {
 
 #[cfg(test)]
 mod golden {
-    use std::collections::BTreeMap;
-    use std::fs;
-    use std::path::Path;
-    use std::sync::LazyLock;
-
     use ever_pinler_core::contract::Answer;
-    use ever_pinler_destination_api::Playbook;
-    use ever_pinler_destinations::check::read_playbook;
     use ever_pinler_golden_cases::{GoldenError, cases, check_refusals};
     use ever_pinler_model_api::{ChatReply, ModelError};
     use ever_pinler_projects_api::ProjectId;
@@ -234,34 +227,8 @@ mod golden {
 
     use super::{max_length, may_suggest, request, written};
     use crate::build::entry_profile;
+    use crate::catalogue::golden::SHIPPED;
     use crate::tables::kinds::State;
-
-    /// The destinations the old code shipped, by id.
-    static SHIPPED: LazyLock<BTreeMap<String, Playbook>> = LazyLock::new(|| {
-        let folder =
-            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../packages/destinations/catalog");
-        let mut shipped = BTreeMap::new();
-        read_folder(&folder, &mut shipped);
-        shipped
-    });
-
-    fn read_folder(folder: &Path, shipped: &mut BTreeMap<String, Playbook>) {
-        for entry in fs::read_dir(folder).expect("the folder of the catalog") {
-            let path = entry.expect("an entry").path();
-            if path.is_dir() {
-                read_folder(&path, shipped);
-                continue;
-            }
-            if path.extension().is_none_or(|ending| ending != "json") {
-                continue;
-            }
-            let text = fs::read_to_string(&path).expect("a file");
-            let value: Value = serde_json::from_str(&text).expect("JSON");
-            if let Ok(playbook) = read_playbook(&value) {
-                shipped.insert(playbook.id.clone(), playbook);
-            }
-        }
-    }
 
     /// The profile the old cases read.
     fn profile() -> ProductProfile {

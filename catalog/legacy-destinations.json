@@ -1,0 +1,394 @@
+[
+  {
+    "path": "curated-lists/0xnyk--awesome-hermes-agent.json",
+    "id": "github:0xnyk/awesome-hermes-agent"
+  },
+  {
+    "path": "curated-lists/agamm--awesome-developer-first.json",
+    "id": "github:agamm/awesome-developer-first"
+  },
+  {
+    "path": "curated-lists/ai-for-developers--awesome-ai-coding-tools.json",
+    "id": "github:ai-for-developers/awesome-ai-coding-tools"
+  },
+  {
+    "path": "curated-lists/akullpp--awesome-java.json",
+    "id": "github:akullpp/awesome-java"
+  },
+  {
+    "path": "curated-lists/alvinreal--awesome-openclaw.json",
+    "id": "github:alvinreal/awesome-openclaw"
+  },
+  {
+    "path": "curated-lists/analysis-tools-dev--static-analysis.json",
+    "id": "github:analysis-tools-dev/static-analysis"
+  },
+  {
+    "path": "curated-lists/andyrewlee--awesome-agent-orchestrators.json",
+    "id": "github:andyrewlee/awesome-agent-orchestrators"
+  },
+  {
+    "path": "curated-lists/appcypher--awesome-mcp-servers.json",
+    "id": "github:appcypher/awesome-mcp-servers"
+  },
+  {
+    "path": "curated-lists/avelino--awesome-go.json",
+    "id": "github:avelino/awesome-go"
+  },
+  {
+    "path": "curated-lists/awesome-foss--awesome-sysadmin-data.json",
+    "id": "github:awesome-foss/awesome-sysadmin-data"
+  },
+  {
+    "path": "curated-lists/awesome-opencode--awesome-opencode.json",
+    "id": "github:awesome-opencode/awesome-opencode"
+  },
+  {
+    "path": "curated-lists/awesome-selfhosted--awesome-selfhosted-data.json",
+    "id": "github:awesome-selfhosted/awesome-selfhosted-data"
+  },
+  {
+    "path": "curated-lists/chentsulin--awesome-graphql.json",
+    "id": "github:chentsulin/awesome-graphql"
+  },
+  {
+    "path": "curated-lists/e2b-dev--awesome-mcp-gateways.json",
+    "id": "github:e2b-dev/awesome-mcp-gateways"
+  },
+  {
+    "path": "curated-lists/ethicalml--awesome-production-machine-learning.json",
+    "id": "github:ethicalml/awesome-production-machine-learning"
+  },
+  {
+    "path": "curated-lists/github--awesome-copilot.json",
+    "id": "github:github/awesome-copilot"
+  },
+  {
+    "path": "curated-lists/hashgraph-online--awesome-ai-plugins.json",
+    "id": "github:hashgraph-online/awesome-ai-plugins"
+  },
+  {
+    "path": "curated-lists/hashgraph-online--awesome-codex-plugins.json",
+    "id": "github:hashgraph-online/awesome-codex-plugins"
+  },
+  {
+    "path": "curated-lists/heilcheng--awesome-agent-skills.json",
+    "id": "github:heilcheng/awesome-agent-skills"
+  },
+  {
+    "path": "curated-lists/hesreallyhim--awesome-claude-code.json",
+    "id": "github:hesreallyhim/awesome-claude-code"
+  },
+  {
+    "path": "curated-lists/jaywcjlove--awesome-mac.json",
+    "id": "github:jaywcjlove/awesome-mac"
+  },
+  {
+    "path": "curated-lists/jenqyang--awesome-ai-agents.json",
+    "id": "github:jenqyang/awesome-ai-agents"
+  },
+  {
+    "path": "curated-lists/jivoi--awesome-osint.json",
+    "id": "github:jivoi/awesome-osint"
+  },
+  {
+    "path": "curated-lists/kairichard--awesome-nocode-lowcode.json",
+    "id": "github:kairichard/awesome-nocode-lowcode"
+  },
+  {
+    "path": "curated-lists/kelvins--awesome-mlops.json",
+    "id": "github:kelvins/awesome-mlops"
+  },
+  {
+    "path": "curated-lists/kyrolabs--awesome-agents.json",
+    "id": "github:kyrolabs/awesome-agents"
+  },
+  {
+    "path": "curated-lists/kyrolabs--awesome-langchain.json",
+    "id": "github:kyrolabs/awesome-langchain"
+  },
+  {
+    "path": "curated-lists/mobinx--awesome-mcp-list.json",
+    "id": "github:mobinx/awesome-mcp-list"
+  },
+  {
+    "path": "curated-lists/modelcontextprotocol--servers.json",
+    "id": "github:modelcontextprotocol/servers"
+  },
+  {
+    "path": "curated-lists/piebald-ai--awesome-gemini-cli.json",
+    "id": "github:piebald-ai/awesome-gemini-cli"
+  },
+  {
+    "path": "curated-lists/punkpeye--awesome-mcp-servers.json",
+    "id": "github:punkpeye/awesome-mcp-servers"
+  },
+  {
+    "path": "curated-lists/ripienaar--free-for-dev.json",
+    "id": "github:ripienaar/free-for-dev"
+  },
+  {
+    "path": "curated-lists/rootsongjc--awesome-cloud-native.json",
+    "id": "github:rootsongjc/awesome-cloud-native"
+  },
+  {
+    "path": "curated-lists/rothgar--awesome-tuis.json",
+    "id": "github:rothgar/awesome-tuis"
+  },
+  {
+    "path": "curated-lists/rust-unofficial--awesome-rust.json",
+    "id": "github:rust-unofficial/awesome-rust"
+  },
+  {
+    "path": "curated-lists/sindresorhus--awesome-chatgpt.json",
+    "id": "github:sindresorhus/awesome-chatgpt"
+  },
+  {
+    "path": "curated-lists/slavakurilyak--awesome-ai-agents.json",
+    "id": "github:slavakurilyak/awesome-ai-agents"
+  },
+  {
+    "path": "curated-lists/sorrycc--awesome-javascript.json",
+    "id": "github:sorrycc/awesome-javascript"
+  },
+  {
+    "path": "curated-lists/steel-dev--awesome-web-agents.json",
+    "id": "github:steel-dev/awesome-web-agents"
+  },
+  {
+    "path": "curated-lists/steven2358--awesome-generative-ai.json",
+    "id": "github:steven2358/awesome-generative-ai"
+  },
+  {
+    "path": "curated-lists/tensorblock--awesome-mcp-servers.json",
+    "id": "github:tensorblock/awesome-mcp-servers"
+  },
+  {
+    "path": "curated-lists/tonyzedginidze--awesome-opensource-ai.json",
+    "id": "github:tonyzedginidze/awesome-opensource-ai"
+  },
+  {
+    "path": "curated-lists/veggiemonk--awesome-docker.json",
+    "id": "github:veggiemonk/awesome-docker"
+  },
+  {
+    "path": "curated-lists/vince-lam--awesome-local-llms.json",
+    "id": "github:vince-lam/awesome-local-llms"
+  },
+  {
+    "path": "curated-lists/voltagent--awesome-agent-skills.json",
+    "id": "github:voltagent/awesome-agent-skills"
+  },
+  {
+    "path": "curated-lists/vuejs--awesome-vue.json",
+    "id": "github:vuejs/awesome-vue"
+  },
+  {
+    "path": "curated-lists/walkinglabs--awesome-harness-engineering.json",
+    "id": "github:walkinglabs/awesome-harness-engineering"
+  },
+  {
+    "path": "curated-lists/wmariuss--awesome-devops.json",
+    "id": "github:wmariuss/awesome-devops"
+  },
+  {
+    "path": "curated-lists/wong2--awesome-mcp-servers.json",
+    "id": "github:wong2/awesome-mcp-servers"
+  },
+  {
+    "path": "curated-lists/wsvincent--awesome-django.json",
+    "id": "github:wsvincent/awesome-django"
+  },
+  {
+    "path": "directories/ai-agents-list.json",
+    "id": "directory:ai-agents-list"
+  },
+  {
+    "path": "directories/aitoolsdirectory.json",
+    "id": "directory:aitoolsdirectory"
+  },
+  {
+    "path": "directories/aivalley.json",
+    "id": "directory:aivalley"
+  },
+  {
+    "path": "directories/alternativeto.json",
+    "id": "directory:alternativeto"
+  },
+  {
+    "path": "directories/claude-connectors.json",
+    "id": "directory:claude-connectors"
+  },
+  {
+    "path": "directories/claude-plugins.json",
+    "id": "directory:claude-plugins"
+  },
+  {
+    "path": "directories/cline-mcp-marketplace.json",
+    "id": "directory:cline-mcp-marketplace"
+  },
+  {
+    "path": "directories/dang-ai.json",
+    "id": "directory:dang-ai"
+  },
+  {
+    "path": "directories/futuretools.json",
+    "id": "directory:futuretools"
+  },
+  {
+    "path": "directories/g2.json",
+    "id": "directory:g2"
+  },
+  {
+    "path": "directories/gemini-cli-extensions.json",
+    "id": "directory:gemini-cli-extensions"
+  },
+  {
+    "path": "directories/glama.json",
+    "id": "directory:glama"
+  },
+  {
+    "path": "directories/insidr.json",
+    "id": "directory:insidr"
+  },
+  {
+    "path": "directories/kiro-registry.json",
+    "id": "directory:kiro-registry"
+  },
+  {
+    "path": "directories/mcp-directory.json",
+    "id": "directory:mcp-directory"
+  },
+  {
+    "path": "directories/mcp-market.json",
+    "id": "directory:mcp-market"
+  },
+  {
+    "path": "directories/mcpservers-org.json",
+    "id": "directory:mcpservers-org"
+  },
+  {
+    "path": "directories/openalternative.json",
+    "id": "directory:openalternative"
+  },
+  {
+    "path": "directories/opensourcealternative-to.json",
+    "id": "directory:opensourcealternative-to"
+  },
+  {
+    "path": "directories/pulsemcp.json",
+    "id": "directory:pulsemcp"
+  },
+  {
+    "path": "directories/saashub.json",
+    "id": "directory:saashub"
+  },
+  {
+    "path": "directories/selfh-st.json",
+    "id": "directory:selfh-st"
+  },
+  {
+    "path": "directories/skills-sh.json",
+    "id": "directory:skills-sh"
+  },
+  {
+    "path": "directories/smithery.json",
+    "id": "directory:smithery"
+  },
+  {
+    "path": "directories/sourceforge.json",
+    "id": "directory:sourceforge"
+  },
+  {
+    "path": "directories/startup-stash.json",
+    "id": "directory:startup-stash"
+  },
+  {
+    "path": "directories/the-rundown-supertools.json",
+    "id": "directory:the-rundown-supertools"
+  },
+  {
+    "path": "directories/theresanaiforthat.json",
+    "id": "directory:theresanaiforthat"
+  },
+  {
+    "path": "launch-platforms/betalist.json",
+    "id": "platform:betalist"
+  },
+  {
+    "path": "launch-platforms/changelog-news.json",
+    "id": "platform:changelog-news"
+  },
+  {
+    "path": "launch-platforms/devhunt.json",
+    "id": "platform:devhunt"
+  },
+  {
+    "path": "launch-platforms/fazier.json",
+    "id": "platform:fazier"
+  },
+  {
+    "path": "launch-platforms/hacker-news-show-hn.json",
+    "id": "platform:hacker-news-show-hn"
+  },
+  {
+    "path": "launch-platforms/peerlist-launchpad.json",
+    "id": "platform:peerlist-launchpad"
+  },
+  {
+    "path": "launch-platforms/peerpush.json",
+    "id": "platform:peerpush"
+  },
+  {
+    "path": "launch-platforms/product-hunt.json",
+    "id": "platform:product-hunt"
+  },
+  {
+    "path": "launch-platforms/smol-launch.json",
+    "id": "platform:smol-launch"
+  },
+  {
+    "path": "launch-platforms/startupbase.json",
+    "id": "platform:startupbase"
+  },
+  {
+    "path": "launch-platforms/twelve-tools.json",
+    "id": "platform:twelve-tools"
+  },
+  {
+    "path": "launch-platforms/uneed.json",
+    "id": "platform:uneed"
+  },
+  {
+    "path": "registries/acp-registry.json",
+    "id": "registry:acp-registry"
+  },
+  {
+    "path": "registries/clawhub.json",
+    "id": "registry:clawhub"
+  },
+  {
+    "path": "registries/docker-mcp-catalog.json",
+    "id": "registry:docker-mcp-catalog"
+  },
+  {
+    "path": "registries/github-mcp-registry.json",
+    "id": "registry:github-mcp-registry"
+  },
+  {
+    "path": "registries/kilo-marketplace.json",
+    "id": "registry:kilo-marketplace"
+  },
+  {
+    "path": "registries/microsoft-mcp-center.json",
+    "id": "registry:microsoft-mcp-center"
+  },
+  {
+    "path": "registries/modelcontextprotocol.json",
+    "id": "registry:modelcontextprotocol"
+  },
+  {
+    "path": "registries/toolhive-catalog.json",
+    "id": "registry:toolhive-catalog"
+  }
+]

@@ -16,12 +16,12 @@ test('the public docs, their search index and the agent skill hold no held phras
 });
 
 test('a planted phrase and a planted link are refused in each of them', () => {
-  const list = readHeldPhrases();
+  const list = { ...readHeldPhrases(), privateRepositories: ['github.com/example/private-docs'] };
   const planted = [
     'Get the desktop app for your computer.',
     'The server is written in Rust.',
     'It ships in March 2031.',
-    'Read https://github.com/ever-co/pinler-catalog/blob/develop/README.md first.'
+    'Read https://github.com/example/private-docs/blob/develop/README.md first.'
   ];
   for (const { file } of [served[0], ...served.slice(-2)]) {
     for (const text of planted) assert.equal(heldPhraseProblems([{ file, text }], list).length, 1, text);
@@ -36,6 +36,6 @@ test('an allowed use passes, and an allowance nobody needs is refused', () => {
 });
 
 test('the public Pinler repository and Apache license are allowed', () => {
-  const text = 'Read https://github.com/ever-co/pinler and the Apache License, Version 2.0.';
+  const text = 'Read https://github.com/ever-co/pinler and https://github.com/ever-co/pinler-catalog under the Apache License, Version 2.0.';
   assert.deepEqual(heldPhraseProblems([{ file: 'index.html', text }]), []);
 });
