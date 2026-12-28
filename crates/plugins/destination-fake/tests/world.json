@@ -1,0 +1,7 @@
+{
+  "https://shelf.test/list": { "status": 200, "body": "- Menus by hand\n- Table talk\n" },
+  "https://shelf.test/sent/pinler/early": { "status": 200, "body": "12" },
+  "https://shelf.test/sent/pinler/closed": { "status": 503, "body": "" },
+  "https://shelf.test/entries/7": { "status": 200, "body": "Acme keeps menus." },
+  "https://shelf.test/entries/8": { "status": 200, "body": "Another product." }
+}

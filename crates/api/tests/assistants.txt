@@ -1,0 +1,33 @@
+operation | who | also | owner | editor | viewer | without an account | local owner
+changes | everybody |  | yes | yes | yes | yes | yes
+changes | everybody, or a member | open to viewers | yes | yes | yes | yes | yes
+changes | members |  | yes | yes | viewer_read_only | yes | yes
+changes | members | a person decides | needs_person | needs_person | viewer_read_only | needs_person | needs_person
+changes | members | needs an account | yes | yes | viewer_read_only | ACCOUNT_REQUIRED | yes
+changes | members | needs an account, a person decides | needs_person | needs_person | viewer_read_only | ACCOUNT_REQUIRED | needs_person
+changes | members | needs an account, needs people.change | yes | yes | viewer_read_only | ACCOUNT_REQUIRED | yes
+changes | members | needs an account, needs templates.approve, records a yes | needs_person | needs_person | viewer_read_only | ACCOUNT_REQUIRED | needs_person
+changes | members | needs an account, records a yes | needs_person | needs_person | viewer_read_only | ACCOUNT_REQUIRED | needs_person
+changes | members | needs templates.edit | yes | yes | viewer_read_only | yes | yes
+changes | members | open to viewers | yes | yes | yes | yes | yes
+changes | members | open to viewers, a person decides | needs_person | needs_person | needs_person | needs_person | needs_person
+changes | members | open to viewers, needs an account, a person decides | needs_person | needs_person | needs_person | ACCOUNT_REQUIRED | needs_person
+changes | members | open to viewers, needs people.see | yes | yes | yes | yes | yes
+changes | members | open to viewers, needs templates.read | yes | yes | yes | yes | yes
+changes | members | records a yes | needs_person | needs_person | viewer_read_only | needs_person | needs_person
+changes | owners |  | needs_person | owner_required | viewer_read_only | needs_person | needs_person
+changes | owners | needs an account | needs_person | owner_required | viewer_read_only | ACCOUNT_REQUIRED | needs_person
+changes | owners | needs an account, a person decides | needs_person | owner_required | viewer_read_only | ACCOUNT_REQUIRED | needs_person
+changes | owners | needs an account, needs connections.models | needs_person | owner_required | viewer_read_only | ACCOUNT_REQUIRED | needs_person
+changes | owners | needs an account, records a yes | needs_person | owner_required | viewer_read_only | ACCOUNT_REQUIRED | needs_person
+reads | a link: agency-report |  | credential_required | credential_required | credential_required | credential_required | credential_required
+reads | a link: submission-report |  | credential_required | credential_required | credential_required | credential_required | credential_required
+reads | everybody |  | yes | yes | yes | yes | yes
+reads | everybody, or a member |  | yes | yes | yes | yes | yes
+reads | members |  | yes | yes | yes | yes | yes
+reads | members | needs an account | yes | yes | yes | ACCOUNT_REQUIRED | yes
+reads | members | needs people.see | yes | yes | yes | yes | yes
+reads | members | needs site-data.properties | yes | yes | permission_required | yes | yes
+reads | members | needs templates.read | yes | yes | yes | yes | yes
+reads | members | open to viewers | yes | yes | yes | yes | yes
+reads | operators |  | operator_required | operator_required | operator_required | operator_required | operator_required

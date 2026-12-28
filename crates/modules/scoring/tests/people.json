@@ -1,0 +1,402 @@
+{"score": "interest", "cases": [
+  {"name": "Ana", "why": "The example of the page: a demo, an answer, two e-mails, and she left an audience.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2027-03-01", "times": 1}, {"did": "inbox.answered", "with": {"kind": "interested", "by": "person"}, "on": "2027-02-27", "times": 1}, {"did": "delivery.link-followed", "with": {"email": "offer-1", "link": "prices"}, "on": "2027-02-24", "times": 1}, {"did": "delivery.link-followed", "with": {"email": "offer-2", "link": "prices"}, "on": "2027-02-24", "times": 1}, {"did": "subscribers.left", "with": {"audience": "tips"}, "on": "2027-03-02", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 50, "value": 50, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-01", "times": 1, "points": 38}, {"rule": 1, "on": "2027-02-27", "times": 1, "points": 31}, {"rule": 5, "on": "2027-02-24", "times": 2, "points": 10}, {"rule": 6, "on": "2027-03-02", "times": 1, "points": -29}]},
+      {"day": "2027-03-10", "sum": 39, "value": 39, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-01", "times": 1, "points": 32}, {"rule": 1, "on": "2027-02-27", "times": 1, "points": 27}, {"rule": 5, "on": "2027-02-24", "times": 2, "points": 8}, {"rule": 6, "on": "2027-03-02", "times": 1, "points": -28}]},
+      {"day": "2027-04-02", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-01", "times": 1, "points": 19}, {"rule": 1, "on": "2027-02-27", "times": 1, "points": 15}, {"rule": 5, "on": "2027-02-24", "times": 2, "points": 4}, {"rule": 6, "on": "2027-03-02", "times": 1, "points": -23}]},
+      {"day": "2027-06-01", "sum": -7, "value": 0, "gone": 2, "lines": [{"rule": 0, "on": "2027-03-01", "times": 1, "points": 4}, {"rule": 1, "on": "2027-02-27", "times": 1, "points": 3}, {"rule": 6, "on": "2027-03-02", "times": 1, "points": -14}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Rui", "why": "One link, and after three months it counts nothing.", "did": [{"did": "delivery.link-followed", "with": {"email": "offer-1", "link": "prices"}, "on": "2027-02-24", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 5, "value": 5, "gone": 0, "lines": [{"rule": 5, "on": "2027-02-24", "times": 1, "points": 5}]},
+      {"day": "2027-03-10", "sum": 4, "value": 4, "gone": 0, "lines": [{"rule": 5, "on": "2027-02-24", "times": 1, "points": 4}]},
+      {"day": "2027-04-02", "sum": 2, "value": 2, "gone": 0, "lines": [{"rule": 5, "on": "2027-02-24", "times": 1, "points": 2}]},
+      {"day": "2027-06-01", "sum": 0, "value": 0, "gone": 1, "lines": []},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Eva", "why": "Did nothing with us. That is no score and not 0.", "did": [],
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Tom", "why": "A form today.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2027-03-03", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 40, "value": 40, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 40}]},
+      {"day": "2027-03-10", "sum": 34, "value": 34, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 34}]},
+      {"day": "2027-04-02", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 20}]},
+      {"day": "2027-06-01", "sum": 5, "value": 5, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 5}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Mia", "why": "The same form on two days gives at most 40 together.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2027-03-03", "times": 1}, {"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2027-03-01", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 40, "value": 40, "gone": 1, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 40}]},
+      {"day": "2027-03-10", "sum": 40, "value": 40, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 34}, {"rule": 0, "on": "2027-03-01", "times": 1, "points": 6}]},
+      {"day": "2027-04-02", "sum": 39, "value": 39, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 20}, {"rule": 0, "on": "2027-03-01", "times": 1, "points": 19}]},
+      {"day": "2027-06-01", "sum": 9, "value": 9, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 5}, {"rule": 0, "on": "2027-03-01", "times": 1, "points": 4}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Jon", "why": "The same form twice on one day.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2027-03-03", "times": 2}],
+    "right": [
+      {"day": "2027-03-03", "sum": 40, "value": 40, "gone": 1, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 40}]},
+      {"day": "2027-03-10", "sum": 40, "value": 40, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 2, "points": 40}]},
+      {"day": "2027-04-02", "sum": 40, "value": 40, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 2, "points": 40}]},
+      {"day": "2027-06-01", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 2, "points": 10}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Ida", "why": "Another form counts the same.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-a-question"}, "on": "2027-03-01", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 38, "value": 38, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-01", "times": 1, "points": 38}]},
+      {"day": "2027-03-10", "sum": 32, "value": 32, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-01", "times": 1, "points": 32}]},
+      {"day": "2027-04-02", "sum": 19, "value": 19, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-01", "times": 1, "points": 19}]},
+      {"day": "2027-06-01", "sum": 4, "value": 4, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-01", "times": 1, "points": 4}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Leo", "why": "Interested, today.", "did": [{"did": "inbox.answered", "with": {"kind": "interested", "by": "person"}, "on": "2027-03-03", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 35, "value": 35, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 35}]},
+      {"day": "2027-03-10", "sum": 29, "value": 29, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 29}]},
+      {"day": "2027-04-02", "sum": 17, "value": 17, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 17}]},
+      {"day": "2027-06-01", "sum": 4, "value": 4, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 4}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Zoe", "why": "Interested twice.", "did": [{"did": "inbox.answered", "with": {"kind": "interested", "by": "person"}, "on": "2027-03-03", "times": 1}, {"did": "inbox.answered", "with": {"kind": "interested", "by": "person"}, "on": "2027-02-17", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 35, "value": 35, "gone": 1, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 35}]},
+      {"day": "2027-03-10", "sum": 35, "value": 35, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 29}, {"rule": 1, "on": "2027-02-17", "times": 1, "points": 6}]},
+      {"day": "2027-04-02", "sum": 29, "value": 29, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 17}, {"rule": 1, "on": "2027-02-17", "times": 1, "points": 12}]},
+      {"day": "2027-06-01", "sum": 7, "value": 7, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 4}, {"rule": 1, "on": "2027-02-17", "times": 1, "points": 3}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Max", "why": "Asked a question.", "did": [{"did": "inbox.answered", "with": {"kind": "question", "by": "person"}, "on": "2027-03-03", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 2, "on": "2027-03-03", "times": 1, "points": 15}]},
+      {"day": "2027-03-10", "sum": 12, "value": 12, "gone": 0, "lines": [{"rule": 2, "on": "2027-03-03", "times": 1, "points": 12}]},
+      {"day": "2027-04-02", "sum": 7, "value": 7, "gone": 0, "lines": [{"rule": 2, "on": "2027-03-03", "times": 1, "points": 7}]},
+      {"day": "2027-06-01", "sum": 1, "value": 1, "gone": 0, "lines": [{"rule": 2, "on": "2027-03-03", "times": 1, "points": 1}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Lea", "why": "A machine answered that she is away. That is nobody.", "did": [{"did": "inbox.answered", "with": {"kind": "away", "by": "machine"}, "on": "2027-03-03", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Ben", "why": "He wrote himself that he is away.", "did": [{"did": "inbox.answered", "with": {"kind": "away", "by": "person"}, "on": "2027-03-03", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Una", "why": "Said that she is not interested.", "did": [{"did": "inbox.answered", "with": {"kind": "not-interested", "by": "person"}, "on": "2027-03-03", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Gil", "why": "\"Not now\" and a question, together at most 15.", "did": [{"did": "inbox.answered", "with": {"kind": "not-now", "by": "person"}, "on": "2027-02-27", "times": 1}, {"did": "inbox.answered", "with": {"kind": "question", "by": "person"}, "on": "2027-03-01", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 2, "on": "2027-03-01", "times": 1, "points": 14}, {"rule": 2, "on": "2027-02-27", "times": 1, "points": 1}]},
+      {"day": "2027-03-10", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 2, "on": "2027-03-01", "times": 1, "points": 12}, {"rule": 2, "on": "2027-02-27", "times": 1, "points": 3}]},
+      {"day": "2027-04-02", "sum": 13, "value": 13, "gone": 0, "lines": [{"rule": 2, "on": "2027-03-01", "times": 1, "points": 7}, {"rule": 2, "on": "2027-02-27", "times": 1, "points": 6}]},
+      {"day": "2027-06-01", "sum": 2, "value": 2, "gone": 0, "lines": [{"rule": 2, "on": "2027-03-01", "times": 1, "points": 1}, {"rule": 2, "on": "2027-02-27", "times": 1, "points": 1}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Kai", "why": "Bought something.", "did": [{"did": "attribution.goal-reached", "with": {"goal": "bought"}, "on": "2027-03-03", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 30, "value": 30, "gone": 0, "lines": [{"rule": 3, "on": "2027-03-03", "times": 1, "points": 30}]},
+      {"day": "2027-03-10", "sum": 25, "value": 25, "gone": 0, "lines": [{"rule": 3, "on": "2027-03-03", "times": 1, "points": 25}]},
+      {"day": "2027-04-02", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 3, "on": "2027-03-03", "times": 1, "points": 15}]},
+      {"day": "2027-06-01", "sum": 3, "value": 3, "gone": 0, "lines": [{"rule": 3, "on": "2027-03-03", "times": 1, "points": 3}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Liv", "why": "Bought three times, together at most 60.", "did": [{"did": "attribution.goal-reached", "with": {"goal": "bought"}, "on": "2027-03-03", "times": 1}, {"did": "attribution.goal-reached", "with": {"goal": "bought"}, "on": "2027-02-27", "times": 1}, {"did": "attribution.goal-reached", "with": {"goal": "bought"}, "on": "2027-02-17", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 60, "value": 60, "gone": 0, "lines": [{"rule": 3, "on": "2027-03-03", "times": 1, "points": 30}, {"rule": 3, "on": "2027-02-27", "times": 1, "points": 27}, {"rule": 3, "on": "2027-02-17", "times": 1, "points": 3}]},
+      {"day": "2027-03-10", "sum": 60, "value": 60, "gone": 0, "lines": [{"rule": 3, "on": "2027-03-03", "times": 1, "points": 25}, {"rule": 3, "on": "2027-02-27", "times": 1, "points": 23}, {"rule": 3, "on": "2027-02-17", "times": 1, "points": 12}]},
+      {"day": "2027-04-02", "sum": 38, "value": 38, "gone": 0, "lines": [{"rule": 3, "on": "2027-03-03", "times": 1, "points": 15}, {"rule": 3, "on": "2027-02-27", "times": 1, "points": 13}, {"rule": 3, "on": "2027-02-17", "times": 1, "points": 10}]},
+      {"day": "2027-06-01", "sum": 8, "value": 8, "gone": 0, "lines": [{"rule": 3, "on": "2027-03-03", "times": 1, "points": 3}, {"rule": 3, "on": "2027-02-27", "times": 1, "points": 3}, {"rule": 3, "on": "2027-02-17", "times": 1, "points": 2}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Noa", "why": "Two goals on one day are two lines.", "did": [{"did": "attribution.goal-reached", "with": {"goal": "bought"}, "on": "2027-03-01", "times": 1}, {"did": "attribution.goal-reached", "with": {"goal": "signed-up"}, "on": "2027-03-01", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 56, "value": 56, "gone": 0, "lines": [{"rule": 3, "on": "2027-03-01", "times": 1, "points": 28}, {"rule": 3, "on": "2027-03-01", "times": 1, "points": 28}]},
+      {"day": "2027-03-10", "sum": 48, "value": 48, "gone": 0, "lines": [{"rule": 3, "on": "2027-03-01", "times": 1, "points": 24}, {"rule": 3, "on": "2027-03-01", "times": 1, "points": 24}]},
+      {"day": "2027-04-02", "sum": 28, "value": 28, "gone": 0, "lines": [{"rule": 3, "on": "2027-03-01", "times": 1, "points": 14}, {"rule": 3, "on": "2027-03-01", "times": 1, "points": 14}]},
+      {"day": "2027-06-01", "sum": 6, "value": 6, "gone": 0, "lines": [{"rule": 3, "on": "2027-03-01", "times": 1, "points": 3}, {"rule": 3, "on": "2027-03-01", "times": 1, "points": 3}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Pia", "why": "Confirmed an audience.", "did": [{"did": "subscribers.confirmed", "with": {"audience": "news"}, "on": "2027-03-03", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 4, "on": "2027-03-03", "times": 1, "points": 20}]},
+      {"day": "2027-03-10", "sum": 17, "value": 17, "gone": 0, "lines": [{"rule": 4, "on": "2027-03-03", "times": 1, "points": 17}]},
+      {"day": "2027-04-02", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 4, "on": "2027-03-03", "times": 1, "points": 10}]},
+      {"day": "2027-06-01", "sum": 2, "value": 2, "gone": 0, "lines": [{"rule": 4, "on": "2027-03-03", "times": 1, "points": 2}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Sam", "why": "Confirmed two audiences.", "did": [{"did": "subscribers.confirmed", "with": {"audience": "news"}, "on": "2027-03-03", "times": 1}, {"did": "subscribers.confirmed", "with": {"audience": "tips"}, "on": "2027-02-01", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 20, "value": 20, "gone": 1, "lines": [{"rule": 4, "on": "2027-03-03", "times": 1, "points": 20}]},
+      {"day": "2027-03-10", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 4, "on": "2027-03-03", "times": 1, "points": 17}, {"rule": 4, "on": "2027-02-01", "times": 1, "points": 3}]},
+      {"day": "2027-04-02", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 4, "on": "2027-03-03", "times": 1, "points": 10}, {"rule": 4, "on": "2027-02-01", "times": 1, "points": 5}]},
+      {"day": "2027-06-01", "sum": 3, "value": 3, "gone": 0, "lines": [{"rule": 4, "on": "2027-03-03", "times": 1, "points": 2}, {"rule": 4, "on": "2027-02-01", "times": 1, "points": 1}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Udo", "why": "Links of five e-mails, together at most 24.", "did": [{"did": "delivery.link-followed", "with": {"email": "m-5", "link": "prices"}, "on": "2027-03-03", "times": 1}, {"did": "delivery.link-followed", "with": {"email": "m-4", "link": "prices"}, "on": "2027-03-02", "times": 1}, {"did": "delivery.link-followed", "with": {"email": "m-3", "link": "prices"}, "on": "2027-03-01", "times": 1}, {"did": "delivery.link-followed", "with": {"email": "m-2", "link": "prices"}, "on": "2027-02-27", "times": 1}, {"did": "delivery.link-followed", "with": {"email": "m-1", "link": "prices"}, "on": "2027-02-24", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 24, "value": 24, "gone": 0, "lines": [{"rule": 5, "on": "2027-03-03", "times": 1, "points": 6}, {"rule": 5, "on": "2027-03-02", "times": 1, "points": 5}, {"rule": 5, "on": "2027-03-01", "times": 1, "points": 5}, {"rule": 5, "on": "2027-02-27", "times": 1, "points": 5}, {"rule": 5, "on": "2027-02-24", "times": 1, "points": 3}]},
+      {"day": "2027-03-10", "sum": 21, "value": 21, "gone": 0, "lines": [{"rule": 5, "on": "2027-03-03", "times": 1, "points": 5}, {"rule": 5, "on": "2027-03-02", "times": 1, "points": 4}, {"rule": 5, "on": "2027-03-01", "times": 1, "points": 4}, {"rule": 5, "on": "2027-02-27", "times": 1, "points": 4}, {"rule": 5, "on": "2027-02-24", "times": 1, "points": 4}]},
+      {"day": "2027-04-02", "sum": 11, "value": 11, "gone": 0, "lines": [{"rule": 5, "on": "2027-03-03", "times": 1, "points": 3}, {"rule": 5, "on": "2027-03-02", "times": 1, "points": 2}, {"rule": 5, "on": "2027-03-01", "times": 1, "points": 2}, {"rule": 5, "on": "2027-02-27", "times": 1, "points": 2}, {"rule": 5, "on": "2027-02-24", "times": 1, "points": 2}]},
+      {"day": "2027-06-01", "sum": 0, "value": 0, "gone": 5, "lines": []},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Ada", "why": "One e-mail counts once, on the newest day.", "did": [{"did": "delivery.link-followed", "with": {"email": "m-1", "link": "prices"}, "on": "2027-03-03", "times": 1}, {"did": "delivery.link-followed", "with": {"email": "m-1", "link": "prices"}, "on": "2027-02-24", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 6, "value": 6, "gone": 0, "lines": [{"rule": 5, "on": "2027-03-03", "times": 1, "points": 6}]},
+      {"day": "2027-03-10", "sum": 5, "value": 5, "gone": 0, "lines": [{"rule": 5, "on": "2027-03-03", "times": 1, "points": 5}]},
+      {"day": "2027-04-02", "sum": 3, "value": 3, "gone": 0, "lines": [{"rule": 5, "on": "2027-03-03", "times": 1, "points": 3}]},
+      {"day": "2027-06-01", "sum": 0, "value": 0, "gone": 1, "lines": []},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Bob", "why": "Three times the same link of one e-mail.", "did": [{"did": "delivery.link-followed", "with": {"email": "m-1", "link": "prices"}, "on": "2027-03-01", "times": 3}],
+    "right": [
+      {"day": "2027-03-03", "sum": 5, "value": 5, "gone": 0, "lines": [{"rule": 5, "on": "2027-03-01", "times": 1, "points": 5}]},
+      {"day": "2027-03-10", "sum": 4, "value": 4, "gone": 0, "lines": [{"rule": 5, "on": "2027-03-01", "times": 1, "points": 4}]},
+      {"day": "2027-04-02", "sum": 2, "value": 2, "gone": 0, "lines": [{"rule": 5, "on": "2027-03-01", "times": 1, "points": 2}]},
+      {"day": "2027-06-01", "sum": 0, "value": 0, "gone": 1, "lines": []},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Cem", "why": "Only left. The sum is under 0 and the number is 0.", "did": [{"did": "subscribers.left", "with": {"audience": "tips"}, "on": "2027-03-02", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": -29, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2027-03-02", "times": 1, "points": -29}]},
+      {"day": "2027-03-10", "sum": -28, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2027-03-02", "times": 1, "points": -28}]},
+      {"day": "2027-04-02", "sum": -23, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2027-03-02", "times": 1, "points": -23}]},
+      {"day": "2027-06-01", "sum": -14, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2027-03-02", "times": 1, "points": -14}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Dora", "why": "Everything on one day is over 100.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2027-03-03", "times": 1}, {"did": "inbox.answered", "with": {"kind": "interested", "by": "person"}, "on": "2027-03-03", "times": 1}, {"did": "attribution.goal-reached", "with": {"goal": "bought"}, "on": "2027-03-03", "times": 1}, {"did": "subscribers.confirmed", "with": {"audience": "news"}, "on": "2027-03-03", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 125, "value": 100, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 40}, {"rule": 1, "on": "2027-03-03", "times": 1, "points": 35}, {"rule": 3, "on": "2027-03-03", "times": 1, "points": 30}, {"rule": 4, "on": "2027-03-03", "times": 1, "points": 20}]},
+      {"day": "2027-03-10", "sum": 105, "value": 100, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 34}, {"rule": 1, "on": "2027-03-03", "times": 1, "points": 29}, {"rule": 3, "on": "2027-03-03", "times": 1, "points": 25}, {"rule": 4, "on": "2027-03-03", "times": 1, "points": 17}]},
+      {"day": "2027-04-02", "sum": 62, "value": 62, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 20}, {"rule": 1, "on": "2027-03-03", "times": 1, "points": 17}, {"rule": 3, "on": "2027-03-03", "times": 1, "points": 15}, {"rule": 4, "on": "2027-03-03", "times": 1, "points": 10}]},
+      {"day": "2027-06-01", "sum": 14, "value": 14, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 5}, {"rule": 1, "on": "2027-03-03", "times": 1, "points": 4}, {"rule": 3, "on": "2027-03-03", "times": 1, "points": 3}, {"rule": 4, "on": "2027-03-03", "times": 1, "points": 2}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Emil", "why": "The same, and left on that day.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2027-03-03", "times": 1}, {"did": "inbox.answered", "with": {"kind": "interested", "by": "person"}, "on": "2027-03-03", "times": 1}, {"did": "attribution.goal-reached", "with": {"goal": "bought"}, "on": "2027-03-03", "times": 1}, {"did": "subscribers.confirmed", "with": {"audience": "news"}, "on": "2027-03-03", "times": 1}, {"did": "subscribers.left", "with": {"audience": "tips"}, "on": "2027-03-03", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 95, "value": 95, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 40}, {"rule": 1, "on": "2027-03-03", "times": 1, "points": 35}, {"rule": 3, "on": "2027-03-03", "times": 1, "points": 30}, {"rule": 4, "on": "2027-03-03", "times": 1, "points": 20}, {"rule": 6, "on": "2027-03-03", "times": 1, "points": -30}]},
+      {"day": "2027-03-10", "sum": 77, "value": 77, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 34}, {"rule": 1, "on": "2027-03-03", "times": 1, "points": 29}, {"rule": 3, "on": "2027-03-03", "times": 1, "points": 25}, {"rule": 4, "on": "2027-03-03", "times": 1, "points": 17}, {"rule": 6, "on": "2027-03-03", "times": 1, "points": -28}]},
+      {"day": "2027-04-02", "sum": 39, "value": 39, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 20}, {"rule": 1, "on": "2027-03-03", "times": 1, "points": 17}, {"rule": 3, "on": "2027-03-03", "times": 1, "points": 15}, {"rule": 4, "on": "2027-03-03", "times": 1, "points": 10}, {"rule": 6, "on": "2027-03-03", "times": 1, "points": -23}]},
+      {"day": "2027-06-01", "sum": -1, "value": 0, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 5}, {"rule": 1, "on": "2027-03-03", "times": 1, "points": 4}, {"rule": 3, "on": "2027-03-03", "times": 1, "points": 3}, {"rule": 4, "on": "2027-03-03", "times": 1, "points": 2}, {"rule": 6, "on": "2027-03-03", "times": 1, "points": -15}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Fay", "why": "Exactly 100.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2027-03-03", "times": 1}, {"did": "inbox.answered", "with": {"kind": "interested", "by": "person"}, "on": "2027-03-03", "times": 1}, {"did": "subscribers.confirmed", "with": {"audience": "news"}, "on": "2027-03-03", "times": 1}, {"did": "delivery.link-followed", "with": {"email": "m-1", "link": "prices"}, "on": "2027-03-02", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 100, "value": 100, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 40}, {"rule": 1, "on": "2027-03-03", "times": 1, "points": 35}, {"rule": 4, "on": "2027-03-03", "times": 1, "points": 20}, {"rule": 5, "on": "2027-03-02", "times": 1, "points": 5}]},
+      {"day": "2027-03-10", "sum": 84, "value": 84, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 34}, {"rule": 1, "on": "2027-03-03", "times": 1, "points": 29}, {"rule": 4, "on": "2027-03-03", "times": 1, "points": 17}, {"rule": 5, "on": "2027-03-02", "times": 1, "points": 4}]},
+      {"day": "2027-04-02", "sum": 49, "value": 49, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 20}, {"rule": 1, "on": "2027-03-03", "times": 1, "points": 17}, {"rule": 4, "on": "2027-03-03", "times": 1, "points": 10}, {"rule": 5, "on": "2027-03-02", "times": 1, "points": 2}]},
+      {"day": "2027-06-01", "sum": 11, "value": 11, "gone": 1, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 5}, {"rule": 1, "on": "2027-03-03", "times": 1, "points": 4}, {"rule": 4, "on": "2027-03-03", "times": 1, "points": 2}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Gus", "why": "What comes later is not known yet.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2027-03-08", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "sum": 38, "value": 38, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-08", "times": 1, "points": 38}]},
+      {"day": "2027-04-02", "sum": 22, "value": 22, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-08", "times": 1, "points": 22}]},
+      {"day": "2027-06-01", "sum": 5, "value": 5, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-08", "times": 1, "points": 5}]},
+      {"day": "2028-03-03", "sum": 0, "value": 0, "gone": 1, "lines": []}
+    ]},
+  {"name": "Hal", "why": "365 days ago still belongs to it, and gives nothing any more.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2027-03-04", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "sum": 34, "value": 34, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-04", "times": 1, "points": 34}]},
+      {"day": "2027-04-02", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-04", "times": 1, "points": 20}]},
+      {"day": "2027-06-01", "sum": 5, "value": 5, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-04", "times": 1, "points": 5}]},
+      {"day": "2028-03-03", "sum": 0, "value": 0, "gone": 1, "lines": []}
+    ]},
+  {"name": "Ines", "why": "After 365 days one point is left of 30.", "did": [{"did": "subscribers.left", "with": {"audience": "tips"}, "on": "2027-03-04", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "sum": -28, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2027-03-04", "times": 1, "points": -28}]},
+      {"day": "2027-04-02", "sum": -23, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2027-03-04", "times": 1, "points": -23}]},
+      {"day": "2027-06-01", "sum": -15, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2027-03-04", "times": 1, "points": -15}]},
+      {"day": "2028-03-03", "sum": -1, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2027-03-04", "times": 1, "points": -1}]}
+    ]},
+  {"name": "Jan", "why": "A year with nothing, then a form.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2028-03-01", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "sum": 38, "value": 38, "gone": 0, "lines": [{"rule": 0, "on": "2028-03-01", "times": 1, "points": 38}]}
+    ]},
+  {"name": "Kim", "why": "A form of a year ago to the day.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2026-03-03", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 0, "value": 0, "gone": 1, "lines": []},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Lou", "why": "Left long ago.", "did": [{"did": "subscribers.left", "with": {"audience": "tips"}, "on": "2026-04-02", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": -2, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2026-04-02", "times": 1, "points": -2}]},
+      {"day": "2027-03-10", "sum": -2, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2026-04-02", "times": 1, "points": -2}]},
+      {"day": "2027-04-02", "sum": -1, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2026-04-02", "times": 1, "points": -1}]},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Mara", "why": "Three things in three months.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2026-12-03", "times": 1}, {"did": "inbox.answered", "with": {"kind": "interested", "by": "person"}, "on": "2027-01-02", "times": 1}, {"did": "subscribers.confirmed", "with": {"audience": "news"}, "on": "2027-02-01", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 23, "value": 23, "gone": 0, "lines": [{"rule": 4, "on": "2027-02-01", "times": 1, "points": 10}, {"rule": 1, "on": "2027-01-02", "times": 1, "points": 8}, {"rule": 0, "on": "2026-12-03", "times": 1, "points": 5}]},
+      {"day": "2027-03-10", "sum": 19, "value": 19, "gone": 0, "lines": [{"rule": 4, "on": "2027-02-01", "times": 1, "points": 8}, {"rule": 1, "on": "2027-01-02", "times": 1, "points": 7}, {"rule": 0, "on": "2026-12-03", "times": 1, "points": 4}]},
+      {"day": "2027-04-02", "sum": 11, "value": 11, "gone": 0, "lines": [{"rule": 4, "on": "2027-02-01", "times": 1, "points": 5}, {"rule": 1, "on": "2027-01-02", "times": 1, "points": 4}, {"rule": 0, "on": "2026-12-03", "times": 1, "points": 2}]},
+      {"day": "2027-06-01", "sum": 2, "value": 2, "gone": 1, "lines": [{"rule": 4, "on": "2027-02-01", "times": 1, "points": 1}, {"rule": 1, "on": "2027-01-02", "times": 1, "points": 1}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Nils", "why": "A form in May.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2027-05-30", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "sum": 38, "value": 38, "gone": 0, "lines": [{"rule": 0, "on": "2027-05-30", "times": 1, "points": 38}]},
+      {"day": "2028-03-03", "sum": 0, "value": 0, "gone": 1, "lines": []}
+    ]},
+  {"name": "Olga", "why": "Now and then over the year.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2026-09-04", "times": 1}, {"did": "attribution.goal-reached", "with": {"goal": "bought"}, "on": "2027-01-02", "times": 1}, {"did": "delivery.link-followed", "with": {"email": "m-1", "link": "prices"}, "on": "2027-02-17", "times": 1}, {"did": "inbox.answered", "with": {"kind": "question", "by": "person"}, "on": "2027-05-30", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 11, "value": 11, "gone": 1, "lines": [{"rule": 3, "on": "2027-01-02", "times": 1, "points": 7}, {"rule": 5, "on": "2027-02-17", "times": 1, "points": 4}]},
+      {"day": "2027-03-10", "sum": 9, "value": 9, "gone": 1, "lines": [{"rule": 3, "on": "2027-01-02", "times": 1, "points": 6}, {"rule": 5, "on": "2027-02-17", "times": 1, "points": 3}]},
+      {"day": "2027-04-02", "sum": 5, "value": 5, "gone": 1, "lines": [{"rule": 3, "on": "2027-01-02", "times": 1, "points": 3}, {"rule": 5, "on": "2027-02-17", "times": 1, "points": 2}]},
+      {"day": "2027-06-01", "sum": 14, "value": 14, "gone": 3, "lines": [{"rule": 2, "on": "2027-05-30", "times": 1, "points": 14}]},
+      {"day": "2028-03-03", "sum": 0, "value": 0, "gone": 1, "lines": []}
+    ]},
+  {"name": "Paul", "why": "Left two audiences. Nothing holds that back.", "did": [{"did": "subscribers.left", "with": {"audience": "tips"}, "on": "2027-03-03", "times": 1}, {"did": "subscribers.left", "with": {"audience": "news"}, "on": "2027-02-01", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": -53, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2027-02-01", "times": 1, "points": -23}, {"rule": 6, "on": "2027-03-03", "times": 1, "points": -30}]},
+      {"day": "2027-03-10", "sum": -50, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2027-02-01", "times": 1, "points": -22}, {"rule": 6, "on": "2027-03-03", "times": 1, "points": -28}]},
+      {"day": "2027-04-02", "sum": -41, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2027-02-01", "times": 1, "points": -18}, {"rule": 6, "on": "2027-03-03", "times": 1, "points": -23}]},
+      {"day": "2027-06-01", "sum": -26, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2027-02-01", "times": 1, "points": -11}, {"rule": 6, "on": "2027-03-03", "times": 1, "points": -15}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Rosa", "why": "Left, and confirmed again a month later.", "did": [{"did": "subscribers.left", "with": {"audience": "news"}, "on": "2027-02-01", "times": 1}, {"did": "subscribers.confirmed", "with": {"audience": "news"}, "on": "2027-03-01", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": -4, "value": 0, "gone": 0, "lines": [{"rule": 4, "on": "2027-03-01", "times": 1, "points": 19}, {"rule": 6, "on": "2027-02-01", "times": 1, "points": -23}]},
+      {"day": "2027-03-10", "sum": -6, "value": 0, "gone": 0, "lines": [{"rule": 4, "on": "2027-03-01", "times": 1, "points": 16}, {"rule": 6, "on": "2027-02-01", "times": 1, "points": -22}]},
+      {"day": "2027-04-02", "sum": -9, "value": 0, "gone": 0, "lines": [{"rule": 4, "on": "2027-03-01", "times": 1, "points": 9}, {"rule": 6, "on": "2027-02-01", "times": 1, "points": -18}]},
+      {"day": "2027-06-01", "sum": -9, "value": 0, "gone": 0, "lines": [{"rule": 4, "on": "2027-03-01", "times": 1, "points": 2}, {"rule": 6, "on": "2027-02-01", "times": 1, "points": -11}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Sven", "why": "What he did is in no rule.", "did": [{"did": "people.became-customer", "with": {}, "on": "2027-03-03", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Tara", "why": "Signed up is in no rule, the link is.", "did": [{"did": "subscribers.signed-up", "with": {"audience": "news"}, "on": "2027-03-03", "times": 1}, {"did": "delivery.link-followed", "with": {"email": "m-1", "link": "prices"}, "on": "2027-03-03", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 6, "value": 6, "gone": 0, "lines": [{"rule": 5, "on": "2027-03-03", "times": 1, "points": 6}]},
+      {"day": "2027-03-10", "sum": 5, "value": 5, "gone": 0, "lines": [{"rule": 5, "on": "2027-03-03", "times": 1, "points": 5}]},
+      {"day": "2027-04-02", "sum": 3, "value": 3, "gone": 0, "lines": [{"rule": 5, "on": "2027-03-03", "times": 1, "points": 3}]},
+      {"day": "2027-06-01", "sum": 0, "value": 0, "gone": 1, "lines": []},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Uwe", "why": "A form in March, bought in April.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2027-03-01", "times": 1}, {"did": "attribution.goal-reached", "with": {"goal": "bought"}, "on": "2027-04-01", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 38, "value": 38, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-01", "times": 1, "points": 38}]},
+      {"day": "2027-03-10", "sum": 32, "value": 32, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-01", "times": 1, "points": 32}]},
+      {"day": "2027-04-02", "sum": 48, "value": 48, "gone": 0, "lines": [{"rule": 3, "on": "2027-04-01", "times": 1, "points": 29}, {"rule": 0, "on": "2027-03-01", "times": 1, "points": 19}]},
+      {"day": "2027-06-01", "sum": 11, "value": 11, "gone": 0, "lines": [{"rule": 3, "on": "2027-04-01", "times": 1, "points": 7}, {"rule": 0, "on": "2027-03-01", "times": 1, "points": 4}]},
+      {"day": "2028-03-03", "sum": 0, "value": 0, "gone": 1, "lines": []}
+    ]},
+  {"name": "Vera", "why": "Six e-mails on one day.", "did": [{"did": "delivery.link-followed", "with": {"email": "m-1", "link": "prices"}, "on": "2027-03-03", "times": 1}, {"did": "delivery.link-followed", "with": {"email": "m-2", "link": "prices"}, "on": "2027-03-03", "times": 1}, {"did": "delivery.link-followed", "with": {"email": "m-3", "link": "prices"}, "on": "2027-03-03", "times": 1}, {"did": "delivery.link-followed", "with": {"email": "m-4", "link": "prices"}, "on": "2027-03-03", "times": 1}, {"did": "delivery.link-followed", "with": {"email": "m-5", "link": "prices"}, "on": "2027-03-03", "times": 1}, {"did": "delivery.link-followed", "with": {"email": "m-6", "link": "prices"}, "on": "2027-03-03", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 24, "value": 24, "gone": 2, "lines": [{"rule": 5, "on": "2027-03-03", "times": 4, "points": 24}]},
+      {"day": "2027-03-10", "sum": 24, "value": 24, "gone": 1, "lines": [{"rule": 5, "on": "2027-03-03", "times": 5, "points": 24}]},
+      {"day": "2027-04-02", "sum": 18, "value": 18, "gone": 0, "lines": [{"rule": 5, "on": "2027-03-03", "times": 6, "points": 18}]},
+      {"day": "2027-06-01", "sum": 0, "value": 0, "gone": 6, "lines": []},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Wim", "why": "Two forms on one day.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2027-03-01", "times": 1}, {"did": "forms.filled-in", "with": {"form": "ask-a-question"}, "on": "2027-03-01", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 40, "value": 40, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-01", "times": 1, "points": 38}, {"rule": 0, "on": "2027-03-01", "times": 1, "points": 2}]},
+      {"day": "2027-03-10", "sum": 40, "value": 40, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-01", "times": 1, "points": 32}, {"rule": 0, "on": "2027-03-01", "times": 1, "points": 8}]},
+      {"day": "2027-04-02", "sum": 38, "value": 38, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-01", "times": 1, "points": 19}, {"rule": 0, "on": "2027-03-01", "times": 1, "points": 19}]},
+      {"day": "2027-06-01", "sum": 8, "value": 8, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-01", "times": 1, "points": 4}, {"rule": 0, "on": "2027-03-01", "times": 1, "points": 4}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Xenia", "why": "Interested, and a question on the same day.", "did": [{"did": "inbox.answered", "with": {"kind": "interested", "by": "person"}, "on": "2027-03-03", "times": 1}, {"did": "inbox.answered", "with": {"kind": "question", "by": "person"}, "on": "2027-03-03", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 50, "value": 50, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 35}, {"rule": 2, "on": "2027-03-03", "times": 1, "points": 15}]},
+      {"day": "2027-03-10", "sum": 41, "value": 41, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 29}, {"rule": 2, "on": "2027-03-03", "times": 1, "points": 12}]},
+      {"day": "2027-04-02", "sum": 24, "value": 24, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 17}, {"rule": 2, "on": "2027-03-03", "times": 1, "points": 7}]},
+      {"day": "2027-06-01", "sum": 5, "value": 5, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 4}, {"rule": 2, "on": "2027-03-03", "times": 1, "points": 1}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Yara", "why": "The wrong person.", "did": [{"did": "inbox.answered", "with": {"kind": "wrong-person", "by": "person"}, "on": "2027-03-03", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Zeno", "why": "Filled in a form and then wrote \"never again\".", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2027-02-27", "times": 1}, {"did": "inbox.answered", "with": {"kind": "never-again", "by": "person"}, "on": "2027-03-03", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 36, "value": 36, "gone": 0, "lines": [{"rule": 0, "on": "2027-02-27", "times": 1, "points": 36}]},
+      {"day": "2027-03-10", "sum": 31, "value": 31, "gone": 0, "lines": [{"rule": 0, "on": "2027-02-27", "times": 1, "points": 31}]},
+      {"day": "2027-04-02", "sum": 18, "value": 18, "gone": 0, "lines": [{"rule": 0, "on": "2027-02-27", "times": 1, "points": 18}]},
+      {"day": "2027-06-01", "sum": 4, "value": 4, "gone": 0, "lines": [{"rule": 0, "on": "2027-02-27", "times": 1, "points": 4}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Alma", "why": "Interested, and a machine answered as well.", "did": [{"did": "inbox.answered", "with": {"kind": "interested", "by": "person"}, "on": "2027-02-27", "times": 1}, {"did": "inbox.answered", "with": {"kind": "other", "by": "machine"}, "on": "2027-03-02", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 31, "value": 31, "gone": 0, "lines": [{"rule": 1, "on": "2027-02-27", "times": 1, "points": 31}]},
+      {"day": "2027-03-10", "sum": 27, "value": 27, "gone": 0, "lines": [{"rule": 1, "on": "2027-02-27", "times": 1, "points": 27}]},
+      {"day": "2027-04-02", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 1, "on": "2027-02-27", "times": 1, "points": 15}]},
+      {"day": "2027-06-01", "sum": 3, "value": 3, "gone": 0, "lines": [{"rule": 1, "on": "2027-02-27", "times": 1, "points": 3}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Bela", "why": "A form 30 days ago is half.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2027-02-01", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 0, "on": "2027-02-01", "times": 1, "points": 20}]},
+      {"day": "2027-03-10", "sum": 17, "value": 17, "gone": 0, "lines": [{"rule": 0, "on": "2027-02-01", "times": 1, "points": 17}]},
+      {"day": "2027-04-02", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 0, "on": "2027-02-01", "times": 1, "points": 10}]},
+      {"day": "2027-06-01", "sum": 2, "value": 2, "gone": 0, "lines": [{"rule": 0, "on": "2027-02-01", "times": 1, "points": 2}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Cleo", "why": "Left 90 days ago is half.", "did": [{"did": "subscribers.left", "with": {"audience": "tips"}, "on": "2026-12-03", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": -15, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2026-12-03", "times": 1, "points": -15}]},
+      {"day": "2027-03-10", "sum": -14, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2026-12-03", "times": 1, "points": -14}]},
+      {"day": "2027-04-02", "sum": -11, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2026-12-03", "times": 1, "points": -11}]},
+      {"day": "2027-06-01", "sum": -7, "value": 0, "gone": 0, "lines": [{"rule": 6, "on": "2026-12-03", "times": 1, "points": -7}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Dina", "why": "What is old fades at different speeds.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2027-01-02", "times": 1}, {"did": "attribution.goal-reached", "with": {"goal": "bought"}, "on": "2027-01-02", "times": 1}, {"did": "subscribers.left", "with": {"audience": "tips"}, "on": "2026-09-04", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 0, "on": "2027-01-02", "times": 1, "points": 10}, {"rule": 3, "on": "2027-01-02", "times": 1, "points": 7}, {"rule": 6, "on": "2026-09-04", "times": 1, "points": -7}]},
+      {"day": "2027-03-10", "sum": 7, "value": 7, "gone": 0, "lines": [{"rule": 0, "on": "2027-01-02", "times": 1, "points": 8}, {"rule": 3, "on": "2027-01-02", "times": 1, "points": 6}, {"rule": 6, "on": "2026-09-04", "times": 1, "points": -7}]},
+      {"day": "2027-04-02", "sum": 3, "value": 3, "gone": 0, "lines": [{"rule": 0, "on": "2027-01-02", "times": 1, "points": 5}, {"rule": 3, "on": "2027-01-02", "times": 1, "points": 3}, {"rule": 6, "on": "2026-09-04", "times": 1, "points": -5}]},
+      {"day": "2027-06-01", "sum": -2, "value": 0, "gone": 1, "lines": [{"rule": 0, "on": "2027-01-02", "times": 1, "points": 1}, {"rule": 6, "on": "2026-09-04", "times": 1, "points": -3}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Enzo", "why": "One of everything.", "did": [{"did": "forms.filled-in", "with": {"form": "ask-for-a-demo"}, "on": "2027-02-17", "times": 1}, {"did": "inbox.answered", "with": {"kind": "interested", "by": "person"}, "on": "2027-02-24", "times": 1}, {"did": "inbox.answered", "with": {"kind": "question", "by": "person"}, "on": "2027-02-27", "times": 1}, {"did": "attribution.goal-reached", "with": {"goal": "bought"}, "on": "2027-03-01", "times": 1}, {"did": "subscribers.confirmed", "with": {"audience": "news"}, "on": "2027-03-02", "times": 1}, {"did": "delivery.link-followed", "with": {"email": "m-1", "link": "prices"}, "on": "2027-03-03", "times": 1}, {"did": "subscribers.left", "with": {"audience": "tips"}, "on": "2027-02-01", "times": 1}],
+    "right": [
+      {"day": "2027-03-03", "sum": 100, "value": 100, "gone": 0, "lines": [{"rule": 1, "on": "2027-02-24", "times": 1, "points": 29}, {"rule": 3, "on": "2027-03-01", "times": 1, "points": 28}, {"rule": 0, "on": "2027-02-17", "times": 1, "points": 28}, {"rule": 4, "on": "2027-03-02", "times": 1, "points": 19}, {"rule": 2, "on": "2027-02-27", "times": 1, "points": 13}, {"rule": 5, "on": "2027-03-03", "times": 1, "points": 6}, {"rule": 6, "on": "2027-02-01", "times": 1, "points": -23}]},
+      {"day": "2027-03-10", "sum": 83, "value": 83, "gone": 0, "lines": [{"rule": 1, "on": "2027-02-24", "times": 1, "points": 25}, {"rule": 3, "on": "2027-03-01", "times": 1, "points": 24}, {"rule": 0, "on": "2027-02-17", "times": 1, "points": 24}, {"rule": 4, "on": "2027-03-02", "times": 1, "points": 16}, {"rule": 2, "on": "2027-02-27", "times": 1, "points": 11}, {"rule": 5, "on": "2027-03-03", "times": 1, "points": 5}, {"rule": 6, "on": "2027-02-01", "times": 1, "points": -22}]},
+      {"day": "2027-04-02", "sum": 42, "value": 42, "gone": 0, "lines": [{"rule": 3, "on": "2027-03-01", "times": 1, "points": 14}, {"rule": 1, "on": "2027-02-24", "times": 1, "points": 14}, {"rule": 0, "on": "2027-02-17", "times": 1, "points": 14}, {"rule": 4, "on": "2027-03-02", "times": 1, "points": 9}, {"rule": 2, "on": "2027-02-27", "times": 1, "points": 6}, {"rule": 5, "on": "2027-03-03", "times": 1, "points": 3}, {"rule": 6, "on": "2027-02-01", "times": 1, "points": -18}]},
+      {"day": "2027-06-01", "sum": 1, "value": 1, "gone": 1, "lines": [{"rule": 3, "on": "2027-03-01", "times": 1, "points": 3}, {"rule": 1, "on": "2027-02-24", "times": 1, "points": 3}, {"rule": 0, "on": "2027-02-17", "times": 1, "points": 3}, {"rule": 4, "on": "2027-03-02", "times": 1, "points": 2}, {"rule": 2, "on": "2027-02-27", "times": 1, "points": 1}, {"rule": 6, "on": "2027-02-01", "times": 1, "points": -11}]},
+      {"day": "2028-03-03", "value": null}
+    ]}
+]}

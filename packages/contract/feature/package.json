@@ -1,0 +1,29 @@
+{
+  "name": "@ever-pinler/contract-feature",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./view": "./src/view.tsx"
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ever-pinler/kit-ui": "workspace:*",
+    "@ever-pinler/runtime-api-client": "workspace:*",
+    "@ever-pinler/runtime-data": "workspace:*",
+    "@ever-pinler/runtime-strings": "workspace:*",
+    "@ever-pinler/runtime-web-client": "workspace:*",
+    "@solidjs/web": "2.0.5",
+    "solid-js": "2.0.5"
+  },
+  "devDependencies": {
+    "@solidjs/testing-library": "1.0.0-rc.2",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}

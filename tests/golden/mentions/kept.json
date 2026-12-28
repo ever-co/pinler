@@ -1,0 +1,10 @@
+{
+"from": ["apps/api/src/pitches.service.ts"],
+"cases": [
+{"note":"the value is left out: the one input is the current value","input":["kept"],"output":"kept"},
+{"input":[null,"kept"],"output":null},
+{"input":["","kept"],"output":""},
+{"input":["new","kept"],"output":"new"},
+{"input":[0,5],"output":0}
+]
+}

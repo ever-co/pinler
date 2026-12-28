@@ -1,0 +1,35 @@
+{
+"from": ["apps/api/src/pitches.ts"],
+"cases": [
+{"input":["See https://slotwise.example.com/."],"output":["https://slotwise.example.com/"]},
+{"input":["See https://slotwise.example.com/a?b=1&c=2, and http://a.example!"],"output":["https://slotwise.example.com/a?b=1&c=2","http://a.example"]},
+{"input":["(https://a.example/path)"],"output":["https://a.example/path"]},
+{"input":["[site](https://a.example/b)"],"output":["https://a.example/b"]},
+{"input":["https://a.example/x_(y)"],"output":["https://a.example/x_"]},
+{"input":["<https://a.example>"],"output":["https://a.example"]},
+{"input":["HTTPS://A.EXAMPLE/Path"],"output":["HTTPS://A.EXAMPLE/Path"]},
+{"input":["ftp://a.example"],"output":[]},
+{"input":["xhttps://a.example"],"output":[]},
+{"input":["éhttps://a.example"],"output":["https://a.example"]},
+{"input":["https://a.example/é?q=ü"],"output":["https://a.example/é?q=ü"]},
+{"input":["https://a.example..."],"output":["https://a.example"]},
+{"input":["https://"],"output":[]},
+{"input":["\"https://a.example/\""],"output":["https://a.example/"]},
+{"input":["https://a.example/a\nhttps://b.example/b"],"output":["https://a.example/a","https://b.example/b"]},
+{"input":["www.a.example"],"output":[]},
+{"input":["https://user:pass@a.example/;"],"output":["https://user:pass@a.example/"]},
+{"input":["https://a.example/a’s"],"output":["https://a.example/a’s"]},
+{"input":["https://a.example/ab"],"output":["https://a.example/ab"]},
+{"input":["https://a.example/a﻿b"],"output":["https://a.example/a"]},
+{"input":["https://a.example/a b"],"output":["https://a.example/a"]},
+{"input":["http://http://a.example"],"output":["http://http://a.example"]},
+{"input":["httpshttps://a.example"],"output":[]},
+{"input":["_https://a.example"],"output":[]},
+{"input":["-https://a.example"],"output":["https://a.example"]},
+{"input":["https://,"],"output":["https://"]},
+{"input":["https://a.example?!"],"output":["https://a.example"]},
+{"input":["HTTP://a.example"],"output":["HTTP://a.example"]},
+{"input":["https:/a.example"],"output":[]},
+{"input":["東https://a.example"],"output":["https://a.example"]}
+]
+}

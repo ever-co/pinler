@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=../kinds.schema.json
+# A new version. What is in it stands behind the link.
+kind: releases
+version: 1
+title: { en: "Releases", de: "Neue Versionen" }
+about: [repository, package, app]
+every: day
+
+reads:
+  - with: host
+    job: code.releases
+    for: [repository]
+    ask: { repository: "{repository}", limit: 20 }
+    gives: { version: [version, name], day: publishedAt, link: url }
+    leave_out: [notes]
+    same: [[version]]
+    tells: [new-version]
+
+  # A repository on a host without a connection has a feed.
+  - with: feed
+    job: site.feed
+    when: no-answer-before
+    for: [repository]
+    ask: { url: "{feed}", since: "{since}", limit: 20 }
+    gives: { title: title, day: publishedAt, link: url }
+    leave_out: [summary, author]
+    same: [[title]]
+    tells: [new-version]
+
+  - job: code.package
+    tools: free
+    for: [package]
+    ask: { registry: "{registry}", package: "{package}" }
+    gives: { version: version, day: updatedAt, link: url }
+    leave_out: [name, downloads, period, description, repository, license]
+    same: [[version]]
+    tells: [new-version]
+
+  - job: app.profile
+    tools: free
+    for: [app]
+    ask: { store: "{store}", app: "{app}", country: "{country}" }
+    gives: { version: version, day: updatedAt, link: url }
+    leave_out: [name, id, maker, makerSite, rating, ratings, installs, price, currency, category, icon, description]
+    same: [[version]]
+    tells: [new-version]
+
+tells:
+  new-version:
+    weight: 3
+    sentences:
+      en:
+        one: ["{thing} {version} came out.", "{thing} has a new version: “{title}”.", "{thing} has a new version."]
+        many: ["{thing} has {n} new versions."]
+      de:
+        one: ["{thing} {version} ist erschienen.", "{thing} hat eine neue Version: „{title}“.", "{thing} hat eine neue Version."]
+        many: ["{thing} hat {n} neue Versionen."]

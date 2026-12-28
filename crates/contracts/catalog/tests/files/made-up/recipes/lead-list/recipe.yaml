@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+kind: recipe
+version: 1
+id: lead-list
+title: Companies with a work email
+about: Finds companies of a trade, then the work email of a named person at each of them.
+input:
+  type: object
+  required: [trade, person]
+  properties:
+    trade: { type: string }
+    person: { type: string }
+steps:
+  - id: companies
+    title: Find the companies
+    job: company.profile.search
+    with: { trade: "${input.trade}", limit: 20 }
+  - id: emails
+    title: Find the emails
+    job: people.email.find
+    each: "companies.rows[?domain]"
+    most: 20
+    with: { domain: "${item.domain}", fullName: "${input.person}" }
+    optional: true
+result:
+  rows: companies.rows
+  key: [domain]
+  join: { contact: emails }

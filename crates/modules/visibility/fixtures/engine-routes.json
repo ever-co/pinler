@@ -1,0 +1,28 @@
+{
+  "routes": [
+    {
+      "id": "test-model",
+      "title": "Test model",
+      "kind": "model",
+      "places": { "reach": "anywhere" },
+      "searches": "not_offered",
+      "price": { "fast_micros": 10000 }
+    },
+    {
+      "id": "test-search",
+      "title": "Test model with search",
+      "kind": "model_search",
+      "places": { "reach": "countries", "countries": ["US", "GB"] },
+      "searches": "shown",
+      "price": { "fast_micros": 20000, "slow_micros": 8000 }
+    },
+    {
+      "id": "test-app",
+      "title": "Test app",
+      "kind": "app",
+      "places": { "reach": "default_only" },
+      "searches": "hidden",
+      "price": { "fast_micros": 30000 }
+    }
+  ]
+}

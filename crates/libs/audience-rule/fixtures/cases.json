@@ -1,0 +1,570 @@
+{
+  "now": "2026-12-01T09:00:00Z",
+  "about": {"product-news": "00000000-0000-4000-8000-00000000a001", "boat-letter": "00000000-0000-4000-8000-00000000a002", "hull-paint": "00000000-0000-4000-8000-00000000a003", "rope": "00000000-0000-4000-8000-00000000a004"},
+  "names": {"00000000-0000-4000-8000-00000000a001": "Product news", "00000000-0000-4000-8000-00000000a002": "the boat letter", "00000000-0000-4000-8000-00000000a003": "hull paint", "00000000-0000-4000-8000-00000000a004": "rope", "t-customer": "customer", "t-press": "press", "t-partner": "partner", "t-meetup": "Meetup Köln", "t-beta": "beta tester"},
+  "fields": [
+    {"name": "people.country", "label": "country", "kind": {"choice": [{"value": "DE", "label": "Germany"}, {"value": "AT", "label": "Austria"}, {"value": "CH", "label": "Switzerland"}, {"value": "FR", "label": "France"}, {"value": "ES", "label": "Spain"}, {"value": "US", "label": "the United States"}]}, "in_text": "yes"},
+    {"name": "people.company", "label": "company", "kind": "text", "in_text": "yes"},
+    {"name": "people.role", "label": "role", "kind": "text", "in_text": "ask"},
+    {"name": "people.tag", "label": "tag", "phrase": "with the tag {value}", "kind": "id", "in_text": "never"},
+    {"name": "people.added", "label": "first day here", "kind": "day", "in_text": "never"},
+    {"name": "people.last-mail", "label": "last mail", "kind": "day", "in_text": "never"},
+    {"name": "subscribers.status", "label": "status", "phrase": "who are {value} to {about}", "kind": {"choice": [{"value": "subscribed", "label": "subscribed"}, {"value": "pending", "label": "invited"}, {"value": "left", "label": "unsubscribed"}]}, "has_about": true, "in_text": "never"},
+    {"name": "scoring.score", "label": "score", "kind": "score", "in_text": "never"},
+    {"name": "shop.revenue", "label": "revenue", "kind": "cents", "has_about": true, "in_text": "never"},
+    {"name": "people.colleagues", "label": "number of colleagues", "kind": "number", "in_text": "ask"},
+    {"name": "delivery.may-get-news", "label": "news allowed", "phrase": "who may get news", "kind": "yes-or-no", "in_text": "never"},
+    {"name": "people.trial", "label": "trial running", "kind": "yes-or-no", "in_text": "ask"},
+    {"name": "people.renewal", "label": "renewal", "kind": "day", "in_text": "ask"},
+    {"name": "shop.purchase", "label": "last purchase", "kind": "day", "has_about": true, "in_text": "ask"}
+  ],
+  "people": [
+    {"name": "ada", "facts": {"people.country": ["DE"], "people.company": ["Nordlicht Bäckerei"], "people.role": ["Baker"], "people.tag": ["t-customer"], "people.added": ["2026-11-28"], "people.last-mail": ["2026-11-30"], "subscribers.status/product-news": ["subscribed"], "scoring.score": [82], "shop.revenue": [129900], "people.colleagues": [12], "delivery.may-get-news": [true], "people.trial": [false]}},
+    {"name": "bela", "facts": {"people.country": ["DE"], "people.company": ["Nordlicht Bäckerei"], "people.role": ["Head of Sales"], "people.tag": ["t-customer", "t-press"], "people.added": ["2026-01-15"], "people.last-mail": ["2026-11-24"], "subscribers.status/product-news": ["subscribed"], "subscribers.status/boat-letter": ["subscribed"], "scoring.score": [64], "shop.revenue": [49900], "people.colleagues": [12], "delivery.may-get-news": [true]}},
+    {"name": "cleo", "facts": {"people.country": ["AT"], "people.company": ["Café Zentral Wien"], "people.role": ["Owner"], "people.tag": ["t-press"], "people.added": ["2025-06-01"], "people.last-mail": ["2026-10-02"], "subscribers.status/product-news": ["left"], "subscribers.status/boat-letter": ["subscribed"], "scoring.score": [40], "people.colleagues": [3], "delivery.may-get-news": [false]}},
+    {"name": "dario", "facts": {"people.country": ["CH"], "people.company": ["Alpenrad"], "people.role": ["Engineer"], "people.added": ["2026-11-24"], "subscribers.status/boat-letter": ["pending"], "scoring.score": [55], "shop.revenue": [0], "people.colleagues": [140], "people.trial": [true]}},
+    {"name": "edda", "facts": {"people.country": ["DE"], "people.added": ["2026-12-01"]}},
+    {"name": "emil", "facts": {"people.country": ["FR"], "people.company": ["Crème & Co"], "people.role": ["Chef de produit"], "people.tag": ["t-partner", "t-beta"], "people.added": ["2024-02-29"], "people.last-mail": ["2026-11-23"], "subscribers.status/product-news": ["subscribed"], "scoring.score": [91], "shop.revenue": [1250000], "people.colleagues": [48], "delivery.may-get-news": [true], "people.trial": [false]}},
+    {"name": "fay", "facts": {"people.country": ["ES"], "people.company": ["Playa Azul"], "people.role": ["Marketing Manager"], "people.tag": ["t-customer", "t-beta"], "people.added": ["2026-03-14"], "people.last-mail": ["2026-11-01"], "subscribers.status/product-news": ["subscribed"], "subscribers.status/boat-letter": ["left"], "scoring.score": [77], "shop.revenue": [259900], "people.colleagues": [9], "delivery.may-get-news": [true], "people.trial": [true]}},
+    {"name": "gita", "facts": {"people.country": ["US"], "people.company": ["Harbor Works"], "people.role": ["CTO"], "people.tag": ["t-meetup"], "people.added": ["2026-08-20"], "subscribers.status/product-news": ["pending"], "scoring.score": [88], "people.colleagues": [310]}},
+    {"name": "hugo", "facts": {"people.company": ["harbor works"], "people.role": ["Head of Growth"], "people.tag": ["t-partner"], "people.added": ["2025-12-01"], "people.last-mail": ["2025-12-01"], "subscribers.status/product-news": ["left"], "subscribers.status/boat-letter": ["left"], "scoring.score": [15], "shop.revenue": [9900], "people.colleagues": [310], "delivery.may-get-news": [false], "people.trial": [false]}},
+    {"name": "ines", "facts": {"people.country": ["ES"], "people.company": ["PLAYA AZUL"], "people.role": ["Designer"], "people.tag": ["t-press", "t-partner"], "people.added": ["2026-11-25"], "people.last-mail": ["2026-11-25"], "subscribers.status/boat-letter": ["subscribed"], "scoring.score": [60], "shop.revenue": [10000], "people.colleagues": [9], "delivery.may-get-news": [true]}},
+    {"name": "jaro", "facts": {"people.country": ["AT"], "people.company": ["Bergkäse Huber"], "people.role": ["Farmer"], "people.added": ["2026-05-05"], "people.last-mail": ["2026-06-30"], "subscribers.status/product-news": ["subscribed"], "shop.revenue": [4500], "people.colleagues": [2], "delivery.may-get-news": [true], "people.trial": [false]}},
+    {"name": "kim", "facts": {"people.country": ["DE"], "people.company": ["Lichtblick"], "people.role": ["Editor"], "people.tag": ["t-press", "t-meetup"], "people.added": ["2023-09-09"], "people.last-mail": ["2026-11-29"], "subscribers.status/product-news": ["subscribed"], "subscribers.status/boat-letter": ["subscribed"], "scoring.score": [99], "shop.revenue": [77700], "people.colleagues": [25], "delivery.may-get-news": [true]}},
+    {"name": "lena", "facts": {"people.country": ["CH"], "people.company": ["Alpenrad"], "people.role": ["Head of Sales"], "people.tag": ["t-customer"], "people.added": ["2026-10-31"], "people.last-mail": ["2026-11-30"], "subscribers.status/product-news": ["subscribed"], "scoring.score": [71], "shop.revenue": [330000], "people.colleagues": [140], "delivery.may-get-news": [true], "people.trial": [true]}},
+    {"name": "milo", "facts": {"people.tag": ["t-customer"], "people.added": ["2026-07-07"]}},
+    {"name": "nora", "facts": {"people.country": ["FR"], "people.company": ["Crème & Co"], "people.role": ["Rédactrice"], "people.tag": ["t-press"], "people.added": ["2026-02-28"], "people.last-mail": ["2026-03-01"], "subscribers.status/product-news": ["left"], "scoring.score": [33], "people.colleagues": [48], "delivery.may-get-news": [false]}},
+    {"name": "omar", "facts": {"people.country": ["US"], "people.company": ["Tidewater Labs"], "people.role": ["Data Engineer"], "people.tag": ["t-beta"], "people.added": ["2026-11-01"], "people.last-mail": ["2026-11-26"], "subscribers.status/product-news": ["subscribed"], "subscribers.status/boat-letter": ["pending"], "scoring.score": [100], "shop.revenue": [500000], "people.colleagues": [75], "delivery.may-get-news": [true], "people.trial": [true]}},
+    {"name": "pia", "facts": {"people.country": ["DE"], "people.company": ["Café Morgenrot"], "people.role": ["Owner"], "people.tag": ["t-customer", "t-meetup"], "people.added": ["2025-03-30"], "people.last-mail": ["2026-11-10"], "subscribers.status/product-news": ["subscribed"], "subscribers.status/boat-letter": ["subscribed"], "scoring.score": [58], "shop.revenue": [64900], "people.colleagues": [6], "delivery.may-get-news": [true], "people.trial": [false]}},
+    {"name": "quin", "facts": {"people.country": ["AT"], "people.company": ["Café Zentral Wien"], "people.role": ["Barista"], "people.added": ["2026-09-15"], "subscribers.status/product-news": ["pending"], "people.colleagues": [3]}},
+    {"name": "rosa", "facts": {"people.country": ["ES"], "people.company": ["Mar y Sol"], "people.role": ["Head of Marketing"], "people.tag": ["t-customer", "t-partner"], "people.added": ["2024-11-11"], "people.last-mail": ["2026-11-22"], "subscribers.status/product-news": ["subscribed"], "subscribers.status/boat-letter": ["left"], "scoring.score": [85], "shop.revenue": [990000], "people.colleagues": [33], "delivery.may-get-news": [true]}},
+    {"name": "sami", "facts": {"people.country": ["DE"], "people.company": ["Lichtblick"], "people.role": ["editor"], "people.tag": ["t-meetup"], "people.added": ["2026-11-30"], "scoring.score": [0], "people.colleagues": [25], "people.trial": [true]}},
+    {"name": "tara", "facts": {"people.country": ["CH"], "people.company": ["Uhrwerk Süd"], "people.role": ["Watchmaker"], "people.tag": ["t-partner"], "people.added": ["2025-07-19"], "people.last-mail": ["2026-01-31"], "subscribers.status/product-news": ["left"], "scoring.score": [20], "shop.revenue": [15000], "people.colleagues": [18], "delivery.may-get-news": [false], "people.trial": [false]}},
+    {"name": "ugo", "facts": {"people.country": ["FR"], "people.company": ["Atelier Bleu"], "people.role": ["Photographe"], "people.tag": ["t-press", "t-beta"], "people.added": ["2026-06-21"], "people.last-mail": ["2026-11-28"], "subscribers.status/product-news": ["subscribed"], "subscribers.status/boat-letter": ["subscribed"], "scoring.score": [66], "shop.revenue": [20000], "people.colleagues": [1], "delivery.may-get-news": [true]}},
+    {"name": "vera", "facts": {"people.company": ["Nordwind Reisen"], "people.role": ["Travel Agent"], "people.tag": ["t-customer"], "people.added": ["2026-04-04"], "people.last-mail": ["2026-09-09"], "subscribers.status/product-news": ["subscribed"], "scoring.score": [45], "shop.revenue": [89900], "people.colleagues": [14], "delivery.may-get-news": [true], "people.trial": [false]}},
+    {"name": "wim", "facts": {"people.country": ["US"], "people.company": ["Harbor Works Europe"], "people.role": ["Engineer"], "people.tag": ["t-customer", "t-press", "t-beta"], "people.added": ["2022-01-01"], "people.last-mail": ["2026-11-27"], "subscribers.status/product-news": ["subscribed"], "subscribers.status/boat-letter": ["subscribed"], "scoring.score": [93], "shop.revenue": [2500000], "people.colleagues": [310], "delivery.may-get-news": [true], "people.trial": [false]}},
+    {"name": "xenia", "facts": {"people.country": ["DE"], "people.company": ["nordlicht bäckerei"], "people.role": ["Accountant"], "people.added": ["2026-11-10"], "people.last-mail": ["2026-11-12"], "subscribers.status/product-news": ["left"], "scoring.score": [50], "shop.revenue": [100], "people.colleagues": [12], "delivery.may-get-news": [false]}},
+    {"name": "yann", "facts": {"people.country": ["FR"], "people.company": ["Atelier Bleu"], "people.role": ["Head of Design"], "people.tag": ["t-partner", "t-meetup"], "people.added": ["2025-10-10"], "people.last-mail": ["2026-10-31"], "subscribers.status/boat-letter": ["subscribed"], "scoring.score": [73], "shop.revenue": [120000], "people.colleagues": [1], "delivery.may-get-news": [true], "people.trial": [true]}},
+    {"name": "zoe", "facts": {"people.country": ["AT"], "people.company": ["Donaublick"], "people.role": ["CTO"], "people.tag": ["t-beta"], "people.added": ["2026-12-01"], "people.last-mail": ["2026-12-01"], "subscribers.status/product-news": ["pending"], "scoring.score": [61], "people.colleagues": [88], "people.trial": [true]}},
+    {"name": "aron", "facts": {"people.country": ["DE"], "people.company": ["Kaffee Kontor"], "people.role": ["Owner"], "people.tag": ["t-customer"], "people.added": ["2024-05-17"], "people.last-mail": ["2026-11-15"], "subscribers.status/product-news": ["subscribed"], "scoring.score": [38], "shop.revenue": [44400], "people.colleagues": [7], "delivery.may-get-news": [true], "people.trial": [false]}},
+    {"name": "bea", "facts": {"people.country": ["DE"], "people.company": ["Kaffee Kontor"], "people.role": ["Buyer"], "people.tag": ["t-customer", "t-partner"], "people.added": ["2026-11-23"], "people.last-mail": ["2026-11-24"], "subscribers.status/product-news": ["subscribed"], "subscribers.status/boat-letter": ["left"], "scoring.score": [49], "shop.revenue": [55500], "people.colleagues": [7], "delivery.may-get-news": [true]}},
+    {"name": "carl", "facts": {"people.country": ["CH"], "people.role": ["Engineer"], "people.added": ["2026-10-10"], "scoring.score": [12], "people.trial": [false]}},
+    {"name": "dina", "facts": {"people.country": ["ES"], "people.company": ["Mar y Sol"], "people.role": ["SEO Lead"], "people.tag": ["t-press"], "people.added": ["2026-01-01"], "people.last-mail": ["2026-08-08"], "subscribers.status/product-news": ["left"], "subscribers.status/boat-letter": ["left"], "scoring.score": [29], "shop.revenue": [0], "people.colleagues": [33], "delivery.may-get-news": [false]}},
+    {"name": "enzo", "facts": {"people.country": ["FR"], "people.company": ["Crème & Co"], "people.role": ["Chef"], "people.tag": ["t-customer"], "people.added": ["2025-02-14"], "people.last-mail": ["2026-11-19"], "subscribers.status/product-news": ["subscribed"], "subscribers.status/boat-letter": ["pending"], "scoring.score": [80], "shop.revenue": [365000], "people.colleagues": [48], "delivery.may-get-news": [true]}},
+    {"name": "frida", "facts": {"people.tag": ["t-press"], "people.added": ["2026-11-29"], "people.last-mail": ["2026-11-29"], "subscribers.status/boat-letter": ["subscribed"], "delivery.may-get-news": [true]}},
+    {"name": "gero", "facts": {"people.country": ["DE"], "people.company": ["Werft Kiel"], "people.role": ["Shipbuilder"], "people.tag": ["t-customer", "t-meetup"], "people.added": ["2023-04-23"], "people.last-mail": ["2026-11-26"], "subscribers.status/boat-letter": ["subscribed"], "scoring.score": [68], "shop.revenue": [875000], "people.colleagues": [210], "delivery.may-get-news": [true], "people.trial": [false]}},
+    {"name": "hana", "facts": {"people.country": ["US"], "people.company": ["Tidewater Labs"], "people.role": ["Head of Data"], "people.tag": ["t-partner"], "people.added": ["2026-02-02"], "people.last-mail": ["2026-05-30"], "subscribers.status/product-news": ["subscribed"], "scoring.score": [97], "shop.revenue": [1000000], "people.colleagues": [75], "delivery.may-get-news": [true]}},
+    {"name": "ilka", "facts": {"people.country": ["AT"], "people.company": ["Bergkäse Huber"], "people.role": ["Sales"], "people.tag": ["t-beta"], "people.added": ["2026-11-24"], "people.last-mail": ["2026-11-24"], "subscribers.status/product-news": ["pending"], "subscribers.status/boat-letter": ["pending"], "scoring.score": [51], "shop.revenue": [1000], "people.colleagues": [2], "people.trial": [true]}},
+    {"name": "jan", "facts": {"people.country": ["DE"], "people.company": ["Werft Kiel"], "people.role": ["Welder"], "people.added": ["2026-08-01"], "scoring.score": [5], "people.colleagues": [210]}},
+    {"name": "kaja", "facts": {"people.country": ["CH"], "people.company": ["Uhrwerk Süd"], "people.role": ["Head of Service"], "people.tag": ["t-customer", "t-press"], "people.added": ["2024-08-24"], "people.last-mail": ["2026-11-30"], "subscribers.status/product-news": ["subscribed"], "subscribers.status/boat-letter": ["subscribed"], "scoring.score": [84], "shop.revenue": [420000], "people.colleagues": [18], "delivery.may-get-news": [true], "people.trial": [false]}},
+    {"name": "levi", "facts": {"people.country": ["US"], "people.company": ["Prairie Books"], "people.role": ["Bookseller"], "people.tag": ["t-meetup"], "people.added": ["2025-05-25"], "people.last-mail": ["2026-04-01"], "subscribers.status/product-news": ["left"], "scoring.score": [36], "shop.revenue": [2500], "people.colleagues": [4], "delivery.may-get-news": [false]}},
+    {"name": "mara", "facts": {"people.country": ["ES"], "people.company": ["Playa Azul"], "people.role": ["Owner"], "people.tag": ["t-customer", "t-partner", "t-press"], "people.added": ["2025-01-20"], "people.last-mail": ["2026-11-21"], "subscribers.status/product-news": ["subscribed"], "subscribers.status/boat-letter": ["subscribed"], "scoring.score": [90], "shop.revenue": [710000], "people.colleagues": [9], "delivery.may-get-news": [true], "people.trial": [false]}},
+    {"name": "nils", "facts": {"people.company": ["Nordwind Reisen"], "people.added": ["2026-11-15"], "subscribers.status/product-news": ["pending"], "people.colleagues": [14], "people.trial": [true]}},
+    {"name": "olga", "facts": {"people.country": ["DE"], "people.company": ["Lichtblick"], "people.role": ["Head of Content"], "people.tag": ["t-partner"], "people.added": ["2026-07-31"], "people.last-mail": ["2026-11-02"], "subscribers.status/product-news": ["subscribed"], "scoring.score": [74], "shop.revenue": [199900], "people.colleagues": [25], "delivery.may-get-news": [true]}},
+    {"name": "paul", "facts": {"people.country": ["FR"], "people.company": ["Boulangerie Émile"], "people.role": ["Boulanger"], "people.tag": ["t-customer"], "people.added": ["2026-03-03"], "people.last-mail": ["2026-10-15"], "subscribers.status/product-news": ["left"], "subscribers.status/boat-letter": ["subscribed"], "scoring.score": [41], "shop.revenue": [33300], "people.colleagues": [5], "delivery.may-get-news": [false]}},
+    {"name": "rita", "facts": {"people.country": ["AT"], "people.company": ["Donaublick"], "people.role": ["Office Manager"], "people.tag": ["t-meetup"], "people.added": ["2024-12-24"], "people.last-mail": ["2026-12-01"], "subscribers.status/product-news": ["subscribed"], "scoring.score": [57], "people.colleagues": [88], "delivery.may-get-news": [true], "people.trial": [false]}},
+    {"name": "sven", "facts": {"people.country": ["DE"], "people.company": ["Werft Kiel"], "people.role": ["Head of Purchasing"], "people.tag": ["t-partner", "t-beta"], "people.added": ["2026-09-01"], "people.last-mail": ["2026-11-20"], "subscribers.status/product-news": ["subscribed"], "subscribers.status/boat-letter": ["subscribed"], "scoring.score": [79], "shop.revenue": [640000], "people.colleagues": [210], "delivery.may-get-news": [true], "people.trial": [true]}},
+    {"name": "tim", "facts": {"people.country": ["CH"], "people.company": ["Alpenrad"], "people.role": ["Intern"], "people.added": ["2026-11-26"], "subscribers.status/product-news": ["pending"], "scoring.score": [8], "people.colleagues": [140]}},
+    {"name": "uma", "facts": {"people.country": ["US"], "people.company": ["Prairie Books"], "people.role": ["Editor"], "people.tag": ["t-press"], "people.added": ["2026-05-15"], "people.last-mail": ["2026-07-04"], "subscribers.status/product-news": ["subscribed"], "scoring.score": [62], "shop.revenue": [7700], "people.colleagues": [4], "delivery.may-get-news": [true]}},
+    {"name": "veit", "facts": {"people.country": ["DE"], "people.company": ["CAFÉ MORGENROT"], "people.role": ["Baker"], "people.tag": ["t-customer"], "people.added": ["2025-09-29"], "people.last-mail": ["2026-11-09"], "subscribers.status/product-news": ["subscribed"], "scoring.score": [47], "shop.revenue": [28800], "people.colleagues": [6], "delivery.may-get-news": [true], "people.trial": [false]}},
+    {"name": "wanda", "facts": {"people.country": ["ES"], "people.company": ["Sol Studio"], "people.role": ["Designer"], "people.tag": ["t-beta", "t-meetup"], "people.added": ["2026-10-20"], "people.last-mail": ["2026-11-18"], "subscribers.status/product-news": ["pending"], "subscribers.status/boat-letter": ["subscribed"], "scoring.score": [70], "shop.revenue": [12300], "people.colleagues": [11], "people.trial": [true]}},
+    {"name": "xaver", "facts": {"people.country": ["AT"], "people.company": ["Café Zentral Wien"], "people.role": ["Head Waiter"], "people.tag": ["t-customer"], "people.added": ["2023-12-31"], "people.last-mail": ["2026-02-15"], "subscribers.status/product-news": ["left"], "subscribers.status/boat-letter": ["left"], "scoring.score": [22], "shop.revenue": [5000], "people.colleagues": [3], "delivery.may-get-news": [false], "people.trial": [false]}},
+    {"name": "ylva", "facts": {"people.company": ["Fjord Kajak"], "people.role": ["Guide"], "people.tag": ["t-partner"], "people.added": ["2026-06-06"], "people.last-mail": ["2026-11-25"], "subscribers.status/product-news": ["subscribed"], "subscribers.status/boat-letter": ["subscribed"], "scoring.score": [76], "shop.revenue": [150000], "people.colleagues": [8], "delivery.may-get-news": [true]}},
+    {"name": "zeno", "facts": {"people.country": ["FR"], "people.role": ["Développeur"], "people.tag": ["t-beta"], "people.added": ["2026-11-19"], "scoring.score": [44], "people.trial": [true]}},
+    {"name": "alma", "facts": {"people.country": ["DE"], "people.company": ["Gärtnerei Grün"], "people.role": ["Gardener"], "people.tag": ["t-customer", "t-press"], "people.added": ["2024-03-20"], "people.last-mail": ["2026-11-28"], "subscribers.status/product-news": ["subscribed"], "scoring.score": [83], "shop.revenue": [230000], "people.colleagues": [16], "delivery.may-get-news": [true]}},
+    {"name": "boris", "facts": {"people.country": ["US"], "people.company": ["Harbor Works"], "people.role": ["Head of Sales"], "people.tag": ["t-customer", "t-partner"], "people.added": ["2025-11-11"], "people.last-mail": ["2026-11-17"], "subscribers.status/product-news": ["subscribed"], "subscribers.status/boat-letter": ["left"], "scoring.score": [95], "shop.revenue": [1800000], "people.colleagues": [310], "delivery.may-get-news": [true], "people.trial": [false]}},
+    {"name": "carla", "facts": {"people.country": ["ES"], "people.company": ["Mar y Sol"], "people.role": ["Editor"], "people.tag": ["t-meetup"], "people.added": ["2026-04-30"], "people.last-mail": ["2026-05-01"], "subscribers.status/product-news": ["left"], "scoring.score": [26], "people.colleagues": [33], "delivery.may-get-news": [false]}},
+    {"name": "dean", "facts": {"people.country": ["US"], "people.company": ["Tidewater Labs"], "people.role": ["cto"], "people.tag": ["t-press", "t-partner"], "people.added": ["2023-02-10"], "people.last-mail": ["2026-11-30"], "subscribers.status/product-news": ["subscribed"], "subscribers.status/boat-letter": ["subscribed"], "scoring.score": [98], "shop.revenue": [3000000], "people.colleagues": [75], "delivery.may-get-news": [true]}},
+    {"name": "elif", "facts": {"people.country": ["DE"], "people.company": ["Gärtnerei Grün"], "people.role": ["Sales"], "people.added": ["2026-11-05"], "people.last-mail": ["2026-11-06"], "subscribers.status/product-news": ["pending"], "scoring.score": [53], "shop.revenue": [900], "people.colleagues": [16], "people.trial": [true]}},
+    {"name": "finn", "facts": {"people.company": ["Fjord Kajak"], "people.role": ["Engineer"], "people.tag": ["t-customer"], "people.added": ["2026-08-31"], "people.last-mail": ["2026-09-30"], "subscribers.status/boat-letter": ["left"], "scoring.score": [34], "shop.revenue": [66600], "people.colleagues": [8], "delivery.may-get-news": [false]}},
+    {"name": "greta", "facts": {"people.country": ["CH"], "people.company": ["Uhrwerk Süd"], "people.role": ["Designer"], "people.tag": ["t-meetup", "t-beta"], "people.added": ["2026-12-01"], "people.last-mail": ["2026-12-01"], "subscribers.status/product-news": ["subscribed"], "subscribers.status/boat-letter": ["pending"], "scoring.score": [69], "shop.revenue": [0], "people.colleagues": [18], "delivery.may-get-news": [true], "people.trial": [true]}},
+    {"name": "hans", "facts": {"people.country": ["AT"], "people.company": ["Bergkäse Huber"], "people.role": ["Owner"], "people.tag": ["t-customer"], "people.added": ["2022-06-15"], "people.last-mail": ["2026-11-08"], "subscribers.status/product-news": ["subscribed"], "subscribers.status/boat-letter": ["subscribed"], "scoring.score": [87], "shop.revenue": [505000], "people.colleagues": [2], "delivery.may-get-news": [true], "people.trial": [false]}},
+    {"name": "nico", "facts": {"people.company": ["Café Zentral Wien"], "people.role": ["Owner", "Roaster"], "people.renewal": ["2026-12-20"]}},
+    {"name": "orla", "facts": {"people.company": ["Harbor Works  Europe"], "delivery.may-get-news": [true, false], "shop.revenue/hull-paint": [90000], "shop.revenue/rope": [4000], "shop.purchase/hull-paint": ["2026-08-23"], "shop.purchase/rope": ["2026-11-28"]}},
+    {"name": "pavo", "facts": {"people.company": ["ＷＥＲＦＴ Kiel"], "people.renewal": ["2026-12-01"], "shop.purchase/rope": ["2026-11-01"]}},
+    {"name": "quirin", "facts": {"people.company": ["100% Rope"]}},
+    {"name": "rhea", "facts": {"people.company": ["100 Ropes"]}},
+    {"name": "silas", "facts": {"people.company": ["Boat_Shop"]}},
+    {"name": "tove", "facts": {"people.company": ["Boat-Shop"]}},
+    {"name": "ulla", "facts": {"people.company": ["Sail\\Loft"], "shop.purchase/rope": ["2026-08-01"]}},
+    {"name": "vito", "facts": {"people.company": ["Segel AG"]}},
+    {"name": "xandra", "facts": {"people.company": ["Magazin Verlag"]}}
+  ],
+  "cases": [
+    {
+      "sentence": "People who are subscribed to Product news and whose country is Germany or Austria, except people with the tag customer",
+      "rule": {"all": [{"where": {"field": "subscribers.status", "about": "00000000-0000-4000-8000-00000000a001", "test": {"any-of": ["subscribed"]}}}, {"where": {"field": "people.country", "test": {"any-of": ["DE", "AT"]}}}, {"not": {"where": {"field": "people.tag", "test": {"any-of": ["t-customer"]}}}}]},
+      "people": ["jaro", "kim", "olga", "rita", "sven"]
+    },
+    {
+      "sentence": "People whose country is Germany",
+      "rule": {"where": {"field": "people.country", "test": {"any-of": ["DE"]}}},
+      "people": ["ada", "bela", "edda", "kim", "pia", "sami", "xenia", "aron", "bea", "gero", "jan", "olga", "sven", "veit", "alma", "elif"]
+    },
+    {
+      "sentence": "People whose country is France, Spain or Switzerland",
+      "rule": {"where": {"field": "people.country", "test": {"any-of": ["FR", "ES", "CH"]}}},
+      "people": ["dario", "emil", "fay", "ines", "lena", "nora", "rosa", "tara", "ugo", "yann", "carl", "dina", "enzo", "kaja", "mara", "paul", "tim", "wanda", "zeno", "carla", "greta"]
+    },
+    {
+      "sentence": "People whose country is not Germany",
+      "rule": {"where": {"field": "people.country", "test": {"none-of": ["DE"]}}},
+      "people": ["cleo", "dario", "emil", "fay", "gita", "ines", "jaro", "lena", "nora", "omar", "quin", "rosa", "tara", "ugo", "wim", "yann", "zoe", "carl", "dina", "enzo", "hana", "ilka", "kaja", "levi", "mara", "paul", "rita", "tim", "uma", "wanda", "xaver", "zeno", "boris", "carla", "dean", "greta", "hans"]
+    },
+    {
+      "sentence": "People whose country is none of Germany, Austria or Switzerland",
+      "rule": {"where": {"field": "people.country", "test": {"none-of": ["DE", "AT", "CH"]}}},
+      "people": ["emil", "fay", "gita", "ines", "nora", "omar", "rosa", "ugo", "wim", "yann", "dina", "enzo", "hana", "levi", "mara", "paul", "uma", "wanda", "zeno", "boris", "carla", "dean"]
+    },
+    {
+      "sentence": "People whose country is not known",
+      "rule": {"where": {"field": "people.country", "test": "not-known"}},
+      "people": ["hugo", "milo", "vera", "frida", "nils", "ylva", "finn", "nico", "orla", "pavo", "quirin", "rhea", "silas", "tove", "ulla", "vito", "xandra"]
+    },
+    {
+      "sentence": "Everybody except people whose country is Germany",
+      "rule": {"not": {"where": {"field": "people.country", "test": {"any-of": ["DE"]}}}},
+      "people": ["cleo", "dario", "emil", "fay", "gita", "hugo", "ines", "jaro", "lena", "milo", "nora", "omar", "quin", "rosa", "tara", "ugo", "vera", "wim", "yann", "zoe", "carl", "dina", "enzo", "frida", "hana", "ilka", "kaja", "levi", "mara", "nils", "paul", "rita", "tim", "uma", "wanda", "xaver", "ylva", "zeno", "boris", "carla", "dean", "finn", "greta", "hans", "nico", "orla", "pavo", "quirin", "rhea", "silas", "tove", "ulla", "vito", "xandra"]
+    },
+    {
+      "sentence": "Everybody except people whose country is known",
+      "rule": {"not": {"where": {"field": "people.country", "test": "known"}}},
+      "people": ["hugo", "milo", "vera", "frida", "nils", "ylva", "finn", "nico", "orla", "pavo", "quirin", "rhea", "silas", "tove", "ulla", "vito", "xandra"]
+    },
+    {
+      "sentence": "Everybody except people whose country is Germany and except people whose country is Austria",
+      "rule": {"all": [{"not": {"where": {"field": "people.country", "test": {"any-of": ["DE"]}}}}, {"not": {"where": {"field": "people.country", "test": {"any-of": ["AT"]}}}}]},
+      "people": ["dario", "emil", "fay", "gita", "hugo", "ines", "lena", "milo", "nora", "omar", "rosa", "tara", "ugo", "vera", "wim", "yann", "carl", "dina", "enzo", "frida", "hana", "kaja", "levi", "mara", "nils", "paul", "tim", "uma", "wanda", "ylva", "zeno", "boris", "carla", "dean", "finn", "greta", "nico", "orla", "pavo", "quirin", "rhea", "silas", "tove", "ulla", "vito", "xandra"]
+    },
+    {
+      "sentence": "People whose company is \"Nordlicht Bäckerei\"",
+      "rule": {"where": {"field": "people.company", "test": {"is": "Nordlicht Bäckerei"}}},
+      "people": ["ada", "bela", "xenia"]
+    },
+    {
+      "sentence": "People whose company is \"NORDLICHT  BÄCKEREI\"",
+      "rule": {"where": {"field": "people.company", "test": {"is": "NORDLICHT  BÄCKEREI"}}},
+      "people": ["ada", "bela", "xenia"]
+    },
+    {
+      "sentence": "People whose company is \"Café Morgenrot\"",
+      "rule": {"where": {"field": "people.company", "test": {"is": "Café Morgenrot"}}},
+      "people": ["pia", "veit"]
+    },
+    {
+      "sentence": "People whose company is \"Cafe Morgenrot\"",
+      "rule": {"where": {"field": "people.company", "test": {"is": "Cafe Morgenrot"}}},
+      "people": []
+    },
+    {
+      "sentence": "People whose company is \"playa azul\", \"MAR Y SOL\" or \"Atelier Bleu\"",
+      "rule": {"where": {"field": "people.company", "test": {"is-one-of": ["playa azul", "MAR Y SOL", "Atelier Bleu"]}}},
+      "people": ["fay", "ines", "rosa", "ugo", "yann", "dina", "mara", "carla"]
+    },
+    {
+      "sentence": "People whose company is \"Bergkäse Huber\"",
+      "rule": {"where": {"field": "people.company", "test": {"is-one-of": ["Bergkäse Huber"]}}},
+      "people": ["jaro", "ilka", "hans"]
+    },
+    {
+      "sentence": "People whose company contains \"CAFÉ\"",
+      "rule": {"where": {"field": "people.company", "test": {"contains": "CAFÉ"}}},
+      "people": ["cleo", "pia", "quin", "veit", "xaver", "nico"]
+    },
+    {
+      "sentence": "People whose company contains \"works\"",
+      "rule": {"where": {"field": "people.company", "test": {"contains": "works"}}},
+      "people": ["gita", "hugo", "wim", "boris", "orla"]
+    },
+    {
+      "sentence": "People whose company contains \"&\"",
+      "rule": {"where": {"field": "people.company", "test": {"contains": "&"}}},
+      "people": ["emil", "nora", "enzo"]
+    },
+    {
+      "sentence": "People whose company starts with \"harbor\"",
+      "rule": {"where": {"field": "people.company", "test": {"starts-with": "harbor"}}},
+      "people": ["gita", "hugo", "wim", "boris", "orla"]
+    },
+    {
+      "sentence": "People whose company starts with \"nord\"",
+      "rule": {"where": {"field": "people.company", "test": {"starts-with": "nord"}}},
+      "people": ["ada", "bela", "vera", "xenia", "nils"]
+    },
+    {
+      "sentence": "People whose company is not known",
+      "rule": {"where": {"field": "people.company", "test": "not-known"}},
+      "people": ["edda", "milo", "carl", "frida", "zeno"]
+    },
+    {
+      "sentence": "People whose role is not known",
+      "rule": {"where": {"field": "people.role", "test": "not-known"}},
+      "people": ["edda", "milo", "frida", "nils", "orla", "pavo", "quirin", "rhea", "silas", "tove", "ulla", "vito", "xandra"]
+    },
+    {
+      "sentence": "People whose role starts with \"head of\"",
+      "rule": {"where": {"field": "people.role", "test": {"starts-with": "head of"}}},
+      "people": ["bela", "hugo", "lena", "rosa", "yann", "hana", "kaja", "olga", "sven", "boris"]
+    },
+    {
+      "sentence": "People whose role is \"cto\"",
+      "rule": {"where": {"field": "people.role", "test": {"is": "cto"}}},
+      "people": ["gita", "zoe", "dean"]
+    },
+    {
+      "sentence": "People whose role is \"Editor\" or \"Rédactrice\"",
+      "rule": {"where": {"field": "people.role", "test": {"is-one-of": ["Editor", "Rédactrice"]}}},
+      "people": ["kim", "nora", "sami", "uma", "carla"]
+    },
+    {
+      "sentence": "People whose role contains \"100%\"",
+      "rule": {"where": {"field": "people.role", "test": {"contains": "100%"}}},
+      "people": []
+    },
+    {
+      "sentence": "People whose role contains \"_\"",
+      "rule": {"where": {"field": "people.role", "test": {"contains": "_"}}},
+      "people": []
+    },
+    {
+      "sentence": "Everybody except people whose role contains \"head\"",
+      "rule": {"not": {"where": {"field": "people.role", "test": {"contains": "head"}}}},
+      "people": ["ada", "cleo", "dario", "edda", "emil", "fay", "gita", "ines", "jaro", "kim", "milo", "nora", "omar", "pia", "quin", "sami", "tara", "ugo", "vera", "wim", "xenia", "zoe", "aron", "bea", "carl", "dina", "enzo", "frida", "gero", "ilka", "jan", "levi", "mara", "nils", "paul", "rita", "tim", "uma", "veit", "wanda", "ylva", "zeno", "alma", "carla", "dean", "elif", "finn", "greta", "hans", "nico", "orla", "pavo", "quirin", "rhea", "silas", "tove", "ulla", "vito", "xandra"]
+    },
+    {
+      "sentence": "People with the tag customer",
+      "rule": {"where": {"field": "people.tag", "test": {"any-of": ["t-customer"]}}},
+      "people": ["ada", "bela", "fay", "lena", "milo", "pia", "rosa", "vera", "wim", "aron", "bea", "enzo", "gero", "kaja", "mara", "paul", "veit", "xaver", "alma", "boris", "finn", "hans"]
+    },
+    {
+      "sentence": "People with the tag press or partner",
+      "rule": {"where": {"field": "people.tag", "test": {"any-of": ["t-press", "t-partner"]}}},
+      "people": ["bela", "cleo", "emil", "hugo", "ines", "kim", "nora", "rosa", "tara", "ugo", "wim", "yann", "bea", "dina", "frida", "hana", "kaja", "mara", "olga", "sven", "uma", "ylva", "alma", "boris", "dean"]
+    },
+    {
+      "sentence": "People with the tag customer and with the tag press",
+      "rule": {"all": [{"where": {"field": "people.tag", "test": {"any-of": ["t-customer"]}}}, {"where": {"field": "people.tag", "test": {"any-of": ["t-press"]}}}]},
+      "people": ["bela", "wim", "kaja", "mara", "alma"]
+    },
+    {
+      "sentence": "People with the tag customer, except people with the tag press",
+      "rule": {"all": [{"where": {"field": "people.tag", "test": {"any-of": ["t-customer"]}}}, {"not": {"where": {"field": "people.tag", "test": {"any-of": ["t-press"]}}}}]},
+      "people": ["ada", "fay", "lena", "milo", "pia", "rosa", "vera", "aron", "bea", "enzo", "gero", "paul", "veit", "xaver", "boris", "finn", "hans"]
+    },
+    {
+      "sentence": "People whose tag is not customer",
+      "rule": {"where": {"field": "people.tag", "test": {"none-of": ["t-customer"]}}},
+      "people": ["cleo", "emil", "gita", "hugo", "ines", "kim", "nora", "omar", "sami", "tara", "ugo", "yann", "zoe", "dina", "frida", "hana", "ilka", "levi", "olga", "rita", "sven", "uma", "wanda", "ylva", "zeno", "carla", "dean", "greta"]
+    },
+    {
+      "sentence": "People whose tag is none of customer, press or Meetup Köln",
+      "rule": {"where": {"field": "people.tag", "test": {"none-of": ["t-customer", "t-press", "t-meetup"]}}},
+      "people": ["emil", "hugo", "omar", "tara", "zoe", "hana", "ilka", "olga", "sven", "ylva", "zeno"]
+    },
+    {
+      "sentence": "People whose tag is not known",
+      "rule": {"where": {"field": "people.tag", "test": "not-known"}},
+      "people": ["dario", "edda", "jaro", "quin", "xenia", "carl", "jan", "nils", "tim", "elif", "nico", "orla", "pavo", "quirin", "rhea", "silas", "tove", "ulla", "vito", "xandra"]
+    },
+    {
+      "sentence": "People whose tag is known",
+      "rule": {"where": {"field": "people.tag", "test": "known"}},
+      "people": ["ada", "bela", "cleo", "emil", "fay", "gita", "hugo", "ines", "kim", "lena", "milo", "nora", "omar", "pia", "rosa", "sami", "tara", "ugo", "vera", "wim", "yann", "zoe", "aron", "bea", "dina", "enzo", "frida", "gero", "hana", "ilka", "kaja", "levi", "mara", "olga", "paul", "rita", "sven", "uma", "veit", "wanda", "xaver", "ylva", "zeno", "alma", "boris", "carla", "dean", "finn", "greta", "hans"]
+    },
+    {
+      "sentence": "Everybody except people with the tag customer",
+      "rule": {"not": {"where": {"field": "people.tag", "test": {"any-of": ["t-customer"]}}}},
+      "people": ["cleo", "dario", "edda", "emil", "gita", "hugo", "ines", "jaro", "kim", "nora", "omar", "quin", "sami", "tara", "ugo", "xenia", "yann", "zoe", "carl", "dina", "frida", "hana", "ilka", "jan", "levi", "nils", "olga", "rita", "sven", "tim", "uma", "wanda", "ylva", "zeno", "carla", "dean", "elif", "greta", "nico", "orla", "pavo", "quirin", "rhea", "silas", "tove", "ulla", "vito", "xandra"]
+    },
+    {
+      "sentence": "People with the tag (deleted)",
+      "rule": {"where": {"field": "people.tag", "test": {"any-of": ["t-gone"]}}},
+      "people": []
+    },
+    {
+      "sentence": "People whose first day here was in the last 7 days",
+      "rule": {"where": {"field": "people.added", "test": {"in-last-days": 7}}},
+      "people": ["ada", "dario", "edda", "ines", "sami", "zoe", "frida", "ilka", "tim", "greta"]
+    },
+    {
+      "sentence": "People whose first day here was in the last day",
+      "rule": {"where": {"field": "people.added", "test": {"in-last-days": 1}}},
+      "people": ["edda", "sami", "zoe", "greta"]
+    },
+    {
+      "sentence": "People whose first day here was in the last 3,650 days",
+      "rule": {"where": {"field": "people.added", "test": {"in-last-days": 3650}}},
+      "people": ["ada", "bela", "cleo", "dario", "edda", "emil", "fay", "gita", "hugo", "ines", "jaro", "kim", "lena", "milo", "nora", "omar", "pia", "quin", "rosa", "sami", "tara", "ugo", "vera", "wim", "xenia", "yann", "zoe", "aron", "bea", "carl", "dina", "enzo", "frida", "gero", "hana", "ilka", "jan", "kaja", "levi", "mara", "nils", "olga", "paul", "rita", "sven", "tim", "uma", "veit", "wanda", "xaver", "ylva", "zeno", "alma", "boris", "carla", "dean", "elif", "finn", "greta", "hans"]
+    },
+    {
+      "sentence": "People whose first day here was not in the last 365 days",
+      "rule": {"where": {"field": "people.added", "test": {"not-in-last-days": 365}}},
+      "people": ["cleo", "emil", "kim", "pia", "rosa", "tara", "wim", "yann", "aron", "enzo", "gero", "kaja", "levi", "mara", "rita", "veit", "xaver", "alma", "boris", "dean", "hans"]
+    },
+    {
+      "sentence": "People whose first day here is before 29 February 2024",
+      "rule": {"where": {"field": "people.added", "test": {"before": "2024-02-29"}}},
+      "people": ["kim", "wim", "gero", "xaver", "dean", "hans"]
+    },
+    {
+      "sentence": "People whose first day here is after 24 November 2026",
+      "rule": {"where": {"field": "people.added", "test": {"after": "2026-11-24"}}},
+      "people": ["ada", "edda", "ines", "sami", "zoe", "frida", "tim", "greta"]
+    },
+    {
+      "sentence": "People whose first day here is after 31 December 2025 and whose first day here is before 1 July 2026",
+      "rule": {"all": [{"where": {"field": "people.added", "test": {"after": "2025-12-31"}}}, {"where": {"field": "people.added", "test": {"before": "2026-07-01"}}}]},
+      "people": ["bela", "fay", "jaro", "nora", "ugo", "vera", "dina", "hana", "paul", "uma", "ylva", "carla"]
+    },
+    {
+      "sentence": "People whose last mail is after 29 November 2026",
+      "rule": {"where": {"field": "people.last-mail", "test": {"after": "2026-11-29"}}},
+      "people": ["ada", "lena", "zoe", "kaja", "rita", "dean", "greta"]
+    },
+    {
+      "sentence": "People whose last mail was in the last 7 days",
+      "rule": {"where": {"field": "people.last-mail", "test": {"in-last-days": 7}}},
+      "people": ["ada", "bela", "ines", "kim", "lena", "omar", "ugo", "wim", "zoe", "bea", "frida", "gero", "ilka", "kaja", "rita", "ylva", "alma", "dean", "greta"]
+    },
+    {
+      "sentence": "People whose last mail was not in the last 60 days",
+      "rule": {"where": {"field": "people.last-mail", "test": {"not-in-last-days": 60}}},
+      "people": ["hugo", "jaro", "nora", "tara", "vera", "dina", "hana", "levi", "uma", "xaver", "carla", "finn"]
+    },
+    {
+      "sentence": "Everybody except people whose last mail was in the last 60 days",
+      "rule": {"not": {"where": {"field": "people.last-mail", "test": {"in-last-days": 60}}}},
+      "people": ["dario", "edda", "gita", "hugo", "jaro", "milo", "nora", "quin", "sami", "tara", "vera", "carl", "dina", "hana", "jan", "levi", "nils", "tim", "uma", "xaver", "zeno", "carla", "finn", "nico", "orla", "pavo", "quirin", "rhea", "silas", "tove", "ulla", "vito", "xandra"]
+    },
+    {
+      "sentence": "People whose last mail is not known",
+      "rule": {"where": {"field": "people.last-mail", "test": "not-known"}},
+      "people": ["dario", "edda", "gita", "milo", "quin", "sami", "carl", "jan", "nils", "tim", "zeno", "nico", "orla", "pavo", "quirin", "rhea", "silas", "tove", "ulla", "vito", "xandra"]
+    },
+    {
+      "sentence": "People whose last mail is before 1 January 2026",
+      "rule": {"where": {"field": "people.last-mail", "test": {"before": "2026-01-01"}}},
+      "people": ["hugo"]
+    },
+    {
+      "sentence": "People whose last mail is not known or whose last mail was not in the last 180 days",
+      "rule": {"any": [{"where": {"field": "people.last-mail", "test": "not-known"}}, {"where": {"field": "people.last-mail", "test": {"not-in-last-days": 180}}}]},
+      "people": ["dario", "edda", "gita", "hugo", "milo", "nora", "quin", "sami", "tara", "carl", "hana", "jan", "levi", "nils", "tim", "xaver", "zeno", "carla", "nico", "orla", "pavo", "quirin", "rhea", "silas", "tove", "ulla", "vito", "xandra"]
+    },
+    {
+      "sentence": "People who are subscribed to the boat letter",
+      "rule": {"where": {"field": "subscribers.status", "about": "00000000-0000-4000-8000-00000000a002", "test": {"any-of": ["subscribed"]}}},
+      "people": ["bela", "cleo", "ines", "kim", "pia", "ugo", "wim", "yann", "frida", "gero", "kaja", "mara", "paul", "sven", "wanda", "ylva", "dean", "hans"]
+    },
+    {
+      "sentence": "People who are subscribed to Product news and who are subscribed to the boat letter",
+      "rule": {"all": [{"where": {"field": "subscribers.status", "about": "00000000-0000-4000-8000-00000000a001", "test": {"any-of": ["subscribed"]}}}, {"where": {"field": "subscribers.status", "about": "00000000-0000-4000-8000-00000000a002", "test": {"any-of": ["subscribed"]}}}]},
+      "people": ["bela", "kim", "pia", "ugo", "wim", "kaja", "mara", "sven", "ylva", "dean", "hans"]
+    },
+    {
+      "sentence": "People who are subscribed to anything",
+      "rule": {"where": {"field": "subscribers.status", "test": {"any-of": ["subscribed"]}}},
+      "people": ["ada", "bela", "cleo", "emil", "fay", "ines", "jaro", "kim", "lena", "omar", "pia", "rosa", "ugo", "vera", "wim", "yann", "aron", "bea", "enzo", "frida", "gero", "hana", "kaja", "mara", "olga", "paul", "rita", "sven", "uma", "veit", "wanda", "ylva", "alma", "boris", "dean", "greta", "hans"]
+    },
+    {
+      "sentence": "People who are invited or unsubscribed to Product news",
+      "rule": {"where": {"field": "subscribers.status", "about": "00000000-0000-4000-8000-00000000a001", "test": {"any-of": ["pending", "left"]}}},
+      "people": ["cleo", "gita", "hugo", "nora", "quin", "tara", "xenia", "zoe", "dina", "ilka", "levi", "nils", "paul", "tim", "wanda", "xaver", "carla", "elif"]
+    },
+    {
+      "sentence": "People whose status for Product news is not unsubscribed",
+      "rule": {"where": {"field": "subscribers.status", "about": "00000000-0000-4000-8000-00000000a001", "test": {"none-of": ["left"]}}},
+      "people": ["ada", "bela", "emil", "fay", "gita", "jaro", "kim", "lena", "omar", "pia", "quin", "rosa", "ugo", "vera", "wim", "zoe", "aron", "bea", "enzo", "hana", "ilka", "kaja", "mara", "nils", "olga", "rita", "sven", "tim", "uma", "veit", "wanda", "ylva", "alma", "boris", "dean", "elif", "greta", "hans"]
+    },
+    {
+      "sentence": "People whose status for Product news is not known",
+      "rule": {"where": {"field": "subscribers.status", "about": "00000000-0000-4000-8000-00000000a001", "test": "not-known"}},
+      "people": ["dario", "edda", "ines", "milo", "sami", "yann", "carl", "frida", "gero", "jan", "zeno", "finn", "nico", "orla", "pavo", "quirin", "rhea", "silas", "tove", "ulla", "vito", "xandra"]
+    },
+    {
+      "sentence": "People whose status is not known",
+      "rule": {"where": {"field": "subscribers.status", "test": "not-known"}},
+      "people": ["edda", "milo", "sami", "carl", "jan", "zeno", "nico", "orla", "pavo", "quirin", "rhea", "silas", "tove", "ulla", "vito", "xandra"]
+    },
+    {
+      "sentence": "People whose score is more than 80",
+      "rule": {"where": {"field": "scoring.score", "test": {"more-than": 80}}},
+      "people": ["ada", "emil", "gita", "kim", "omar", "rosa", "wim", "hana", "kaja", "mara", "alma", "boris", "dean", "hans"]
+    },
+    {
+      "sentence": "People whose score is less than 30",
+      "rule": {"where": {"field": "scoring.score", "test": {"less-than": 30}}},
+      "people": ["hugo", "sami", "tara", "carl", "dina", "jan", "tim", "xaver", "carla"]
+    },
+    {
+      "sentence": "People whose score is 0",
+      "rule": {"where": {"field": "scoring.score", "test": {"equals": 0}}},
+      "people": ["sami"]
+    },
+    {
+      "sentence": "People whose score is not known",
+      "rule": {"where": {"field": "scoring.score", "test": "not-known"}},
+      "people": ["edda", "jaro", "milo", "quin", "frida", "nils", "nico", "orla", "pavo", "quirin", "rhea", "silas", "tove", "ulla", "vito", "xandra"]
+    },
+    {
+      "sentence": "Everybody except people whose score is more than 49",
+      "rule": {"not": {"where": {"field": "scoring.score", "test": {"more-than": 49}}}},
+      "people": ["cleo", "edda", "hugo", "jaro", "milo", "nora", "quin", "sami", "tara", "vera", "aron", "bea", "carl", "dina", "frida", "jan", "levi", "nils", "paul", "tim", "veit", "xaver", "zeno", "carla", "finn", "nico", "orla", "pavo", "quirin", "rhea", "silas", "tove", "ulla", "vito", "xandra"]
+    },
+    {
+      "sentence": "People whose revenue is more than 9,999.99",
+      "rule": {"where": {"field": "shop.revenue", "test": {"more-than": 999999}}},
+      "people": ["emil", "wim", "hana", "boris", "dean"]
+    },
+    {
+      "sentence": "People whose revenue is less than 100.00",
+      "rule": {"where": {"field": "shop.revenue", "test": {"less-than": 10000}}},
+      "people": ["dario", "hugo", "jaro", "xenia", "dina", "ilka", "levi", "uma", "xaver", "elif", "greta", "orla"]
+    },
+    {
+      "sentence": "People whose revenue is 0.00",
+      "rule": {"where": {"field": "shop.revenue", "test": {"equals": 0}}},
+      "people": ["dario", "dina", "greta"]
+    },
+    {
+      "sentence": "People whose revenue is less than -0.01",
+      "rule": {"where": {"field": "shop.revenue", "test": {"less-than": -1}}},
+      "people": []
+    },
+    {
+      "sentence": "People whose number of colleagues is more than 100",
+      "rule": {"where": {"field": "people.colleagues", "test": {"more-than": 100}}},
+      "people": ["dario", "gita", "hugo", "lena", "wim", "gero", "jan", "sven", "tim", "boris"]
+    },
+    {
+      "sentence": "People whose number of colleagues is 1",
+      "rule": {"where": {"field": "people.colleagues", "test": {"equals": 1}}},
+      "people": ["ugo", "yann"]
+    },
+    {
+      "sentence": "People whose number of colleagues is more than 9 and whose number of colleagues is less than 50",
+      "rule": {"all": [{"where": {"field": "people.colleagues", "test": {"more-than": 9}}}, {"where": {"field": "people.colleagues", "test": {"less-than": 50}}}]},
+      "people": ["ada", "bela", "emil", "kim", "nora", "rosa", "sami", "tara", "vera", "xenia", "dina", "enzo", "kaja", "nils", "olga", "wanda", "alma", "carla", "elif", "greta"]
+    },
+    {
+      "sentence": "People who may get news",
+      "rule": {"where": {"field": "delivery.may-get-news", "test": {"is-yes": true}}},
+      "people": ["ada", "bela", "emil", "fay", "ines", "jaro", "kim", "lena", "omar", "pia", "rosa", "ugo", "vera", "wim", "yann", "aron", "bea", "enzo", "frida", "gero", "hana", "kaja", "mara", "olga", "rita", "sven", "uma", "veit", "ylva", "alma", "boris", "dean", "greta", "hans", "orla"]
+    },
+    {
+      "sentence": "People with no for news allowed",
+      "rule": {"where": {"field": "delivery.may-get-news", "test": {"is-yes": false}}},
+      "people": ["cleo", "hugo", "nora", "tara", "xenia", "dina", "levi", "paul", "xaver", "carla", "finn", "orla"]
+    },
+    {
+      "sentence": "People whose news allowed is not known",
+      "rule": {"where": {"field": "delivery.may-get-news", "test": "not-known"}},
+      "people": ["dario", "edda", "gita", "milo", "quin", "sami", "zoe", "carl", "ilka", "jan", "nils", "tim", "wanda", "zeno", "elif", "nico", "pavo", "quirin", "rhea", "silas", "tove", "ulla", "vito", "xandra"]
+    },
+    {
+      "sentence": "People with yes for trial running",
+      "rule": {"where": {"field": "people.trial", "test": {"is-yes": true}}},
+      "people": ["dario", "fay", "lena", "omar", "sami", "yann", "zoe", "ilka", "nils", "sven", "wanda", "zeno", "elif", "greta"]
+    },
+    {
+      "sentence": "People with no for trial running and with the tag customer",
+      "rule": {"all": [{"where": {"field": "people.trial", "test": {"is-yes": false}}}, {"where": {"field": "people.tag", "test": {"any-of": ["t-customer"]}}}]},
+      "people": ["ada", "pia", "vera", "wim", "aron", "gero", "kaja", "mara", "veit", "xaver", "boris", "hans"]
+    },
+    {
+      "sentence": "People whose country is Germany or with the tag press or whose score is more than 90",
+      "rule": {"any": [{"where": {"field": "people.country", "test": {"any-of": ["DE"]}}}, {"where": {"field": "people.tag", "test": {"any-of": ["t-press"]}}}, {"where": {"field": "scoring.score", "test": {"more-than": 90}}}]},
+      "people": ["ada", "bela", "cleo", "edda", "emil", "ines", "kim", "nora", "omar", "pia", "sami", "ugo", "wim", "xenia", "aron", "bea", "dina", "frida", "gero", "hana", "jan", "kaja", "mara", "olga", "sven", "uma", "veit", "alma", "boris", "dean", "elif"]
+    },
+    {
+      "sentence": "People (whose country is Germany or whose country is Austria) and (with the tag customer or with the tag partner)",
+      "rule": {"all": [{"any": [{"where": {"field": "people.country", "test": {"any-of": ["DE"]}}}, {"where": {"field": "people.country", "test": {"any-of": ["AT"]}}}]}, {"any": [{"where": {"field": "people.tag", "test": {"any-of": ["t-customer"]}}}, {"where": {"field": "people.tag", "test": {"any-of": ["t-partner"]}}}]}]},
+      "people": ["ada", "bela", "pia", "aron", "bea", "gero", "olga", "sven", "veit", "xaver", "alma", "hans"]
+    },
+    {
+      "sentence": "People (whose country is Germany, except people with the tag customer) or who are not people whose company is known",
+      "rule": {"any": [{"all": [{"where": {"field": "people.country", "test": {"any-of": ["DE"]}}}, {"not": {"where": {"field": "people.tag", "test": {"any-of": ["t-customer"]}}}}]}, {"not": {"where": {"field": "people.company", "test": "known"}}}]},
+      "people": ["edda", "kim", "milo", "sami", "xenia", "carl", "frida", "jan", "olga", "sven", "zeno", "elif"]
+    },
+    {
+      "sentence": "Everybody except people (with the tag customer or (whose country is France or Spain, except people who are subscribed to Product news))",
+      "rule": {"not": {"any": [{"where": {"field": "people.tag", "test": {"any-of": ["t-customer"]}}}, {"all": [{"where": {"field": "people.country", "test": {"any-of": ["FR", "ES"]}}}, {"not": {"where": {"field": "subscribers.status", "about": "00000000-0000-4000-8000-00000000a001", "test": {"any-of": ["subscribed"]}}}}]}]}},
+      "people": ["cleo", "dario", "edda", "emil", "gita", "hugo", "jaro", "kim", "omar", "quin", "sami", "tara", "ugo", "xenia", "zoe", "carl", "frida", "hana", "ilka", "jan", "levi", "nils", "olga", "rita", "sven", "tim", "uma", "ylva", "dean", "elif", "greta", "nico", "orla", "pavo", "quirin", "rhea", "silas", "tove", "ulla", "vito", "xandra"]
+    },
+    {
+      "sentence": "People whose renewal was in the last 30 days",
+      "rule": {"where": {"field": "people.renewal", "test": {"in-last-days": 30}}},
+      "people": ["pavo"]
+    },
+    {
+      "sentence": "People whose renewal was not in the last 30 days",
+      "rule": {"where": {"field": "people.renewal", "test": {"not-in-last-days": 30}}},
+      "people": ["nico"]
+    },
+    {
+      "sentence": "People whose last purchase was in the last 30 days",
+      "rule": {"where": {"field": "shop.purchase", "test": {"in-last-days": 30}}},
+      "people": ["orla", "pavo"]
+    },
+    {
+      "sentence": "People whose last purchase was not in the last 30 days",
+      "rule": {"where": {"field": "shop.purchase", "test": {"not-in-last-days": 30}}},
+      "people": ["ulla"]
+    },
+    {
+      "sentence": "People whose last purchase for hull paint was not in the last 30 days",
+      "rule": {"where": {"field": "shop.purchase", "about": "00000000-0000-4000-8000-00000000a003", "test": {"not-in-last-days": 30}}},
+      "people": ["orla"]
+    },
+    {
+      "sentence": "People whose revenue is less than 50.00",
+      "rule": {"where": {"field": "shop.revenue", "test": {"less-than": 5000}}},
+      "people": ["dario", "jaro", "xenia", "dina", "ilka", "levi", "elif", "greta", "orla"]
+    },
+    {
+      "sentence": "People whose company is \"CAFÉ zentral wien\"",
+      "rule": {"where": {"field": "people.company", "test": {"is": "CAFÉ zentral wien"}}},
+      "people": ["cleo", "quin", "xaver", "nico"]
+    },
+    {
+      "sentence": "People whose company is \"Harbor Works Europe\" or \"Werft Kiel\"",
+      "rule": {"where": {"field": "people.company", "test": {"is-one-of": ["Harbor Works Europe", "Werft Kiel"]}}},
+      "people": ["wim", "gero", "jan", "sven", "orla", "pavo"]
+    },
+    {
+      "sentence": "People whose company starts with \"harbor works \"",
+      "rule": {"where": {"field": "people.company", "test": {"starts-with": "harbor works "}}},
+      "people": ["wim", "orla"]
+    },
+    {
+      "sentence": "People whose company contains \" AG\"",
+      "rule": {"where": {"field": "people.company", "test": {"contains": " AG"}}},
+      "people": ["vito"]
+    },
+    {
+      "sentence": "People whose company contains \"0% r\"",
+      "rule": {"where": {"field": "people.company", "test": {"contains": "0% r"}}},
+      "people": ["quirin"]
+    },
+    {
+      "sentence": "People whose company starts with \"boat_\"",
+      "rule": {"where": {"field": "people.company", "test": {"starts-with": "boat_"}}},
+      "people": ["silas"]
+    },
+    {
+      "sentence": "People whose company contains \"l\\l\"",
+      "rule": {"where": {"field": "people.company", "test": {"contains": "l\\l"}}},
+      "people": ["ulla"]
+    },
+    {
+      "sentence": "People whose role is \"roaster\"",
+      "rule": {"where": {"field": "people.role", "test": {"is": "roaster"}}},
+      "people": ["nico"]
+    },
+    {
+      "sentence": "Everybody except people whose last purchase was in the last 30 days",
+      "rule": {"not": {"where": {"field": "shop.purchase", "test": {"in-last-days": 30}}}},
+      "people": ["ada", "bela", "cleo", "dario", "edda", "emil", "fay", "gita", "hugo", "ines", "jaro", "kim", "lena", "milo", "nora", "omar", "pia", "quin", "rosa", "sami", "tara", "ugo", "vera", "wim", "xenia", "yann", "zoe", "aron", "bea", "carl", "dina", "enzo", "frida", "gero", "hana", "ilka", "jan", "kaja", "levi", "mara", "nils", "olga", "paul", "rita", "sven", "tim", "uma", "veit", "wanda", "xaver", "ylva", "zeno", "alma", "boris", "carla", "dean", "elif", "finn", "greta", "hans", "nico", "quirin", "rhea", "silas", "tove", "ulla", "vito", "xandra"]
+    }
+  ]
+}

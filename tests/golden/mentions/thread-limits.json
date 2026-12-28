@@ -1,0 +1,6 @@
+{
+"from": ["apps/api/src/outreach.ts"],
+"cases": [
+{"note":"the constants of the module","input":[],"output":{"threadStates":["sent","replied","needs-you","agreed","live","removed","declined","no-answer","redirected"],"settableThreadStates":["sent","replied","needs-you","agreed","live","removed","declined","no-answer"],"pitchPurposes":["pitch","follow-up","answer"],"replyOrigins":["person","agent"],"replyRequestKinds":["price","paid-placement","link-exchange","guest-post"],"outreachLimits":{"replyText":20000,"note":300},"followUpDefaults":{"days":5,"limit":2},"followUpRanges":{"days":{"min":2,"max":30},"limit":{"min":0,"max":2}}}}
+]
+}

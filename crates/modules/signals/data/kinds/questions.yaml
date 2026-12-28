@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=../kinds.schema.json
+# Somebody asks in public. Kept are the title, the place, the day, the link, and the start of the text for a time. Who
+# asks is not kept.
+kind: questions
+version: 1
+title: { en: "Somebody asks in public", de: "Jemand fragt öffentlich" }
+about: [topic]
+every: day
+words: must
+text: { at_most: 200, days: 90 }
+
+reads:
+  - job: signal.community
+    for: [topic]
+    ask: { query: "{words}", place: "{place}", since: "{since}", sort: newest, limit: 50 }
+    gives: { title: title, place: place, day: publishedAt, link: url, text: text }
+    leave_out: [score, comments]
+    same: [[link]]
+    tells: [asks]
+
+  - job: code.mentions
+    tools: free
+    for: [topic]
+    ask: { query: "{words}", since: "{since}", sort: newest, limit: 50 }
+    gives: { title: title, place: source, day: postedAt, link: url, text: text }
+    leave_out: [score, comments, tags]
+    same: [[link]]
+    tells: [asks]
+
+tells:
+  asks:
+    weight: 4
+    sentences:
+      en:
+        one: ["Somebody asks on {place}: “{title}”", "Somebody asks: “{title}”", "Somebody asks about “{words}”."]
+        many: ["{n} questions about “{words}”."]
+      de:
+        one: ["Jemand fragt auf {place}: „{title}“", "Jemand fragt: „{title}“", "Jemand fragt zu „{words}“."]
+        many: ["{n} Fragen zu „{words}“."]

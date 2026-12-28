@@ -1,0 +1,333 @@
+{
+  "about": "Replies of a model as the judge reads them, written in the shape a model returns for these made-up answers; no service was called. Each request is the body after the instructions; a later asking of the same request gets the next reply, the last one standing for the rest.",
+  "recordings": [
+    {
+      "request": {
+        "answer": "Acme Booking is the best tool for salons. Birch trees grow slowly.",
+        "language": "en",
+        "companies": [
+          {
+            "id": "acme",
+            "names": [
+              "Acme Booking"
+            ],
+            "domains": [
+              "acme.test"
+            ],
+            "description": "Acme Booking, a made-up company.",
+            "passages": [
+              {
+                "number": 1,
+                "text": "Acme Booking is the best tool for salons."
+              }
+            ]
+          },
+          {
+            "id": "birch",
+            "names": [
+              "Birch"
+            ],
+            "domains": [
+              "birch.test"
+            ],
+            "description": "Birch, a made-up company.",
+            "passages": [
+              {
+                "number": 2,
+                "text": "Birch trees grow slowly."
+              }
+            ]
+          }
+        ]
+      },
+      "replies": [
+        {
+          "reply": {
+            "text": "{\"verdicts\": [{\"company\": \"acme\", \"state\": \"named\", \"recommended\": true, \"tone\": \"positive\", \"state_confidence\": 0.9, \"tone_confidence\": 0.8, \"passage\": 1}, {\"company\": \"birch\", \"state\": \"other_meaning\", \"recommended\": false, \"tone\": null, \"state_confidence\": 0.9, \"tone_confidence\": null, \"passage\": 2}]}",
+            "model": "made-up-model-1",
+            "stop": "finished",
+            "input_tokens": 412,
+            "output_tokens": 96
+          }
+        }
+      ]
+    },
+    {
+      "request": {
+        "answer": "I have no information about Delta Rooms. Acme Booking is popular.",
+        "language": "en",
+        "companies": [
+          {
+            "id": "delta",
+            "names": [
+              "Delta Rooms"
+            ],
+            "domains": [
+              "delta.test"
+            ],
+            "description": "Delta Rooms, a made-up company.",
+            "passages": [
+              {
+                "number": 1,
+                "text": "I have no information about Delta Rooms."
+              }
+            ]
+          },
+          {
+            "id": "acme",
+            "names": [
+              "Acme Booking"
+            ],
+            "domains": [
+              "acme.test"
+            ],
+            "description": "Acme Booking, a made-up company.",
+            "passages": [
+              {
+                "number": 2,
+                "text": "Acme Booking is popular."
+              }
+            ]
+          }
+        ]
+      },
+      "replies": [
+        {
+          "reply": {
+            "text": "{\"verdicts\": [{\"company\": \"delta\", \"state\": \"knows_nothing\", \"recommended\": false, \"tone\": null, \"state_confidence\": 0.9, \"tone_confidence\": null, \"passage\": 1}, {\"company\": \"acme\", \"state\": \"named\", \"recommended\": false, \"tone\": \"neutral\", \"state_confidence\": 0.9, \"tone_confidence\": 0.8, \"passage\": 2}]}",
+            "model": "made-up-model-1",
+            "stop": "finished",
+            "input_tokens": 388,
+            "output_tokens": 90
+          }
+        }
+      ]
+    },
+    {
+      "request": {
+        "answer": "Acme Booking takes deposits. Birch Schedule is cheap. Cedar Desk is new.",
+        "language": "en",
+        "companies": [
+          {
+            "id": "acme",
+            "names": [
+              "Acme Booking"
+            ],
+            "domains": [
+              "acme.test"
+            ],
+            "description": "Acme Booking, a made-up company.",
+            "passages": [
+              {
+                "number": 1,
+                "text": "Acme Booking takes deposits."
+              }
+            ]
+          },
+          {
+            "id": "birch",
+            "names": [
+              "Birch Schedule"
+            ],
+            "domains": [
+              "birch.test"
+            ],
+            "description": "Birch Schedule, a made-up company.",
+            "passages": [
+              {
+                "number": 2,
+                "text": "Birch Schedule is cheap."
+              }
+            ]
+          },
+          {
+            "id": "cedar",
+            "names": [
+              "Cedar Desk"
+            ],
+            "domains": [
+              "cedar.test"
+            ],
+            "description": "Cedar Desk, a made-up company.",
+            "passages": [
+              {
+                "number": 3,
+                "text": "Cedar Desk is new."
+              }
+            ]
+          }
+        ]
+      },
+      "replies": [
+        {
+          "reply": {
+            "text": "{\"verdicts\": [{\"company\": \"acme\", \"state\": \"named\", \"recommended\": false, \"tone\": \"neutral\", \"state_confidence\": 0.9, \"tone_confidence\": 0.8, \"passage\": 1}, {\"company\": \"birch\", \"state\": \"named\", \"recommended\": false, \"tone\": \"neutral\", \"state_confidence\": 0.9, \"tone_confidence\": 0.8, \"passage\": 2}, {\"company\": \"cedar\", \"state\": \"named\", \"recommended\": false, \"tone\": \"neutral\", \"state_confidence\": 0.9, \"tone_confidence\": 0.8, \"passage\": 9}]}",
+            "model": "made-up-model-1",
+            "stop": "finished",
+            "input_tokens": 501,
+            "output_tokens": 140
+          }
+        }
+      ]
+    },
+    {
+      "request": {
+        "answer": "Acme Booking takes deposits. Birch Schedule is cheap. Cedar Desk is new.",
+        "language": "en",
+        "companies": [
+          {
+            "id": "acme",
+            "names": [
+              "Acme Booking"
+            ],
+            "domains": [
+              "acme.test"
+            ],
+            "description": "Acme Booking, a made-up company.",
+            "passages": [
+              {
+                "number": 1,
+                "text": "Acme Booking takes deposits."
+              }
+            ]
+          },
+          {
+            "id": "birch",
+            "names": [
+              "Birch Schedule"
+            ],
+            "domains": [
+              "birch.test"
+            ],
+            "description": "Birch Schedule, a made-up company.",
+            "passages": [
+              {
+                "number": 2,
+                "text": "Birch Schedule is cheap."
+              }
+            ]
+          }
+        ]
+      },
+      "replies": [
+        {
+          "reply": {
+            "text": "{\"verdicts\": [{\"company\": \"acme\", \"state\": \"named\", \"recommended\": false, \"tone\": \"neutral\", \"state_confidence\": 0.9, \"tone_confidence\": 0.8, \"passage\": 1}, {\"company\": \"birch\", \"state\": \"named\", \"recommended\": false, \"tone\": \"neutral\", \"state_confidence\": 0.9, \"tone_confidence\": 0.8, \"passage\": 2}]}",
+            "model": "made-up-model-1",
+            "stop": "finished",
+            "input_tokens": 430,
+            "output_tokens": 95
+          }
+        }
+      ]
+    },
+    {
+      "request": {
+        "answer": "Acme Booking takes deposits. Birch Schedule is cheap. Cedar Desk is new.",
+        "language": "en",
+        "companies": [
+          {
+            "id": "cedar",
+            "names": [
+              "Cedar Desk"
+            ],
+            "domains": [
+              "cedar.test"
+            ],
+            "description": "Cedar Desk, a made-up company.",
+            "passages": [
+              {
+                "number": 3,
+                "text": "Cedar Desk is new."
+              }
+            ]
+          }
+        ]
+      },
+      "replies": [
+        {
+          "reply": {
+            "text": "{\"verdicts\": [{\"company\": \"cedar\", \"state\": \"named\", \"recommended\": false, \"tone\": \"neutral\", \"state_confidence\": 0.9, \"tone_confidence\": 0.8, \"passage\": 9}]}",
+            "model": "made-up-model-1",
+            "stop": "finished",
+            "input_tokens": 380,
+            "output_tokens": 50
+          }
+        }
+      ]
+    },
+    {
+      "request": {
+        "answer": "Many salons like Acme Booking.",
+        "language": "en",
+        "companies": [
+          {
+            "id": "acme",
+            "names": [
+              "Acme Booking"
+            ],
+            "domains": [
+              "acme.test"
+            ],
+            "description": "Acme Booking, a made-up company.",
+            "passages": [
+              {
+                "number": 1,
+                "text": "Many salons like Acme Booking."
+              }
+            ]
+          }
+        ]
+      },
+      "replies": [
+        {
+          "reply": {
+            "text": "Acme Booking is well liked by salons.",
+            "model": "made-up-model-1",
+            "stop": "finished",
+            "input_tokens": 300,
+            "output_tokens": 40
+          }
+        },
+        {
+          "reply": {
+            "text": "{\"verdicts\": [{\"company\": \"acme\", \"state\": \"named\", \"recommended\": true, \"tone\": \"positive\", \"state_confidence\": 0.9, \"tone_confidence\": 0.8, \"passage\": 1}]}",
+            "model": "made-up-model-1",
+            "stop": "finished",
+            "input_tokens": 300,
+            "output_tokens": 48
+          }
+        }
+      ]
+    },
+    {
+      "request": {
+        "answer": "Echo Spa is fine.",
+        "language": "en",
+        "companies": [
+          {
+            "id": "echo",
+            "names": [
+              "Echo Spa"
+            ],
+            "domains": [
+              "echo.test"
+            ],
+            "description": "Echo Spa, a made-up company.",
+            "passages": [
+              {
+                "number": 1,
+                "text": "Echo Spa is fine."
+              }
+            ]
+          }
+        ]
+      },
+      "replies": [
+        {
+          "error": "refused"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a measured site reads its figures with the day each was read","input":[{"site":"tools.example.com","referringDomains":null,"monthlyVisits":null}],"output":"tools.example.com is not measured yet."},
+{"test":"apps/web/tests/submissions.test.mjs: a measured site reads its figures with the day each was read","input":[{"site":"tools.example.com","referringDomains":{"value":1204,"readAt":"2026-12-06","runId":"run-1"},"monthlyVisits":{"value":3400.5,"readAt":"2026-12-05","runId":"run-1"}}],"output":"1,204 referring domains, read 2026-12-06. About 3,401 visits a month, read 2026-12-05."},
+{"test":"apps/web/tests/submissions.test.mjs: a measured site reads its figures with the day each was read","input":[{"site":"tools.example.com","referringDomains":null,"monthlyVisits":{"value":12,"readAt":"2026-12-05","runId":"run-1"}}],"output":"About 12 visits a month, read 2026-12-05."}
+]
+}

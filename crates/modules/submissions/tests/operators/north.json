@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:north",
+  "kind": "directory",
+  "name": "north",
+  "url": "https://north.example.com",
+  "description": "A directory of research tools.",
+  "topics": [
+    "research",
+    "evidence"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "operator": {
+    "id": "one-template",
+    "name": "One operator of four directories on one template"
+  },
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://north.example.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-02-20",
+  "staleAfterDays": 60
+}

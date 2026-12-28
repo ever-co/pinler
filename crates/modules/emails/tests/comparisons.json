@@ -1,0 +1,15 @@
+{
+  "about": "3,000 made-up people, 750 for each of two texts and 1,500 who wait, with what they did. The sentences about a result are those of the library text-comparison.",
+  "people": 3000,
+  "each": 750,
+  "cases": [
+    {"case": "one is better", "decides": "clicked", "got": [750, 750], "did": [23, 47], "days_since_the_last": 2, "result": "better", "rest_gets": "B", "says": "B did better. 47 of 750 people clicked in B, 23 of 750 in A. If both were equally good, a gap this wide would come up in fewer than 1 of 100 comparisons."},
+    {"case": "no difference", "decides": "clicked", "got": [750, 750], "did": [24, 29], "days_since_the_last": 2, "result": "no-difference", "rest_gets": "A", "says": "No difference we can show. A: 24 of 750, B: 29 of 750. A gap like this comes up by chance more often than not. Use the one you like."},
+    {"case": "the last mail is one day old", "decides": "clicked", "got": [750, 750], "did": [23, 47], "days_since_the_last": 1, "result": "too-early", "rest_gets": null},
+    {"case": "fewer people than planned, after thirteen days", "decides": "clicked", "got": [750, 620], "did": [23, 40], "days_since_the_start": 13, "days_since_the_last": 3, "result": "too-early", "rest_gets": null},
+    {"case": "fewer people than planned, after fourteen days", "decides": "clicked", "got": [750, 620], "did": [23, 40], "days_since_the_start": 14, "days_since_the_last": 4, "result": "too-few", "rest_gets": "A", "says": "Too few people for an answer. The others got A."},
+    {"case": "counting was switched off", "decides": "clicked", "got": [750, 750], "did": [23, 47], "days_since_the_last": 1, "not_measured_since": "2026-12-13", "result": "not-measured", "rest_gets": "A", "says": "Not measured since 13 December. The others got A."},
+    {"case": "Lena takes B after 240 people", "decides": "clicked", "got": [120, 120], "did": [8, 2], "days_since_the_last": 0, "ended_with": "B", "result": "ended", "rest_gets": "B", "says": "Lena ended it after 240 people. The others got B."},
+    {"case": "answers decide, and two were sorted again", "decides": "answered", "got": [750, 750], "did": [12, 33], "days_since_the_last": 2, "sorted_again": 2, "did_before": [13, 34], "result": "better", "rest_gets": "B", "says": "B did better. 33 of 750 people answered in B, 12 of 750 in A. If both were equally good, a gap this wide would come up in fewer than 1 of 100 comparisons."}
+  ]
+}

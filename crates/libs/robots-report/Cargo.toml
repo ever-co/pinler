@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-robots-report"
+description = "Reads a robots file, lists its mistakes, says which crawler may fetch which path, and writes such a file."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-stable-json.workspace = true
+ever-pinler-text-rules.workspace = true
+
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+ever-pinler-golden-cases.workspace = true
+sha2.workspace = true

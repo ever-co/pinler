@@ -1,0 +1,12 @@
+{
+  "note": "Words the public docs, the agent skill and the website do not say. tools/lib/held-phrases.mjs reads this file; the website keeps a copy.",
+  "privateRepositories": ["github.com/ever-co/pinler-catalog"],
+  "phrases": [
+    { "pattern": "\\b(?:Rust|SolidJS|SeaORM|axum|Tokio|nextest)\\b", "reason": "Readers learn what Pinler does, not what it is built with." },
+    { "pattern": "\\bdesktop app(?:lication)?s?\\b", "flags": "i", "reason": "There is no desktop app to download." },
+    { "pattern": "\\b(?:AGPL-|GNU Affero|MIT licen[cs]e|BSD licen[cs]e|MPL-|Mozilla Public|BUSL|Business Source|SSPL|Elastic Licen[cs]e)", "flags": "i", "reason": "The licence of Pinler is the one in LICENSE, and the docs name no other." },
+    { "pattern": "\\b(?:launch(?:es|ing)?|releas(?:e|es|ing)|available|coming|ships?|arrives?|ready) (?:on|in|by|from) (?:the )?(?:\\d{1,2}(?:st|nd|rd|th)? (?:of )?)?(?:January|February|March|April|May|June|July|August|September|October|November|December|Q[1-4]|20\\d\\d)\\b", "flags": "i", "reason": "The docs promise no date." },
+    { "pattern": "\\b(?:held|draft) edition\\b", "flags": "i", "reason": "The draft edition of the docs is not published." }
+  ],
+  "allowed": []
+}

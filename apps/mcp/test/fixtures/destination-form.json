@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "directory:transport-fixture",
+  "revision": 1,
+  "kind": "directory",
+  "name": "Transport Fixture Directory",
+  "url": "https://directory.example.com",
+  "topics": ["research"],
+  "accepts": ["saas"],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": { "url": "https://directory.example.com/submit" },
+  "policy": { "generatedText": "allowed" },
+  "verifiedAt": null
+}

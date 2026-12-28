@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=../kinds.schema.json
+# New reviews on a public site of reviews. Kept are how many there are, the rating and the link: no text, and nobody who
+# wrote one.
+kind: reviews
+version: 1
+title: { en: "Reviews", de: "Bewertungen" }
+about: [product]
+every: week
+
+reads:
+  - job: review.summary
+    for: [product]
+    ask: { site: "{review-site}", business: "{business}", country: "{country}" }
+    gives: { count: reviews, rating: rating, link: url }
+    leave_out: [name, split]
+    same: [[count]]
+    tells: [new-reviews]
+
+  # For a site that tells no sum.
+  - job: review.list
+    when: no-answer-before
+    for: [product]
+    ask: { site: "{review-site}", business: "{business}", country: "{country}", sort: newest, since: "{since}", limit: 50 }
+    gives: { number: id, rating: rating, day: postedAt, link: url }
+    leave_out: [text, title, source, reply, helpful, language, product, version, country]
+    same: [[number]]
+    tells: [new-reviews]
+
+tells:
+  new-reviews:
+    weight: 2
+    sentences:
+      en:
+        one: ["{thing} has a new review, {rating} of 5.", "{thing} has a new review."]
+        many: ["{thing} has {n} new reviews, {rating} of 5.", "{thing} has {n} new reviews."]
+      de:
+        one: ["{thing} hat eine neue Bewertung, {rating} von 5.", "{thing} hat eine neue Bewertung."]
+        many: ["{thing} hat {n} neue Bewertungen, {rating} von 5.", "{thing} hat {n} neue Bewertungen."]

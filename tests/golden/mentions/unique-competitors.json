@@ -1,0 +1,7 @@
+{
+"from": ["apps/api/src/buyer-questions.ts"],
+"cases": [
+{"test":"apps/api/test/buyer-questions.test.mjs: reads a competitor as its site host","input":[["acme.com","www.acme.com","https://rival.example.com"]],"output":["acme.com","rival.example.com"]},
+{"input":[["https://www.Rival.example/pricing","rival.example","book.example.co.uk","not a site","localhost","ftp://rival.example/x","mailto:sales@rival.example","http://user:pw@rival.example:8080/x","RIVAL.EXAMPLE.","www.rival.example","  rival.example  ","","192.0.2.4","bücher.example","rival.example/path?x#y","https://","rival_example.com","-rival.example","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example"]],"output":["rival.example","book.example.co.uk","192.0.2.4","xn--bcher-kva.example"]}
+]
+}

@@ -1,0 +1,41 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/served-pages.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "an audit of served pages reads only what the caller serves and keeps its findings / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://served.example/robots.txt"
+      },
+      "answer": {
+        "status": 200,
+        "text": "User-agent: *\nAllow: /"
+      },
+      "times": 1
+    },
+    {
+      "name": "an audit of served pages reads only what the caller serves and keeps its findings / call 1 / request 2",
+      "request": {
+        "method": "GET",
+        "url": "https://served.example/"
+      },
+      "answer": {
+        "status": 200,
+        "text": "<html lang=\"en\"><title>Served</title><main><a href=\"/guide\">Guide</a></main></html>"
+      },
+      "times": 1
+    },
+    {
+      "name": "an audit of served pages reads only what the caller serves and keeps its findings / call 1 / request 3",
+      "request": {
+        "method": "GET",
+        "url": "https://served.example/guide"
+      },
+      "answer": {
+        "status": 404,
+        "text": ""
+      },
+      "times": 1
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "@ever-pinler/providers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "type-check": "tsc --noEmit",
+    "test": "pnpm run build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "@ever-pinler/plugin-sdk": "workspace:*",
+    "cheerio": "1.2.0",
+    "ipaddr.js": "2.5.0",
+    "mdast-util-from-markdown": "2.1.0",
+    "micromark": "4.0.3",
+    "micromark-extension-gfm": "3.0.0",
+    "robots-parser": "3.1.2",
+    "sax": "1.6.1",
+    "undici": "8.14.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/sax": "1.2.7",
+    "typescript": "7.0.2"
+  }
+}

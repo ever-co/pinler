@@ -1,0 +1,595 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* The frame of the Ever apps: the sidebar on the window colour, and the page in a panel with a hairline and round
+   corners. Beside the page, a side panel can stand on the left (between the sidebar and the page) or on the right, or
+   take the place of the page; `chat-left`, `chat-right`, `chat-full` and `chat-closed` on `.app-shell` choose it, and
+   the panel itself takes the grid area `conversation`. Ported from Ever Platform (`ever-co/platform`,
+   `packages/shell/app-shell/src/Chrome.tsx` at 26429b81). */
+@layer kit {
+  .skip {
+    position: absolute;
+    top: -100px;
+    left: 8px;
+    padding: 12px;
+    background: var(--bg);
+    z-index: 5;
+  }
+  .skip:focus {
+    top: 8px;
+  }
+
+  .app-shell {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    grid-template-areas: 'nav canvas';
+    min-height: 100dvh;
+    background: var(--sidebar);
+  }
+  .chat-left {
+    grid-template-columns: var(--sidebar-width) var(--panel-width, 384px) minmax(0, 1fr);
+    grid-template-areas: 'nav conversation canvas';
+  }
+  .chat-right {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--panel-width, 384px);
+    grid-template-areas: 'nav canvas conversation';
+  }
+  .chat-full {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    grid-template-areas: 'nav conversation';
+  }
+  .chat-full > .page-frame {
+    display: none;
+  }
+
+  /* The sidebar. */
+  .app-shell > .sidebar {
+    grid-area: nav;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+  }
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    height: 100%;
+    overflow-y: auto;
+    padding: 8px 12px 0;
+    scroll-padding-block-end: 72px;
+    background: var(--sidebar);
+  }
+  .sidebar-head {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    margin-bottom: 4px;
+  }
+  .wordmark {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--control-radius);
+    background: transparent;
+    color: var(--text);
+  }
+  .wordmark:hover,
+  .wordmark[aria-expanded='true'] {
+    background: var(--subtle);
+    text-decoration: none;
+  }
+  /* The Ever mark turns once in nine seconds, as in every Ever app, and stands still for whoever asks for less motion. */
+  .ever-mark {
+    width: 28px;
+    height: auto;
+    animation: ever-mark-turn 9s linear infinite;
+  }
+  @keyframes ever-mark-turn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ever-mark {
+      animation: none;
+    }
+  }
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-letters {
+    width: 126px;
+    height: 22px;
+    background-color: currentColor;
+    mask: url('/brand/pinler.svg') left center / contain no-repeat;
+  }
+
+  /* The switcher of the head: the project, read by its name, its label for screen readers only. */
+  .project-control {
+    flex: 1;
+    min-width: 0;
+  }
+  .project-control label,
+  .spoken {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .project-control select {
+    width: 100%;
+    min-height: 36px;
+    padding-inline-start: 8px;
+    border-color: transparent;
+    background-color: transparent;
+    font-weight: 500;
+  }
+  /* Alone in its row, the name of the project starts where the rows below it do. */
+  .project-control:first-child select {
+    padding-inline-start: 4px;
+  }
+  .project-control select:hover {
+    background-color: var(--subtle);
+  }
+  .workspace-switch {
+    display: grid;
+    gap: 4px;
+    padding: 8px 10px 12px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .workspace-switch select {
+    color: var(--text);
+    font-size: var(--text-size);
+  }
+  .workspace-note {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--secondary);
+  }
+
+  /* The rows: the navigation, a new project, the side panel. */
+  .sidebar nav,
+  .sidebar nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sidebar nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sidebar nav a,
+  .new-project,
+  .assistant-entry {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 32px;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: var(--control-radius);
+    background: transparent;
+    color: var(--secondary);
+    font-size: var(--text-size);
+    font-weight: 400;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--motion-fast) var(--ease-out),
+      color var(--motion-fast) var(--ease-out);
+  }
+  .sidebar nav a:hover,
+  .new-project:hover,
+  .assistant-entry:hover {
+    background: var(--subtle);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .sidebar nav a[aria-current='page'] {
+    background: var(--tint);
+    color: var(--text);
+    font-weight: 500;
+  }
+  /* An open side panel is no page: its row turns ink with a dot, and the fill stays with the current page. */
+  .assistant-entry[aria-expanded='true'] {
+    color: var(--text);
+  }
+  .assistant-entry[aria-expanded='true']::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin-inline-start: auto;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  /* The name of a group. As a button it folds the group away and then says how much is in it. */
+  .nav-group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    min-height: 26px;
+    margin: 16px 0 0;
+    padding: 4px 8px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    text-align: start;
+  }
+  .nav-group:is(button):hover {
+    background: transparent;
+    color: var(--text);
+  }
+  .nav-group small {
+    margin-inline-start: auto;
+    color: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  .nav-group svg {
+    width: 12px;
+    height: 12px;
+    transition: transform var(--motion-fast) var(--ease-out);
+  }
+  .nav-group[aria-expanded='true'] svg {
+    transform: rotate(90deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-group svg {
+      transition: none;
+    }
+  }
+  .nav-group[aria-expanded='false'] + ul {
+    display: none;
+  }
+  /* The menu at the foot stays in sight while the areas scroll above it. */
+  .sidebar-foot {
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+    padding-block: 8px;
+    border-top: 1px solid var(--border);
+    background: var(--sidebar);
+  }
+  .foot-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    /* It stands in the space the sidebar keeps free of areas, and is in sight there. */
+    scroll-margin-block-end: -72px;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: var(--control-radius);
+    background: transparent;
+    color: var(--text);
+    text-align: start;
+  }
+  .foot-menu:hover,
+  .foot-menu[aria-expanded='true'] {
+    background: var(--subtle);
+  }
+  .foot-menu svg {
+    flex: none;
+    color: var(--secondary);
+  }
+  .foot-menu > span:not(.spoken) {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    font-size: var(--text-size);
+    font-weight: 500;
+    line-height: 18px;
+  }
+  .foot-menu > span:not(.spoken) > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .foot-menu small {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+  }
+
+  /* The App Launcher as a rail left of the sidebar: the Ever mark on top, one tile per app. */
+  .with-rail {
+    padding-inline-start: 56px;
+  }
+  .app-rail {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 56px;
+    padding: 12px 0;
+    overflow-y: auto;
+    border-inline-end: 1px solid var(--border);
+    background: var(--sidebar);
+  }
+  .app-rail-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 4px;
+  }
+  .app-rail-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--control-radius);
+    color: var(--secondary);
+    transition: background-color var(--motion-fast) var(--ease-out);
+  }
+  .app-rail-tile:hover,
+  .app-rail-tile[aria-current='page'] {
+    background: var(--tint);
+  }
+  .app-rail-tile img {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+  }
+  .app-rail-tile svg {
+    width: 18px;
+    height: 18px;
+  }
+  .topbar-button {
+    width: var(--control-height);
+    min-height: var(--control-height);
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    color: var(--secondary);
+  }
+  .topbar-button:hover {
+    background: var(--subtle);
+    color: var(--text);
+  }
+
+  /* The page, in its panel. */
+  .page-frame {
+    grid-area: canvas;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 8px 8px 8px 0;
+    border: 1px solid var(--border);
+    border-radius: var(--panel-radius);
+    background: var(--bg);
+  }
+  .chat-left > .page-frame {
+    margin-inline-start: 8px;
+  }
+  .topbar {
+    container: topbar / inline-size;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 16px 0 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-tools {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-inline-start: auto;
+  }
+  .crumb {
+    min-width: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .crumb :is(ol, li) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .crumb ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .crumb a {
+    overflow: hidden;
+    color: var(--secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .crumb a:is(:hover, [aria-current='page']) {
+    color: var(--text);
+  }
+  /* 24 px to press on, around a mark of 16. */
+  .crumb .crumb-home {
+    display: flex;
+    margin: -4px;
+    padding: 4px;
+    border-radius: 4px;
+  }
+  .crumb li:has(.crumb-home) {
+    flex-shrink: 0;
+  }
+  /* Beside an open chat the project is left out, since the menu names it. On less room the area stands alone, above the
+     title of the page. */
+  @container topbar (width < 880px) {
+    .crumb .crumb-start,
+    .crumb .crumb-area > svg {
+      display: none;
+    }
+  }
+  @container topbar (width < 640px) {
+    .crumb .crumb-page {
+      display: none;
+    }
+  }
+  .crumb svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  .source-download {
+    padding: 0 8px;
+    white-space: nowrap;
+    color: var(--secondary);
+    font-size: 13px;
+    text-underline-offset: 3px;
+  }
+  .content {
+    width: 100%;
+    max-width: 1464px;
+    min-width: 0;
+    padding: 8px clamp(20px, 3vw, 40px) 64px;
+  }
+  /* The title of the page in 500, the weight of every title of the app, its project on one quiet line under it. More
+     room above than below, so the heading belongs to what follows it. */
+  .page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 28px 0 20px;
+  }
+  .page-heading h1 {
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .page-heading p {
+    margin-top: 2px;
+    color: var(--secondary);
+    font-size: 14px;
+  }
+  .section-content {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+  }
+  .content > .notice {
+    margin-bottom: 20px;
+  }
+  .center-page {
+    min-height: 100dvh;
+    display: grid;
+    place-content: center;
+    padding: 24px;
+  }
+
+  /* With a side panel there is no room for two columns here: the panel covers the frame. */
+  @media (max-width: theme(--breakpoint-conversation)) {
+    .app-shell:not(.chat-closed) {
+      display: block;
+    }
+    .app-shell:not(.chat-closed) > .page-frame,
+    .app-shell:not(.chat-closed) > .sidebar,
+    .app-shell:not(.chat-closed) > .top-row {
+      display: none;
+    }
+  }
+
+  /* Narrow: one row stands for the sidebar and for the bar of the page, and the menu opens over the page from there. */
+  .top-row {
+    container: topbar / inline-size;
+    grid-area: nav;
+    display: none;
+    align-items: center;
+    gap: 4px;
+    height: 56px;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .top-row button {
+    min-height: 40px;
+  }
+  .menu-button {
+    position: relative;
+    justify-content: flex-start;
+    gap: 8px;
+    min-width: 0;
+    margin-inline-end: auto;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .menu-button:hover {
+    background: var(--subtle);
+  }
+  .menu-button svg {
+    flex: none;
+    color: var(--secondary);
+  }
+  .menu-button > :last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  @media (max-width: theme(--breakpoint-frame)) {
+    .app-shell {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'nav' 'canvas';
+      grid-template-rows: auto 1fr;
+    }
+    .app-shell > .sidebar,
+    .page-frame > .topbar {
+      display: none;
+    }
+    .top-row {
+      display: flex;
+    }
+    .page-frame {
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+    }
+    .content {
+      padding: 0 16px 48px;
+    }
+    .page-heading {
+      gap: 12px;
+      padding: 20px 0 16px;
+    }
+  }
+  @media (max-width: theme(--breakpoint-phone)) {
+    /* The name of the open area keeps the room: the buttons beside it show their icon, and their name to screen readers. */
+    .top-row .frame-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}

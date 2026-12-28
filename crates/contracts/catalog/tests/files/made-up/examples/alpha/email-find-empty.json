@@ -1,0 +1,4 @@
+{
+  "input": { "domain": "example.com", "fullName": "John Doe" },
+  "answer": { "data": { "email": null } }
+}

@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+kind: tool
+version: 1
+id: delta.page-read
+does: page.text.read
+title: Read a page as text
+about: Gives the title and the plain text of a public page.
+docs: https://delta.test/docs/read
+effect: read
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string }
+request:
+  method: GET
+  path: /read
+  query: { url: "${input.url}" }
+answer:
+  form: json
+  empty: "page == null"
+  job: { title: page.title, text: page.text }
+price: { per: free, source: https://delta.test/terms, checked: 2026-12-20 }
+example: examples/delta/page-read.json
+checked: 2026-12-20

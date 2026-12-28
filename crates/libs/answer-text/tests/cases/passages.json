@@ -1,0 +1,288 @@
+{
+  "about": "Answers written for these tests, in the shapes engines give, with made-up companies on .test domains. For each company: the stored text of each find, and each passage as stored and as cleaned for reading.",
+  "cases": [
+    {
+      "name": "prose stops at three sentences",
+      "language": "en",
+      "answer": "Acme Booking is the tool salons name most. It takes deposits and sends reminders. Many owners like it. Its app is new.",
+      "companies": [{ "id": "acme", "names": ["Acme Booking"], "domains": ["acme.test"] }],
+      "expect": {
+        "acme": {
+          "finds": ["Acme Booking"],
+          "passages": [
+            {
+              "stored": "Acme Booking is the tool salons name most. It takes deposits and sends reminders. Many owners like it.",
+              "text": "Acme Booking is the tool salons name most. It takes deposits and sends reminders. Many owners like it."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a list with a link and a table",
+      "language": "en",
+      "answer": "## Top picks\n1. **[Acme Booking](https://acme.test/?utm_source=chat)**: deposits, reminders.\n2. Birch Schedule: cheap.\n\n| Tool | Price |\n|---|---|\n| Acme Booking | $29 |",
+      "companies": [
+        { "id": "acme", "names": ["Acme Booking"], "domains": ["acme.test"] },
+        { "id": "birch", "names": ["Birch Schedule"], "domains": [] }
+      ],
+      "expect": {
+        "acme": {
+          "finds": ["Acme Booking", "Acme Booking"],
+          "passages": [
+            {
+              "stored": "Acme Booking](https://acme.test/?utm_source=chat)**: deposits, reminders.",
+              "text": "Acme Booking: deposits, reminders."
+            },
+            { "stored": "Acme Booking | $29", "text": "Acme Booking | $29" }
+          ]
+        },
+        "birch": {
+          "finds": ["Birch Schedule"],
+          "passages": [{ "stored": "Birch Schedule: cheap.", "text": "Birch Schedule: cheap." }]
+        }
+      }
+    },
+    {
+      "name": "a name that is a common word",
+      "language": "en",
+      "answer": "Birch trees grow slowly. The Birch app books salons.",
+      "companies": [{ "id": "birch", "names": ["Birch"], "domains": [] }],
+      "expect": {
+        "birch": {
+          "finds": ["Birch", "Birch"],
+          "passages": [
+            {
+              "stored": "Birch trees grow slowly. The Birch app books salons.",
+              "text": "Birch trees grow slowly. The Birch app books salons."
+            },
+            { "stored": "The Birch app books salons.", "text": "The Birch app books salons." }
+          ]
+        }
+      }
+    },
+    {
+      "name": "two companies of one name",
+      "language": "en",
+      "answer": "Acme Booking works for salons. Acme hammers are sturdy.",
+      "companies": [
+        { "id": "acme-booking", "names": ["Acme Booking"], "domains": [] },
+        { "id": "acme-tools", "names": ["Acme"], "domains": [] }
+      ],
+      "expect": {
+        "acme-booking": {
+          "finds": ["Acme Booking"],
+          "passages": [{ "stored": "Acme Booking works for salons.", "text": "Acme Booking works for salons." }]
+        },
+        "acme-tools": {
+          "finds": ["Acme", "Acme"],
+          "passages": [
+            {
+              "stored": "Acme Booking works for salons. Acme hammers are sturdy.",
+              "text": "Acme Booking works for salons. Acme hammers are sturdy."
+            },
+            { "stored": "Acme hammers are sturdy.", "text": "Acme hammers are sturdy." }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a short other name inside a longer name and a domain counts once",
+      "language": "en",
+      "answer": "Acme Booking (acme.test) is liked. Acme also sells gift cards.",
+      "companies": [{ "id": "acme", "names": ["Acme Booking", "Acme"], "domains": ["acme.test"] }],
+      "expect": {
+        "acme": {
+          "finds": ["Acme Booking", "acme.test", "Acme"],
+          "passages": [
+            {
+              "stored": "Acme Booking (acme.test) is liked. Acme also sells gift cards.",
+              "text": "Acme Booking (acme.test) is liked. Acme also sells gift cards."
+            },
+            { "stored": "Acme also sells gift cards.", "text": "Acme also sells gift cards." }
+          ]
+        }
+      }
+    },
+    {
+      "name": "an engine that knows nothing",
+      "language": "en",
+      "answer": "I don't have information about Birch Schedule.",
+      "companies": [{ "id": "birch", "names": ["Birch Schedule"], "domains": [] }],
+      "expect": {
+        "birch": {
+          "finds": ["Birch Schedule"],
+          "passages": [
+            {
+              "stored": "I don't have information about Birch Schedule.",
+              "text": "I don't have information about Birch Schedule."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "German stops before another company",
+      "language": "de",
+      "answer": "Für Salons empfehle ich Acme Booking. Es nimmt Anzahlungen. Birch Schedule ist günstiger.",
+      "companies": [
+        { "id": "acme", "names": ["Acme Booking"], "domains": [] },
+        { "id": "birch", "names": ["Birch Schedule"], "domains": [] }
+      ],
+      "expect": {
+        "acme": {
+          "finds": ["Acme Booking"],
+          "passages": [
+            {
+              "stored": "Für Salons empfehle ich Acme Booking. Es nimmt Anzahlungen.",
+              "text": "Für Salons empfehle ich Acme Booking. Es nimmt Anzahlungen."
+            }
+          ]
+        },
+        "birch": {
+          "finds": ["Birch Schedule"],
+          "passages": [{ "stored": "Birch Schedule ist günstiger.", "text": "Birch Schedule ist günstiger." }]
+        }
+      }
+    },
+    {
+      "name": "French with accents the name is written without",
+      "language": "fr",
+      "answer": "Crème Café propose la réservation en ligne. Les avis sont très positifs !",
+      "companies": [{ "id": "creme", "names": ["Creme Cafe"], "domains": [] }],
+      "expect": {
+        "creme": {
+          "finds": ["Crème Café"],
+          "passages": [
+            {
+              "stored": "Crème Café propose la réservation en ligne. Les avis sont très positifs !",
+              "text": "Crème Café propose la réservation en ligne. Les avis sont très positifs !"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Spanish with a name and a domain in one sentence",
+      "language": "es",
+      "answer": "¿Qué app usar? Acme Booking es la más citada; su web acme.test explica los precios.",
+      "companies": [{ "id": "acme", "names": ["Acme Booking"], "domains": ["acme.test"] }],
+      "expect": {
+        "acme": {
+          "finds": ["Acme Booking", "acme.test"],
+          "passages": [
+            {
+              "stored": "Acme Booking es la más citada; su web acme.test explica los precios.",
+              "text": "Acme Booking es la más citada; su web acme.test explica los precios."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Portuguese",
+      "language": "pt",
+      "answer": "O Birch Schedule é simples. Mas o Acme Booking tem lembretes por SMS.",
+      "companies": [
+        { "id": "acme", "names": ["Acme Booking"], "domains": [] },
+        { "id": "birch", "names": ["Birch Schedule"], "domains": [] }
+      ],
+      "expect": {
+        "acme": {
+          "finds": ["Acme Booking"],
+          "passages": [
+            {
+              "stored": "Mas o Acme Booking tem lembretes por SMS.",
+              "text": "Mas o Acme Booking tem lembretes por SMS."
+            }
+          ]
+        },
+        "birch": {
+          "finds": ["Birch Schedule"],
+          "passages": [{ "stored": "O Birch Schedule é simples.", "text": "O Birch Schedule é simples." }]
+        }
+      }
+    },
+    {
+      "name": "Japanese without spaces",
+      "language": "ja",
+      "answer": "サロン予約ならアクメ予約が人気です。予約金も取れます。バーチは安いです。",
+      "companies": [
+        { "id": "acme", "names": ["アクメ予約", "Acme Booking"], "domains": [] },
+        { "id": "birch", "names": ["バーチ"], "domains": [] }
+      ],
+      "expect": {
+        "acme": {
+          "finds": ["アクメ予約"],
+          "passages": [
+            {
+              "stored": "サロン予約ならアクメ予約が人気です。予約金も取れます。",
+              "text": "サロン予約ならアクメ予約が人気です。予約金も取れます。"
+            }
+          ]
+        },
+        "birch": {
+          "finds": ["バーチ"],
+          "passages": [{ "stored": "バーチは安いです。", "text": "バーチは安いです。" }]
+        }
+      }
+    },
+    {
+      "name": "Chinese without spaces",
+      "language": "zh",
+      "answer": "推荐阿克米预约，它支持定金。桦木日程更便宜。",
+      "companies": [
+        { "id": "acme", "names": ["阿克米预约"], "domains": [] },
+        { "id": "birch", "names": ["桦木日程"], "domains": [] }
+      ],
+      "expect": {
+        "acme": {
+          "finds": ["阿克米预约"],
+          "passages": [{ "stored": "推荐阿克米预约，它支持定金。", "text": "推荐阿克米预约，它支持定金。" }]
+        },
+        "birch": {
+          "finds": ["桦木日程"],
+          "passages": [{ "stored": "桦木日程更便宜。", "text": "桦木日程更便宜。" }]
+        }
+      }
+    },
+    {
+      "name": "Korean with particles on the name",
+      "language": "ko",
+      "answer": "아크메 예약은 예약금을 받습니다. 버치 일정은 더 저렴합니다.",
+      "companies": [
+        { "id": "acme", "names": ["아크메 예약"], "domains": [] },
+        { "id": "birch", "names": ["버치 일정"], "domains": [] }
+      ],
+      "expect": {
+        "acme": {
+          "finds": ["아크메 예약"],
+          "passages": [{ "stored": "아크메 예약은 예약금을 받습니다.", "text": "아크메 예약은 예약금을 받습니다." }]
+        },
+        "birch": {
+          "finds": ["버치 일정"],
+          "passages": [{ "stored": "버치 일정은 더 저렴합니다.", "text": "버치 일정은 더 저렴합니다." }]
+        }
+      }
+    },
+    {
+      "name": "Thai, where a space ends a sentence",
+      "language": "th",
+      "answer": "แอคมีรับเงินมัดจำได้ ลูกค้าชอบมาก เบิร์ชถูกกว่า",
+      "companies": [
+        { "id": "acme", "names": ["แอคมี"], "domains": [] },
+        { "id": "birch", "names": ["เบิร์ช"], "domains": [] }
+      ],
+      "expect": {
+        "acme": {
+          "finds": ["แอคมี"],
+          "passages": [{ "stored": "แอคมีรับเงินมัดจำได้ ลูกค้าชอบมาก", "text": "แอคมีรับเงินมัดจำได้ ลูกค้าชอบมาก" }]
+        },
+        "birch": {
+          "finds": ["เบิร์ช"],
+          "passages": [{ "stored": "เบิร์ชถูกกว่า", "text": "เบิร์ชถูกกว่า" }]
+        }
+      }
+    }
+  ]
+}

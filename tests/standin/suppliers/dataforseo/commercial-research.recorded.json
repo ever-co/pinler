@@ -1,0 +1,871 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/commercial-research.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "empty pages retain the supplied market, requested market and task cost independently / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "scaffold shade"
+            ],
+            "location_name": "France",
+            "language_code": "fr",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": [],
+                  "items_count": 0,
+                  "total_count": 0,
+                  "location_code": 2250,
+                  "language_code": "fr"
+                }
+              ],
+              "cost": 0
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "empty pages retain the supplied market, requested market and task cost independently / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "scaffold shade"
+            ],
+            "location_name": "France",
+            "language_code": "fr",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": null,
+                  "items_count": 0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "empty pages retain the supplied market, requested market and task cost independently / call 3 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "scaffold shade"
+            ],
+            "location_name": "France",
+            "language_code": "fr",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 40102,
+              "result": null
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "a backlinks summary keeps its four counts first, then reads the domain rank with its scale / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/backlinks/summary/live",
+        "body": [
+          {
+            "target": "journal.example",
+            "include_subdomains": true,
+            "backlinks_status_type": "live"
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": [
+                {
+                  "target": "journal.example",
+                  "backlinks": 16,
+                  "referring_domains": 3,
+                  "referring_main_domains": 2,
+                  "broken_backlinks": 0,
+                  "rank": 412
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "a backlinks summary keeps its four counts first, then reads the domain rank with its scale / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/backlinks/summary/live",
+        "body": [
+          {
+            "target": "journal.example",
+            "include_subdomains": true,
+            "backlinks_status_type": "live"
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": [
+                {
+                  "target": "journal.example",
+                  "backlinks": 16,
+                  "referring_domains": 3,
+                  "referring_main_domains": 2,
+                  "broken_backlinks": 0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "a backlinks summary keeps its four counts first, then reads the domain rank with its scale / call 3 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/backlinks/summary/live",
+        "body": [
+          {
+            "target": "journal.example",
+            "include_subdomains": true,
+            "backlinks_status_type": "live"
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": [
+                {
+                  "target": "journal.example",
+                  "backlinks": 16,
+                  "referring_domains": 3,
+                  "referring_main_domains": 2,
+                  "broken_backlinks": 0,
+                  "rank": 1001
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "a backlinks summary keeps its four counts first, then reads the domain rank with its scale / call 4 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/backlinks/summary/live",
+        "body": [
+          {
+            "target": "journal.example",
+            "include_subdomains": true,
+            "backlinks_status_type": "live"
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": [
+                {
+                  "target": "journal.example",
+                  "backlinks": 16,
+                  "referring_domains": 3,
+                  "referring_main_domains": 2,
+                  "broken_backlinks": 0,
+                  "rank": "412"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "structural failures, quota errors and contradictory intersections cannot generate false gap evidence / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "scaffold shade"
+            ],
+            "location_name": "France",
+            "language_code": "fr",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": []
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "structural failures, quota errors and contradictory intersections cannot generate false gap evidence / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "scaffold shade"
+            ],
+            "location_name": "France",
+            "language_code": "fr",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": []
+            },
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": []
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "structural failures, quota errors and contradictory intersections cannot generate false gap evidence / call 3 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "scaffold shade"
+            ],
+            "location_name": "France",
+            "language_code": "fr",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": null
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "structural failures, quota errors and contradictory intersections cannot generate false gap evidence / call 4 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "scaffold shade"
+            ],
+            "location_name": "France",
+            "language_code": "fr",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": []
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "structural failures, quota errors and contradictory intersections cannot generate false gap evidence / call 5 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "scaffold shade"
+            ],
+            "location_name": "France",
+            "language_code": "fr",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": [
+                {}
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "structural failures, quota errors and contradictory intersections cannot generate false gap evidence / call 6 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "scaffold shade"
+            ],
+            "location_name": "France",
+            "language_code": "fr",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": [],
+                  "language_code": "de"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "structural failures, quota errors and contradictory intersections cannot generate false gap evidence / call 7 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "scaffold shade"
+            ],
+            "location_name": "France",
+            "language_code": "fr",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": [],
+                  "items_count": -1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "structural failures, quota errors and contradictory intersections cannot generate false gap evidence / call 8 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "scaffold shade"
+            ],
+            "location_name": "France",
+            "language_code": "fr",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "structural failures, quota errors and contradictory intersections cannot generate false gap evidence / call 9 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "scaffold shade"
+            ],
+            "location_name": "France",
+            "language_code": "fr",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": [
+                    null
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "structural failures, quota errors and contradictory intersections cannot generate false gap evidence / call 10 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "scaffold shade"
+            ],
+            "location_name": "France",
+            "language_code": "fr",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": [
+                    {
+                      "keyword": "test"
+                    }
+                  ],
+                  "items_count": 5
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "structural failures, quota errors and contradictory intersections cannot generate false gap evidence / call 11 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "scaffold shade"
+            ],
+            "location_name": "France",
+            "language_code": "fr",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": [
+                    {
+                      "keyword_info": {
+                        "search_volume": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "structural failures, quota errors and contradictory intersections cannot generate false gap evidence / call 12 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "scaffold shade"
+            ],
+            "location_name": "France",
+            "language_code": "fr",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 40200,
+              "result": null
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "structural failures, quota errors and contradictory intersections cannot generate false gap evidence / call 13 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "scaffold shade"
+            ],
+            "location_name": "France",
+            "language_code": "fr",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 50000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 40102,
+              "result": null
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "structural failures, quota errors and contradictory intersections cannot generate false gap evidence / call 14 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/domain_intersection/live",
+        "body": [
+          {
+            "target1": "supplier.example",
+            "target2": "journal.example",
+            "intersections": false,
+            "item_types": [
+              "organic"
+            ],
+            "location_name": "France",
+            "language_code": "fr",
+            "order_by": [
+              "keyword_data.keyword_info.search_volume,desc"
+            ],
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": [
+                    {
+                      "keyword_data": {
+                        "keyword": "original test"
+                      },
+                      "first_domain_serp_element": {
+                        "type": "paid"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "structural failures, quota errors and contradictory intersections cannot generate false gap evidence / call 15 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/domain_intersection/live",
+        "body": [
+          {
+            "target1": "supplier.example",
+            "target2": "journal.example",
+            "intersections": false,
+            "item_types": [
+              "organic"
+            ],
+            "location_name": "France",
+            "language_code": "fr",
+            "order_by": [
+              "keyword_data.keyword_info.search_volume,desc"
+            ],
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "local-task",
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": [
+                    {
+                      "keyword_data": {
+                        "keyword": "original test"
+                      },
+                      "first_domain_serp_element": {
+                        "type": "organic"
+                      },
+                      "second_domain_serp_element": {
+                        "type": "organic"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "about": "What the outside world answers to the reference app. Every site, person and number is invented.",
+  "exchanges": [
+    {
+      "name": "slotwise robots",
+      "request": {
+        "url": "https://slotwise.example.com/robots.txt"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/plain"
+        },
+        "text": "User-agent: *\nAllow: /\nSitemap: https://slotwise.example.com/sitemap.xml\n"
+      }
+    },
+    {
+      "name": "slotwise sitemap",
+      "request": {
+        "url": "https://slotwise.example.com/sitemap.xml"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "application/xml"
+        },
+        "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://slotwise.example.com/</loc></url><url><loc>https://slotwise.example.com/features</loc></url><url><loc>https://slotwise.example.com/pricing</loc></url><url><loc>https://slotwise.example.com/guides/no-shows</loc></url></urlset>"
+      }
+    },
+    {
+      "name": "slotwise home, before the rewrite",
+      "request": {
+        "url": "https://slotwise.example.com/"
+      },
+      "answer": {
+        "text": "<!doctype html><html lang=\"en\"><head><title>Slotwise</title></head><body><nav><a href=\"/\">Home</a> <a href=\"/features\">Features</a> <a href=\"/pricing\">Pricing</a> <a href=\"/guides/no-shows\">No-shows guide</a> </nav><main><h1>Online booking</h1><p>Slotwise takes bookings day and night.</p></main></body></html>"
+      },
+      "times": 1
+    },
+    {
+      "name": "slotwise /",
+      "request": {
+        "url": "https://slotwise.example.com/"
+      },
+      "answer": {
+        "text": "<!doctype html><html lang=\"en\"><head><title>Slotwise | Online booking for salons</title><meta name=\"description\" content=\"Online booking for salons, with deposits and reminders that keep chairs full.\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"Slotwise\",\"applicationCategory\":\"BusinessApplication\"}</script></head><body><nav><a href=\"/\">Home</a> <a href=\"/features\">Features</a> <a href=\"/pricing\">Pricing</a> <a href=\"/guides/no-shows\">No-shows guide</a> </nav><main><h1>Online booking for salons</h1><p>Slotwise takes bookings day and night, asks for a deposit and reminds every client the day before.</p></main></body></html>"
+      }
+    },
+    {
+      "name": "slotwise /features",
+      "request": {
+        "url": "https://slotwise.example.com/features"
+      },
+      "answer": {
+        "text": "<!doctype html><html lang=\"en\"><head><title>Features</title></head><body><nav><a href=\"/\">Home</a> <a href=\"/features\">Features</a> <a href=\"/pricing\">Pricing</a> <a href=\"/guides/no-shows\">No-shows guide</a> </nav><main><h1>Everything a small salon needs</h1><p>Online booking, deposits, reminders, a waiting list and a calendar per chair.</p></main></body></html>"
+      }
+    },
+    {
+      "name": "slotwise /pricing",
+      "request": {
+        "url": "https://slotwise.example.com/pricing"
+      },
+      "answer": {
+        "text": "<!doctype html><html lang=\"en\"><head><title>Pricing | Slotwise</title><meta name=\"description\" content=\"One price per chair, no fee per booking.\"></head><body><nav><a href=\"/\">Home</a> <a href=\"/features\">Features</a> <a href=\"/pricing\">Pricing</a> <a href=\"/guides/no-shows\">No-shows guide</a> <a href=\"/old-offer\">Old offer</a> </nav><main><h1>One price per chair</h1><p>Pay per chair and month. Reminders are included.</p></main></body></html>"
+      }
+    },
+    {
+      "name": "slotwise /guides/no-shows",
+      "request": {
+        "url": "https://slotwise.example.com/guides/no-shows"
+      },
+      "answer": {
+        "text": "<!doctype html><html lang=\"en\"><head><title>How salons cut no-shows | Slotwise</title><meta name=\"description\" content=\"Four ways to cut no-shows, with the numbers of a real calendar.\"></head><body><nav><a href=\"/\">Home</a> <a href=\"/features\">Features</a> <a href=\"/pricing\">Pricing</a> <a href=\"/guides/no-shows\">No-shows guide</a> </nav><main><h1>How salons cut no-shows</h1><p>Ask for a deposit, remind the day before, keep a waiting list and make moving a booking easy.</p></main></body></html>"
+      }
+    },
+    {
+      "name": "slotwise page that is gone",
+      "request": {
+        "url": "https://slotwise.example.com/old-offer"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    }
+  ]
+}

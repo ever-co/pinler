@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "revision": 3,
+  "id": "github:example-org/awesome-databases",
+  "kind": "curated-list",
+  "name": "Awesome Databases",
+  "url": "https://github.com/example-org/awesome-databases",
+  "description": "Tools that read and query databases.",
+  "topics": ["databases", "sql"],
+  "accepts": ["mcp-server", "library", "cli"],
+  "method": "github-pull-request",
+  "automation": "automatic",
+  "target": {
+    "repository": "example-org/awesome-databases",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": { "title": "Add {{name}}" },
+  "eligibility": [],
+  "requires": [],
+  "policy": { "generatedText": "allowed", "checklist": ["One product per pull request."] },
+  "throughput": { "mergedPullRequests90d": 9, "measuredAt": "2026-12-01" },
+  "cost": "free",
+  "verifiedAt": "2026-12-01"
+}

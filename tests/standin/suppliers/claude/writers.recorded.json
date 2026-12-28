@@ -1,0 +1,246 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/writers.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "Claude answers in the requested schema with the default model / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/v1/messages",
+        "body": {
+          "model": "claude-opus-5-5",
+          "max_tokens": 4000,
+          "system": "Write for Example.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write the article."
+            }
+          ],
+          "thinking": {
+            "type": "adaptive"
+          },
+          "output_config": {
+            "format": {
+              "type": "json_schema",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "title"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "stream": true
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "text": "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-test\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":12,\"output_tokens\":1}}}\n\nevent: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"{\\\"title\\\":\\\"Done\\\"}\"}}\n\nevent: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}\n\nevent: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"output_tokens\":34}}\n\nevent: message_stop\ndata: {\"type\":\"message_stop\"}\n\n"
+      },
+      "times": 1
+    },
+    {
+      "name": "a model chosen in the settings replaces the default / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/v1/messages",
+        "body": {
+          "model": "claude-sonnet-5-5",
+          "max_tokens": 4000,
+          "system": "Write for Example.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write the article."
+            }
+          ],
+          "thinking": {
+            "type": "adaptive"
+          },
+          "output_config": {
+            "format": {
+              "type": "json_schema",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "title"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "stream": true
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "text": "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-test\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":12,\"output_tokens\":1}}}\n\nevent: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"{\\\"title\\\":\\\"Done\\\"}\"}}\n\nevent: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}\n\nevent: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"output_tokens\":34}}\n\nevent: message_stop\ndata: {\"type\":\"message_stop\"}\n\n"
+      },
+      "times": 1
+    },
+    {
+      "name": "a refusal, a cut answer and a refused key read as plain errors / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/v1/messages",
+        "body": {
+          "model": "claude-opus-5-5",
+          "max_tokens": 4000,
+          "system": "Write for Example.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write the article."
+            }
+          ],
+          "thinking": {
+            "type": "adaptive"
+          },
+          "output_config": {
+            "format": {
+              "type": "json_schema",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "title"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "stream": true
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "text": "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-test\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":12,\"output_tokens\":1}}}\n\nevent: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"\"}}\n\nevent: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}\n\nevent: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"refusal\",\"stop_sequence\":null},\"usage\":{\"output_tokens\":34}}\n\nevent: message_stop\ndata: {\"type\":\"message_stop\"}\n\n"
+      },
+      "times": 1
+    },
+    {
+      "name": "a refusal, a cut answer and a refused key read as plain errors / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/v1/messages",
+        "body": {
+          "model": "claude-opus-5-5",
+          "max_tokens": 4000,
+          "system": "Write for Example.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write the article."
+            }
+          ],
+          "thinking": {
+            "type": "adaptive"
+          },
+          "output_config": {
+            "format": {
+              "type": "json_schema",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "title"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "stream": true
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "text": "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-test\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":12,\"output_tokens\":1}}}\n\nevent: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"{\\\"title\\\":\"}}\n\nevent: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}\n\nevent: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"max_tokens\",\"stop_sequence\":null},\"usage\":{\"output_tokens\":34}}\n\nevent: message_stop\ndata: {\"type\":\"message_stop\"}\n\n"
+      },
+      "times": 1
+    },
+    {
+      "name": "a refusal, a cut answer and a refused key read as plain errors / call 3 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/v1/messages",
+        "body": {
+          "model": "claude-opus-5-5",
+          "max_tokens": 4000,
+          "system": "Write for Example.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write the article."
+            }
+          ],
+          "thinking": {
+            "type": "adaptive"
+          },
+          "output_config": {
+            "format": {
+              "type": "json_schema",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "title"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "stream": true
+        }
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "type": "error",
+          "error": {
+            "type": "authentication_error",
+            "message": "invalid x-api-key"
+          }
+        }
+      },
+      "times": 1
+    }
+  ]
+}

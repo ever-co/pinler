@@ -1,0 +1,27 @@
+{
+"from": ["packages/providers/src/site-ownership.ts","packages/providers/test/site-ownership.test.mjs"],
+"cases": [
+{"input":["<head><meta charset=\"utf-8\"><META content='one' NAME=\"Pinler-Site-Verification\"><meta name=pinler-site-verification content=two /><meta name=\"description\" content=\"Qm9va2luZ3NBcmVGdWxsMjAyNg\"></head>"],"output":["one","two"]},
+{"input":[""],"output":[]},
+{"input":["<meta name=\"pinler-site-verification\" content=\"one\">"],"output":["one"]},
+{"input":["<meta name='pinler-site-verification' content='one'>"],"output":["one"]},
+{"input":["<meta name=pinler-site-verification content=one>"],"output":["one"]},
+{"input":["<meta content=\"one\" name=\"pinler-site-verification\">"],"output":["one"]},
+{"input":["<META NAME=\"PINLER-SITE-VERIFICATION\" CONTENT=\"One\">"],"output":["One"]},
+{"input":["<meta name=\" pinler-site-verification \" content=\"  one  \">"],"output":["one"]},
+{"input":["<meta name = \"pinler-site-verification\" content = \"one\">"],"output":["one"]},
+{"input":["<meta name=\"pinler-site-verification\">"],"output":[""]},
+{"input":["<meta name=\"pinler-site-verification\" content=\"\">"],"output":[""]},
+{"input":["<meta name=\"pinler-site-verification\" content=\"one\" content=\"two\">"],"output":["two"]},
+{"input":["<meta name=\"pinler-site-verification\" content=\"one\"><meta name=\"pinler-site-verification\" content=\"two\">"],"output":["one","two"]},
+{"input":["<meta data-name=\"pinler-site-verification\" content=\"one\">"],"output":[]},
+{"input":["<meta property=\"pinler-site-verification\" content=\"one\">"],"output":[]},
+{"input":["<metadata name=\"pinler-site-verification\" content=\"one\">"],"output":[]},
+{"input":["<meta\nname=\"pinler-site-verification\"\ncontent=\"one\"\n/>"],"output":["one"]},
+{"input":["<!-- <meta name=\"pinler-site-verification\" content=\"one\"> -->"],"output":["one"]},
+{"input":["<meta name=\"pinler-site-verification\" content=\"a>b\">"],"output":[""]},
+{"input":["<meta name=\"pinler-site-verification\" content=\"one/\">"],"output":["one/"]},
+{"input":["<meta name=\"pinler-site-verification\" content=one/>"],"output":["one/"]},
+{"input":["<meta name=\"pinler-site-verification\" content=\"jeton-été-験\">"],"output":["jeton-été-験"]}
+]
+}

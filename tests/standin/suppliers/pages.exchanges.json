@@ -1,0 +1,29 @@
+{
+  "about": "The two pages of other sites that can be read, as the old browser tests had them. Their site does not matter.",
+  "exchanges": [
+    {
+      "name": "an article that compares products",
+      "request": {
+        "url": "https://*/salon-guides/best-booking-apps"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>The 9 best salon booking apps</title><meta name=\"author\" content=\"Dana Reyes\"></head><body><nav><a href=\"/contact\">Contact us</a></nav><article><h1>The 9 best salon booking apps</h1><p>We tested each app with a small salon team of four people over a busy month.</p><p>Know a tool we missed? Write to <a href=\"mailto:editor@reviews.example.org\">the editor</a>.</p></article></body></html>"
+      }
+    },
+    {
+      "name": "whom to write to",
+      "request": {
+        "url": "https://*/contact"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Contact us</title></head><body><p>Reach Dana at dana@reviews.example.org, or send tips to <a href=\"mailto:tips@reviews.example.org\">our tips desk</a>.</p></body></html>"
+      }
+    }
+  ]
+}

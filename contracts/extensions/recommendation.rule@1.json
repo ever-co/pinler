@@ -1,0 +1,506 @@
+{
+  "contract": "recommendation.rule@1",
+  "envelope": {
+    "$defs": {
+      "Call": {
+        "additionalProperties": false,
+        "description": "What travels with every call beside its input. A member it does not know is refused, so a credential can never ride\nalong: credentials reach a plugin through its host handle, or beside the envelope in a transport of its own.",
+        "properties": {
+          "connection": {
+            "description": "The connected account the call uses, when there is one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "deadline": {
+            "description": "When the caller stops waiting.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/$defs/CallId",
+            "description": "The id of this call. A repeat carries the same one."
+          },
+          "workspace": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CallWorkspace"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The workspace. Absent when the contract keeps it from its plugins, or when the call is for the installation."
+          }
+        },
+        "required": [
+          "id",
+          "deadline"
+        ],
+        "type": "object"
+      },
+      "CallId": {
+        "description": "One call of a contract. A repeated call carries the same id, so the other side can notice it.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "CallWorkspace": {
+        "additionalProperties": false,
+        "description": "The workspace a call is made for, as much as the other side may know.",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/WorkspaceId",
+            "description": "Its id."
+          },
+          "kind": {
+            "$ref": "#/$defs/WorkspaceKind",
+            "description": "What kind it is."
+          }
+        },
+        "required": [
+          "id",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "ContractRef": {
+        "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*@[1-9][0-9]*$",
+        "type": "string"
+      },
+      "OperationName": {
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "WorkspaceId": {
+        "description": "A workspace: the row of the host's list every other table points at.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "WorkspaceKind": {
+        "description": "What kind of workspace it is.",
+        "oneOf": [
+          {
+            "const": "operator",
+            "description": "Named by the operator in the settings of the installation.",
+            "type": "string"
+          },
+          {
+            "const": "personal",
+            "description": "Belongs to one person with an account.",
+            "type": "string"
+          },
+          {
+            "const": "team",
+            "description": "Shared by people.",
+            "type": "string"
+          },
+          {
+            "const": "visitor",
+            "description": "Belongs to a visitor who has no account yet.",
+            "type": "string"
+          },
+          {
+            "const": "demo",
+            "description": "Belongs to the public demo.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "description": "A call in its JSON form. A member it does not know, such as credentials, is refused.",
+    "properties": {
+      "call": {
+        "$ref": "#/$defs/Call",
+        "description": "Who calls, for whom and until when."
+      },
+      "contract": {
+        "$ref": "#/$defs/ContractRef",
+        "description": "The contract and its major version."
+      },
+      "input": {
+        "description": "The input of the operation."
+      },
+      "operation": {
+        "$ref": "#/$defs/OperationName",
+        "description": "The operation."
+      }
+    },
+    "required": [
+      "contract",
+      "operation",
+      "call",
+      "input"
+    ],
+    "title": "Envelope",
+    "type": "object"
+  },
+  "error": {
+    "$defs": {
+      "Failure": {
+        "description": "What the caller does after a failure.",
+        "oneOf": [
+          {
+            "const": "retry",
+            "description": "Try again later. Never for an operation marked [`Resend::Never`].",
+            "type": "string"
+          },
+          {
+            "const": "permanent",
+            "description": "This call will never work.",
+            "type": "string"
+          },
+          {
+            "const": "halt",
+            "description": "Nothing with this account or this plugin will work until a person changes something.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Why a call failed.",
+    "properties": {
+      "code": {
+        "description": "A stable word for programs.",
+        "type": "string"
+      },
+      "kind": {
+        "$ref": "#/$defs/Failure",
+        "description": "What the caller does now."
+      },
+      "log": {
+        "description": "What happened, for the log. Never a secret, never shown to a person.",
+        "type": "string"
+      },
+      "person": {
+        "description": "The sentence a person may read, when the contract allows one.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "wait_seconds": {
+        "description": "How many seconds to wait before the next try, when the other side said so.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "kind",
+      "code",
+      "log"
+    ],
+    "title": "CallError",
+    "type": "object"
+  },
+  "operations": [
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "Cost": {
+            "description": "What a supplier charged for a run.",
+            "properties": {
+              "amount": {
+                "description": "How much, kept as the supplier wrote it.",
+                "type": "number"
+              },
+              "currency": {
+                "description": "In which currency, such as `USD`.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "amount",
+              "currency"
+            ],
+            "type": "object"
+          },
+          "Observation": {
+            "description": "One thing a run saw.",
+            "properties": {
+              "details": {
+                "additionalProperties": true,
+                "description": "Whatever else the provider keeps about it.",
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "kind": {
+                "description": "What kind of thing, such as `rank` or `keyword`.",
+                "type": "string"
+              },
+              "label": {
+                "description": "What a person reads.",
+                "type": "string"
+              },
+              "url": {
+                "description": "The page it is about.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Observed"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Its value, or null."
+              }
+            },
+            "required": [
+              "kind",
+              "label"
+            ],
+            "type": "object"
+          },
+          "Observed": {
+            "anyOf": [
+              {
+                "description": "A number, kept as the supplier wrote it.",
+                "type": "number"
+              },
+              {
+                "description": "A text.",
+                "type": "string"
+              }
+            ],
+            "description": "The value of an observation."
+          },
+          "Priority": {
+            "description": "How urgent a recommendation is.",
+            "oneOf": [
+              {
+                "const": "high",
+                "description": "First.",
+                "type": "string"
+              },
+              {
+                "const": "medium",
+                "description": "Soon.",
+                "type": "string"
+              },
+              {
+                "const": "low",
+                "description": "When there is time.",
+                "type": "string"
+              }
+            ]
+          },
+          "Project": {
+            "description": "What a plan and a run see of the project: nothing of the workspace and no secret.",
+            "properties": {
+              "domain": {
+                "description": "The project's domain, such as `example.com`.",
+                "type": "string"
+              },
+              "language": {
+                "description": "The language, such as `en`.",
+                "type": "string"
+              },
+              "market": {
+                "description": "The market, such as `GB`.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "domain",
+              "market",
+              "language"
+            ],
+            "type": "object"
+          },
+          "Recommendation": {
+            "description": "Something to do, with the observations that show why.",
+            "properties": {
+              "evidence": {
+                "description": "The places of the observations that show it, counted from 0.",
+                "items": {
+                  "format": "uint64",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              "priority": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Priority"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "How urgent it is."
+              },
+              "reason": {
+                "description": "Why.",
+                "type": "string"
+              },
+              "title": {
+                "description": "What to do.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "reason",
+              "evidence"
+            ],
+            "type": "object"
+          },
+          "RunResult": {
+            "description": "What a run answers.",
+            "properties": {
+              "cost": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Cost"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "What the supplier charged, where it says."
+              },
+              "observations": {
+                "description": "What it saw, in order.",
+                "items": {
+                  "$ref": "#/$defs/Observation"
+                },
+                "type": "array"
+              },
+              "recommendations": {
+                "description": "What to do about it.",
+                "items": {
+                  "$ref": "#/$defs/Recommendation"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "observations",
+              "recommendations"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What a rule judges.",
+        "properties": {
+          "project": {
+            "$ref": "#/$defs/Project",
+            "description": "The project the run was for."
+          },
+          "result": {
+            "$ref": "#/$defs/RunResult",
+            "description": "What the run found, with the recommendations it has so far."
+          }
+        },
+        "required": [
+          "result",
+          "project"
+        ],
+        "title": "Evaluation",
+        "type": "object"
+      },
+      "name": "evaluate",
+      "output": {
+        "$defs": {
+          "Priority": {
+            "description": "How urgent a recommendation is.",
+            "oneOf": [
+              {
+                "const": "high",
+                "description": "First.",
+                "type": "string"
+              },
+              {
+                "const": "medium",
+                "description": "Soon.",
+                "type": "string"
+              },
+              {
+                "const": "low",
+                "description": "When there is time.",
+                "type": "string"
+              }
+            ]
+          },
+          "Recommendation": {
+            "description": "Something to do, with the observations that show why.",
+            "properties": {
+              "evidence": {
+                "description": "The places of the observations that show it, counted from 0.",
+                "items": {
+                  "format": "uint64",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              "priority": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Priority"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "How urgent it is."
+              },
+              "reason": {
+                "description": "Why.",
+                "type": "string"
+              },
+              "title": {
+                "description": "What to do.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "reason",
+              "evidence"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What a rule adds.",
+        "properties": {
+          "recommendations": {
+            "description": "The recommendations, each with at least one finding of the run as its evidence.",
+            "items": {
+              "$ref": "#/$defs/Recommendation"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "recommendations"
+        ],
+        "title": "Added",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    }
+  ],
+  "seam": "contribution"
+}

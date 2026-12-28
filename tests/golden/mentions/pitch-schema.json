@@ -1,0 +1,6 @@
+{
+"from": ["apps/api/src/pitch-prompt.ts"],
+"cases": [
+{"note":"the schema the model answers in","input":[],"output":{"type":"object","properties":{"subject":{"type":"string","description":"The e-mail subject line, plain text."},"body":{"type":"string","description":"The e-mail body, plain text, without a signature or footer."}},"required":["subject","body"],"additionalProperties":false}}
+]
+}

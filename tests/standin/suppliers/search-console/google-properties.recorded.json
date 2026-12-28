@@ -1,0 +1,93 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/google-properties.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "a URL-prefix binding respects its scheme, host, port and path / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/https%3A%2F%2Fshop.example.test%3A8443%2Fresearch%2F/searchAnalytics/query",
+        "body": {
+          "startDate": "2026-01-01",
+          "endDate": "2026-01-07",
+          "dimensions": [
+            "query",
+            "page"
+          ],
+          "rowLimit": 500,
+          "startRow": 0,
+          "dimensionFilterGroups": [
+            {
+              "filters": [
+                {
+                  "dimension": "page",
+                  "operator": "includingRegex",
+                  "expression": "(?i)^https?://([a-z0-9-]+\\.)*shop\\.example\\.test(:[0-9]+)?(/|$)"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "rows": [
+            {
+              "keys": [
+                "query 0",
+                "https://shop.example.test:8443/research/accepted"
+              ],
+              "clicks": 1
+            },
+            {
+              "keys": [
+                "query 1",
+                "http://shop.example.test:8443/research/transport"
+              ],
+              "clicks": 1
+            },
+            {
+              "keys": [
+                "query 2",
+                "https://shop.example.test/research/port"
+              ],
+              "clicks": 1
+            },
+            {
+              "keys": [
+                "query 3",
+                "https://shop.example.test:8443/other/path"
+              ],
+              "clicks": 1
+            },
+            {
+              "keys": [
+                "query 4",
+                "https://sub.shop.example.test:8443/research/child"
+              ],
+              "clicks": 1
+            },
+            {
+              "keys": [
+                "query 5",
+                "https://shop.example.test:8443@unrelated.test/research/host"
+              ],
+              "clicks": 1
+            },
+            {
+              "keys": [
+                "query 6",
+                "invalid"
+              ],
+              "clicks": 1
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

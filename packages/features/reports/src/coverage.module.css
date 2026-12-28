@@ -1,0 +1,56 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    min-width: 0;
+  }
+  .top :is(h1, h2) {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+
+  /* One line per source, its counts below it when it is open. */
+  .sources {
+    min-width: 0;
+  }
+  .source {
+    margin: 0;
+    border-top: 1px solid var(--border);
+  }
+  .source > summary {
+    padding: 4px 0;
+    overflow-wrap: anywhere;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 4px 32px;
+    margin: 0;
+    padding: 0 0 16px;
+    font-size: 14px;
+  }
+  .numbers div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 24px;
+  }
+  .numbers dt {
+    color: var(--secondary);
+  }
+  .numbers dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+}

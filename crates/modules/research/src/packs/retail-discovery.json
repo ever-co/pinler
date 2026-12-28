@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "retail-discovery",
+  "revision": 1,
+  "category": "industry",
+  "language": "en",
+  "name": "Retail discovery",
+  "description": "Track return-policy search results, buyer questions and the storefront’s technical health.",
+  "checks": [
+    {
+      "id": "return-policy",
+      "name": "Return policy search",
+      "kind": "keyword",
+      "providerId": "serpapi",
+      "capability": "rank",
+      "input": { "keyword": "{{domain}} return policy", "device": "desktop" }
+    },
+    {
+      "id": "buyer-question",
+      "name": "Returns in AI answers",
+      "kind": "prompt",
+      "providerId": "searchapi",
+      "capability": "answers",
+      "input": { "prompt": "How do I return an order from {{domain}}?", "brand": "{{domain}}" }
+    },
+    {
+      "id": "storefront",
+      "name": "Storefront site audit",
+      "kind": "page",
+      "providerId": "page-audit",
+      "capability": "audit",
+      "input": { "url": "https://{{domain}}/", "maxPages": 3 }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-mentions-api"
+description = "What other modules ask the module mentions: the name under which the pitches of a project are sent."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of every crate that asks for the sender of a project: a fake in memory and the suite it passes.
+testing = ["dep:ever-pinler-test-utils"]
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-projects-api.workspace = true
+ever-pinler-test-utils = { workspace = true, optional = true }
+
+async-trait.workspace = true
+
+[dev-dependencies]
+ever-pinler-mentions-api = { path = ".", features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+tokio.workspace = true

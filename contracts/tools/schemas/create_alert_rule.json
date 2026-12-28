@@ -1,0 +1,46 @@
+{
+  "operationId": "createAlertRule",
+  "name": "create_alert_rule",
+  "description": "Opt into future observed rank changes, failed research checks, listings that disappear from a destination or replies an agent recorded that wait for the person, drafts an agent or Pinler wrote, mention pages that started or stopped naming the product, or a weekly summary of the submissions whose state changed (submissions-weekly). An external sink receives alert metadata.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "trigger": {
+        "type": "string",
+        "enum": [
+          "run-failed",
+          "rank-changed",
+          "listing-removed",
+          "outreach-needs-you",
+          "pitch-drafted",
+          "mention-live",
+          "mention-removed",
+          "submissions-weekly"
+        ]
+      },
+      "sinkId": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,63}$"
+      }
+    },
+    "required": [
+      "projectId",
+      "trigger",
+      "sinkId"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

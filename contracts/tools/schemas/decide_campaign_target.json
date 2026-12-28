@@ -1,0 +1,42 @@
+{
+  "operationId": "decideCampaignTarget",
+  "name": "decide_campaign_target",
+  "description": "Approve or drop one campaign target, as the person decided. A destination outside the list joins it at the end. Approving a target makes it due under the pace; its entry still needs its own approval before anything is sent. A program with a key is always refused: the person then decides in Pinler.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "destinationId": {
+        "type": "string",
+        "pattern": "^(github|registry|directory|platform):[a-z0-9][a-z0-9._/-]{0,158}$",
+        "description": "Destination id from search_destinations or recommend_destinations, such as github:owner/repo."
+      },
+      "decision": {
+        "type": "string",
+        "enum": [
+          "approve",
+          "drop"
+        ]
+      }
+    },
+    "required": [
+      "projectId",
+      "destinationId",
+      "decision"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

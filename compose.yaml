@@ -1,0 +1,102 @@
+name: ever-pinler
+services:
+  db:
+    image: postgres:19.0-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pinler
+      POSTGRES_DB: pinler
+      POSTGRES_PASSWORD: ${PINLER_POSTGRES_PASSWORD:?Run pnpm setup-local}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pinler -d pinler"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  api:
+    build: .
+    image: ever-pinler:local
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      PINLER_DB_DRIVER: postgres
+      PGHOST: db
+      PGDATABASE: pinler
+      PGUSER: pinler
+      PGPASSWORD: ${PINLER_POSTGRES_PASSWORD}
+      PINLER_API_KEYS: ${PINLER_API_KEYS:?Run pnpm setup-local}
+      PINLER_CREDENTIALS_SECRET: ${PINLER_CREDENTIALS_SECRET:?Provide a 32-byte credential encryption key}
+      PINLER_GOOGLE_OAUTH_CLIENT_ID: ${PINLER_GOOGLE_OAUTH_CLIENT_ID:-}
+      PINLER_GOOGLE_OAUTH_CLIENT_SECRET: ${PINLER_GOOGLE_OAUTH_CLIENT_SECRET:-}
+      PINLER_GOOGLE_REDIRECT_URI: ${PINLER_GOOGLE_REDIRECT_URI:-}
+      PINLER_API_HOST: 0.0.0.0
+      PINLER_METERED_RUN_LIMITS: ${PINLER_METERED_RUN_LIMITS:-}
+      DATAFORSEO_LOGIN: ${DATAFORSEO_LOGIN:-}
+      DATAFORSEO_PASSWORD: ${DATAFORSEO_PASSWORD:-}
+      SERPAPI_KEY: ${SERPAPI_KEY:-}
+      SEARCHAPI_API_KEY: ${SEARCHAPI_API_KEY:-}
+      PRISM_PLACES_API_ORIGIN: ${PRISM_PLACES_API_ORIGIN:-}
+      PRISM_PLACES_API_KEY: ${PRISM_PLACES_API_KEY:-}
+      PRISM_FORUMS_API_ORIGIN: ${PRISM_FORUMS_API_ORIGIN:-}
+      PRISM_FORUMS_API_KEY: ${PRISM_FORUMS_API_KEY:-}
+      EXA_API_KEY: ${EXA_API_KEY:-}
+      YOU_API_KEY: ${YOU_API_KEY:-}
+      XAI_API_KEY: ${XAI_API_KEY:-}
+      XAI_MODEL: ${XAI_MODEL:-}
+      BRAVE_API_KEY: ${BRAVE_API_KEY:-}
+      PINLER_GOOGLE_CONNECTIONS: ${PINLER_GOOGLE_CONNECTIONS:-}
+      PINLER_PROVIDER_MODULES: ${PINLER_PROVIDER_MODULES:-}
+      PINLER_ALERT_SINK_MODULES: ${PINLER_ALERT_SINK_MODULES:-}
+      PINLER_ALERT_SINK_GRANTS: ${PINLER_ALERT_SINK_GRANTS:-}
+      PINLER_ALERT_FILE_DIR: ${PINLER_ALERT_FILE_DIR:-}
+      PINLER_ALERT_TELEGRAM_BOT_TOKEN: ${PINLER_ALERT_TELEGRAM_BOT_TOKEN:-}
+      PINLER_ALERT_TELEGRAM_CHAT_ID: ${PINLER_ALERT_TELEGRAM_CHAT_ID:-}
+      PINLER_ALERT_SLACK_WEBHOOK_URL: ${PINLER_ALERT_SLACK_WEBHOOK_URL:-}
+      PINLER_ALERT_EMAIL_SMTP_URL: ${PINLER_ALERT_EMAIL_SMTP_URL:-}
+      PINLER_ALERT_EMAIL_FROM: ${PINLER_ALERT_EMAIL_FROM:-}
+      PINLER_ALERT_EMAIL_TO: ${PINLER_ALERT_EMAIL_TO:-}
+      PINLER_PUBLIC_URL: ${PINLER_PUBLIC_URL:-http://localhost:4311}
+      PINLER_RESEARCH_PACK_FILES: ${PINLER_RESEARCH_PACK_FILES:-}
+      PINLER_RULE_MODULES: ${PINLER_RULE_MODULES:-}
+      PINLER_REPORT_DEFINITIONS: ${PINLER_REPORT_DEFINITIONS:-}
+    ports: ["127.0.0.1:4310:4310"]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4310/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  web:
+    image: ever-pinler:local
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+    environment:
+      PINLER_API_URL: http://api:4310/v1
+      PINLER_PUBLIC_URL: ${PINLER_PUBLIC_URL:-http://localhost:4311}
+      PINLER_TERMS_URL: ${PINLER_TERMS_URL:-}
+      PINLER_PRIVACY_URL: ${PINLER_PRIVACY_URL:-}
+      PINLER_WEB_SESSION_SECRET: ${PINLER_WEB_SESSION_SECRET:?Run pnpm setup-local}
+      PINLER_CHAT_MODELS: ${PINLER_CHAT_MODELS:-}
+      PINLER_CHAT_WORKSPACES: ${PINLER_CHAT_WORKSPACES:-}
+    command: ["node","apps/web/node_modules/next/dist/bin/next","start","apps/web","-H","0.0.0.0","-p","4311"]
+    ports: ["127.0.0.1:4311:4311"]
+  mcp:
+    image: ever-pinler:local
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+    environment:
+      PINLER_API_URL: http://api:4310/v1
+      PINLER_MCP_HOST: 0.0.0.0
+      PINLER_MCP_ORIGINS: ${PINLER_MCP_ORIGINS:-}
+      PINLER_PUBLIC_URL: ${PINLER_PUBLIC_URL:-http://localhost:4311}
+      PINLER_MCP_PUBLIC_URL: ${PINLER_MCP_PUBLIC_URL:-}
+      PINLER_MCP_OIDC_ISSUER: ${PINLER_MCP_OIDC_ISSUER:-}
+      PINLER_MCP_JWKS_URL: ${PINLER_MCP_JWKS_URL:-}
+      PINLER_MCP_OIDC_BINDINGS: ${PINLER_MCP_OIDC_BINDINGS:-}
+    command: ["node","apps/mcp/dist/main.js"]
+    ports: ["127.0.0.1:4312:4312"]
+volumes:
+  db:

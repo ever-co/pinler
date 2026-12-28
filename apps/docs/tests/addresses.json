@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "", "agency-reports/", "agent-skill/", "answer-cohorts/", "answer-visibility/", "api-and-mcp/", "buyer-questions/",
+    "content-articles/", "content-export/", "content-page-sets/", "content-plan/", "content-publishing/", "ever-works/",
+    "extensions/", "first-project/", "free-tools/", "market-source-mentions/", "mention-pitches/", "mention-prospects/",
+    "planning/", "press-releases/", "providers/", "saved-views/", "search-research/", "self-host/", "share-a-workspace/",
+    "site-audits/", "site-ownership/", "submissions/", "workspace-sign-in/"
+  ],
+  "anchors": [
+    "answer-visibility/#answer-collection-routes",
+    "content-articles/#add-a-cover-image",
+    "content-articles/#add-a-mini-tool",
+    "content-articles/#add-a-video",
+    "content-articles/#let-pinler-write-it",
+    "content-articles/#links-to-other-sites",
+    "content-plan/#plan-an-article-about-a-news-story",
+    "content-plan/#plan-an-article-from-a-youtube-video",
+    "content-publishing/#videos-in-published-articles",
+    "mention-prospects/#follow-a-sent-pitch",
+    "mention-prospects/#read-shortlist-or-skip",
+    "planning/#ask-ever-si",
+    "planning/#track-a-discovered-keyword",
+    "providers/#prism-local-and-community-research",
+    "self-host/#run-a-public-demo",
+    "self-host/#send-alerts-to-telegram-slack-or-email",
+    "workspace-sign-in/#use-a-client-with-your-account"
+  ],
+  "files": ["openapi.yaml", "skills/pinler/SKILL.md"]
+}

@@ -1,0 +1,59 @@
+{
+  "operationId": "setContentArticleTool",
+  "name": "set_article_tool",
+  "description": "Set a mini-tool on an article: a small calculator, generator or checker the published page shows after the opening paragraph. Write only what goes inside <body>, with the styles and script inline. It runs in a sandboxed frame with no network, no outside files, no forms, no dialogs and no browser storage, so it works only with what the visitor enters. Give the revision you read. The answer has the checks; a new tool is a new version, so the person approves the article again.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "articleId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "revision": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120,
+        "description": "The name screen readers read out, such as No-show cost calculator."
+      },
+      "html": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100000
+      },
+      "height": {
+        "description": "The frame height in pixels. Defaults to 480.",
+        "type": "integer",
+        "minimum": 120,
+        "maximum": 2000
+      }
+    },
+    "required": [
+      "projectId",
+      "articleId",
+      "revision",
+      "title",
+      "html"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

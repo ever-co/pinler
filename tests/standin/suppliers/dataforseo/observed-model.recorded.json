@@ -1,0 +1,180 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/observed-model.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "dataforseo distinguishes the configured model from the response identifier / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/claude/llm_responses/live",
+        "body": [
+          {
+            "user_prompt": "How is this measured?",
+            "model_name": "configured-alias",
+            "web_search": true
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "result": [
+                {
+                  "datetime": "2025-03-01 01:20:30 +02:00",
+                  "items": [
+                    {
+                      "sections": [
+                        {
+                          "text": "Recorded answer."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo distinguishes the configured model from the response identifier / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/claude/llm_responses/live",
+        "body": [
+          {
+            "user_prompt": "How is this measured?",
+            "model_name": "configured-alias",
+            "web_search": true
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "result": [
+                {
+                  "model_name": "  ",
+                  "datetime": "2025-03-01 01:20:30 +02:00",
+                  "items": [
+                    {
+                      "sections": [
+                        {
+                          "text": "Recorded answer."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo distinguishes the configured model from the response identifier / call 3 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/claude/llm_responses/live",
+        "body": [
+          {
+            "user_prompt": "How is this measured?",
+            "model_name": "configured-alias",
+            "web_search": true
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "result": [
+                {
+                  "model_name": "observed-v2",
+                  "datetime": "2025-03-01 01:20:30 +02:00",
+                  "items": [
+                    {
+                      "sections": [
+                        {
+                          "text": "Recorded answer."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo distinguishes the configured model from the response identifier / call 4 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/claude/llm_responses/live",
+        "body": [
+          {
+            "user_prompt": "How is this measured?",
+            "model_name": "configured-alias",
+            "web_search": true
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "result": [
+                {
+                  "model_name": "configured-alias",
+                  "datetime": "2025-03-01 01:20:30 +02:00",
+                  "items": [
+                    {
+                      "sections": [
+                        {
+                          "text": "Recorded answer."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

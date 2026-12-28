@@ -1,0 +1,104 @@
+:root {
+  --ifm-color-primary: #1745b8;
+  --ifm-color-primary-dark: #153ea6;
+  --ifm-color-primary-darker: #143b9d;
+  --ifm-color-primary-darkest: #103081;
+  --ifm-color-primary-light: #2451c2;
+  --ifm-color-primary-lighter: #2c58cb;
+  --ifm-color-primary-lightest: #406bd8;
+  --ifm-font-family-base: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ifm-heading-color: #101e39;
+  --ifm-font-color-base: #293951;
+  --ifm-navbar-height: 4rem;
+  --ifm-navbar-shadow: none;
+  --ifm-menu-link-padding-vertical: 0.45rem;
+  --ifm-font-size-base: 102%;
+  --ifm-code-font-size: 88%;
+  --ifm-heading-font-weight: 650;
+}
+/* The framework sets some of these on `html[data-theme]`, so this selector has to weigh as much. */
+html[data-theme='dark'] {
+  --ifm-color-primary: #a3bbff;
+  --ifm-color-primary-dark: #8eabff;
+  --ifm-color-primary-darker: #81a2ff;
+  --ifm-color-primary-darkest: #5e88ff;
+  --ifm-color-primary-light: #b8cbff;
+  --ifm-color-primary-lighter: #c2d2ff;
+  --ifm-color-primary-lightest: #dae4ff;
+  --ifm-heading-color: #ecf0f9;
+  --ifm-font-color-base: #d9e0ea;
+  --ifm-background-color: #111820;
+  --ifm-navbar-background-color: #131b25;
+}
+.navbar {
+  border-bottom: 1px solid var(--ifm-toc-border-color);
+  padding-inline: clamp(1rem, 3vw, 3rem);
+}
+.navbar__logo {
+  height: 2rem;
+}
+.navbar__title {
+  letter-spacing: -0.035em;
+}
+article h1 {
+  letter-spacing: -0.055em;
+  font-size: clamp(2.35rem, 4vw, 3.4rem);
+  line-height: 1.06;
+}
+article h2 {
+  letter-spacing: -0.035em;
+}
+.theme-doc-markdown {
+  max-width: 53rem;
+}
+.markdown > p:first-of-type {
+  font-size: 1.15rem;
+}
+.menu__link--active {
+  font-weight: 650;
+}
+.footer--dark {
+  --ifm-footer-background-color: #12203a;
+}
+.footer a {
+  color: #e1e9ff;
+}
+.markdown table {
+  font-size: 0.95rem;
+}
+.markdown th {
+  text-align: left;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 3px;
+}
+.guide-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.5rem;
+  padding: 0;
+  margin-top: 1rem;
+}
+.guide-links a {
+  display: block;
+  padding: 1rem 0;
+  border-top: 1px solid var(--ifm-toc-border-color);
+  font-weight: 650;
+}
+.guide-links a span {
+  display: block;
+  font-size: 0.93rem;
+  color: var(--ifm-font-color-base);
+  font-weight: 400;
+  margin-top: 0.25rem;
+}
+@media (max-width: 600px) {
+  .guide-links {
+    grid-template-columns: 1fr;
+  }
+  .navbar__title {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,320 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .figure {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  .heading {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .note {
+    font-size: 13px;
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .body {
+    min-width: 0;
+    transition: opacity 150ms ease-out;
+  }
+  .updating {
+    opacity: 0.55;
+  }
+
+  /* The plot is drawn at the width it is shown, and scales with the paper. */
+  .box {
+    position: relative;
+    min-width: 0;
+  }
+  .small {
+    min-height: 160px;
+  }
+  .medium {
+    min-height: 240px;
+  }
+  .large {
+    min-height: 320px;
+  }
+  .plot {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    stroke-width: 0;
+  }
+  .plot text {
+    font: 12px / 1 var(--font-sans);
+    fill: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .plot .endLabel {
+    fill: var(--secondary);
+    font-weight: 500;
+  }
+  .grid {
+    stroke: var(--chart-grid);
+    stroke-width: 1px;
+    shape-rendering: crispEdges;
+  }
+  .axis {
+    stroke: var(--chart-axis);
+    stroke-width: 1px;
+    shape-rendering: crispEdges;
+  }
+  .hatch {
+    stroke: var(--chart-gap);
+    stroke-width: 1.5px;
+  }
+  .cross {
+    stroke: var(--secondary);
+    stroke-width: 1px;
+    shape-rendering: crispEdges;
+  }
+  .band {
+    fill: var(--subtle);
+  }
+
+  /* What happened on a day: signs in ink under the plot, never in the colour of a series. */
+  .sign {
+    fill: var(--bg);
+    stroke: var(--secondary);
+    stroke-width: 1.5px;
+  }
+  .sign.signActive,
+  .signActive .sign {
+    fill: var(--text);
+    stroke: var(--text);
+  }
+  .plot .signCount {
+    font-size: 11px;
+    font-weight: 500;
+    fill: var(--text);
+  }
+  .plot .signActive .signCount {
+    fill: var(--bg);
+  }
+
+  /* The keyboard and the pointer move along the days. */
+  .explorer {
+    display: block;
+    border-radius: 4px;
+    touch-action: pan-y;
+    outline: none;
+  }
+  .range {
+    fill: var(--accent);
+    opacity: 0.12;
+  }
+  /* How to pick days. A finger scrolls the page instead, and paper takes no pick. */
+  .pick {
+    margin: 8px 0 0;
+    font-size: 13px;
+  }
+  @media print, (pointer: coarse) {
+    .pick {
+      display: none;
+    }
+  }
+  .explorer:focus-visible {
+    outline: var(--focus-width) solid var(--ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  .state {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 4px;
+    padding: 16px;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    color: var(--secondary);
+    text-align: center;
+  }
+  .state strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+  /* While the values are read: the four lines of a plot in grey, breathing slowly unless motion is reduced. */
+  .reading {
+    border-bottom: 1px solid var(--chart-axis);
+    background: repeating-linear-gradient(to bottom, transparent 0 calc(25% - 1px), var(--chart-grid) calc(25% - 1px) 25%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .reading {
+      animation: breathe 1.6s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes breathe {
+    to {
+      opacity: 0.45;
+    }
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    color: var(--secondary);
+  }
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .legend button {
+    min-height: 28px;
+    padding: 2px 6px 2px 2px;
+    border: 0;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--secondary);
+  }
+  .legend button:hover {
+    background: var(--subtle);
+  }
+  .legend button[aria-pressed='false'] {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+  .legend button[aria-pressed='false'] .key {
+    opacity: 0.35;
+  }
+  .key {
+    flex-shrink: 0;
+    width: 16px;
+    height: 10px;
+    overflow: visible;
+  }
+
+  .tip {
+    display: grid;
+    gap: 4px;
+    width: max-content;
+    max-width: 220px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    font: 13px / 1.35 var(--font-sans);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+    pointer-events: none;
+  }
+  .tipEnd {
+    margin-inline-start: auto;
+  }
+  .tip p {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 12px;
+  }
+  .tipRow {
+    display: grid;
+    grid-template-columns: 12px auto 1fr;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .tipRow strong {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .tipRow span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--secondary);
+  }
+  .tipRow svg {
+    width: 12px;
+    height: 8px;
+  }
+  /* A small plot is lower than a tooltip with a value and three marks. */
+  .plot foreignObject {
+    overflow: visible;
+  }
+  .tipMarks {
+    display: grid;
+    gap: 2px;
+    margin: 4px 0 0;
+    padding: 6px 0 0;
+    border-top: 1px solid var(--border);
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+
+  .table {
+    font-size: 14px;
+  }
+  .table td.number,
+  .table th.number {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    padding-inline: 16px 0;
+  }
+  .table td.words {
+    min-width: 24ch;
+    white-space: normal;
+  }
+  .printOnly {
+    display: none;
+  }
+  .hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .body {
+      transition: none;
+    }
+  }
+
+  @media print {
+    .tools,
+    .tip,
+    .cross {
+      display: none;
+    }
+    .figure {
+      break-inside: avoid;
+    }
+    .legend button {
+      min-height: 0;
+      padding: 0;
+    }
+    .printOnly {
+      display: block;
+      margin-top: 8px;
+    }
+    .printOnly table {
+      white-space: normal;
+    }
+    .updating {
+      opacity: 1;
+    }
+  }
+}

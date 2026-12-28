@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-plugin-model-openai-compatible"
+description = "Writes with a model behind the shared chat interface: a hosted service or a server of your own."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-model-api.workspace = true
+ever-pinler-plugin-api.workspace = true
+
+serde.workspace = true
+serde_json.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+ever-pinler-model-api = { workspace = true, features = ["testing"] }
+ever-pinler-plugin-api = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+tokio.workspace = true

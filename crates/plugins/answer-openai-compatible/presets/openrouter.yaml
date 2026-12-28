@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+# A router: models of several makers behind one key, at the makers' prices, searching through its web plugin.
+id: openrouter
+title: OpenRouter
+docs: https://openrouter.ai/docs/guides/features/web-search
+checked: 2026-12-21
+address: https://openrouter.ai/api/v1
+key_field: openrouter_api_key
+routes:
+  - id: deepseek-flash-web
+    title: DeepSeek Flash with web search, through OpenRouter
+    model: deepseek/deepseek-flash
+    search: router_web
+    prices: { input: 0.30, output: 1.20, search: 0.007 }
+  - id: qwen-flash-web
+    title: Qwen Flash with web search, through OpenRouter
+    model: qwen/qwen-flash
+    search: router_web
+    prices: { input: 0.05, output: 0.40, search: 0.007 }

@@ -1,0 +1,1139 @@
+{
+  "contract": "answer.engine@1",
+  "envelope": {
+    "$defs": {
+      "Call": {
+        "additionalProperties": false,
+        "description": "What travels with every call beside its input. A member it does not know is refused, so a credential can never ride\nalong: credentials reach a plugin through its host handle, or beside the envelope in a transport of its own.",
+        "properties": {
+          "connection": {
+            "description": "The connected account the call uses, when there is one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "deadline": {
+            "description": "When the caller stops waiting.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/$defs/CallId",
+            "description": "The id of this call. A repeat carries the same one."
+          },
+          "workspace": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CallWorkspace"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The workspace. Absent when the contract keeps it from its plugins, or when the call is for the installation."
+          }
+        },
+        "required": [
+          "id",
+          "deadline"
+        ],
+        "type": "object"
+      },
+      "CallId": {
+        "description": "One call of a contract. A repeated call carries the same id, so the other side can notice it.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "CallWorkspace": {
+        "additionalProperties": false,
+        "description": "The workspace a call is made for, as much as the other side may know.",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/WorkspaceId",
+            "description": "Its id."
+          },
+          "kind": {
+            "$ref": "#/$defs/WorkspaceKind",
+            "description": "What kind it is."
+          }
+        },
+        "required": [
+          "id",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "ContractRef": {
+        "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*@[1-9][0-9]*$",
+        "type": "string"
+      },
+      "OperationName": {
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "WorkspaceId": {
+        "description": "A workspace: the row of the host's list every other table points at.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "WorkspaceKind": {
+        "description": "What kind of workspace it is.",
+        "oneOf": [
+          {
+            "const": "operator",
+            "description": "Named by the operator in the settings of the installation.",
+            "type": "string"
+          },
+          {
+            "const": "personal",
+            "description": "Belongs to one person with an account.",
+            "type": "string"
+          },
+          {
+            "const": "team",
+            "description": "Shared by people.",
+            "type": "string"
+          },
+          {
+            "const": "visitor",
+            "description": "Belongs to a visitor who has no account yet.",
+            "type": "string"
+          },
+          {
+            "const": "demo",
+            "description": "Belongs to the public demo.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "description": "A call in its JSON form. A member it does not know, such as credentials, is refused.",
+    "properties": {
+      "call": {
+        "$ref": "#/$defs/Call",
+        "description": "Who calls, for whom and until when."
+      },
+      "contract": {
+        "$ref": "#/$defs/ContractRef",
+        "description": "The contract and its major version."
+      },
+      "input": {
+        "description": "The input of the operation."
+      },
+      "operation": {
+        "$ref": "#/$defs/OperationName",
+        "description": "The operation."
+      }
+    },
+    "required": [
+      "contract",
+      "operation",
+      "call",
+      "input"
+    ],
+    "title": "Envelope",
+    "type": "object"
+  },
+  "error": {
+    "$defs": {
+      "Failure": {
+        "description": "What the caller does after a failure.",
+        "oneOf": [
+          {
+            "const": "retry",
+            "description": "Try again later. Never for an operation marked [`Resend::Never`].",
+            "type": "string"
+          },
+          {
+            "const": "permanent",
+            "description": "This call will never work.",
+            "type": "string"
+          },
+          {
+            "const": "halt",
+            "description": "Nothing with this account or this plugin will work until a person changes something.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Why a call failed.",
+    "properties": {
+      "code": {
+        "description": "A stable word for programs.",
+        "type": "string"
+      },
+      "kind": {
+        "$ref": "#/$defs/Failure",
+        "description": "What the caller does now."
+      },
+      "log": {
+        "description": "What happened, for the log. Never a secret, never shown to a person.",
+        "type": "string"
+      },
+      "person": {
+        "description": "The sentence a person may read, when the contract allows one.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "wait_seconds": {
+        "description": "How many seconds to wait before the next try, when the other side said so.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "kind",
+      "code",
+      "log"
+    ],
+    "title": "CallError",
+    "type": "object"
+  },
+  "operations": [
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "name": "routes",
+      "output": {
+        "$defs": {
+          "EngineKind": {
+            "description": "What kind of engine a route is.",
+            "oneOf": [
+              {
+                "const": "app",
+                "description": "A consumer app, read through a supplier as a buyer sees it.",
+                "type": "string"
+              },
+              {
+                "const": "model",
+                "description": "A model asked without a search of its own.",
+                "type": "string"
+              },
+              {
+                "const": "model_search",
+                "description": "A model that searches the web before it answers.",
+                "type": "string"
+              }
+            ]
+          },
+          "Places": {
+            "description": "The countries a route can ask from.",
+            "oneOf": [
+              {
+                "description": "Any country.",
+                "properties": {
+                  "reach": {
+                    "const": "anywhere",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reach"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "These countries; any other is asked from the route's default place.",
+                "properties": {
+                  "countries": {
+                    "description": "The countries, as two capital letters.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "reach": {
+                    "const": "countries",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reach",
+                  "countries"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "Only its default place, whatever the market asks.",
+                "properties": {
+                  "reach": {
+                    "const": "default_only",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reach"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "Price": {
+            "description": "The price of one answer, in millionths of a US dollar.",
+            "properties": {
+              "fast_micros": {
+                "description": "Asked at once.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "slow_micros": {
+                "description": "Asked through the slow queue, for a route that has one.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "fast_micros"
+            ],
+            "type": "object"
+          },
+          "Route": {
+            "description": "One engine a plugin serves.",
+            "properties": {
+              "id": {
+                "description": "Its key, unique within the plugin, such as `chat-with-search`.",
+                "type": "string"
+              },
+              "kind": {
+                "$ref": "#/$defs/EngineKind",
+                "description": "What kind of engine it is."
+              },
+              "places": {
+                "$ref": "#/$defs/Places",
+                "description": "The countries it can ask from."
+              },
+              "price": {
+                "$ref": "#/$defs/Price",
+                "description": "Its price per answer."
+              },
+              "searches": {
+                "$ref": "#/$defs/SearchesOffer",
+                "description": "Whether it shows its searches."
+              },
+              "title": {
+                "description": "The name a person reads.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "kind",
+              "places",
+              "searches",
+              "price"
+            ],
+            "type": "object"
+          },
+          "SearchesOffer": {
+            "description": "Whether a route shows the web searches behind its answers.",
+            "oneOf": [
+              {
+                "const": "shown",
+                "description": "It shows them.",
+                "type": "string"
+              },
+              {
+                "const": "hidden",
+                "description": "It searches but keeps the searches to itself.",
+                "type": "string"
+              },
+              {
+                "const": "not_offered",
+                "description": "It has no way to show them, or does not search.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Every route of a plugin.",
+        "properties": {
+          "routes": {
+            "description": "The routes, in the order a person sees them.",
+            "items": {
+              "$ref": "#/$defs/Route"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "routes"
+        ],
+        "title": "Routes",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "Market": {
+            "description": "Where a question is asked from: a country and a language.",
+            "properties": {
+              "country": {
+                "description": "The country, as two capital letters, such as `DE`.",
+                "type": "string"
+              },
+              "language": {
+                "description": "The language, such as `de` or `pt-BR`.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "country",
+              "language"
+            ],
+            "type": "object"
+          },
+          "Mode": {
+            "description": "How fast a question is asked.",
+            "oneOf": [
+              {
+                "const": "fast",
+                "description": "At once, at the usual price.",
+                "type": "string"
+              },
+              {
+                "const": "slow",
+                "description": "Through a batch or slow queue of the supplier, cheaper, collected later.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A question for one route.",
+        "properties": {
+          "engine": {
+            "description": "The key of the route.",
+            "type": "string"
+          },
+          "market": {
+            "$ref": "#/$defs/Market",
+            "description": "Where it is asked from."
+          },
+          "mode": {
+            "$ref": "#/$defs/Mode",
+            "description": "How fast."
+          },
+          "prompt": {
+            "description": "The question as a buyer asks it, in the language of the market.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "engine",
+          "prompt",
+          "market",
+          "mode"
+        ],
+        "title": "Question",
+        "type": "object"
+      },
+      "name": "plan",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What a question will cost and take.",
+        "properties": {
+          "default_place": {
+            "description": "The route cannot ask from the market's country and asks from its default place.",
+            "type": "boolean"
+          },
+          "price_micros": {
+            "description": "Its price, in millionths of a US dollar.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "seconds": {
+            "description": "About how long it takes until the answer is there, in seconds.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "price_micros",
+          "seconds",
+          "default_place"
+        ],
+        "title": "QuestionPlan",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "Market": {
+            "description": "Where a question is asked from: a country and a language.",
+            "properties": {
+              "country": {
+                "description": "The country, as two capital letters, such as `DE`.",
+                "type": "string"
+              },
+              "language": {
+                "description": "The language, such as `de` or `pt-BR`.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "country",
+              "language"
+            ],
+            "type": "object"
+          },
+          "Mode": {
+            "description": "How fast a question is asked.",
+            "oneOf": [
+              {
+                "const": "fast",
+                "description": "At once, at the usual price.",
+                "type": "string"
+              },
+              {
+                "const": "slow",
+                "description": "Through a batch or slow queue of the supplier, cheaper, collected later.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A question for one route.",
+        "properties": {
+          "engine": {
+            "description": "The key of the route.",
+            "type": "string"
+          },
+          "market": {
+            "$ref": "#/$defs/Market",
+            "description": "Where it is asked from."
+          },
+          "mode": {
+            "$ref": "#/$defs/Mode",
+            "description": "How fast."
+          },
+          "prompt": {
+            "description": "The question as a buyer asks it, in the language of the market.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "engine",
+          "prompt",
+          "market",
+          "mode"
+        ],
+        "title": "Question",
+        "type": "object"
+      },
+      "name": "ask",
+      "output": {
+        "$defs": {
+          "AnswerFormat": {
+            "description": "How the text of an answer is written.",
+            "oneOf": [
+              {
+                "const": "plain",
+                "description": "Plain text.",
+                "type": "string"
+              },
+              {
+                "const": "markdown",
+                "description": "Markdown.",
+                "type": "string"
+              },
+              {
+                "const": "html",
+                "description": "HTML.",
+                "type": "string"
+              }
+            ]
+          },
+          "EngineAnswer": {
+            "description": "An answer, exactly as the engine gave it.",
+            "properties": {
+              "default_place": {
+                "default": false,
+                "description": "It was asked from the route's default place, not from the market's country.",
+                "type": "boolean"
+              },
+              "format": {
+                "$ref": "#/$defs/AnswerFormat",
+                "description": "How it is written."
+              },
+              "links": {
+                "default": [],
+                "description": "Its links, in the order the engine gave them.",
+                "items": {
+                  "$ref": "#/$defs/Link"
+                },
+                "type": "array"
+              },
+              "model_version": {
+                "description": "The version of the model that answered, where the engine says it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "products": {
+                "default": [],
+                "description": "Product cards.",
+                "items": {
+                  "$ref": "#/$defs/ProductCard"
+                },
+                "type": "array"
+              },
+              "refused": {
+                "description": "The engine marked the answer as a refusal. Nothing when it gives no such mark.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "reported_cost_micros": {
+                "description": "What the supplier reported it charged, in millionths of a US dollar.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "searches": {
+                "$ref": "#/$defs/Searches",
+                "description": "The searches behind it."
+              },
+              "sponsored": {
+                "default": [],
+                "description": "Sponsored blocks, apart from the links.",
+                "items": {
+                  "$ref": "#/$defs/Sponsored"
+                },
+                "type": "array"
+              },
+              "text": {
+                "description": "The text. Empty when the engine gave nothing.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text",
+              "format",
+              "searches"
+            ],
+            "type": "object"
+          },
+          "Link": {
+            "description": "A link of an answer, as the engine returned it.",
+            "properties": {
+              "title": {
+                "description": "Its title, where the engine gave one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url": {
+                "description": "The address exactly as returned, tracking marks and wrappers included.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "type": "object"
+          },
+          "ProductCard": {
+            "description": "A product card inside an answer.",
+            "properties": {
+              "price": {
+                "description": "Its price as shown, such as `19.99 EUR`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "seller": {
+                "description": "Who sells it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "description": "The product's name.",
+                "type": "string"
+              },
+              "url": {
+                "description": "The address it leads to.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "type": "object"
+          },
+          "Searches": {
+            "description": "The web searches behind an answer.",
+            "properties": {
+              "queries": {
+                "default": [],
+                "description": "The searches it made, in order, when it shows them.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "state": {
+                "$ref": "#/$defs/SearchesOffer",
+                "description": "Whether the engine shows them."
+              }
+            },
+            "required": [
+              "state"
+            ],
+            "type": "object"
+          },
+          "SearchesOffer": {
+            "description": "Whether a route shows the web searches behind its answers.",
+            "oneOf": [
+              {
+                "const": "shown",
+                "description": "It shows them.",
+                "type": "string"
+              },
+              {
+                "const": "hidden",
+                "description": "It searches but keeps the searches to itself.",
+                "type": "string"
+              },
+              {
+                "const": "not_offered",
+                "description": "It has no way to show them, or does not search.",
+                "type": "string"
+              }
+            ]
+          },
+          "Sponsored": {
+            "description": "A sponsored block inside an answer.",
+            "properties": {
+              "text": {
+                "description": "Its text.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "description": "Its title.",
+                "type": "string"
+              },
+              "url": {
+                "description": "The address it leads to.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What asking gave.",
+        "oneOf": [
+          {
+            "description": "The answer.",
+            "properties": {
+              "answer": {
+                "$ref": "#/$defs/EngineAnswer",
+                "description": "The answer."
+              },
+              "state": {
+                "const": "answered",
+                "type": "string"
+              }
+            },
+            "required": [
+              "state",
+              "answer"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "A slow question was queued; collect it with this ticket.",
+            "properties": {
+              "state": {
+                "const": "queued",
+                "type": "string"
+              },
+              "ticket": {
+                "description": "What `collect` takes.",
+                "type": "string"
+              },
+              "wait_seconds": {
+                "description": "About when to come back, in seconds.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "state",
+              "ticket",
+              "wait_seconds"
+            ],
+            "type": "object"
+          }
+        ],
+        "title": "Asked"
+      },
+      "pieces": false,
+      "resend": "never"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A slow question to collect.",
+        "properties": {
+          "engine": {
+            "description": "The key of the route it was asked of.",
+            "type": "string"
+          },
+          "ticket": {
+            "description": "The ticket `ask` gave.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "engine",
+          "ticket"
+        ],
+        "title": "Ticket",
+        "type": "object"
+      },
+      "name": "collect",
+      "output": {
+        "$defs": {
+          "AnswerFormat": {
+            "description": "How the text of an answer is written.",
+            "oneOf": [
+              {
+                "const": "plain",
+                "description": "Plain text.",
+                "type": "string"
+              },
+              {
+                "const": "markdown",
+                "description": "Markdown.",
+                "type": "string"
+              },
+              {
+                "const": "html",
+                "description": "HTML.",
+                "type": "string"
+              }
+            ]
+          },
+          "EngineAnswer": {
+            "description": "An answer, exactly as the engine gave it.",
+            "properties": {
+              "default_place": {
+                "default": false,
+                "description": "It was asked from the route's default place, not from the market's country.",
+                "type": "boolean"
+              },
+              "format": {
+                "$ref": "#/$defs/AnswerFormat",
+                "description": "How it is written."
+              },
+              "links": {
+                "default": [],
+                "description": "Its links, in the order the engine gave them.",
+                "items": {
+                  "$ref": "#/$defs/Link"
+                },
+                "type": "array"
+              },
+              "model_version": {
+                "description": "The version of the model that answered, where the engine says it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "products": {
+                "default": [],
+                "description": "Product cards.",
+                "items": {
+                  "$ref": "#/$defs/ProductCard"
+                },
+                "type": "array"
+              },
+              "refused": {
+                "description": "The engine marked the answer as a refusal. Nothing when it gives no such mark.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "reported_cost_micros": {
+                "description": "What the supplier reported it charged, in millionths of a US dollar.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "searches": {
+                "$ref": "#/$defs/Searches",
+                "description": "The searches behind it."
+              },
+              "sponsored": {
+                "default": [],
+                "description": "Sponsored blocks, apart from the links.",
+                "items": {
+                  "$ref": "#/$defs/Sponsored"
+                },
+                "type": "array"
+              },
+              "text": {
+                "description": "The text. Empty when the engine gave nothing.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text",
+              "format",
+              "searches"
+            ],
+            "type": "object"
+          },
+          "Link": {
+            "description": "A link of an answer, as the engine returned it.",
+            "properties": {
+              "title": {
+                "description": "Its title, where the engine gave one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url": {
+                "description": "The address exactly as returned, tracking marks and wrappers included.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "type": "object"
+          },
+          "ProductCard": {
+            "description": "A product card inside an answer.",
+            "properties": {
+              "price": {
+                "description": "Its price as shown, such as `19.99 EUR`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "seller": {
+                "description": "Who sells it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "description": "The product's name.",
+                "type": "string"
+              },
+              "url": {
+                "description": "The address it leads to.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "type": "object"
+          },
+          "Searches": {
+            "description": "The web searches behind an answer.",
+            "properties": {
+              "queries": {
+                "default": [],
+                "description": "The searches it made, in order, when it shows them.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "state": {
+                "$ref": "#/$defs/SearchesOffer",
+                "description": "Whether the engine shows them."
+              }
+            },
+            "required": [
+              "state"
+            ],
+            "type": "object"
+          },
+          "SearchesOffer": {
+            "description": "Whether a route shows the web searches behind its answers.",
+            "oneOf": [
+              {
+                "const": "shown",
+                "description": "It shows them.",
+                "type": "string"
+              },
+              {
+                "const": "hidden",
+                "description": "It searches but keeps the searches to itself.",
+                "type": "string"
+              },
+              {
+                "const": "not_offered",
+                "description": "It has no way to show them, or does not search.",
+                "type": "string"
+              }
+            ]
+          },
+          "Sponsored": {
+            "description": "A sponsored block inside an answer.",
+            "properties": {
+              "text": {
+                "description": "Its text.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "description": "Its title.",
+                "type": "string"
+              },
+              "url": {
+                "description": "The address it leads to.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What collecting gave.",
+        "oneOf": [
+          {
+            "description": "The answer.",
+            "properties": {
+              "answer": {
+                "$ref": "#/$defs/EngineAnswer",
+                "description": "The answer."
+              },
+              "state": {
+                "const": "ready",
+                "type": "string"
+              }
+            },
+            "required": [
+              "state",
+              "answer"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "Not there yet.",
+            "properties": {
+              "state": {
+                "const": "not_ready",
+                "type": "string"
+              },
+              "wait_seconds": {
+                "description": "About when to come back, in seconds.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "state",
+              "wait_seconds"
+            ],
+            "type": "object"
+          }
+        ],
+        "title": "Collected"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "name": "configured",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "boolean",
+        "type": "boolean"
+      },
+      "pieces": false,
+      "resend": "safe"
+    }
+  ],
+  "seam": "connection"
+}

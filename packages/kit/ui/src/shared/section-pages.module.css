@@ -1,0 +1,87 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@property --fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@layer parts {
+  /* The first word starts where the title above it starts. A row wider than the screen scrolls on its own. */
+  .row {
+    display: flex;
+    gap: 24px;
+    min-width: 0;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+  }
+  /* An edge that cuts the row fades, so the row is seen to go on. The scroll itself drives it: at its end an edge is
+     sharp, and a row that fits has no fade. The first layer keeps the line under the row whole.
+     No duration stands here and no shorthand: the build writes the shorthand with a duration of 0s, and an animation
+     that lasts no time is over at once, with the first word faded. */
+  @supports (animation-timeline: scroll(self inline)) {
+    .row {
+      mask:
+        linear-gradient(#000 0 0) bottom / 100% 1px no-repeat,
+        linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+      animation-name: fade-start, fade-end;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(self inline);
+      animation-range:
+        0 32px,
+        calc(100% - 32px) 100%;
+    }
+  }
+  @keyframes fade-start {
+    to {
+      --fade-start: 32px;
+    }
+  }
+  @keyframes fade-end {
+    from {
+      --fade-end: 32px;
+    }
+  }
+  .page,
+  .more {
+    flex: none;
+    min-height: 0;
+    padding: 8px 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--secondary);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      color var(--motion-fast) var(--ease-out),
+      border-color var(--motion-fast) var(--ease-out);
+  }
+  .more {
+    gap: 4px;
+  }
+  .page:hover,
+  .more:hover,
+  .more[aria-expanded='true'] {
+    background: transparent;
+    color: var(--text);
+    text-decoration: none;
+  }
+  /* The row cuts what stands outside it, so the ring of the focus is drawn inside. */
+  .page:focus-visible,
+  .more:focus-visible {
+    outline-offset: -2px;
+  }
+  .page[aria-current='page'] {
+    border-bottom-color: var(--text);
+    color: var(--text);
+  }
+}

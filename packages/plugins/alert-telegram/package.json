@@ -1,0 +1,13 @@
+{
+  "name": "@ever-pinler/alert-sink-telegram",
+  "version": "0.1.0",
+  "description": "Send Pinler research alerts to a Telegram chat through an operator-owned bot",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": "./index.mjs",
+  "files": ["index.mjs", "README.md"],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=26.15.0" }
+}

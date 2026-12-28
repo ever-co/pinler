@@ -1,0 +1,10 @@
+{
+  "about": "Made-up rules. Acme's first project wants the weekly summary in its inbox and in a chat; Acme's second project paused its rule; Birch's project wants the weekly summary and failed runs.",
+  "rules": [
+    { "workspace": "01955000-0000-7000-8000-000000000ace", "project": "01955000-0000-7000-8000-00000000a001", "kind": "submissions-weekly", "channel": "inbox", "enabled": true },
+    { "workspace": "01955000-0000-7000-8000-000000000ace", "project": "01955000-0000-7000-8000-00000000a001", "kind": "submissions-weekly", "channel": "team-chat", "enabled": true },
+    { "workspace": "01955000-0000-7000-8000-000000000ace", "project": "01955000-0000-7000-8000-00000000a002", "kind": "submissions-weekly", "channel": "inbox", "enabled": false },
+    { "workspace": "01955000-0000-7000-8000-00000000b19c", "project": "01955000-0000-7000-8000-00000000a003", "kind": "submissions-weekly", "channel": "inbox", "enabled": true },
+    { "workspace": "01955000-0000-7000-8000-00000000b19c", "project": "01955000-0000-7000-8000-00000000a003", "kind": "run-failed", "channel": "inbox", "enabled": true }
+  ]
+}

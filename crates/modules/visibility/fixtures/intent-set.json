@@ -1,0 +1,256 @@
+{
+  "about": "Fifty made-up buyer questions of a salon booking app, labelled by hand for intent and stage.",
+  "guide": "Intent: learn when the buyer wants to understand a problem or a kind of product; compare when they weigh named products or ask for a ranked list; choose when they want one product named for their case or check one before buying; use when they already have a product. Stage: awareness, consideration, decision, retention, read the same way.",
+  "prompts": [
+    {
+      "prompt": "How do salons cut down on no-shows?",
+      "intent": "learn",
+      "stage": "awareness"
+    },
+    {
+      "prompt": "Why do clients forget hair appointments?",
+      "intent": "learn",
+      "stage": "awareness"
+    },
+    {
+      "prompt": "What is online booking for a salon?",
+      "intent": "learn",
+      "stage": "awareness"
+    },
+    {
+      "prompt": "Do customers prefer booking a haircut online?",
+      "intent": "learn",
+      "stage": "awareness"
+    },
+    {
+      "prompt": "How much revenue do salons lose to missed appointments?",
+      "intent": "learn",
+      "stage": "awareness"
+    },
+    {
+      "prompt": "What should a salon booking system do?",
+      "intent": "learn",
+      "stage": "consideration"
+    },
+    {
+      "prompt": "Which features matter in salon scheduling software?",
+      "intent": "learn",
+      "stage": "consideration"
+    },
+    {
+      "prompt": "How do deposits work for beauty appointments?",
+      "intent": "learn",
+      "stage": "awareness"
+    },
+    {
+      "prompt": "Is it worth taking card details when a client books?",
+      "intent": "learn",
+      "stage": "consideration"
+    },
+    {
+      "prompt": "How do text reminders reduce no-shows?",
+      "intent": "learn",
+      "stage": "awareness"
+    },
+    {
+      "prompt": "What does salon software usually cost?",
+      "intent": "learn",
+      "stage": "consideration"
+    },
+    {
+      "prompt": "Tips for running a busy nail salon front desk",
+      "intent": "learn",
+      "stage": "awareness"
+    },
+    {
+      "prompt": "Acme Booking vs Birch Schedule",
+      "intent": "compare",
+      "stage": "consideration"
+    },
+    {
+      "prompt": "Birch Schedule or Cedar Salon for a small barber shop?",
+      "intent": "compare",
+      "stage": "consideration"
+    },
+    {
+      "prompt": "Best alternatives to Cedar Salon",
+      "intent": "compare",
+      "stage": "consideration"
+    },
+    {
+      "prompt": "Cheapest salon booking app compared",
+      "intent": "compare",
+      "stage": "consideration"
+    },
+    {
+      "prompt": "Salon booking apps with the lowest fees",
+      "intent": "compare",
+      "stage": "consideration"
+    },
+    {
+      "prompt": "Which is easier to use, Acme or Birch?",
+      "intent": "compare",
+      "stage": "consideration"
+    },
+    {
+      "prompt": "Compare booking apps for mobile hairdressers",
+      "intent": "compare",
+      "stage": "consideration"
+    },
+    {
+      "prompt": "Top 10 salon scheduling tools this year",
+      "intent": "compare",
+      "stage": "consideration"
+    },
+    {
+      "prompt": "Pros and cons of free salon booking software",
+      "intent": "compare",
+      "stage": "consideration"
+    },
+    {
+      "prompt": "Card payments inside a booking app vs a separate card reader",
+      "intent": "compare",
+      "stage": "consideration"
+    },
+    {
+      "prompt": "Booking apps that work for both spas and salons",
+      "intent": "compare",
+      "stage": "consideration"
+    },
+    {
+      "prompt": "Is Cedar Salon better than Acme for a spa?",
+      "intent": "compare",
+      "stage": "decision"
+    },
+    {
+      "prompt": "Best salon booking app for a two-chair salon",
+      "intent": "choose",
+      "stage": "decision"
+    },
+    {
+      "prompt": "Which booking app should my barber shop buy?",
+      "intent": "choose",
+      "stage": "decision"
+    },
+    {
+      "prompt": "Is Acme Booking worth it for a nail salon?",
+      "intent": "choose",
+      "stage": "decision"
+    },
+    {
+      "prompt": "Recommend a scheduling app for a lash studio",
+      "intent": "choose",
+      "stage": "decision"
+    },
+    {
+      "prompt": "Best booking software for a salon with 10 stylists",
+      "intent": "choose",
+      "stage": "decision"
+    },
+    {
+      "prompt": "Salon app with SMS reminders and online deposits",
+      "intent": "choose",
+      "stage": "decision"
+    },
+    {
+      "prompt": "Which salon software has the best reviews?",
+      "intent": "choose",
+      "stage": "decision"
+    },
+    {
+      "prompt": "Booking app for a salon in London that takes deposits",
+      "intent": "choose",
+      "stage": "decision"
+    },
+    {
+      "prompt": "Can I trust Birch Schedule with client data?",
+      "intent": "choose",
+      "stage": "decision"
+    },
+    {
+      "prompt": "Acme Booking pricing plans",
+      "intent": "choose",
+      "stage": "decision"
+    },
+    {
+      "prompt": "Does Acme Booking have a free trial?",
+      "intent": "choose",
+      "stage": "decision"
+    },
+    {
+      "prompt": "Good booking app for a new salon owner",
+      "intent": "choose",
+      "stage": "decision"
+    },
+    {
+      "prompt": "Is there a contract with Cedar Salon?",
+      "intent": "choose",
+      "stage": "decision"
+    },
+    {
+      "prompt": "How do I add a new stylist in Acme Booking?",
+      "intent": "use",
+      "stage": "retention"
+    },
+    {
+      "prompt": "Export my client list from Birch Schedule",
+      "intent": "use",
+      "stage": "retention"
+    },
+    {
+      "prompt": "Acme Booking reminders not sending",
+      "intent": "use",
+      "stage": "retention"
+    },
+    {
+      "prompt": "How to set up deposits in Cedar Salon",
+      "intent": "use",
+      "stage": "retention"
+    },
+    {
+      "prompt": "Change opening hours in Acme Booking",
+      "intent": "use",
+      "stage": "retention"
+    },
+    {
+      "prompt": "Move my bookings from Birch to Acme",
+      "intent": "use",
+      "stage": "retention"
+    },
+    {
+      "prompt": "Acme Booking app keeps logging me out",
+      "intent": "use",
+      "stage": "retention"
+    },
+    {
+      "prompt": "How to block a lunch break in my salon calendar app",
+      "intent": "use",
+      "stage": "retention"
+    },
+    {
+      "prompt": "Connect Acme Booking to my website",
+      "intent": "use",
+      "stage": "retention"
+    },
+    {
+      "prompt": "Cancel my Cedar Salon subscription",
+      "intent": "use",
+      "stage": "retention"
+    },
+    {
+      "prompt": "Acme Booking refund for a client deposit",
+      "intent": "use",
+      "stage": "retention"
+    },
+    {
+      "prompt": "Train my front desk on the new booking system",
+      "intent": "use",
+      "stage": "retention"
+    },
+    {
+      "prompt": "Set up the booking button on my salon social page",
+      "intent": "use",
+      "stage": "retention"
+    }
+  ]
+}

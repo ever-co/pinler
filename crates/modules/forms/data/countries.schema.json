@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The names of the countries",
+  "description": "The names of the countries in one language: a file `countries.<language>.yaml`.",
+  "type": "object",
+  "properties": {
+    "countries": {
+      "description": "The countries, in the order in which the language puts them.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Country"
+      },
+      "minItems": 1
+    },
+    "language": {
+      "description": "The language.",
+      "$ref": "#/$defs/Language"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "language",
+    "countries"
+  ],
+  "$defs": {
+    "Country": {
+      "description": "A country with its name.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "description": "Its two letters.",
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "name": {
+          "description": "Its name.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "name"
+      ]
+    },
+    "Language": {
+      "description": "A language, such as `de` or `pt-BR`.",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+    }
+  }
+}

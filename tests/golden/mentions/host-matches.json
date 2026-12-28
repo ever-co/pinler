@@ -1,0 +1,10 @@
+{
+"from": ["apps/api/src/prospects.ts"],
+"cases": [
+{"input":["a.example","a.example"],"output":true},
+{"input":["x.a.example","a.example"],"output":true},
+{"input":["xa.example","a.example"],"output":false},
+{"input":["a.example","x.a.example"],"output":false},
+{"input":["A.example","a.example"],"output":false}
+]
+}

@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-mod-research"
+description = "The runs of research suppliers: started, queued, asked and stored with their findings, briefs and estimates."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-answer-via-research.workspace = true
+ever-pinler-apart.workspace = true
+ever-pinler-auth.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-db.workspace = true
+ever-pinler-events.workspace = true
+ever-pinler-host-rules.workspace = true
+ever-pinler-http.workspace = true
+ever-pinler-identity-api.workspace = true
+ever-pinler-jobs.workspace = true
+ever-pinler-module-api.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-projects-api.workspace = true
+ever-pinler-recommendation-rule-api.workspace = true
+ever-pinler-research-api.workspace = true
+ever-pinler-research-data-api.workspace = true
+ever-pinler-research-provider-api.workspace = true
+ever-pinler-stable-json.workspace = true
+ever-pinler-usage-api.workspace = true
+ever-pinler-workspaces-api.workspace = true
+
+axum.workspace = true
+sea-orm.workspace = true
+sea-orm-migration.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+time.workspace = true
+tracing.workspace = true
+url.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+ever-pinler-db = { workspace = true, features = ["testing"] }
+ever-pinler-identity-api = { workspace = true, features = ["testing"] }
+ever-pinler-module-api = { workspace = true, features = ["testing"] }
+ever-pinler-projects-api = { workspace = true, features = ["testing"] }
+ever-pinler-research-api = { workspace = true, features = ["testing"] }
+ever-pinler-research-data-api = { workspace = true, features = ["testing"] }
+ever-pinler-usage-api = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+tempfile.workspace = true
+tokio.workspace = true

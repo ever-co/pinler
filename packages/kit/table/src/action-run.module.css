@@ -1,0 +1,59 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .run {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    overflow-wrap: anywhere;
+  }
+  .run:focus-visible {
+    outline: var(--focus-width) solid var(--ring);
+    outline-offset: var(--focus-offset);
+  }
+  .run > * {
+    max-width: 72ch;
+  }
+  /* The bar takes the width a count needs, and not that of its words. */
+  .run > div:not(.buttons) {
+    width: 100%;
+  }
+  .name {
+    font-weight: 500;
+  }
+  .quiet {
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 8px;
+  }
+  .refused {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .refused strong {
+    margin-inline-end: 4px;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .heard {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,9 @@
+{
+"from": ["apps/api/src/browser-auth.ts"],
+"cases": [
+{"input":["proof of the address","prepared@example.test","http://localhost:4311/api/auth/verify-email?token=<signed:1>&callbackURL=%2F"],"output":{"from":"Pinler <local@example.test>","to":"prepared@example.test","subject":"Verify your Pinler email address","content-type":"text/plain; charset=utf-8","text":"Confirm this email address to open your research workspace.\n\nhttp://localhost:4311/api/auth/verify-email?token=<signed:1>&callbackURL=%2F"}},
+{"input":["reset","ana.password@example.test","http://localhost:4311/api/auth/reset-password/<token:6>?callbackURL=%2Freset-password"],"output":{"from":"Pinler <local@example.test>","to":"ana.password@example.test","subject":"Reset your Pinler password","content-type":"text/plain; charset=utf-8","text":"Choose a new password for your research workspace.\n\nhttp://localhost:4311/api/auth/reset-password/<token:6>?callbackURL=%2Freset-password"}},
+{"input":["mail link","marie.link@example.test","http://localhost:4311/api/auth/magic-link/verify?token=<token:2>&callbackURL=%2F"],"output":{"from":"Pinler <local@example.test>","to":"marie.link@example.test","subject":"Sign in to Pinler","content-type":"text/plain; charset=utf-8","text":"Open this single-use link to sign in. It expires in ten minutes.\n\nhttp://localhost:4311/api/auth/magic-link/verify?token=<token:2>&callbackURL=%2F"}},
+{"input":["mail link","Marie.Link@example.test","http://localhost:4311/api/auth/magic-link/verify?token=<token:1>&callbackURL=%2Fprojects%3Ftab%3D1"],"output":{"from":"Pinler <local@example.test>","to":"Marie.Link@example.test","subject":"Sign in to Pinler","content-type":"text/plain; charset=utf-8","text":"Open this single-use link to sign in. It expires in ten minutes.\n\nhttp://localhost:4311/api/auth/magic-link/verify?token=<token:1>&callbackURL=%2Fprojects%3Ftab%3D1"}}
+]
+}

@@ -1,0 +1,6 @@
+{
+  "input": { "url": "https://example.com/about" },
+  "call": { "method": "GET", "url": "https://delta.test/read?url=https%3A%2F%2Fexample.com%2Fabout" },
+  "answer": { "page": { "title": "About Example", "text": "Example makes examples." } },
+  "job": { "title": "About Example", "text": "Example makes examples." }
+}

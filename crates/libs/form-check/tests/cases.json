@@ -1,0 +1,229 @@
+{
+  "what": "Each kind of field with good, empty, last allowed and first refused values, and the sentences in English and German. Worked out by hand.",
+  "fields": [
+    {
+      "field": {"id": "name", "kind": "name", "label": {"en": "name"}, "needed": true},
+      "rows": [
+        {"sent": "Ada Lovelace", "value": "Ada Lovelace"},
+        {"sent": "", "fault": "needed", "en": "Fill this in.", "de": "Füllen Sie dieses Feld aus."},
+        {"sent": " \t ", "fault": "needed", "en": "Fill this in.", "de": "Füllen Sie dieses Feld aus."},
+        {"sent": {"repeat": [["é", 200]]}, "value": {"repeat": [["é", 200]]}},
+        {"sent": {"repeat": [["é", 201]]}, "fault": "too_long", "en": "Shorten this to 200 characters. It has 201.", "de": "Kürzen Sie das auf 200 Zeichen. Jetzt sind es 201."}
+      ]
+    },
+    {
+      "field": {"id": "first", "kind": "first-name", "label": {"en": "first"}, "needed": true},
+      "rows": [
+        {"sent": "Ada", "value": "Ada"},
+        {"sent": "", "fault": "needed", "en": "Fill this in.", "de": "Füllen Sie dieses Feld aus."},
+        {"sent": " \t ", "fault": "needed", "en": "Fill this in.", "de": "Füllen Sie dieses Feld aus."},
+        {"sent": {"repeat": [["é", 200]]}, "value": {"repeat": [["é", 200]]}},
+        {"sent": {"repeat": [["é", 201]]}, "fault": "too_long", "en": "Shorten this to 200 characters. It has 201.", "de": "Kürzen Sie das auf 200 Zeichen. Jetzt sind es 201."}
+      ]
+    },
+    {
+      "field": {"id": "last", "kind": "last-name", "label": {"en": "last"}, "needed": true},
+      "rows": [
+        {"sent": "O'Brien-Nuñez", "value": "O'Brien-Nuñez"},
+        {"sent": "", "fault": "needed", "en": "Fill this in.", "de": "Füllen Sie dieses Feld aus."},
+        {"sent": " \t ", "fault": "needed", "en": "Fill this in.", "de": "Füllen Sie dieses Feld aus."},
+        {"sent": {"repeat": [["é", 200]]}, "value": {"repeat": [["é", 200]]}},
+        {"sent": {"repeat": [["é", 201]]}, "fault": "too_long", "en": "Shorten this to 200 characters. It has 201.", "de": "Kürzen Sie das auf 200 Zeichen. Jetzt sind es 201."}
+      ]
+    },
+    {
+      "field": {"id": "company", "kind": "company", "label": {"en": "company"}, "needed": true},
+      "rows": [
+        {"sent": "Acme GmbH & Co. <KG>", "value": "Acme GmbH & Co. <KG>"},
+        {"sent": "", "fault": "needed", "en": "Fill this in.", "de": "Füllen Sie dieses Feld aus."},
+        {"sent": " \t ", "fault": "needed", "en": "Fill this in.", "de": "Füllen Sie dieses Feld aus."},
+        {"sent": {"repeat": [["é", 200]]}, "value": {"repeat": [["é", 200]]}},
+        {"sent": {"repeat": [["é", 201]]}, "fault": "too_long", "en": "Shorten this to 200 characters. It has 201.", "de": "Kürzen Sie das auf 200 Zeichen. Jetzt sind es 201."}
+      ]
+    },
+    {
+      "field": {"id": "topic", "kind": "short-text", "label": {"en": "topic"}, "needed": true},
+      "rows": [
+        {"sent": "Prices", "value": "Prices"},
+        {"sent": "", "fault": "needed", "en": "Fill this in.", "de": "Füllen Sie dieses Feld aus."},
+        {"sent": " \t ", "fault": "needed", "en": "Fill this in.", "de": "Füllen Sie dieses Feld aus."},
+        {"sent": {"repeat": [["é", 200]]}, "value": {"repeat": [["é", 200]]}},
+        {"sent": {"repeat": [["é", 201]]}, "fault": "too_long", "en": "Shorten this to 200 characters. It has 201.", "de": "Kürzen Sie das auf 200 Zeichen. Jetzt sind es 201."}
+      ]
+    },
+    {
+      "field": {"id": "message", "kind": "long-text", "label": {"en": "Message"}, "needed": true},
+      "rows": [
+        {"sent": "one\r\ntwo\r\n\r\nthree", "value": "one\ntwo\n\nthree"},
+        {"sent": "\r\n", "fault": "needed", "en": "Fill this in.", "de": "Füllen Sie dieses Feld aus."},
+        {"sent": {"repeat": [["é", 5000]]}, "value": {"repeat": [["é", 5000]]}},
+        {"sent": {"repeat": [["é", 5001]]}, "fault": "too_long", "en": "Shorten this to 5000 characters. It has 5001.", "de": "Kürzen Sie das auf 5000 Zeichen. Jetzt sind es 5001."}
+      ]
+    },
+    {
+      "field": {"id": "email", "kind": "email", "label": {"en": "E-mail"}, "needed": true},
+      "rows": [
+        {"sent": "ada@example.com", "value": "ada@example.com"},
+        {"sent": "", "fault": "needed", "en": "Fill this in.", "de": "Füllen Sie dieses Feld aus."},
+        {"sent": " ADA@Example.com ", "value": "ADA@Example.com"},
+        {"sent": "ada@bücher.example", "value": "ada@bücher.example"},
+        {"sent": {"repeat": [["a", 64], ["@", 1], ["b", 63], [".", 1], ["c", 63], [".", 1], ["d", 53], [".example", 1]]}, "value": {"repeat": [["a", 64], ["@", 1], ["b", 63], [".", 1], ["c", 63], [".", 1], ["d", 53], [".example", 1]]}},
+        {"sent": {"repeat": [["a", 64], ["@", 1], ["b", 63], [".", 1], ["c", 63], [".", 1], ["d", 54], [".example", 1]]}, "fault": "email", "en": "Write the address like name@example.com.", "de": "Schreiben Sie die Adresse so: name@example.com."},
+        {"sent": "ada", "fault": "email", "en": "Write the address like name@example.com.", "de": "Schreiben Sie die Adresse so: name@example.com."},
+        {"sent": "ada@example", "fault": "email", "en": "Write the address like name@example.com.", "de": "Schreiben Sie die Adresse so: name@example.com."},
+        {"sent": "ada @example.com", "fault": "email", "en": "Write the address like name@example.com.", "de": "Schreiben Sie die Adresse so: name@example.com."},
+        {"sent": "ada@example.com, bo@example.com", "fault": "email", "en": "Write the address like name@example.com.", "de": "Schreiben Sie die Adresse so: name@example.com."},
+        {"sent": "jörg@example.com", "fault": "email_letters", "en": "Use only the letters a to z before the @, like name@example.com.", "de": "Verwenden Sie vor dem @ nur die Buchstaben a bis z, zum Beispiel name@example.com."}
+      ]
+    },
+    {
+      "field": {"id": "phone", "kind": "phone", "label": {"en": "Phone"}, "needed": true},
+      "rows": [
+        {"sent": "+49 30 123456", "value": "+49 30 123456"},
+        {"sent": "", "fault": "needed", "en": "Fill this in.", "de": "Füllen Sie dieses Feld aus."},
+        {"sent": "(030) 123-456", "value": "(030) 123-456"},
+        {"sent": {"repeat": [["1", 40]]}, "value": {"repeat": [["1", 40]]}},
+        {"sent": {"repeat": [["1", 41]]}, "fault": "too_long", "en": "Shorten this to 40 characters. It has 41.", "de": "Kürzen Sie das auf 40 Zeichen. Jetzt sind es 41."},
+        {"sent": "12", "fault": "phone", "en": "Write the number with digits, spaces and +, like +49 30 123456.", "de": "Schreiben Sie die Nummer mit Ziffern, Leerzeichen und +, zum Beispiel +49 30 123456."},
+        {"sent": "call me", "fault": "phone", "en": "Write the number with digits, spaces and +, like +49 30 123456.", "de": "Schreiben Sie die Nummer mit Ziffern, Leerzeichen und +, zum Beispiel +49 30 123456."}
+      ]
+    },
+    {
+      "field": {"id": "country", "kind": "country", "label": {"en": "Country"}, "needed": true},
+      "rows": [
+        {"sent": "DE", "value": "DE"},
+        {"sent": "", "fault": "needed_choice", "en": "Choose one of these.", "de": "Wählen Sie eine Antwort aus."},
+        {"sent": "de", "value": "DE"},
+        {"sent": "AD", "value": "AD"},
+        {"sent": "ZW", "value": "ZW"},
+        {"sent": "ZX", "fault": "country", "en": "Choose a country from the list.", "de": "Wählen Sie ein Land aus der Liste."},
+        {"sent": "Germany", "fault": "country", "en": "Choose a country from the list.", "de": "Wählen Sie ein Land aus der Liste."}
+      ]
+    },
+    {
+      "field": {"id": "site", "kind": "web-address", "label": {"en": "Site"}, "needed": true},
+      "rows": [
+        {"sent": "https://example.com/a?b=c", "value": "https://example.com/a?b=c"},
+        {"sent": "", "fault": "needed", "en": "Fill this in.", "de": "Füllen Sie dieses Feld aus."},
+        {"sent": "http://example.com", "value": "http://example.com"},
+        {"sent": {"repeat": [["https://example.com/", 1], ["a", 480]]}, "value": {"repeat": [["https://example.com/", 1], ["a", 480]]}},
+        {"sent": {"repeat": [["https://example.com/", 1], ["a", 481]]}, "fault": "too_long", "en": "Shorten this to 500 characters. It has 501.", "de": "Kürzen Sie das auf 500 Zeichen. Jetzt sind es 501."},
+        {"sent": "example.com", "fault": "web_address", "en": "Write the address like https://example.com.", "de": "Schreiben Sie die Adresse so: https://example.com."},
+        {"sent": "ftp://example.com", "fault": "web_address", "en": "Write the address like https://example.com.", "de": "Schreiben Sie die Adresse so: https://example.com."},
+        {"sent": "javascript:alert(1)", "fault": "web_address", "en": "Write the address like https://example.com.", "de": "Schreiben Sie die Adresse so: https://example.com."},
+        {"sent": "https://ada:secret@example.com", "fault": "web_address", "en": "Write the address like https://example.com.", "de": "Schreiben Sie die Adresse so: https://example.com."}
+      ]
+    },
+    {
+      "field": {"id": "seats", "kind": "number", "least": 1, "most": 100, "label": {"en": "Seats"}, "needed": true},
+      "rows": [
+        {"sent": "12", "value": 12},
+        {"sent": "", "fault": "needed", "en": "Fill this in.", "de": "Füllen Sie dieses Feld aus."},
+        {"sent": "1", "value": 1},
+        {"sent": "0", "fault": "number_low", "en": "Write 1 or more.", "de": "Schreiben Sie 1 oder mehr."},
+        {"sent": "100", "value": 100},
+        {"sent": "101", "fault": "number_high", "en": "Write 100 or less.", "de": "Schreiben Sie 100 oder weniger."},
+        {"sent": "1,5", "value": 1.5},
+        {"sent": "1.5", "value": 1.5},
+        {"sent": "twelve", "fault": "number", "en": "Write a number, like 12.", "de": "Schreiben Sie eine Zahl, zum Beispiel 12."},
+        {"sent": "1e1", "fault": "number", "en": "Write a number, like 12.", "de": "Schreiben Sie eine Zahl, zum Beispiel 12."}
+      ]
+    },
+    {
+      "field": {"id": "price", "kind": "number", "least": 0.5, "most": 12345.6, "label": {"en": "Price"}},
+      "rows": [
+        {"sent": "1,234", "value": 1234, "only": "en"},
+        {"sent": "1,234", "value": 1.234, "only": "de"},
+        {"sent": "1.234", "value": 1.234, "only": "en"},
+        {"sent": "1.234", "value": 1234, "only": "de"},
+        {"sent": "1 234,50", "value": 1234.5},
+        {"sent": "0", "fault": "number_low", "en": "Write 0.5 or more.", "de": "Schreiben Sie 0,5 oder mehr."},
+        {"sent": "20000", "fault": "number_high", "en": "Write 12,345.6 or less.", "de": "Schreiben Sie 12.345,6 oder weniger."},
+        {"sent": "0.0001", "fault": "number", "en": "Write a number, like 12.", "de": "Schreiben Sie eine Zahl, zum Beispiel 12."},
+        {"sent": ""}
+      ]
+    },
+    {
+      "field": {"id": "visit", "kind": "day", "from": "2027-03-01", "until": "2027-03-31", "label": {"en": "Visit"}, "needed": true},
+      "rows": [
+        {"sent": "2027-03-04", "value": "2027-03-04"},
+        {"sent": "", "fault": "needed", "en": "Fill this in.", "de": "Füllen Sie dieses Feld aus."},
+        {"sent": "2027-03-01", "value": "2027-03-01"},
+        {"sent": "2027-02-28", "fault": "day_early", "en": "Choose 1 March 2027 or a later day.", "de": "Wählen Sie den 1. März 2027 oder einen späteren Tag."},
+        {"sent": "2027-03-31", "value": "2027-03-31"},
+        {"sent": "2027-04-01", "fault": "day_late", "en": "Choose 31 March 2027 or an earlier day.", "de": "Wählen Sie den 31. März 2027 oder einen früheren Tag."},
+        {"sent": "04.03.2027", "fault": "day", "en": "Write the day like 2027-03-04: year, month, day.", "de": "Schreiben Sie den Tag so: 2027-03-04, also Jahr, Monat, Tag."},
+        {"sent": "2027-02-30", "fault": "day", "en": "Write the day like 2027-03-04: year, month, day.", "de": "Schreiben Sie den Tag so: 2027-03-04, also Jahr, Monat, Tag."}
+      ]
+    },
+    {
+      "field": {"id": "size", "kind": "choose-one", "choices": [{"id": "small", "label": {"en": "small"}}, {"id": "large", "label": {"en": "large"}}], "label": {"en": "Size"}, "needed": true},
+      "rows": [
+        {"sent": "small", "value": "small"},
+        {"sent": "", "fault": "needed_choice", "en": "Choose one of these.", "de": "Wählen Sie eine Antwort aus."},
+        {"sent": [], "fault": "needed_choice", "en": "Choose one of these.", "de": "Wählen Sie eine Antwort aus."},
+        {"sent": "large", "value": "large"},
+        {"sent": "huge", "fault": "choice", "en": "Choose one of the answers on this page.", "de": "Wählen Sie eine der Antworten auf dieser Seite."},
+        {"sent": "Small", "fault": "choice", "en": "Choose one of the answers on this page.", "de": "Wählen Sie eine der Antworten auf dieser Seite."},
+        {"sent": ["small", "large"], "fault": "too_many", "en": "Choose only one.", "de": "Wählen Sie nur eine Antwort."}
+      ]
+    },
+    {
+      "field": {"id": "colours", "kind": "choose-several", "choices": [{"id": "red", "label": {"en": "red"}}, {"id": "green", "label": {"en": "green"}}, {"id": "blue", "label": {"en": "blue"}}], "at_most": 2, "label": {"en": "Colours"}, "needed": true},
+      "rows": [
+        {"sent": ["blue", "red"], "value": ["red", "blue"]},
+        {"sent": [], "fault": "needed_choice", "en": "Choose one of these.", "de": "Wählen Sie eine Antwort aus."},
+        {"sent": "green", "value": ["green"]},
+        {"sent": ["red", "red"], "value": ["red"]},
+        {"sent": ["red", "green", "blue"], "fault": "too_many", "en": "Choose at most 2.", "de": "Wählen Sie höchstens 2."},
+        {"sent": ["red", "pink"], "fault": "choice", "en": "Choose one of the answers on this page.", "de": "Wählen Sie eine der Antworten auf dieser Seite."}
+      ]
+    },
+    {
+      "field": {"id": "terms", "kind": "yes-no", "label": {"en": "Terms"}, "needed": true},
+      "rows": [
+        {"sent": "yes", "value": true},
+        {"sent": "", "fault": "needed_tick", "en": "Set this tick to go on.", "de": "Setzen Sie dieses Häkchen, um fortzufahren."},
+        {"sent": "on", "value": true},
+        {"sent": "no", "fault": "needed_tick", "en": "Set this tick to go on.", "de": "Setzen Sie dieses Häkchen, um fortzufahren."},
+        {"sent": "maybe", "fault": "choice", "en": "Choose one of the answers on this page.", "de": "Wählen Sie eine der Antworten auf dieser Seite."}
+      ]
+    },
+    {
+      "field": {"id": "call", "kind": "yes-no", "label": {"en": "Call me"}},
+      "rows": [
+        {"sent": "yes", "value": true},
+        {"sent": "", "value": false},
+        {"sent": "no", "value": false},
+        {"sent": "maybe", "fault": "choice", "en": "Choose one of the answers on this page.", "de": "Wählen Sie eine der Antworten auf dieser Seite."}
+      ]
+    },
+    {
+      "field": {"id": "news", "kind": "news", "audience": "0198c0de-0000-7000-8000-000000000001"},
+      "rows": [
+        {"sent": "yes", "value": true},
+        {"sent": "", "value": false},
+        {"sent": "on", "value": true},
+        {"sent": "maybe", "fault": "choice", "en": "Choose one of the answers on this page.", "de": "Wählen Sie eine der Antworten auf dieser Seite."}
+      ]
+    },
+    {
+      "field": {"id": "season", "kind": "hidden", "value": {"fixed": "spring"}},
+      "rows": [
+        {"sent": "spring", "value": "spring"},
+        {"sent": "", "value": "spring"},
+        {"sent": "summer", "fault": "changed", "en": "This value cannot be changed. Load the page again, then send it.", "de": "Dieser Wert lässt sich nicht ändern. Laden Sie die Seite neu und senden Sie sie dann."},
+        {"sent": "spring2", "fault": "changed", "en": "This value cannot be changed. Load the page again, then send it.", "de": "Dieser Wert lässt sich nicht ändern. Laden Sie die Seite neu und senden Sie sie dann."}
+      ]
+    },
+    {
+      "field": {"id": "plan", "kind": "hidden", "value": {"from-address": "plan"}},
+      "rows": [
+        {"sent": "pro", "value": "pro"},
+        {"sent": ""},
+        {"sent": {"repeat": [["x", 200]]}, "value": {"repeat": [["x", 200]]}},
+        {"sent": {"repeat": [["x", 201]]}, "value": {"repeat": [["x", 200]]}}
+      ]
+    }
+  ]
+}

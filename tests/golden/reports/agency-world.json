@@ -1,0 +1,2375 @@
+{
+ "from": [
+  "apps/api/test/agency-reports.test.mjs"
+ ],
+ "projects": [
+  {
+   "name": "agency",
+   "id": "e7b64b15-8729-4de6-98bd-81d3fe68ceaf",
+   "tenant": "agency",
+   "title": "Private agency",
+   "domain": "agency.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "agency two",
+   "id": "29cfc9bc-5696-4690-b6d7-f12654d7cb20",
+   "tenant": "agency",
+   "title": "Private agency two",
+   "domain": "agency-two.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "agency three",
+   "id": "430acb56-73ae-4f3b-b4cd-d3d8577e0bb9",
+   "tenant": "agency",
+   "title": "Private agency three",
+   "domain": "agency-three.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "north",
+   "id": "0e1f5d7c-6266-4222-9407-ec8562a04f52",
+   "tenant": "north",
+   "title": "Private north",
+   "domain": "site.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "south",
+   "id": "fc1da934-6da9-41eb-b773-87c86406d57e",
+   "tenant": "south",
+   "title": "Private south",
+   "domain": "site.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 01",
+   "id": "08723705-1c6e-4565-8506-971871cc78a6",
+   "tenant": "clients",
+   "title": "Private client 01",
+   "domain": "client-01.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 02",
+   "id": "33db554b-6550-485f-adc4-74db3d0e4198",
+   "tenant": "clients",
+   "title": "Private client 02",
+   "domain": "client-02.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 03",
+   "id": "2b1e06ac-927b-43e2-b436-1de258941287",
+   "tenant": "clients",
+   "title": "Private client 03",
+   "domain": "client-03.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 04",
+   "id": "4dadd4d3-300b-4c66-b1e8-8a93830ed35f",
+   "tenant": "clients",
+   "title": "Private client 04",
+   "domain": "client-04.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 05",
+   "id": "f2aedcb1-940d-4026-9f4f-4b0679bb678a",
+   "tenant": "clients",
+   "title": "Private client 05",
+   "domain": "client-05.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 06",
+   "id": "7126e4e0-b19c-4b5b-8340-74d1b67fb340",
+   "tenant": "clients",
+   "title": "Private client 06",
+   "domain": "client-06.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 07",
+   "id": "8b5dfc91-e338-49d2-a0f7-9a321159c1f4",
+   "tenant": "clients",
+   "title": "Private client 07",
+   "domain": "client-07.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 08",
+   "id": "bd07a59a-479e-4213-bf1f-b87b235a35b3",
+   "tenant": "clients",
+   "title": "Private client 08",
+   "domain": "client-08.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 09",
+   "id": "eedf02d6-226a-4d81-b922-f233e9868d79",
+   "tenant": "clients",
+   "title": "Private client 09",
+   "domain": "client-09.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 10",
+   "id": "1e9810a6-4331-41e1-9682-02c8fd7b1dcf",
+   "tenant": "clients",
+   "title": "Private client 10",
+   "domain": "client-10.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 11",
+   "id": "54c5b66d-422d-405d-a927-ef867624203b",
+   "tenant": "clients",
+   "title": "Private client 11",
+   "domain": "client-11.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 12",
+   "id": "405cf413-91da-4c35-8a44-463ac37a39f6",
+   "tenant": "clients",
+   "title": "Private client 12",
+   "domain": "client-12.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 13",
+   "id": "ea9a0cda-9c4f-4083-9321-9cf09818c65a",
+   "tenant": "clients",
+   "title": "Private client 13",
+   "domain": "client-13.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 14",
+   "id": "8be5353c-7a60-4086-ab6d-892c93efebb0",
+   "tenant": "clients",
+   "title": "Private client 14",
+   "domain": "client-14.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 15",
+   "id": "fbc262df-f0d4-451e-aeb4-769e92c3f517",
+   "tenant": "clients",
+   "title": "Private client 15",
+   "domain": "client-15.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 16",
+   "id": "7266c5bb-170c-48a9-af08-588c25d93c85",
+   "tenant": "clients",
+   "title": "Private client 16",
+   "domain": "client-16.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 17",
+   "id": "5d9fff83-00d8-4725-b256-cc17109e110b",
+   "tenant": "clients",
+   "title": "Private client 17",
+   "domain": "client-17.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 18",
+   "id": "ae620765-452c-4f68-96c2-12e825b96a7e",
+   "tenant": "clients",
+   "title": "Private client 18",
+   "domain": "client-18.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 19",
+   "id": "c9d08cbd-6f40-451a-9478-10426c60f5ba",
+   "tenant": "clients",
+   "title": "Private client 19",
+   "domain": "client-19.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 20",
+   "id": "204c1835-fd7f-49ef-8ab3-98bd3cfabc63",
+   "tenant": "clients",
+   "title": "Private client 20",
+   "domain": "client-20.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "client 21",
+   "id": "66270cdf-12f8-4811-bfc7-21f10fb527bb",
+   "tenant": "clients",
+   "title": "Private client 21",
+   "domain": "client-21.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 01",
+   "id": "b5a958d1-5874-4292-8da0-f93fe2ce5a2a",
+   "tenant": "crowd",
+   "title": "Private crowd 01",
+   "domain": "crowd-01.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 02",
+   "id": "f885e4de-0fc5-4200-a085-b0f88c2f2474",
+   "tenant": "crowd",
+   "title": "Private crowd 02",
+   "domain": "crowd-02.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 03",
+   "id": "5bc6257c-fb0d-4582-88ca-a810b5333323",
+   "tenant": "crowd",
+   "title": "Private crowd 03",
+   "domain": "crowd-03.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 04",
+   "id": "44ec6be7-aaea-4feb-926b-c754f6ca4c87",
+   "tenant": "crowd",
+   "title": "Private crowd 04",
+   "domain": "crowd-04.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 05",
+   "id": "2f8311e7-64d2-4aba-a157-eafa8f127b4c",
+   "tenant": "crowd",
+   "title": "Private crowd 05",
+   "domain": "crowd-05.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 06",
+   "id": "a01c6450-79c6-4032-a16b-21dce713e072",
+   "tenant": "crowd",
+   "title": "Private crowd 06",
+   "domain": "crowd-06.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 07",
+   "id": "90041b5e-a58a-4939-8b9b-a9c291cb2395",
+   "tenant": "crowd",
+   "title": "Private crowd 07",
+   "domain": "crowd-07.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 08",
+   "id": "b2e99eee-7715-4191-8b7b-7149b147be7a",
+   "tenant": "crowd",
+   "title": "Private crowd 08",
+   "domain": "crowd-08.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 09",
+   "id": "40c36928-b343-4402-8742-d516776f4bf6",
+   "tenant": "crowd",
+   "title": "Private crowd 09",
+   "domain": "crowd-09.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 10",
+   "id": "0e8e5dd6-6264-4ae3-8836-15118cc555ad",
+   "tenant": "crowd",
+   "title": "Private crowd 10",
+   "domain": "crowd-10.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 11",
+   "id": "b4cd22b4-626f-427d-840a-f043ca327c26",
+   "tenant": "crowd",
+   "title": "Private crowd 11",
+   "domain": "crowd-11.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 12",
+   "id": "7317d9eb-ec78-47ca-b30d-a3804427fce9",
+   "tenant": "crowd",
+   "title": "Private crowd 12",
+   "domain": "crowd-12.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 13",
+   "id": "233610b8-b2f1-4349-9338-063c85fe586f",
+   "tenant": "crowd",
+   "title": "Private crowd 13",
+   "domain": "crowd-13.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 14",
+   "id": "07545b57-84e5-4096-a3f9-2f6d58f6f9f8",
+   "tenant": "crowd",
+   "title": "Private crowd 14",
+   "domain": "crowd-14.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 15",
+   "id": "dd6ac75f-6030-4c61-8682-cd761870468d",
+   "tenant": "crowd",
+   "title": "Private crowd 15",
+   "domain": "crowd-15.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 16",
+   "id": "5fd751fd-7d68-4611-8960-e2038e705490",
+   "tenant": "crowd",
+   "title": "Private crowd 16",
+   "domain": "crowd-16.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 17",
+   "id": "056ed50e-ce1e-4b99-9987-dd34eed1a024",
+   "tenant": "crowd",
+   "title": "Private crowd 17",
+   "domain": "crowd-17.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 18",
+   "id": "1f388564-7b76-4145-89eb-eb7e39d21ff3",
+   "tenant": "crowd",
+   "title": "Private crowd 18",
+   "domain": "crowd-18.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 19",
+   "id": "323bd105-5091-4582-9c09-49c645415450",
+   "tenant": "crowd",
+   "title": "Private crowd 19",
+   "domain": "crowd-19.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 20",
+   "id": "875d62e8-3e25-4563-b53e-0dc69debf72a",
+   "tenant": "crowd",
+   "title": "Private crowd 20",
+   "domain": "crowd-20.example",
+   "market": "US",
+   "language": "en"
+  },
+  {
+   "name": "crowd 21",
+   "id": "083d7e45-9b57-4030-854b-f08a63062a68",
+   "tenant": "crowd",
+   "title": "Private crowd 21",
+   "domain": "crowd-21.example",
+   "market": "US",
+   "language": "en"
+  }
+ ],
+ "runs": [
+  {
+   "name": "north capture 1",
+   "project": "north",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": [
+     "https://rival.example/private-guide"
+    ]
+   },
+   "series": "8c62fac8edd2313b801c47538ad04dd74caeb23f8cd0a47f529d62c0880676bc",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "site.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "citation",
+     "label": "rival.example",
+     "value": "https://rival.example/private-guide",
+     "url": "https://rival.example/private-guide",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "owned": false,
+      "relationship": "competing",
+      "matchedDomain": "rival.example",
+      "attachment": "source-list",
+      "passages": [],
+      "passageCount": 0
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Compare the cited sources for this buyer question",
+     "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+     "evidence": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "createdAt": "2026-06-14T10:00:00.000000Z",
+   "id": "c4bd3c94-b4d4-44d1-ad09-726656872b28"
+  },
+  {
+   "name": "south capture 2",
+   "project": "south",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": [
+     "https://rival.example/private-guide"
+    ]
+   },
+   "series": "8c62fac8edd2313b801c47538ad04dd74caeb23f8cd0a47f529d62c0880676bc",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "site.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "citation",
+     "label": "rival.example",
+     "value": "https://rival.example/private-guide",
+     "url": "https://rival.example/private-guide",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "owned": false,
+      "relationship": "competing",
+      "matchedDomain": "rival.example",
+      "attachment": "source-list",
+      "passages": [],
+      "passageCount": 0
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Compare the cited sources for this buyer question",
+     "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+     "evidence": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "createdAt": "2026-06-14T10:00:01.000000Z",
+   "id": "660269be-9134-4b3b-8133-fb2261c76bf8"
+  },
+  {
+   "name": "north capture 3",
+   "project": "north",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": [
+     "https://rival.example/private-guide"
+    ]
+   },
+   "series": "8c62fac8edd2313b801c47538ad04dd74caeb23f8cd0a47f529d62c0880676bc",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "site.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "citation",
+     "label": "rival.example",
+     "value": "https://rival.example/private-guide",
+     "url": "https://rival.example/private-guide",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "owned": false,
+      "relationship": "competing",
+      "matchedDomain": "rival.example",
+      "attachment": "source-list",
+      "passages": [],
+      "passageCount": 0
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Compare the cited sources for this buyer question",
+     "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+     "evidence": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "createdAt": "2026-06-14T10:00:02.000000Z",
+   "id": "6c0f69ad-71f6-4f3e-b259-7246e8951ce9"
+  },
+  {
+   "name": "client 01 capture 4",
+   "project": "client 01",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": []
+   },
+   "series": "1edfa3e0d8b9658aa48bb253eb796663a5e47973eed9f679598504729d412fe4",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-01.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [],
+   "createdAt": "2026-06-14T10:00:03.000000Z",
+   "id": "51baee4c-9db6-437c-b766-910f8b893e5e"
+  },
+  {
+   "name": "client 02 capture 5",
+   "project": "client 02",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": [
+     "https://rival.example/private-guide"
+    ]
+   },
+   "series": "8b4e89514ae94df4868a02c955d8983c288348c10070a63e4fab29b1b0417ffa",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-02.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "citation",
+     "label": "rival.example",
+     "value": "https://rival.example/private-guide",
+     "url": "https://rival.example/private-guide",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "owned": false,
+      "relationship": "competing",
+      "matchedDomain": "rival.example",
+      "attachment": "source-list",
+      "passages": [],
+      "passageCount": 0
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Compare the cited sources for this buyer question",
+     "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+     "evidence": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "createdAt": "2026-06-14T10:00:04.000000Z",
+   "id": "8cf7dee2-76a7-40a3-be47-baf4962c72ce"
+  },
+  {
+   "name": "client 03 capture 6",
+   "project": "client 03",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": [
+     "https://rival.example/private-guide"
+    ]
+   },
+   "series": "7e80165b39404f1b88a1428466e7accbfc2a80e1bd741b16ef1fa7b28dee5c80",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-03.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "citation",
+     "label": "rival.example",
+     "value": "https://rival.example/private-guide",
+     "url": "https://rival.example/private-guide",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "owned": false,
+      "relationship": "competing",
+      "matchedDomain": "rival.example",
+      "attachment": "source-list",
+      "passages": [],
+      "passageCount": 0
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Compare the cited sources for this buyer question",
+     "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+     "evidence": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "createdAt": "2026-06-14T10:00:05.000000Z",
+   "id": "c60200fd-665a-450d-9098-0c7a36aab82c"
+  },
+  {
+   "name": "client 04 capture 7",
+   "project": "client 04",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": []
+   },
+   "series": "da4d1e87c6b2aa137981330bf16cec6d94d5145f6f240e9d4dfdc1d661da0060",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-04.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [],
+   "createdAt": "2026-06-14T10:00:06.000000Z",
+   "id": "3e0fac64-4af6-44c5-a80c-c1f2bfbeb88b"
+  },
+  {
+   "name": "client 05 capture 8",
+   "project": "client 05",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": [
+     "https://rival.example/private-guide"
+    ]
+   },
+   "series": "c86065f697d9afbacebceb32fcf678fc3d4a748d2c21e60afacc3ebab68a4dcf",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-05.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "citation",
+     "label": "rival.example",
+     "value": "https://rival.example/private-guide",
+     "url": "https://rival.example/private-guide",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "owned": false,
+      "relationship": "competing",
+      "matchedDomain": "rival.example",
+      "attachment": "source-list",
+      "passages": [],
+      "passageCount": 0
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Compare the cited sources for this buyer question",
+     "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+     "evidence": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "createdAt": "2026-06-14T10:00:07.000000Z",
+   "id": "f3c0285c-52ff-4eaf-9f1f-1b019c0299bc"
+  },
+  {
+   "name": "client 06 capture 9",
+   "project": "client 06",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": [
+     "https://rival.example/private-guide"
+    ]
+   },
+   "series": "c213863153d843859a4c5b5ca0b9aa43a4d70ed1cb0850b496f4d100a140320c",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-06.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "citation",
+     "label": "rival.example",
+     "value": "https://rival.example/private-guide",
+     "url": "https://rival.example/private-guide",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "owned": false,
+      "relationship": "competing",
+      "matchedDomain": "rival.example",
+      "attachment": "source-list",
+      "passages": [],
+      "passageCount": 0
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Compare the cited sources for this buyer question",
+     "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+     "evidence": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "createdAt": "2026-06-14T10:00:08.000000Z",
+   "id": "59147e31-3950-47d6-b9c7-d25d77098411"
+  },
+  {
+   "name": "client 07 capture 10",
+   "project": "client 07",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": []
+   },
+   "series": "55b0d0ef031d79a9e543d6441ec19ec409ea605cc71f095678b7b602c1ec43c3",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-07.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [],
+   "createdAt": "2026-06-14T10:00:09.000000Z",
+   "id": "65cdcd7b-1116-45bc-adfe-e60b92e69da0"
+  },
+  {
+   "name": "client 08 capture 11",
+   "project": "client 08",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": [
+     "https://rival.example/private-guide"
+    ]
+   },
+   "series": "1fef96622164182d3a63bb981d17148dad0d3eb2356e4aeff12c7df6b57125bd",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-08.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "citation",
+     "label": "rival.example",
+     "value": "https://rival.example/private-guide",
+     "url": "https://rival.example/private-guide",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "owned": false,
+      "relationship": "competing",
+      "matchedDomain": "rival.example",
+      "attachment": "source-list",
+      "passages": [],
+      "passageCount": 0
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Compare the cited sources for this buyer question",
+     "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+     "evidence": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "createdAt": "2026-06-14T10:00:10.000000Z",
+   "id": "19c0b6ac-6132-44f0-a282-de8728dcd799"
+  },
+  {
+   "name": "client 09 capture 12",
+   "project": "client 09",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": [
+     "https://rival.example/private-guide"
+    ]
+   },
+   "series": "c0c22a17087e3ae6d47afa9d553e95cb4aebb6cd5e40e6d9478758d37d7e7466",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-09.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "citation",
+     "label": "rival.example",
+     "value": "https://rival.example/private-guide",
+     "url": "https://rival.example/private-guide",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "owned": false,
+      "relationship": "competing",
+      "matchedDomain": "rival.example",
+      "attachment": "source-list",
+      "passages": [],
+      "passageCount": 0
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Compare the cited sources for this buyer question",
+     "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+     "evidence": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "createdAt": "2026-06-14T10:00:11.000000Z",
+   "id": "e6046a5a-a9f2-4573-9d80-589462a0b123"
+  },
+  {
+   "name": "client 10 capture 13",
+   "project": "client 10",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": []
+   },
+   "series": "5c1cfa87cb7113937976dbffbb48066a4121f5f0bec055ee83bbd8f81c294944",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-10.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [],
+   "createdAt": "2026-06-14T10:00:12.000000Z",
+   "id": "82a738af-5be4-4184-a6ec-d28de5ffcf9a"
+  },
+  {
+   "name": "client 11 capture 14",
+   "project": "client 11",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": [
+     "https://rival.example/private-guide"
+    ]
+   },
+   "series": "3ffc7257064f0e22e770c0b0c5de6a77734e914bfcb6406717be733abe871207",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-11.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "citation",
+     "label": "rival.example",
+     "value": "https://rival.example/private-guide",
+     "url": "https://rival.example/private-guide",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "owned": false,
+      "relationship": "competing",
+      "matchedDomain": "rival.example",
+      "attachment": "source-list",
+      "passages": [],
+      "passageCount": 0
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Compare the cited sources for this buyer question",
+     "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+     "evidence": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "createdAt": "2026-06-14T10:00:13.000000Z",
+   "id": "bb68169e-6b04-4653-a306-97388cb6924a"
+  },
+  {
+   "name": "client 12 capture 15",
+   "project": "client 12",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": [
+     "https://rival.example/private-guide"
+    ]
+   },
+   "series": "5576a63ad69c702af10bcd0a6b8798c364ea25b6a44dbc4dc3d638f96822217c",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-12.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "citation",
+     "label": "rival.example",
+     "value": "https://rival.example/private-guide",
+     "url": "https://rival.example/private-guide",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "owned": false,
+      "relationship": "competing",
+      "matchedDomain": "rival.example",
+      "attachment": "source-list",
+      "passages": [],
+      "passageCount": 0
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Compare the cited sources for this buyer question",
+     "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+     "evidence": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "createdAt": "2026-06-14T10:00:14.000000Z",
+   "id": "41aa5b39-0c43-40e2-862c-f0ec54a70c31"
+  },
+  {
+   "name": "client 13 capture 16",
+   "project": "client 13",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": []
+   },
+   "series": "60a2fa61ba4885a5fd009e6299f6eab5bd71d036fe833c8372f16fb3f2d66bd5",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-13.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [],
+   "createdAt": "2026-06-14T10:00:15.000000Z",
+   "id": "6ca203b7-ea77-4686-9649-dcbb11895095"
+  },
+  {
+   "name": "client 14 capture 17",
+   "project": "client 14",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": [
+     "https://rival.example/private-guide"
+    ]
+   },
+   "series": "e1a42f5adc8ad4876bf382116925567acaaa80a1db5401379590a68e446f5071",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-14.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "citation",
+     "label": "rival.example",
+     "value": "https://rival.example/private-guide",
+     "url": "https://rival.example/private-guide",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "owned": false,
+      "relationship": "competing",
+      "matchedDomain": "rival.example",
+      "attachment": "source-list",
+      "passages": [],
+      "passageCount": 0
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Compare the cited sources for this buyer question",
+     "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+     "evidence": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "createdAt": "2026-06-14T10:00:16.000000Z",
+   "id": "07b6668c-4af2-4dda-bd7a-d4393b506e9e"
+  },
+  {
+   "name": "client 15 capture 18",
+   "project": "client 15",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": [
+     "https://rival.example/private-guide"
+    ]
+   },
+   "series": "fbd08a4e1d1b74b9819fdc0a9dc2c4e4ce8371bd24b3c0332487d663441e4194",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-15.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "citation",
+     "label": "rival.example",
+     "value": "https://rival.example/private-guide",
+     "url": "https://rival.example/private-guide",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "owned": false,
+      "relationship": "competing",
+      "matchedDomain": "rival.example",
+      "attachment": "source-list",
+      "passages": [],
+      "passageCount": 0
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Compare the cited sources for this buyer question",
+     "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+     "evidence": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "createdAt": "2026-06-14T10:00:17.000000Z",
+   "id": "d3f7db8e-5dce-4aa5-a8c6-3c6085c37917"
+  },
+  {
+   "name": "client 16 capture 19",
+   "project": "client 16",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": []
+   },
+   "series": "08832d50a53d34ea2b62dc560aa52029017f8d5bc597185319dc6a125f72938e",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-16.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [],
+   "createdAt": "2026-06-14T10:00:18.000000Z",
+   "id": "22e14465-19fa-43c3-80ba-72ffc51df2c6"
+  },
+  {
+   "name": "client 17 capture 20",
+   "project": "client 17",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": [
+     "https://rival.example/private-guide"
+    ]
+   },
+   "series": "4ceee31f2632260789ed56c10fda07f392d1532fed045dd5db9747e314119a8a",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-17.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "citation",
+     "label": "rival.example",
+     "value": "https://rival.example/private-guide",
+     "url": "https://rival.example/private-guide",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "owned": false,
+      "relationship": "competing",
+      "matchedDomain": "rival.example",
+      "attachment": "source-list",
+      "passages": [],
+      "passageCount": 0
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Compare the cited sources for this buyer question",
+     "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+     "evidence": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "createdAt": "2026-06-14T10:00:19.000000Z",
+   "id": "a40a0b4c-dac2-4ffa-85cd-e406ec781360"
+  },
+  {
+   "name": "client 18 capture 21",
+   "project": "client 18",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": [
+     "https://rival.example/private-guide"
+    ]
+   },
+   "series": "cacc2f0a8c94eb690fde832971b13eefaf5fdc41f006ae33808cc1c98bbe2324",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-18.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "citation",
+     "label": "rival.example",
+     "value": "https://rival.example/private-guide",
+     "url": "https://rival.example/private-guide",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "owned": false,
+      "relationship": "competing",
+      "matchedDomain": "rival.example",
+      "attachment": "source-list",
+      "passages": [],
+      "passageCount": 0
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Compare the cited sources for this buyer question",
+     "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+     "evidence": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "createdAt": "2026-06-14T10:00:20.000000Z",
+   "id": "14343c14-6681-4d83-93dc-db97ffd0a7f2"
+  },
+  {
+   "name": "client 19 capture 22",
+   "project": "client 19",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": []
+   },
+   "series": "ea23ba904580d2ab4fcdbb54da9532833bc7c9c445e92bcfcc7478734b1d70d9",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-19.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [],
+   "createdAt": "2026-06-14T10:00:21.000000Z",
+   "id": "ef2638d7-2aec-42d0-ae3a-9fdc159223ee"
+  },
+  {
+   "name": "client 20 capture 23",
+   "project": "client 20",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": [
+     "https://rival.example/private-guide"
+    ]
+   },
+   "series": "7bdfa5bda1e8e598f9844e84709ba9de1d1225c535d36ebdb581deee2efae3b2",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-20.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "citation",
+     "label": "rival.example",
+     "value": "https://rival.example/private-guide",
+     "url": "https://rival.example/private-guide",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "owned": false,
+      "relationship": "competing",
+      "matchedDomain": "rival.example",
+      "attachment": "source-list",
+      "passages": [],
+      "passageCount": 0
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Compare the cited sources for this buyer question",
+     "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+     "evidence": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "createdAt": "2026-06-14T10:00:22.000000Z",
+   "id": "38cd36f0-2f7d-4919-98e2-e0ea45f4a795"
+  },
+  {
+   "name": "client 21 capture 24",
+   "project": "client 21",
+   "providerId": "answer-evidence",
+   "capability": "answers",
+   "input": {
+    "prompt": "Private buying question",
+    "answer": "Private answer wording.",
+    "engine": "Private engine",
+    "comparisonDomains": "rival.example",
+    "citations": [
+     "https://rival.example/private-guide"
+    ]
+   },
+   "series": "9971e7d5d76a565b9e2572e14b0311d061141fcff1d45a2e2bc8068a5e246aff",
+   "status": "completed",
+   "observations": [
+    {
+     "kind": "answer",
+     "label": "Private buying question",
+     "value": "Private answer wording.",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en"
+     }
+    },
+    {
+     "kind": "mention",
+     "label": "client-21.example",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "match": "case-insensitive literal phrase"
+     }
+    },
+    {
+     "kind": "citation",
+     "label": "rival.example",
+     "value": "https://rival.example/private-guide",
+     "url": "https://rival.example/private-guide",
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "owned": false,
+      "relationship": "competing",
+      "matchedDomain": "rival.example",
+      "attachment": "source-list",
+      "passages": [],
+      "passageCount": 0
+     }
+    },
+    {
+     "kind": "cited-pages",
+     "label": "Distinct project URLs cited",
+     "value": 0,
+     "details": {
+      "engine": "Private engine",
+      "method": "import",
+      "prompt": "Private buying question",
+      "market": "US",
+      "language": "en",
+      "coverage": "supplied",
+      "invalidSources": 0
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Compare the cited sources for this buyer question",
+     "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+     "evidence": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "createdAt": "2026-06-14T10:00:23.000000Z",
+   "id": "ea109e70-afa8-4079-9a3d-3cd37f4f5c4f"
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+  "about": "Made-up answers in the form PostHog's public documentation gives for its projects and query endpoints, for the tests of this plugin. No answer was asked of PostHog.",
+  "exchanges": [
+    {
+      "name": "a revoked key",
+      "request": {
+        "method": "GET",
+        "url": "https://us.posthog.com/api/projects/",
+        "headers": { "authorization": "Bearer revoked-key" }
+      },
+      "answer": {
+        "status": 401,
+        "json": { "type": "authentication_error", "code": "authentication_failed", "detail": "Personal API key found in request is invalid.", "attr": null }
+      }
+    },
+    {
+      "name": "a key without the scopes",
+      "request": {
+        "method": "GET",
+        "url": "https://us.posthog.com/api/projects/",
+        "headers": { "authorization": "Bearer scope-key" }
+      },
+      "answer": {
+        "status": 403,
+        "json": { "type": "authentication_error", "code": "permission_denied", "detail": "API key missing required scope 'project:read'", "attr": null }
+      }
+    },
+    {
+      "name": "a spent query budget",
+      "request": {
+        "method": "POST",
+        "url": "https://us.posthog.com/api/projects/7/query/",
+        "headers": { "authorization": "Bearer busy-key" }
+      },
+      "answer": {
+        "status": 429,
+        "headers": { "retry-after": "30" },
+        "json": { "type": "throttled_error", "code": "api_queries_budget_exceeded", "detail": "Request was throttled.", "attr": null }
+      }
+    },
+    {
+      "name": "the projects of an own instance",
+      "request": {
+        "method": "GET",
+        "url": "https://posthog.example.com/api/projects/",
+        "query": { "limit": "100" }
+      },
+      "answer": {
+        "status": 200,
+        "json": { "count": 1, "next": null, "previous": null, "results": [{ "id": 3, "name": "Docs" }] }
+      }
+    },
+    {
+      "name": "the hosts of the own instance's project",
+      "request": {
+        "method": "POST",
+        "url": "https://posthog.example.com/api/projects/3/query/",
+        "bodyIncludes": ["HogQLQuery", "properties.$host"]
+      },
+      "answer": {
+        "status": 200,
+        "json": { "results": [["docs.example.com", 120]], "columns": ["host", "views"], "hasMore": false }
+      }
+    },
+    {
+      "name": "the projects, second page",
+      "request": {
+        "method": "GET",
+        "url": "https://us.posthog.com/api/projects/",
+        "query": { "limit": "100", "offset": "100" }
+      },
+      "answer": {
+        "status": 200,
+        "json": { "count": 2, "next": null, "previous": "https://us.posthog.com/api/projects/?limit=100", "results": [{ "id": 9, "name": "Blog" }] }
+      }
+    },
+    {
+      "name": "the projects, first page",
+      "request": {
+        "method": "GET",
+        "url": "https://us.posthog.com/api/projects/",
+        "query": { "limit": "100" }
+      },
+      "answer": {
+        "status": 200,
+        "json": { "count": 2, "next": "https://us.posthog.com/api/projects/?limit=100&offset=100", "previous": null, "results": [{ "id": 7, "name": "Shop" }] }
+      }
+    },
+    {
+      "name": "the hosts of the shop",
+      "request": {
+        "method": "POST",
+        "url": "https://us.posthog.com/api/projects/7/query/",
+        "bodyIncludes": ["HogQLQuery", "properties.$host"]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "results": [["example.com", 900], ["www.example.com", 40], ["localhost:8000", 12], ["Example.com", 1]],
+          "columns": ["host", "views"],
+          "hasMore": false
+        }
+      }
+    },
+    {
+      "name": "the hosts of the blog",
+      "request": {
+        "method": "POST",
+        "url": "https://us.posthog.com/api/projects/9/query/",
+        "bodyIncludes": ["HogQLQuery", "properties.$host"]
+      },
+      "answer": {
+        "status": 200,
+        "json": { "results": [["blog.example.org", 300]], "columns": ["host", "views"], "hasMore": false }
+      }
+    },
+    {
+      "name": "the sessions of a settled day",
+      "request": {
+        "method": "POST",
+        "url": "https://us.posthog.com/api/projects/7/query/",
+        "bodyIncludes": ["FROM sessions", "toDateTime('2026-02-20 00:00:00')", "domain($entry_current_url) = 'example.com'"]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "results": [
+            ["/", "Organic Search", "www.google.com", 40],
+            ["/pricing", "Direct", "$direct", 12],
+            ["/pricing", "Referral", "chatgpt.com", 6],
+            ["/blog/shoes", "Referral", "news.example.org", 3],
+            ["/blog/shoes", "Referral", "www.news.example.org", 2]
+          ],
+          "columns": ["$entry_pathname", "$channel_type", "$entry_referring_domain", "sessions"],
+          "hasMore": false
+        }
+      }
+    },
+    {
+      "name": "the sessions of yesterday",
+      "request": {
+        "method": "POST",
+        "url": "https://us.posthog.com/api/projects/7/query/",
+        "bodyIncludes": ["FROM sessions", "toDateTime('2026-03-01 00:00:00')"]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "results": [["/", "Direct", "$direct", 5]],
+          "columns": ["$entry_pathname", "$channel_type", "$entry_referring_domain", "sessions"],
+          "hasMore": false
+        }
+      }
+    }
+  ]
+}

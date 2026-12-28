@@ -1,0 +1,17 @@
+{
+  "operationId": "getCrawlerIdentity",
+  "name": "get_crawler_identity",
+  "description": "Read the user agent and robots.txt token of Pinler's crawler, and any addresses the operator publishes for it.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {}
+  },
+  "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

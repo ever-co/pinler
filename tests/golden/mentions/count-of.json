@@ -1,0 +1,9 @@
+{
+"from": ["apps/api/src/prospects.service.ts"],
+"cases": [
+{"input":[0,"link","links"],"output":"0 links"},
+{"input":[1,"link","links"],"output":"1 link"},
+{"input":[2,"link","links"],"output":"2 links"},
+{"input":[1000,"link","links"],"output":"1000 links"}
+]
+}

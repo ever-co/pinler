@@ -1,0 +1,172 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/observed-model.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "grok-search distinguishes the configured model from the response identifier / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.x.ai/v1/responses",
+        "body": {
+          "model": "configured-alias",
+          "input": [
+            {
+              "role": "user",
+              "content": "How is this measured?"
+            }
+          ],
+          "tools": [
+            {
+              "type": "web_search"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "output": [
+            {
+              "type": "message",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Recorded answer."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "grok-search distinguishes the configured model from the response identifier / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.x.ai/v1/responses",
+        "body": {
+          "model": "configured-alias",
+          "input": [
+            {
+              "role": "user",
+              "content": "How is this measured?"
+            }
+          ],
+          "tools": [
+            {
+              "type": "web_search"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "model": "  ",
+          "output": [
+            {
+              "type": "message",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Recorded answer."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "grok-search distinguishes the configured model from the response identifier / call 3 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.x.ai/v1/responses",
+        "body": {
+          "model": "configured-alias",
+          "input": [
+            {
+              "role": "user",
+              "content": "How is this measured?"
+            }
+          ],
+          "tools": [
+            {
+              "type": "web_search"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "model": "observed-v2",
+          "output": [
+            {
+              "type": "message",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Recorded answer."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "grok-search distinguishes the configured model from the response identifier / call 4 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.x.ai/v1/responses",
+        "body": {
+          "model": "configured-alias",
+          "input": [
+            {
+              "role": "user",
+              "content": "How is this measured?"
+            }
+          ],
+          "tools": [
+            {
+              "type": "web_search"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "model": "configured-alias",
+          "output": [
+            {
+              "type": "message",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Recorded answer."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

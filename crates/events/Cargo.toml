@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-events"
+description = "Emitting events and audit entries inside a transaction, and consuming events."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-db.workspace = true
+ever-pinler-events-api.workspace = true
+ever-pinler-jobs.workspace = true
+
+sea-orm.workspace = true
+sea-orm-migration.workspace = true
+serde_json.workspace = true
+time.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+ever-pinler-db = { workspace = true, features = ["testing"] }
+ever-pinler-jobs = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+schemars.workspace = true
+serde.workspace = true
+tokio.workspace = true

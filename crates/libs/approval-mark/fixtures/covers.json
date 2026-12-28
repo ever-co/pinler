@@ -1,0 +1,368 @@
+[
+  {
+    "what": "a text for nobody",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "go_on": "ask-each"
+    },
+    "fingerprint": "bb7643fc417a5645914fb888605fcc34fade71e644311aa635b1fbd2f483b832"
+  },
+  {
+    "what": "a text, any sender, one person",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "go_on": "ask-each",
+      "people": {
+        "one": {
+          "contact": "00000000-0000-0000-0000-000000000001"
+        }
+      }
+    },
+    "fingerprint": "5917291c3412b2a9d9f8090136a82e8e3ee80b8e21aa85126680c45ade49589f"
+  },
+  {
+    "what": "a letter",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "go_on": "ask-each",
+      "people": {
+        "one": {
+          "contact": "00000000-0000-0000-0000-000000000001"
+        }
+      },
+      "sender": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "fingerprint": "2e68055a0b9bfcaa8742011430a74e2e00267b0bab0ed56c0b216814c17ab90a"
+  },
+  {
+    "what": "the same letter to somebody else",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "go_on": "ask-each",
+      "people": {
+        "one": {
+          "contact": "00000000-0000-0000-0000-000000000002"
+        }
+      },
+      "sender": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "fingerprint": "39661ad0c83bfe1ae3ea6d07cbfec948135387d1e16fa419422fb202b382a442"
+  },
+  {
+    "what": "the same letter from another sender",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "go_on": "ask-each",
+      "people": {
+        "one": {
+          "contact": "00000000-0000-0000-0000-000000000001"
+        }
+      },
+      "sender": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "fingerprint": "baeaf84e06218825577e58219a3a121e32161f27c7b6a9f9802a181b90c71286"
+  },
+  {
+    "what": "another letter",
+    "covers": {
+      "texts": [
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "go_on": "ask-each",
+      "people": {
+        "one": {
+          "contact": "00000000-0000-0000-0000-000000000001"
+        }
+      },
+      "sender": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "fingerprint": "bbcbe69eeca20184520018b03df4fbf0c37ec794d7778ee34066717144761e66"
+  },
+  {
+    "what": "an e-mail to a group",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "go_on": "ask-each",
+      "people": {
+        "snapshot": {
+          "snapshot": "00000000-0000-0000-0000-000000000001",
+          "count": 214
+        }
+      },
+      "sender": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "fingerprint": "a822010401bf59718a72f472fbf6a79725f59e92460a0dd3770e7abc12897d7d"
+  },
+  {
+    "what": "the same with one person more",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "go_on": "ask-each",
+      "people": {
+        "snapshot": {
+          "snapshot": "00000000-0000-0000-0000-000000000001",
+          "count": 215
+        }
+      },
+      "sender": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "fingerprint": "9490cbf994a3739de2ca5de4675d72f256d54c1863245c7215ec4c1af05557e9"
+  },
+  {
+    "what": "two texts",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "go_on": "ask-each",
+      "people": {
+        "snapshot": {
+          "snapshot": "00000000-0000-0000-0000-000000000001",
+          "count": 214
+        }
+      },
+      "sender": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "fingerprint": "f553e392fb77b9ee4d2b166d78bd13aa454387eb743bda22ce37c03b91983e36"
+  },
+  {
+    "what": "two texts the other way round",
+    "covers": {
+      "texts": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "go_on": "ask-each",
+      "people": {
+        "snapshot": {
+          "snapshot": "00000000-0000-0000-0000-000000000001",
+          "count": 214
+        }
+      },
+      "sender": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "fingerprint": "7e08e746e15b276d75aaede232aa900b9c934ea3acd99f1144b231e874e909e9"
+  },
+  {
+    "what": "two texts without another question",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "go_on": "all",
+      "people": {
+        "snapshot": {
+          "snapshot": "00000000-0000-0000-0000-000000000001",
+          "count": 214
+        }
+      },
+      "sender": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "fingerprint": "b4a4c458c91ffbc229847806a08a9f265e78fcc2d042ef9a56992e36e799815e"
+  },
+  {
+    "what": "whoever comes in",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "go_on": "ask-each",
+      "people": {
+        "who-enters": {
+          "rule": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        }
+      },
+      "sender": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "fingerprint": "69ace44042628623cf3c171812edb528f03022790b6664895fa4803d317b14ef"
+  },
+  {
+    "what": "whoever comes in, up to 50 a day",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "go_on": "ask-each",
+      "people": {
+        "who-enters": {
+          "rule": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "most_a_day": 50
+        }
+      },
+      "sender": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "fingerprint": "d44b01ae493fd1ce9bbd17db5586f63a75d7f532ce7e73ced9c372296ef51568"
+  },
+  {
+    "what": "a pace for each day",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "go_on": "ask-each",
+      "people": {
+        "snapshot": {
+          "snapshot": "00000000-0000-0000-0000-000000000001",
+          "count": 214
+        }
+      },
+      "sender": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "pace": {
+        "most_a_day": 100
+      }
+    },
+    "fingerprint": "e8b944fb841f24820391755707cebe8f4a515ac37e9307de716605d776e78c43"
+  },
+  {
+    "what": "a pace for each hour",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "go_on": "ask-each",
+      "people": {
+        "snapshot": {
+          "snapshot": "00000000-0000-0000-0000-000000000001",
+          "count": 214
+        }
+      },
+      "sender": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "pace": {
+        "most_an_hour": 100
+      }
+    },
+    "fingerprint": "24be6baa3d057647dfd6bbeed9f77ed07c6bb122206d42b44f51f3ee039fd3aa"
+  },
+  {
+    "what": "a pace with a start",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "go_on": "ask-each",
+      "people": {
+        "snapshot": {
+          "snapshot": "00000000-0000-0000-0000-000000000001",
+          "count": 214
+        }
+      },
+      "sender": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "pace": {
+        "starts_at": "2026-03-02T09:00:00Z",
+        "most_a_day": 100,
+        "most_an_hour": 20
+      }
+    },
+    "fingerprint": "e15c4bca0077a27083855eab3b9e8b384034df17846811379c8eb478db6868f0"
+  },
+  {
+    "what": "texts for single people",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "go_on": "ask-each",
+      "people": {
+        "snapshot": {
+          "snapshot": "00000000-0000-0000-0000-000000000001",
+          "count": 40
+        }
+      },
+      "sender": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "personal": {
+        "mark": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "count": 40,
+        "read": 40
+      }
+    },
+    "fingerprint": "1df19e66f7fdbae8ec3e521c247df2ae8eb2b292942941f7d2df2abbea881c6a"
+  },
+  {
+    "what": "an automation",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      ],
+      "go_on": "all",
+      "people": {
+        "who-enters": {
+          "rule": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "most_a_day": 50
+        }
+      },
+      "sender": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "plan": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "fingerprint": "51ed6a94c71957fcc71a95d8716c0bb9604e130bbedeecbda12723e3fdcdafd3"
+  },
+  {
+    "what": "a plan without a text",
+    "covers": {
+      "texts": [],
+      "go_on": "ask-each",
+      "plan": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "fingerprint": "38b8f73f0e14dff0ef7dff4c1b953089c9f607a096e8fc2cfbf3dba2a81aaaff"
+  },
+  {
+    "what": "a page and its days",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "go_on": "ask-each",
+      "plan": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "fingerprint": "455ca6ababd83f17ad28d41376b152f69e0366db2ada6483f09333bfaf5e9b35"
+  },
+  {
+    "what": "a letter to somebody named by a mark",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "go_on": "ask-each",
+      "people": {
+        "one": {
+          "person": "da09d627-4a88-578f-b072-64e8574e7e71"
+        }
+      },
+      "sender": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "fingerprint": "427767e06530a0f3b05a208f9d67d9b40820b41fb6c9ee6553c87337d74336e9"
+  },
+  {
+    "what": "the same letter to somebody else, named by a mark",
+    "covers": {
+      "texts": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "go_on": "ask-each",
+      "people": {
+        "one": {
+          "person": "31b786c2-d555-55db-b172-a502af803061"
+        }
+      },
+      "sender": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "fingerprint": "1db61e319dc2f8eaca0090e8c6b29096912f735d340db9d8b51afd6d62a7b015"
+  }
+]

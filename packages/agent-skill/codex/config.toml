@@ -1,0 +1,4 @@
+# Add to ~/.codex/config.toml. Codex sends PINLER_WORKSPACE_KEY as the bearer credential.
+[mcp_servers.pinler]
+url = "https://mcp.pinler.com/mcp"
+bearer_token_env_var = "PINLER_WORKSPACE_KEY"

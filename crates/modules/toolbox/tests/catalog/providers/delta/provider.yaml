@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+kind: provider
+version: 1
+id: delta
+title: Delta
+about: A made-up open service that reads public pages as text.
+home: https://delta.test
+docs: https://delta.test/docs
+areas: [web]
+origin: https://delta.test
+access: { way: none }
+terms: { resale: allowed, source: https://delta.test/terms, checked: 2026-12-20 }
+checked: 2026-12-20

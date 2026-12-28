@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-readability"
+description = "How easy an English text is to read: grade, reading ease, long sentences and tips."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-stable-json.workspace = true
+ever-pinler-text-rules.workspace = true
+
+regex.workspace = true
+serde.workspace = true
+unicode-normalization.workspace = true
+
+[dev-dependencies]
+ever-pinler-golden-cases.workspace = true
+serde_json.workspace = true

@@ -1,0 +1,17 @@
+{
+  "operationId": "listPublicTools",
+  "name": "list_public_tools",
+  "description": "List the free SEO checks, whether each is set up on this installation, and their rate limits.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {}
+  },
+  "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

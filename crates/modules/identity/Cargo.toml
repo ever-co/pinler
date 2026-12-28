@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-mod-identity"
+description = "Who somebody is: accounts, the ways to sign in, sessions, visitors without an account, the demo."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-auth.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-db.workspace = true
+ever-pinler-http.workspace = true
+ever-pinler-identity-api.workspace = true
+ever-pinler-identity-provider-api.workspace = true
+ever-pinler-jobs.workspace = true
+ever-pinler-mail-api.workspace = true
+ever-pinler-module-api.workspace = true
+ever-pinler-plugin-api.workspace = true
+
+aes-gcm.workspace = true
+axum.workspace = true
+base64.workspace = true
+getrandom.workspace = true
+hmac.workspace = true
+percent-encoding.workspace = true
+regex.workspace = true
+scrypt.workspace = true
+sea-orm.workspace = true
+sea-orm-migration.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+unicode-normalization.workspace = true
+url.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+ever-pinler-db = { workspace = true, features = ["testing"] }
+ever-pinler-identity-api = { workspace = true, features = ["testing"] }
+ever-pinler-module-api = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+futures-util.workspace = true

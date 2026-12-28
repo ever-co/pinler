@@ -1,0 +1,616 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/market-mentions.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "buyer-topic research records only indexed source domains and safely encodes literal search terms / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/llm_mentions/target_metrics/live",
+        "body": [
+          {
+            "location_name": "United States",
+            "language_code": "en",
+            "platform": "chat_gpt",
+            "internal_list_limit": 10,
+            "target": [
+              {
+                "keyword": "C%2B%2B 50%25",
+                "search_filter": "include",
+                "search_scope": [
+                  "question"
+                ],
+                "match_type": "word_match"
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "research-<key:1>",
+              "status_code": 20000,
+              "data": {
+                "location_name": "United States",
+                "language_code": "en",
+                "platform": "chat_gpt",
+                "internal_list_limit": 10,
+                "target": [
+                  {
+                    "keyword": "C%2B%2B 50%25",
+                    "search_filter": "include",
+                    "search_scope": [
+                      "question"
+                    ],
+                    "match_type": "word_match"
+                  }
+                ]
+              },
+              "result": [
+                {
+                  "aggregated_metrics": {
+                    "sources_domain": [
+                      {
+                        "key": "Editor.Example",
+                        "mentions": 8,
+                        "ai_search_volume": 89
+                      },
+                      {
+                        "key": "reader.example",
+                        "mentions": null
+                      }
+                    ],
+                    "search_results_domain": [
+                      {
+                        "key": "unrelated.example",
+                        "mentions": 100
+                      }
+                    ]
+                  },
+                  "items": null
+                }
+              ],
+              "cost": 0.014
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "a source domain history preserves calendar gaps, zero, missing volume and the bounded period / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/llm_mentions/historical/live",
+        "body": [
+          {
+            "location_code": 2840,
+            "language_code": "en",
+            "platform": "google",
+            "target": [
+              {
+                "domain": "journal.example",
+                "search_filter": "include",
+                "search_scope": [
+                  "sources"
+                ],
+                "include_subdomains": true
+              }
+            ],
+            "date_from": "2025-08-01",
+            "date_to": "2025-10-31"
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "research-<key:1>",
+              "status_code": 20000,
+              "data": {
+                "location_code": 2840,
+                "language_code": "en",
+                "platform": "google",
+                "target": [
+                  {
+                    "domain": "journal.example",
+                    "search_filter": "include",
+                    "search_scope": [
+                      "sources"
+                    ],
+                    "include_subdomains": true
+                  }
+                ],
+                "date_from": "2025-08-01",
+                "date_to": "2025-10-31"
+              },
+              "result": [
+                {
+                  "items_count": 3,
+                  "items": [
+                    {
+                      "year": 2025,
+                      "month": 10,
+                      "metrics": {
+                        "mentions": 0,
+                        "ai_search_volume": 0
+                      }
+                    },
+                    {
+                      "year": 2025,
+                      "month": 8,
+                      "metrics": {
+                        "mentions": 17,
+                        "ai_search_volume": null
+                      }
+                    },
+                    {
+                      "year": 2025,
+                      "month": 7,
+                      "metrics": {
+                        "mentions": 4,
+                        "ai_search_volume": 2
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "empty, unreported and contradictory market index results remain distinguishable / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/llm_mentions/target_metrics/live",
+        "body": [
+          {
+            "location_name": "United States",
+            "language_code": "en",
+            "platform": "google",
+            "internal_list_limit": 10,
+            "target": [
+              {
+                "keyword": "research",
+                "search_filter": "include",
+                "search_scope": [
+                  "question"
+                ],
+                "match_type": "word_match"
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "empty",
+              "status_code": 20000,
+              "result": [
+                {
+                  "aggregated_metrics": {
+                    "sources_domain": []
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "empty, unreported and contradictory market index results remain distinguishable / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/llm_mentions/target_metrics/live",
+        "body": [
+          {
+            "location_name": "United States",
+            "language_code": "en",
+            "platform": "google",
+            "internal_list_limit": 10,
+            "target": [
+              {
+                "keyword": "research",
+                "search_filter": "include",
+                "search_scope": [
+                  "question"
+                ],
+                "match_type": "word_match"
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "empty",
+              "status_code": 40102,
+              "result": null,
+              "cost": 0
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "empty, unreported and contradictory market index results remain distinguishable / call 3 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/llm_mentions/historical/live",
+        "body": [
+          {
+            "location_name": "United States",
+            "language_code": "en",
+            "platform": "google",
+            "target": [
+              {
+                "domain": "journal.example",
+                "search_filter": "include",
+                "search_scope": [
+                  "sources"
+                ],
+                "include_subdomains": true
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "empty",
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": null,
+                  "items_count": 0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "empty, unreported and contradictory market index results remain distinguishable / call 4 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/llm_mentions/historical/live",
+        "body": [
+          {
+            "location_name": "United States",
+            "language_code": "en",
+            "platform": "google",
+            "target": [
+              {
+                "domain": "journal.example",
+                "search_filter": "include",
+                "search_scope": [
+                  "sources"
+                ],
+                "include_subdomains": true
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "empty",
+              "status_code": 40102,
+              "result": null,
+              "cost": 0
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "empty, unreported and contradictory market index results remain distinguishable / call 5 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/llm_mentions/target_metrics/live",
+        "body": [
+          {
+            "location_name": "United States",
+            "language_code": "en",
+            "platform": "google",
+            "internal_list_limit": 10,
+            "target": [
+              {
+                "keyword": "research",
+                "search_filter": "include",
+                "search_scope": [
+                  "question"
+                ],
+                "match_type": "word_match"
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "malformed",
+              "status_code": 20000,
+              "result": [
+                {
+                  "aggregated_metrics": {}
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "empty, unreported and contradictory market index results remain distinguishable / call 6 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/llm_mentions/target_metrics/live",
+        "body": [
+          {
+            "location_name": "United States",
+            "language_code": "en",
+            "platform": "google",
+            "internal_list_limit": 10,
+            "target": [
+              {
+                "keyword": "research",
+                "search_filter": "include",
+                "search_scope": [
+                  "question"
+                ],
+                "match_type": "word_match"
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "malformed",
+              "status_code": 20000,
+              "result": [
+                {
+                  "aggregated_metrics": {
+                    "sources_domain": [
+                      {
+                        "key": "source.example",
+                        "mentions": 1
+                      },
+                      {
+                        "key": "source.example",
+                        "mentions": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "empty, unreported and contradictory market index results remain distinguishable / call 7 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/llm_mentions/target_metrics/live",
+        "body": [
+          {
+            "location_name": "United States",
+            "language_code": "en",
+            "platform": "google",
+            "internal_list_limit": 10,
+            "target": [
+              {
+                "keyword": "research",
+                "search_filter": "include",
+                "search_scope": [
+                  "question"
+                ],
+                "match_type": "word_match"
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "malformed",
+              "status_code": 20000,
+              "result": [
+                {
+                  "aggregated_metrics": {
+                    "sources_domain": [
+                      {
+                        "key": "source.example",
+                        "mentions": -1
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "empty, unreported and contradictory market index results remain distinguishable / call 8 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/llm_mentions/target_metrics/live",
+        "body": [
+          {
+            "location_name": "United States",
+            "language_code": "en",
+            "platform": "google",
+            "internal_list_limit": 10,
+            "target": [
+              {
+                "keyword": "research",
+                "search_filter": "include",
+                "search_scope": [
+                  "question"
+                ],
+                "match_type": "word_match"
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "malformed",
+              "status_code": 20000,
+              "result": [
+                {
+                  "aggregated_metrics": {
+                    "sources_domain": [
+                      {
+                        "key": "https://not-a-domain.example/page",
+                        "mentions": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "empty, unreported and contradictory market index results remain distinguishable / call 9 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/llm_mentions/target_metrics/live",
+        "body": [
+          {
+            "location_name": "United States",
+            "language_code": "en",
+            "platform": "google",
+            "internal_list_limit": 10,
+            "target": [
+              {
+                "keyword": "research",
+                "search_filter": "include",
+                "search_scope": [
+                  "question"
+                ],
+                "match_type": "word_match"
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "wrong-platform",
+              "status_code": 20000,
+              "data": {
+                "platform": "chat_gpt"
+              },
+              "result": [
+                {
+                  "aggregated_metrics": {
+                    "sources_domain": []
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

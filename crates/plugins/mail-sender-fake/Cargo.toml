@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-plugin-mail-sender-fake"
+description = "The made-up mail service as a plugin, for a server under test and the demo. It sends nothing."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-mail-sender-api = { workspace = true, features = ["fake"] }
+ever-pinler-plugin-api.workspace = true

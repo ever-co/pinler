@@ -1,0 +1,18 @@
+{
+"from": ["packages/providers/src/crawler.ts","packages/providers/src/contracts.ts"],
+"cases": [
+{"name":"the site itself","input":["https://salon.example/a","salon.example"],"output":"in scope"},
+{"name":"www","input":["https://www.salon.example/","salon.example"],"output":"in scope"},
+{"name":"a deeper name","input":["https://a.b.salon.example/","salon.example"],"output":"in scope"},
+{"name":"a name that only ends the same","input":["https://badsalon.example/","salon.example"],"error":"The crawl is limited to public pages on the project domain."},
+{"name":"another site","input":["https://elsewhere.example/","salon.example"],"error":"The crawl is limited to public pages on the project domain."},
+{"name":"port 80 named on https","input":["https://salon.example:80/","salon.example"],"output":"in scope"},
+{"name":"port 443 named on http","input":["http://salon.example:443/","salon.example"],"output":"in scope"},
+{"name":"port 8080","input":["https://salon.example:8080/","salon.example"],"error":"The crawl is limited to public pages on the project domain."},
+{"name":"ftp","input":["ftp://salon.example/","salon.example"],"error":"Only HTTP and HTTPS URLs without credentials are supported."},
+{"name":"a password","input":["https://a:b@salon.example/","salon.example"],"error":"Only HTTP and HTTPS URLs without credentials are supported."},
+{"name":"2048 signs","input":[{"length":2048,"sha256":"7589fadce173ce7fd97865feadcc5e41291316cb65b6f6b7adaa99671e097063","starts":"https://salon.example/aa","ends":"aaaaaaaaaaaaaaaaaaaaaaaa"},"salon.example"],"output":"in scope"},
+{"name":"2049 signs","input":[{"length":2049,"sha256":"c9d495a6bb5e4704b1284acbaedc70d6d04b52509cb58d53f2860820f20a5e7a","starts":"https://salon.example/aa","ends":"aaaaaaaaaaaaaaaaaaaaaaaa"},"salon.example"],"error":"The URL exceeds the 2048-character collection limit."},
+{"name":"too long and on another site: the length is said first","input":[{"length":2049,"sha256":"f74c4bbbb07b557f604f283bc8a1d24cdd2e28383b9256a07265d62653683bca","starts":"https://other.example/aa","ends":"aaaaaaaaaaaaaaaaaaaaaaaa"},"salon.example"],"error":"The URL exceeds the 2048-character collection limit."}
+]
+}

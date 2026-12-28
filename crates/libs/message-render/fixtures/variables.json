@@ -1,0 +1,34 @@
+{
+  "values": [
+    "contact.first_name",
+    "audience.name",
+    "audience.product",
+    "audience.product_description",
+    "audience.product_url_label",
+    "audience.from_name",
+    "audience.from_email",
+    "membership.signed_up_month",
+    "membership.source_site",
+    "membership.edition_interest",
+    "membership.role",
+    "footer.reason",
+    "footer.unsubscribe_label",
+    "sender.legal_name",
+    "sender.postal_address",
+    "links.confirm_valid_days"
+  ],
+  "yes_or_no": [
+    "membership.imported",
+    "membership.late_welcome",
+    "membership.intent_demo",
+    "membership.intent_waitlist",
+    "membership.intent_hiring",
+    "membership.from_app"
+  ],
+  "links": [
+    "audience.product_url",
+    "links.unsubscribe",
+    "links.confirm",
+    "links.optin_ever_newsletter"
+  ]
+}

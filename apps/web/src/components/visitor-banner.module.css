@@ -1,0 +1,24 @@
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  background: var(--tint);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 4px;
+}
+.banner p {
+  flex: 1 1 320px;
+  max-width: 72ch;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.actions :global(.button-link) {
+  min-height: 36px;
+  padding: 6px 14px;
+}

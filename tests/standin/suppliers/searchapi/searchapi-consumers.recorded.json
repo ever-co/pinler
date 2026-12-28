@@ -1,0 +1,521 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/searchapi-consumers.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "chatgpt archives one consumer turn with its returned identity, citations and locale evidence / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "chatgpt",
+          "q": "Which page describes the process?",
+          "country": "de",
+          "web_search": "true"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success",
+            "id": "fixture-search",
+            "created_at": "2026-09-14T07:00:00Z"
+          },
+          "search_parameters": {
+            "engine": "chatgpt",
+            "q": "Which page describes the process?",
+            "country": "de",
+            "web_search": "true"
+          },
+          "response_metadata": {
+            "model": "fixture model",
+            "language": "it",
+            "detected_location": "Reading, UK",
+            "is_web_search_performed": false,
+            "conversation_token": "unused-secret"
+          },
+          "markdown": "  A recorded statement.\n",
+          "text_blocks": [
+            {
+              "answer": "A recorded statement.",
+              "reference_indexes": [
+                0
+              ]
+            }
+          ],
+          "reference_links": [
+            {
+              "index": 0,
+              "link": "https://research.example/claim",
+              "title": "Observed source"
+            }
+          ],
+          "citations": [
+            {
+              "index": 23,
+              "source_indexes": [
+                0
+              ]
+            }
+          ],
+          "web_results": [
+            {
+              "link": "https://uncited.example/"
+            }
+          ],
+          "related_questions": [
+            {
+              "question": "Another turn?"
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "gemini archives one consumer turn with its returned identity, citations and locale evidence / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "gemini",
+          "q": "Which page describes the process?",
+          "gl": "de"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success",
+            "id": "fixture-search",
+            "created_at": "2026-09-14T07:00:00Z"
+          },
+          "search_parameters": {
+            "engine": "gemini",
+            "q": "Which page describes the process?",
+            "gl": "de"
+          },
+          "response_metadata": {
+            "model": "fixture model",
+            "language": "it",
+            "detected_location": "Reading, UK",
+            "is_web_search_performed": false,
+            "conversation_token": "unused-secret"
+          },
+          "markdown": "  A recorded statement.\n",
+          "text_blocks": [
+            {
+              "answer": "A recorded statement.",
+              "reference_indexes": [
+                0
+              ]
+            }
+          ],
+          "reference_links": [
+            {
+              "index": 0,
+              "link": "https://research.example/claim",
+              "title": "Observed source"
+            }
+          ],
+          "citations": [
+            {
+              "index": 23,
+              "source_indexes": [
+                0
+              ]
+            }
+          ],
+          "web_results": [
+            {
+              "link": "https://uncited.example/"
+            }
+          ],
+          "related_questions": [
+            {
+              "question": "Another turn?"
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "unreturned locale, model and source fields remain unknown even with a configured project / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "gemini",
+          "q": "Which page describes the process?",
+          "gl": "ca"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success",
+            "id": "fixture-search",
+            "created_at": "2026-09-14T07:00:00Z"
+          },
+          "text_blocks": [
+            {
+              "answer": "From a block."
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "unreturned locale, model and source fields remain unknown even with a configured project / call 2 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "gemini",
+          "q": "Which page describes the process?",
+          "gl": "ca"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success",
+            "id": "fixture-search",
+            "created_at": "2026-09-14T07:00:00Z"
+          },
+          "text_blocks": [
+            {
+              "answer": "From a block."
+            }
+          ],
+          "reference_links": []
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "unreturned locale, model and source fields remain unknown even with a configured project / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "gemini",
+          "q": "Which page describes the process?",
+          "gl": "ca"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success",
+            "id": "fixture-search",
+            "created_at": "2026-09-14T07:00:00Z"
+          },
+          "text_blocks": [
+            {
+              "answer": "From a block."
+            }
+          ],
+          "reference_links": [
+            {
+              "link": "invalid"
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "a truncated turn and a bad claim-end marker preserve usable data and avoid false negatives / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "chatgpt",
+          "q": "Which page describes the process?",
+          "country": "de",
+          "web_search": "true"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success",
+            "id": "fixture-search",
+            "created_at": "2026-09-14T07:00:00Z"
+          },
+          "markdown": "Bounded text.",
+          "response_metadata": {
+            "is_truncated": true
+          },
+          "reference_links": [
+            {
+              "index": 0,
+              "link": "https://research.example/claim"
+            }
+          ],
+          "citations": [
+            {
+              "index": 5,
+              "source_indexes": [
+                0,
+                99
+              ]
+            },
+            {
+              "index": 90,
+              "source_indexes": [
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "reordered and duplicate source IDs cannot attach a claim end to the wrong URL / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "chatgpt",
+          "q": "Which page describes the process?",
+          "country": "de",
+          "web_search": "true"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success",
+            "id": "fixture-search",
+            "created_at": "2026-09-14T07:00:00Z"
+          },
+          "markdown": "A claim.",
+          "reference_links": [
+            {
+              "index": 1,
+              "link": "https://first.example/"
+            },
+            {
+              "index": 0,
+              "link": "https://second.example/"
+            },
+            {
+              "index": 2,
+              "link": "https://third.example/"
+            },
+            {
+              "index": 2,
+              "link": "https://fourth.example/"
+            },
+            {
+              "index": 4,
+              "link": "https://research.example/claim"
+            }
+          ],
+          "text_blocks": [
+            {
+              "answer": "A claim.",
+              "reference_indexes": [
+                1
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "index": 8,
+              "source_indexes": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "empty successful surfaces retain the receipt while supplier errors and conflicting identities fail / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "gemini",
+          "q": "Which page describes the process?",
+          "gl": "de"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success",
+            "id": "fixture-search",
+            "created_at": "2026-09-14T07:00:00Z"
+          },
+          "search_parameters": {
+            "gl": "gb"
+          },
+          "response_metadata": {
+            "model": "chosen",
+            "language": "en-GB"
+          }
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "empty successful surfaces retain the receipt while supplier errors and conflicting identities fail / call 2 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "gemini",
+          "q": "Which page describes the process?",
+          "gl": "de"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success",
+            "id": "fixture-search",
+            "created_at": "2026-09-14T07:00:00Z"
+          },
+          "error": "private example"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "empty successful surfaces retain the receipt while supplier errors and conflicting identities fail / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "gemini",
+          "q": "Which page describes the process?",
+          "gl": "de"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success",
+            "id": "fixture-search",
+            "created_at": "2026-09-14T07:00:00Z"
+          },
+          "search_parameters": {
+            "engine": "different"
+          }
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "empty successful surfaces retain the receipt while supplier errors and conflicting identities fail / call 4 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "gemini",
+          "q": "Which page describes the process?",
+          "gl": "de"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success",
+            "id": "fixture-search",
+            "created_at": "2026-09-14T07:00:00Z"
+          },
+          "search_parameters": {
+            "q": "different"
+          }
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "empty successful surfaces retain the receipt while supplier errors and conflicting identities fail / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "gemini",
+          "q": "Which page describes the process?",
+          "gl": "de"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success",
+            "id": "fixture-search",
+            "created_at": "2026-09-14T07:00:00Z"
+          },
+          "text_blocks": [
+            {
+              "unknown": true
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

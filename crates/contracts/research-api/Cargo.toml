@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-research-api"
+description = "What other modules ask the module research to do: start and record runs, read their state, track questions, and the event of a finished run."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of every crate that starts or reads runs: a fake read from a file, which keeps what it was asked.
+testing = ["dep:ever-pinler-test-utils"]
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-events-api.workspace = true
+ever-pinler-projects-api.workspace = true
+ever-pinler-research-data-api.workspace = true
+ever-pinler-test-utils = { workspace = true, optional = true }
+
+async-trait.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+ever-pinler-research-api = { path = ".", features = ["testing"] }
+ever-pinler-research-data-api = { workspace = true, features = ["testing"] }
+ever-pinler-usage-api = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+tokio.workspace = true

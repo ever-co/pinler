@@ -1,0 +1,165 @@
+{
+  "about": "Made-up runs of one project in the form the live app's public operation listRuns gives them, for the tests of this plugin. No run was read from the live app.",
+  "runs": [
+    {
+      "id": "1e2d3c4b-5a69-4788-9a6b-5c4d3e2f1a0b",
+      "projectId": "6f1c2b0a-1d2e-4f3a-9b8c-7d6e5f4a3b2c",
+      "scheduleId": null,
+      "providerId": "answers",
+      "capability": "answers",
+      "input": { "prompt": "best salon booking app" },
+      "series": "1111111111111111111111111111111111111111111111111111111111111111",
+      "status": "failed",
+      "error": "The answer supplier did not answer in time.",
+      "observations": [],
+      "recommendations": [],
+      "cost": null,
+      "createdAt": "2026-09-01T08:00:00.000Z",
+      "startedAt": "2026-09-01T08:00:02.000Z",
+      "completedAt": "2026-09-01T08:01:02.000Z"
+    },
+    {
+      "id": "7a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d",
+      "projectId": "6f1c2b0a-1d2e-4f3a-9b8c-7d6e5f4a3b2c",
+      "scheduleId": "3b4c5d6e-7f80-4a1b-9c2d-3e4f5a6b7c8d",
+      "providerId": "answers",
+      "capability": "answers",
+      "input": { "prompt": "best salon booking app" },
+      "series": "2222222222222222222222222222222222222222222222222222222222222222",
+      "status": "completed",
+      "error": null,
+      "observations": [
+        {
+          "kind": "answer",
+          "label": "best salon booking app",
+          "value": "Acme Booking and Birch Schedule are the tools salons name most. [Acme Booking](https://acme.test/salons) takes deposits.",
+          "details": {
+            "engine": "chat-app",
+            "method": "search-surface",
+            "observedAt": "2026-09-02T08:00:41.000Z",
+            "prompt": "best salon booking app",
+            "market": "US",
+            "language": "en",
+            "projectMarket": "US",
+            "projectLanguage": "en",
+            "marketSource": "supplier",
+            "languageSource": "supplier"
+          }
+        },
+        {
+          "kind": "mention",
+          "label": "Acme Booking",
+          "value": 1,
+          "details": { "engine": "chat-app", "match": "case-insensitive literal phrase" }
+        },
+        {
+          "kind": "citation",
+          "label": "Salon booking software",
+          "value": "Acme Booking takes deposits.",
+          "url": "https://acme.test/salons",
+          "details": { "engine": "chat-app", "owned": true }
+        },
+        {
+          "kind": "citation",
+          "label": "The best booking tools for salons",
+          "value": "https://reviews.example.com/salon-booking",
+          "url": "https://reviews.example.com/salon-booking?utm_source=chat.example.com",
+          "details": { "engine": "chat-app", "owned": false }
+        },
+        {
+          "kind": "cited-pages",
+          "label": "Distinct project URLs cited",
+          "value": 1,
+          "details": { "engine": "chat-app", "coverage": "supplied" }
+        },
+        {
+          "kind": "answer",
+          "label": "best salon booking app",
+          "value": "Salons often pick Birch Schedule for its reminders.",
+          "details": {
+            "engine": "made-up-model",
+            "method": "model-api",
+            "model": "made-up-model-2026-08-07",
+            "modelSource": "provider",
+            "observedAt": "2026-09-02T08:00:09.000Z",
+            "prompt": "best salon booking app",
+            "market": "US",
+            "language": "en"
+          }
+        },
+        {
+          "kind": "mention",
+          "label": "Acme Booking",
+          "value": 0,
+          "details": { "engine": "made-up-model", "match": "case-insensitive literal phrase" }
+        }
+      ],
+      "recommendations": [],
+      "cost": null,
+      "createdAt": "2026-09-02T08:00:00.000Z",
+      "startedAt": "2026-09-02T08:00:01.000Z",
+      "completedAt": "2026-09-02T08:00:44.000Z"
+    },
+    {
+      "id": "5d4c3b2a-1f0e-4d9c-8b7a-6f5e4d3c2b1a",
+      "projectId": "6f1c2b0a-1d2e-4f3a-9b8c-7d6e5f4a3b2c",
+      "scheduleId": null,
+      "providerId": "lighthouse",
+      "capability": "audit",
+      "input": { "url": "https://acme.test/" },
+      "series": "3333333333333333333333333333333333333333333333333333333333333333",
+      "status": "completed",
+      "error": null,
+      "observations": [
+        { "kind": "score", "label": "Performance", "value": 91, "details": {} }
+      ],
+      "recommendations": [],
+      "cost": null,
+      "createdAt": "2026-09-02T09:00:00.000Z",
+      "startedAt": "2026-09-02T09:00:01.000Z",
+      "completedAt": "2026-09-02T09:00:30.000Z"
+    },
+    {
+      "id": "9c8b7a6d-5e4f-4d3c-9b2a-1f0e9d8c7b6a",
+      "projectId": "6f1c2b0a-1d2e-4f3a-9b8c-7d6e5f4a3b2c",
+      "scheduleId": null,
+      "providerId": "answers",
+      "capability": "answers",
+      "input": { "prompt": "salon software with deposits" },
+      "series": "4444444444444444444444444444444444444444444444444444444444444444",
+      "status": "completed",
+      "error": null,
+      "observations": [
+        {
+          "kind": "answer",
+          "label": "salon software with deposits",
+          "value": "Birch Schedule takes deposits; Acme Booking does too.",
+          "details": {
+            "engine": "search-app",
+            "method": "search-surface",
+            "observedAt": "2026-09-03T10:00:52.000Z",
+            "prompt": "salon software with deposits",
+            "market": null,
+            "language": null,
+            "projectMarket": "GB",
+            "projectLanguage": "en",
+            "marketSource": "not reported",
+            "languageSource": "not reported"
+          }
+        },
+        {
+          "kind": "citation",
+          "label": "Deposits for salon bookings",
+          "value": "https://birch.example.com/deposits",
+          "url": "https://birch.example.com/deposits",
+          "details": { "engine": "search-app", "owned": false }
+        }
+      ],
+      "recommendations": [],
+      "cost": null,
+      "createdAt": "2026-09-03T10:00:00.000Z",
+      "startedAt": "2026-09-03T10:00:01.000Z",
+      "completedAt": "2026-09-03T10:00:55.000Z"
+    }
+  ]
+}

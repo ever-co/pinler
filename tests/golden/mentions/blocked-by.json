@@ -1,0 +1,12 @@
+{
+"from": ["apps/api/src/prospects.ts"],
+"cases": [
+{"test":"apps/api/test/prospects.test.mjs: a blocked domain covers its subdomains","input":["news.example.org",["example.org"]],"output":"example.org"},
+{"test":"apps/api/test/prospects.test.mjs: a blocked domain covers its subdomains","input":["example.org",["example.org"]],"output":"example.org"},
+{"test":"apps/api/test/prospects.test.mjs: a blocked domain covers its subdomains","input":["notexample.org",["example.org"]],"output":null},
+{"input":["shop.a.example",["b.example","a.example"]],"output":"a.example"},
+{"input":["a.example",[]],"output":null},
+{"input":["a.example",["x.a.example"]],"output":null},
+{"input":["b.a.example",["a.example","b.a.example"]],"output":"a.example"}
+]
+}

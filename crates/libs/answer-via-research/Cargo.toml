@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-answer-via-research"
+description = "A research provider that returns answers, asked as answer engines: one route per answer surface it offers."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-answer-engine-api.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-research-provider-api.workspace = true
+
+async-trait.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+ever-pinler-test-utils.workspace = true
+
+tokio.workspace = true

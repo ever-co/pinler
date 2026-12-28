@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer kit {
+  .toggle {
+    width: var(--control-height);
+    min-height: var(--control-height);
+    padding: 0;
+    justify-content: center;
+    border-color: transparent;
+    background: transparent;
+    color: var(--secondary);
+  }
+  .toggle:hover {
+    background: var(--subtle);
+    color: var(--text);
+  }
+}

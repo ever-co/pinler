@@ -1,0 +1,10 @@
+{
+  "about": "Made-up plans. Acme's project already plans one headline; Birch's project plans none.",
+  "projects": [
+    { "id": "01955000-0000-7000-8000-00000000d001", "workspace": "01955000-0000-7000-8000-000000000ace" },
+    { "id": "01955000-0000-7000-8000-00000000d002", "workspace": "01955000-0000-7000-8000-00000000b19c" }
+  ],
+  "headlines": [
+    { "project": "01955000-0000-7000-8000-00000000d001", "headline": "How to pick running shoes" }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a site is measured only with a configured provider that reads both backlinks and domains","input":[[{"id":"links-only","name":"Links","capabilities":[],"configured":true,"operations":{"backlinks":{"description":"Read","fields":[]}}},{"id":"unset","name":"Unset","capabilities":[],"configured":false,"operations":{"backlinks":{"description":"Read","fields":[]},"domain":{"description":"Read","fields":[]}}},{"id":"full","name":"Full","capabilities":[],"configured":true,"operations":{"backlinks":{"description":"Read","fields":[]},"domain":{"description":"Read","fields":[]}}}]],"output":{"id":"full","name":"Full","capabilities":[],"configured":true,"operations":{"backlinks":{"description":"Read","fields":[]},"domain":{"description":"Read","fields":[]}}}},
+{"test":"apps/web/tests/submissions.test.mjs: a site is measured only with a configured provider that reads both backlinks and domains","input":[[{"id":"links-only","name":"Links","capabilities":[],"configured":true,"operations":{"backlinks":{"description":"Read","fields":[]}}},{"id":"unset","name":"Unset","capabilities":[],"configured":false,"operations":{"backlinks":{"description":"Read","fields":[]},"domain":{"description":"Read","fields":[]}}}]],"output":null},
+{"test":"apps/web/tests/submissions.test.mjs: a site is measured only with a configured provider that reads both backlinks and domains","input":[null],"output":null}
+]
+}

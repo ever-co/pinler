@@ -1,0 +1,29 @@
+{
+"from": ["apps/api/src/outreach.ts"],
+"cases": [
+{"test":"apps/api/test/outreach.test.mjs: an answer may quote the page or the replies it answers","input":["pitch","The 9 best salon booking apps for 2026. We tested each app with a small salon team of four people.",["Does it work for a salon with two chairs only?"]],"output":"The 9 best salon booking apps for 2026. We tested each app with a small salon team of four people."},
+{"test":"apps/api/test/outreach.test.mjs: an answer may quote the page or the replies it answers","input":["follow-up","The 9 best salon booking apps for 2026. We tested each app with a small salon team of four people.",["Does it work for a salon with two chairs only?"]],"output":"The 9 best salon booking apps for 2026. We tested each app with a small salon team of four people."},
+{"test":"apps/api/test/outreach.test.mjs: an answer may quote the page or the replies it answers","input":["answer","The 9 best salon booking apps for 2026. We tested each app with a small salon team of four people.",[]],"output":"The 9 best salon booking apps for 2026. We tested each app with a small salon team of four people."},
+{"test":"apps/api/test/outreach.test.mjs: an answer may quote the page or the replies it answers","input":["answer",null,[]],"output":null},
+{"test":"apps/api/test/outreach.test.mjs: an answer may quote the page or the replies it answers","input":["answer",null,["Does it work for a salon with two chairs only?"]],"output":"Does it work for a salon with two chairs only?"},
+{"test":"apps/api/test/outreach.test.mjs: an answer may quote the page or the replies it answers","input":["answer","The 9 best salon booking apps for 2026. We tested each app with a small salon team of four people.",["Does it work for a salon with two chairs only?"]],"output":"The 9 best salon booking apps for 2026. We tested each app with a small salon team of four people.\n\nDoes it work for a salon with two chairs only?"},
+{"input":["pitch","Page text.",["Does it work for two chairs?"]],"output":"Page text."},
+{"input":["pitch","Page text.",[]],"output":"Page text."},
+{"input":["pitch",null,[]],"output":null},
+{"input":["pitch",null,["Reply one.","Reply two."]],"output":null},
+{"input":["pitch","",["Reply."]],"output":""},
+{"input":["pitch","Page.",["","Second."]],"output":"Page."},
+{"input":["follow-up","Page text.",["Does it work for two chairs?"]],"output":"Page text."},
+{"input":["follow-up","Page text.",[]],"output":"Page text."},
+{"input":["follow-up",null,[]],"output":null},
+{"input":["follow-up",null,["Reply one.","Reply two."]],"output":null},
+{"input":["follow-up","",["Reply."]],"output":""},
+{"input":["follow-up","Page.",["","Second."]],"output":"Page."},
+{"input":["answer","Page text.",["Does it work for two chairs?"]],"output":"Page text.\n\nDoes it work for two chairs?"},
+{"input":["answer","Page text.",[]],"output":"Page text."},
+{"input":["answer",null,[]],"output":null},
+{"input":["answer",null,["Reply one.","Reply two."]],"output":"Reply one.\n\nReply two."},
+{"input":["answer","",["Reply."]],"output":"Reply."},
+{"input":["answer","Page.",["","Second."]],"output":"Page.\n\nSecond."}
+]
+}

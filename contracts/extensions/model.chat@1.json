@@ -1,0 +1,997 @@
+{
+  "contract": "model.chat@1",
+  "envelope": {
+    "$defs": {
+      "Call": {
+        "additionalProperties": false,
+        "description": "What travels with every call beside its input. A member it does not know is refused, so a credential can never ride\nalong: credentials reach a plugin through its host handle, or beside the envelope in a transport of its own.",
+        "properties": {
+          "connection": {
+            "description": "The connected account the call uses, when there is one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "deadline": {
+            "description": "When the caller stops waiting.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/$defs/CallId",
+            "description": "The id of this call. A repeat carries the same one."
+          },
+          "workspace": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CallWorkspace"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The workspace. Absent when the contract keeps it from its plugins, or when the call is for the installation."
+          }
+        },
+        "required": [
+          "id",
+          "deadline"
+        ],
+        "type": "object"
+      },
+      "CallId": {
+        "description": "One call of a contract. A repeated call carries the same id, so the other side can notice it.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "CallWorkspace": {
+        "additionalProperties": false,
+        "description": "The workspace a call is made for, as much as the other side may know.",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/WorkspaceId",
+            "description": "Its id."
+          },
+          "kind": {
+            "$ref": "#/$defs/WorkspaceKind",
+            "description": "What kind it is."
+          }
+        },
+        "required": [
+          "id",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "ContractRef": {
+        "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*@[1-9][0-9]*$",
+        "type": "string"
+      },
+      "OperationName": {
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "WorkspaceId": {
+        "description": "A workspace: the row of the host's list every other table points at.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "WorkspaceKind": {
+        "description": "What kind of workspace it is.",
+        "oneOf": [
+          {
+            "const": "operator",
+            "description": "Named by the operator in the settings of the installation.",
+            "type": "string"
+          },
+          {
+            "const": "personal",
+            "description": "Belongs to one person with an account.",
+            "type": "string"
+          },
+          {
+            "const": "team",
+            "description": "Shared by people.",
+            "type": "string"
+          },
+          {
+            "const": "visitor",
+            "description": "Belongs to a visitor who has no account yet.",
+            "type": "string"
+          },
+          {
+            "const": "demo",
+            "description": "Belongs to the public demo.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "description": "A call in its JSON form. A member it does not know, such as credentials, is refused.",
+    "properties": {
+      "call": {
+        "$ref": "#/$defs/Call",
+        "description": "Who calls, for whom and until when."
+      },
+      "contract": {
+        "$ref": "#/$defs/ContractRef",
+        "description": "The contract and its major version."
+      },
+      "input": {
+        "description": "The input of the operation."
+      },
+      "operation": {
+        "$ref": "#/$defs/OperationName",
+        "description": "The operation."
+      }
+    },
+    "required": [
+      "contract",
+      "operation",
+      "call",
+      "input"
+    ],
+    "title": "Envelope",
+    "type": "object"
+  },
+  "error": {
+    "$defs": {
+      "Failure": {
+        "description": "What the caller does after a failure.",
+        "oneOf": [
+          {
+            "const": "retry",
+            "description": "Try again later. Never for an operation marked [`Resend::Never`].",
+            "type": "string"
+          },
+          {
+            "const": "permanent",
+            "description": "This call will never work.",
+            "type": "string"
+          },
+          {
+            "const": "halt",
+            "description": "Nothing with this account or this plugin will work until a person changes something.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Why a call failed.",
+    "properties": {
+      "code": {
+        "description": "A stable word for programs.",
+        "type": "string"
+      },
+      "kind": {
+        "$ref": "#/$defs/Failure",
+        "description": "What the caller does now."
+      },
+      "log": {
+        "description": "What happened, for the log. Never a secret, never shown to a person.",
+        "type": "string"
+      },
+      "person": {
+        "description": "The sentence a person may read, when the contract allows one.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "wait_seconds": {
+        "description": "How many seconds to wait before the next try, when the other side said so.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "kind",
+      "code",
+      "log"
+    ],
+    "title": "CallError",
+    "type": "object"
+  },
+  "operations": [
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "name": "describe",
+      "output": {
+        "$defs": {
+          "Abilities": {
+            "description": "What a provider can do.",
+            "properties": {
+              "images": {
+                "description": "Whether it reads pictures. Without it, a request with a picture is refused.",
+                "type": "boolean"
+              },
+              "schema": {
+                "$ref": "#/$defs/SchemaSupport",
+                "description": "How far it follows a schema."
+              },
+              "streaming": {
+                "description": "Whether `stream` sends pieces. Without it, `stream` sends only the final answer.",
+                "type": "boolean"
+              },
+              "tools": {
+                "description": "Whether it lets the model call tools. Without it, a request with tools is refused.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "schema",
+              "tools",
+              "streaming",
+              "images"
+            ],
+            "type": "object"
+          },
+          "DataPolicy": {
+            "description": "Where the text of a request goes. Task settings show it beside the model.",
+            "oneOf": [
+              {
+                "description": "A model on this computer: the text does not leave it.",
+                "properties": {
+                  "goes_to": {
+                    "const": "this_computer",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "goes_to"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "A service outside, by its name.",
+                "properties": {
+                  "goes_to": {
+                    "const": "outside",
+                    "type": "string"
+                  },
+                  "provider": {
+                    "description": "The name of the service.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "goes_to",
+                  "provider"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "A model Ever hosts.",
+                "properties": {
+                  "goes_to": {
+                    "const": "hosted_by_ever",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "goes_to"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "SchemaSupport": {
+            "description": "How far a provider makes the answer follow a schema.",
+            "oneOf": [
+              {
+                "const": "native",
+                "description": "The service holds the answer to the schema.",
+                "type": "string"
+              },
+              {
+                "const": "plain_json",
+                "description": "The service answers in JSON, and only the caller checks the schema.",
+                "type": "string"
+              },
+              {
+                "const": "none",
+                "description": "The service answers text. The caller reads it, as the rewrite helper reads one idea per line.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What a provider says about itself. It asks nobody, and the answer changes only with its settings.",
+        "properties": {
+          "abilities": {
+            "$ref": "#/$defs/Abilities",
+            "description": "What it can do."
+          },
+          "data": {
+            "$ref": "#/$defs/DataPolicy",
+            "description": "Where the text goes."
+          },
+          "default_model": {
+            "description": "The model it uses when neither the request nor the settings name one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "abilities",
+          "data"
+        ],
+        "title": "Description",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "Image": {
+            "description": "A picture in a message, for a provider that reads pictures.",
+            "properties": {
+              "data": {
+                "description": "Its bytes in base64.",
+                "type": "string"
+              },
+              "media_type": {
+                "description": "Its type, such as `image/png`.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "media_type",
+              "data"
+            ],
+            "type": "object"
+          },
+          "Message": {
+            "description": "One message of a conversation.",
+            "properties": {
+              "answers_call": {
+                "description": "The call this message answers, for the result of a tool.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "content": {
+                "description": "What was said.",
+                "type": "string"
+              },
+              "images": {
+                "description": "Pictures that go with it.",
+                "items": {
+                  "$ref": "#/$defs/Image"
+                },
+                "type": "array"
+              },
+              "role": {
+                "$ref": "#/$defs/Role",
+                "description": "Who said it."
+              },
+              "tool_calls": {
+                "description": "The tools the model called in this turn, for a message of the model.",
+                "items": {
+                  "$ref": "#/$defs/ToolCall"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "role",
+              "content"
+            ],
+            "type": "object"
+          },
+          "Role": {
+            "description": "Who said a message.",
+            "oneOf": [
+              {
+                "const": "system",
+                "description": "The instructions of the caller. A provider whose service takes them apart joins them with a blank line.",
+                "type": "string"
+              },
+              {
+                "const": "user",
+                "description": "The person, or the caller in the person's place.",
+                "type": "string"
+              },
+              {
+                "const": "assistant",
+                "description": "The model, in an earlier turn.",
+                "type": "string"
+              },
+              {
+                "const": "tool",
+                "description": "The result of a tool the model called, in an earlier turn.",
+                "type": "string"
+              }
+            ]
+          },
+          "Tool": {
+            "description": "A tool the model may call.",
+            "properties": {
+              "description": {
+                "description": "What it does, for the model.",
+                "type": "string"
+              },
+              "input": {
+                "description": "The JSON Schema of what it takes."
+              },
+              "name": {
+                "description": "Its name, as the model calls it.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "input"
+            ],
+            "type": "object"
+          },
+          "ToolCall": {
+            "description": "A call of a tool the model asked for.",
+            "properties": {
+              "id": {
+                "description": "What ties the result to the call.",
+                "type": "string"
+              },
+              "input": {
+                "description": "What the model gives the tool."
+              },
+              "name": {
+                "description": "The tool.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "input"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What a caller asks. The time it may take is the deadline of the call.",
+        "properties": {
+          "max_tokens": {
+            "description": "The most tokens the answer may have.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "messages": {
+            "description": "The conversation, in order.",
+            "items": {
+              "$ref": "#/$defs/Message"
+            },
+            "type": "array"
+          },
+          "model": {
+            "description": "The model, when the caller chooses it. Without it, the model of the settings, or the provider's own default.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "schema": {
+            "description": "The JSON Schema of the one object the answer must be. Every object in it sets `additionalProperties` to false."
+          },
+          "temperature": {
+            "description": "How freely the model chooses its words, from 0.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tools": {
+            "description": "The tools the model may call.",
+            "items": {
+              "$ref": "#/$defs/Tool"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "messages",
+          "max_tokens"
+        ],
+        "title": "ChatRequest",
+        "type": "object"
+      },
+      "name": "complete",
+      "output": {
+        "$defs": {
+          "Stop": {
+            "description": "Why the model stopped.",
+            "oneOf": [
+              {
+                "const": "finished",
+                "description": "It said all it had to say.",
+                "type": "string"
+              },
+              {
+                "const": "token_limit",
+                "description": "It reached the most tokens of the request.",
+                "type": "string"
+              },
+              {
+                "const": "tool_calls",
+                "description": "It waits for the results of the tools it called.",
+                "type": "string"
+              },
+              {
+                "const": "other",
+                "description": "The service gave another reason, or none.",
+                "type": "string"
+              }
+            ]
+          },
+          "ToolCall": {
+            "description": "A call of a tool the model asked for.",
+            "properties": {
+              "id": {
+                "description": "What ties the result to the call.",
+                "type": "string"
+              },
+              "input": {
+                "description": "What the model gives the tool."
+              },
+              "name": {
+                "description": "The tool.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "input"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What the model answered.",
+        "properties": {
+          "input_tokens": {
+            "description": "The tokens of the request, where the service says.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "model": {
+            "description": "The model the service says answered.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "output_tokens": {
+            "description": "The tokens of the answer, where the service says.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "stop": {
+            "$ref": "#/$defs/Stop",
+            "default": "finished",
+            "description": "Why it stopped."
+          },
+          "text": {
+            "description": "The text, every text part joined.",
+            "type": "string"
+          },
+          "tool_calls": {
+            "description": "The tools it called.",
+            "items": {
+              "$ref": "#/$defs/ToolCall"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "ChatReply",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "never"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "Image": {
+            "description": "A picture in a message, for a provider that reads pictures.",
+            "properties": {
+              "data": {
+                "description": "Its bytes in base64.",
+                "type": "string"
+              },
+              "media_type": {
+                "description": "Its type, such as `image/png`.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "media_type",
+              "data"
+            ],
+            "type": "object"
+          },
+          "Message": {
+            "description": "One message of a conversation.",
+            "properties": {
+              "answers_call": {
+                "description": "The call this message answers, for the result of a tool.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "content": {
+                "description": "What was said.",
+                "type": "string"
+              },
+              "images": {
+                "description": "Pictures that go with it.",
+                "items": {
+                  "$ref": "#/$defs/Image"
+                },
+                "type": "array"
+              },
+              "role": {
+                "$ref": "#/$defs/Role",
+                "description": "Who said it."
+              },
+              "tool_calls": {
+                "description": "The tools the model called in this turn, for a message of the model.",
+                "items": {
+                  "$ref": "#/$defs/ToolCall"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "role",
+              "content"
+            ],
+            "type": "object"
+          },
+          "Role": {
+            "description": "Who said a message.",
+            "oneOf": [
+              {
+                "const": "system",
+                "description": "The instructions of the caller. A provider whose service takes them apart joins them with a blank line.",
+                "type": "string"
+              },
+              {
+                "const": "user",
+                "description": "The person, or the caller in the person's place.",
+                "type": "string"
+              },
+              {
+                "const": "assistant",
+                "description": "The model, in an earlier turn.",
+                "type": "string"
+              },
+              {
+                "const": "tool",
+                "description": "The result of a tool the model called, in an earlier turn.",
+                "type": "string"
+              }
+            ]
+          },
+          "Tool": {
+            "description": "A tool the model may call.",
+            "properties": {
+              "description": {
+                "description": "What it does, for the model.",
+                "type": "string"
+              },
+              "input": {
+                "description": "The JSON Schema of what it takes."
+              },
+              "name": {
+                "description": "Its name, as the model calls it.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "input"
+            ],
+            "type": "object"
+          },
+          "ToolCall": {
+            "description": "A call of a tool the model asked for.",
+            "properties": {
+              "id": {
+                "description": "What ties the result to the call.",
+                "type": "string"
+              },
+              "input": {
+                "description": "What the model gives the tool."
+              },
+              "name": {
+                "description": "The tool.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "input"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What a caller asks. The time it may take is the deadline of the call.",
+        "properties": {
+          "max_tokens": {
+            "description": "The most tokens the answer may have.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "messages": {
+            "description": "The conversation, in order.",
+            "items": {
+              "$ref": "#/$defs/Message"
+            },
+            "type": "array"
+          },
+          "model": {
+            "description": "The model, when the caller chooses it. Without it, the model of the settings, or the provider's own default.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "schema": {
+            "description": "The JSON Schema of the one object the answer must be. Every object in it sets `additionalProperties` to false."
+          },
+          "temperature": {
+            "description": "How freely the model chooses its words, from 0.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tools": {
+            "description": "The tools the model may call.",
+            "items": {
+              "$ref": "#/$defs/Tool"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "messages",
+          "max_tokens"
+        ],
+        "title": "ChatRequest",
+        "type": "object"
+      },
+      "name": "stream",
+      "output": {
+        "$defs": {
+          "Stop": {
+            "description": "Why the model stopped.",
+            "oneOf": [
+              {
+                "const": "finished",
+                "description": "It said all it had to say.",
+                "type": "string"
+              },
+              {
+                "const": "token_limit",
+                "description": "It reached the most tokens of the request.",
+                "type": "string"
+              },
+              {
+                "const": "tool_calls",
+                "description": "It waits for the results of the tools it called.",
+                "type": "string"
+              },
+              {
+                "const": "other",
+                "description": "The service gave another reason, or none.",
+                "type": "string"
+              }
+            ]
+          },
+          "ToolCall": {
+            "description": "A call of a tool the model asked for.",
+            "properties": {
+              "id": {
+                "description": "What ties the result to the call.",
+                "type": "string"
+              },
+              "input": {
+                "description": "What the model gives the tool."
+              },
+              "name": {
+                "description": "The tool.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "input"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What the model answered.",
+        "properties": {
+          "input_tokens": {
+            "description": "The tokens of the request, where the service says.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "model": {
+            "description": "The model the service says answered.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "output_tokens": {
+            "description": "The tokens of the answer, where the service says.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "stop": {
+            "$ref": "#/$defs/Stop",
+            "default": "finished",
+            "description": "Why it stopped."
+          },
+          "text": {
+            "description": "The text, every text part joined.",
+            "type": "string"
+          },
+          "tool_calls": {
+            "description": "The tools it called.",
+            "items": {
+              "$ref": "#/$defs/ToolCall"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "ChatReply",
+        "type": "object"
+      },
+      "piece": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A piece of the text of an answer, as it comes.",
+        "properties": {
+          "text": {
+            "description": "The text since the piece before.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "Piece",
+        "type": "object"
+      },
+      "pieces": true,
+      "resend": "never"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "name": "models",
+      "output": {
+        "$defs": {
+          "ModelInfo": {
+            "description": "A model a service offers.",
+            "properties": {
+              "context_tokens": {
+                "description": "How many tokens a request and its answer may have together, where the service says.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "What a request names it by.",
+                "type": "string"
+              },
+              "name": {
+                "description": "How the service calls it, when that differs.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "items": {
+          "$ref": "#/$defs/ModelInfo"
+        },
+        "title": "Array_of_ModelInfo",
+        "type": "array"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "name": "configured",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "boolean",
+        "type": "boolean"
+      },
+      "pieces": false,
+      "resend": "safe"
+    }
+  ],
+  "seam": "connection"
+}

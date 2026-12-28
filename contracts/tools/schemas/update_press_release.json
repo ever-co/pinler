@@ -1,0 +1,154 @@
+{
+  "operationId": "updatePressRelease",
+  "name": "update_press_release",
+  "description": "Change a press release. Fields you leave out stay as they are; quotes and evidence are replaced whole. Use only facts, figures and quotes the person gave you, and never make up a quote. Any change drops the approval.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "releaseId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "revision": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991,
+        "description": "The revision you read."
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "launch",
+          "version",
+          "milestone",
+          "partnership",
+          "funding",
+          "event",
+          "other"
+        ]
+      },
+      "headline": {
+        "description": "120 characters or fewer, or the approval is refused.",
+        "type": "string",
+        "maxLength": 200
+      },
+      "subheading": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "city": {
+        "type": "string",
+        "maxLength": 120
+      },
+      "releaseDate": {
+        "description": "The day on the date line, as YYYY-MM-DD.",
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "body": {
+        "description": "The announcement, 200 to 800 words. A blank line starts a new paragraph. Put quotes in quotes.",
+        "type": "string",
+        "maxLength": 12000
+      },
+      "quotes": {
+        "maxItems": 5,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "speaker": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "role": {
+              "description": "The speaker's role and organization.",
+              "type": "string",
+              "maxLength": 160
+            },
+            "confirmed": {
+              "description": "True only when the person told you the speaker agreed to be quoted with exactly these words.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "evidence": {
+        "description": "Pages that back the announcement. Funding and partnerships need one. They stay out of the text.",
+        "maxItems": 10,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 2048,
+          "format": "uri"
+        }
+      },
+      "about": {
+        "description": "The closing paragraph about the product or company.",
+        "type": "string",
+        "maxLength": 2000
+      },
+      "contactName": {
+        "type": "string",
+        "maxLength": 120
+      },
+      "contactEmail": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "projectId",
+      "releaseId",
+      "revision"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-mod-workspaces"
+description = "Who works in which workspace: members, invitations, and the keys people make for other programs."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-auth.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-db.workspace = true
+ever-pinler-events.workspace = true
+ever-pinler-http.workspace = true
+ever-pinler-identity-api.workspace = true
+ever-pinler-module-api.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-vault.workspace = true
+ever-pinler-workspaces-api.workspace = true
+
+axum.workspace = true
+sea-orm.workspace = true
+sea-orm-migration.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+ever-pinler-db = { workspace = true, features = ["testing"] }
+ever-pinler-identity-api = { workspace = true, features = ["testing"] }
+ever-pinler-module-api = { workspace = true, features = ["testing"] }
+ever-pinler-workspaces-api = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+tokio.workspace = true
+url.workspace = true

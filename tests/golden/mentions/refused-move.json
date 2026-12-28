@@ -1,0 +1,14 @@
+{
+"from": ["apps/api/src/prospects.service.ts"],
+"cases": [
+{"input":[{"reason":"You blocked blocked.example.","blocked":true},"open"],"output":"You blocked blocked.example. Unblock it first."},
+{"input":[{"reason":"You blocked blocked.example.","blocked":true},"shortlisted"],"output":"You blocked blocked.example. Unblock it first."},
+{"input":[{"reason":"You blocked blocked.example.","blocked":true},"skipped"],"output":"You blocked blocked.example. Unblock it first."},
+{"input":[{"reason":"Your own site.","blocked":false},"open"],"output":"Your own site. Skip it instead."},
+{"input":[{"reason":"Your own site.","blocked":false},"shortlisted"],"output":"Your own site. Skip it instead."},
+{"input":[{"reason":"Your own site.","blocked":false},"skipped"],"output":"Your own site. Leave it skipped."},
+{"input":[{"reason":"A saved competitor's site.","blocked":false},"open"],"output":"A saved competitor's site. Skip it instead."},
+{"input":[{"reason":"A saved competitor's site.","blocked":false},"shortlisted"],"output":"A saved competitor's site. Skip it instead."},
+{"input":[{"reason":"A saved competitor's site.","blocked":false},"skipped"],"output":"A saved competitor's site. Leave it skipped."}
+]
+}

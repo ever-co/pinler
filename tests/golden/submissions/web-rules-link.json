@@ -1,0 +1,11 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"input":["Rules: https://directory.example.com/rules"],"output":"https://directory.example.com/rules"},
+{"input":["Rules:https://x.example.com"],"output":null},
+{"input":["rules: https://x.example.com"],"output":null},
+{"input":[" Rules: https://x.example.com"],"output":null},
+{"input":["Rules: "],"output":""},
+{"input":["Something else"],"output":null}
+]
+}

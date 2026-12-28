@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "github:example-org/awesome-local-shops",
+  "revision": 1,
+  "kind": "curated-list",
+  "name": "Awesome Local Shops",
+  "url": "https://github.com/example-org/awesome-local-shops",
+  "topics": [
+    "salon booking",
+    "scheduling"
+  ],
+  "accepts": [
+    "saas"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "layout": "markdown-list",
+    "repository": "example-org/awesome-local-shops",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "policy": {
+    "generatedText": "allowed"
+  },
+  "verifiedAt": "2026-12-07",
+  "staleAfterDays": 365
+}

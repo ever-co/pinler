@@ -1,0 +1,9 @@
+{
+"from": ["apps/api/src/buyer-questions.service.ts"],
+"cases": [
+{"input":[{"name":"Chairbook","domain":"WWW.Chairbook.example.com"},null],"output":{"name":"Chairbook","hosts":["chairbook.example.com"],"repository":null}},
+{"input":[{"name":"Chairbook","domain":"WWW.Chairbook.example.com"},{"name":"Chairbook App","websiteUrl":"https://www.chairbook.test/home","repositoryUrl":"https://github.com/chairbook/app"}],"output":{"name":"Chairbook App","hosts":["chairbook.example.com","chairbook.test"],"repository":"https://github.com/chairbook/app"}},
+{"input":[{"name":"Chairbook","domain":"WWW.Chairbook.example.com"},{"name":" Chairbook ","websiteUrl":"https://chairbook.example.com/","repositoryUrl":null}],"output":{"name":" Chairbook ","hosts":["chairbook.example.com"],"repository":null}},
+{"input":[{"name":"Chairbook","domain":"WWW.Chairbook.example.com"},{"name":"X","websiteUrl":"not a url","repositoryUrl":null}],"output":{"name":"X","hosts":["chairbook.example.com"],"repository":null}}
+]
+}

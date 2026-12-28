@@ -1,0 +1,23 @@
+{
+"from": ["apps/web/src/lib/server-session.mjs"],
+"cases": [
+{"input":["http://localhost:4311/api/session","http://localhost:4311",null],"output":true},
+{"input":["http://localhost:4311/api/session","https://other.example",null],"output":false},
+{"input":["http://localhost:4311/api/session",null,null],"output":false},
+{"input":["http://localhost:4311/api/session","",null],"output":false},
+{"input":["http://localhost:4311/api/session","null",null],"output":false},
+{"input":["http://localhost:4311/api/session","http://localhost:4312",null],"output":false},
+{"input":["http://localhost:4311/api/session","https://localhost:4311",null],"output":false},
+{"input":["http://localhost:4311/api/session","http://127.0.0.1:4311",null],"output":false},
+{"input":["http://localhost:4311/api/session","http://LOCALHOST:4311",null],"output":false},
+{"input":["http://localhost:4311/api/session","http://localhost:4311/",null],"output":false},
+{"input":["http://localhost:80/api/session","http://localhost",null],"output":true},
+{"input":["http://127.0.0.1:3000/api/research/projects","https://app.example.test","https://app.example.test"],"output":true},
+{"input":["http://127.0.0.1:3000/api/research/projects","http://127.0.0.1:3000","https://app.example.test"],"output":false},
+{"input":["http://127.0.0.1:3000/api/research/projects","https://app.example.test","https://app.example.test/"],"output":true},
+{"input":["http://127.0.0.1:3000/api/research/projects","https://app.example.test","https://app.example.test/pinler"],"output":true},
+{"input":["http://127.0.0.1:3000/api/research/projects","https://app.example.test:443","https://app.example.test"],"output":false},
+{"input":["http://127.0.0.1:3000/api/research/projects","https://app.example.test","not an address"],"output":false},
+{"input":["http://127.0.0.1:3000/api/research/projects","http://127.0.0.1:3000",""],"output":true}
+]
+}

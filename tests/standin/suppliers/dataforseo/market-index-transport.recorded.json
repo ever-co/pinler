@@ -1,0 +1,173 @@
+{
+  "about": "Requests the old code sent in the old test or fixture apps/web/tests/fixtures/market-index-transport.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "market source domains for a buyer topic / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/llm_mentions/target_metrics/live",
+        "body": [
+          {
+            "location_name": "United States",
+            "language_code": "en",
+            "platform": "google",
+            "internal_list_limit": 10,
+            "target": [
+              {
+                "keyword": "inventory forecasting",
+                "search_filter": "include",
+                "search_scope": [
+                  "question"
+                ],
+                "match_type": "word_match"
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "cost": 0,
+              "id": "recorded-market-index",
+              "data": {
+                "location_name": "United States",
+                "language_code": "en",
+                "platform": "google",
+                "internal_list_limit": 10,
+                "target": [
+                  {
+                    "keyword": "inventory forecasting",
+                    "search_filter": "include",
+                    "search_scope": [
+                      "question"
+                    ],
+                    "match_type": "word_match"
+                  }
+                ]
+              },
+              "result": [
+                {
+                  "items": null,
+                  "items_count": 0,
+                  "aggregated_metrics": {
+                    "sources_domain": [
+                      {
+                        "key": "library.example.test",
+                        "mentions": 18,
+                        "ai_search_volume": 2100
+                      },
+                      {
+                        "key": "archive.example.test",
+                        "mentions": 0,
+                        "ai_search_volume": null
+                      }
+                    ],
+                    "search_results_domain": [
+                      {
+                        "key": "search-only.example.test",
+                        "mentions": 55,
+                        "ai_search_volume": 300
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "monthly source mentions on the chat platform / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/llm_mentions/historical/live",
+        "body": [
+          {
+            "location_name": "United States",
+            "language_code": "en",
+            "platform": "chat_gpt",
+            "target": [
+              {
+                "domain": "library.example.test",
+                "search_filter": "include",
+                "search_scope": [
+                  "sources"
+                ],
+                "include_subdomains": true
+              }
+            ],
+            "date_from": "2025-09-01",
+            "date_to": "2025-11-30"
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "cost": 0,
+              "id": "recorded-market-index",
+              "data": {
+                "location_name": "United States",
+                "language_code": "en",
+                "platform": "chat_gpt",
+                "target": [
+                  {
+                    "domain": "library.example.test",
+                    "search_filter": "include",
+                    "search_scope": [
+                      "sources"
+                    ],
+                    "include_subdomains": true
+                  }
+                ],
+                "date_from": "2025-09-01",
+                "date_to": "2025-11-30"
+              },
+              "result": [
+                {
+                  "items_count": 2,
+                  "items": [
+                    {
+                      "year": 2025,
+                      "month": 11,
+                      "metrics": {
+                        "mentions": 4,
+                        "ai_search_volume": null
+                      }
+                    },
+                    {
+                      "year": 2025,
+                      "month": 9,
+                      "metrics": {
+                        "mentions": 0,
+                        "ai_search_volume": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=page-texts.schema.json
+# Every sentence of Pinler that a visitor of a page can read. A word in braces is replaced. Each error says how it is right.
+language: de
+name: "Deutsch"
+direction: ltr
+# Nobody who speaks the language has read it yet.
+read_by: null
+read_on: null
+numbers:
+  decimal: ","
+  thousands: "."
+day: "{day}. {month} {year}"
+day_and_time: "{day}, {time} Uhr"
+months:
+  - "Januar"
+  - "Februar"
+  - "März"
+  - "April"
+  - "Mai"
+  - "Juni"
+  - "Juli"
+  - "August"
+  - "September"
+  - "Oktober"
+  - "November"
+  - "Dezember"
+fields:
+  optional: "freiwillig"
+  choose: "Bitte wählen"
+  at_most:
+    one: "Wählen Sie eine Antwort."
+    other: "Wählen Sie bis zu {count}."
+  only_if_chosen: "Nur wenn Sie bei „{field}“ die Antwort „{choice}“ gewählt haben."
+  only_if_ticked: "Nur wenn Sie „{field}“ angekreuzt haben."
+  day_help: "Schreiben Sie den Tag so: 2027-03-04, also Jahr, Monat, Tag."
+  ticked: "Ja"
+  not_ticked: "Nein"
+form:
+  send: "Senden"
+  to_change:
+    one: "1 Angabe ist zu ändern"
+    other: "{count} Angaben sind zu ändern"
+  title_with_errors: "Fehler: {title}"
+  error: "Fehler:"
+  who_gets_it: "{company} bekommt, was Sie hier schreiben."
+  privacy: "Datenschutz"
+  leave_empty: "Lassen Sie dieses Feld leer"
+  languages: "Sprache"
+  questions: "Fragen und Antworten"
+  press_again: "Diese Seite war lange offen. Drücken Sie noch einmal auf den Knopf. Alles, was Sie geschrieben haben, ist noch da."
+  try_again_in:
+    one: "Aus Ihrem Netz kamen viele Antworten. Versuchen Sie es in 1 Minute noch einmal. Alles, was Sie geschrieben haben, ist noch da."
+    other: "Aus Ihrem Netz kamen viele Antworten. Versuchen Sie es in {count} Minuten noch einmal. Alles, was Sie geschrieben haben, ist noch da."
+  try_again_tomorrow: "Dieses Formular nimmt heute keine Antworten mehr an. Versuchen Sie es morgen noch einmal. Alles, was Sie geschrieben haben, ist noch da."
+thanks:
+  heading: "Danke!"
+  text: "Ihre Antwort ist angekommen."
+  news: "Danke! Bestätigen Sie Ihre Anmeldung in der E-Mail, die wir Ihnen schicken."
+  what_you_sent: "Das haben Sie gesendet"
+states:
+  not_found: "Hier ist keine Seite."
+  not_found_help: "Prüfen Sie die Adresse, oder fragen Sie die Person, von der Sie sie haben."
+  planned: "Dieses Formular öffnet am {time}."
+  closed: "Dieses Formular ist geschlossen."
+  offline: "Diese Seite gibt es nicht mehr."
+  closed_meanwhile: "Dieses Formular wurde geschlossen, während Sie es ausgefüllt haben, und Ihre Antwort wurde nicht gesendet. Unten steht, was Sie geschrieben haben, damit Sie es kopieren können."
+  failed: "Hier ist etwas schiefgegangen. Versuchen Sie es in ein paar Minuten noch einmal."
+report:
+  link: "Diese Seite melden"
+  who_reads_it: "Ihre Meldung lesen die Betreiber dieses Servers. Die Firma, der die Seite gehört, sieht sie nicht."
+  reason: "Was stimmt nicht?"
+  fraud: "Sie fragt nach Passwörtern, Kartennummern oder Geld."
+  pretends: "Sie gibt sich als jemand anderes aus."
+  harmful: "Sie ist verboten oder verletzt jemanden."
+  other: "Etwas anderes"
+  more: "Was sollten wir wissen?"
+  send: "Meldung senden"
+  thanks: "Danke. Ihre Meldung ist angekommen."
+errors:
+  needed: "Füllen Sie dieses Feld aus."
+  needed_choice: "Wählen Sie eine Antwort aus."
+  needed_tick: "Setzen Sie dieses Häkchen, um fortzufahren."
+  email: "Schreiben Sie die Adresse so: name@example.com."
+  email_letters: "Verwenden Sie vor dem @ nur die Buchstaben a bis z, zum Beispiel name@example.com."
+  web_address: "Schreiben Sie die Adresse so: https://example.com."
+  phone: "Schreiben Sie die Nummer mit Ziffern, Leerzeichen und +, zum Beispiel +49 30 123456."
+  country: "Wählen Sie ein Land aus der Liste."
+  number: "Schreiben Sie eine Zahl, zum Beispiel 12."
+  number_low: "Schreiben Sie {number} oder mehr."
+  number_high: "Schreiben Sie {number} oder weniger."
+  day: "Schreiben Sie den Tag so: 2027-03-04, also Jahr, Monat, Tag."
+  day_early: "Wählen Sie den {day} oder einen späteren Tag."
+  day_late: "Wählen Sie den {day} oder einen früheren Tag."
+  too_long:
+    one: "Kürzen Sie das auf 1 Zeichen. Jetzt sind es {now}."
+    other: "Kürzen Sie das auf {count} Zeichen. Jetzt sind es {now}."
+  choice: "Wählen Sie eine der Antworten auf dieser Seite."
+  too_many:
+    one: "Wählen Sie nur eine Antwort."
+    other: "Wählen Sie höchstens {count}."
+  changed: "Dieser Wert lässt sich nicht ändern. Laden Sie die Seite neu und senden Sie sie dann."
+  too_large: "Zusammen sind Ihre Antworten zu lang. Kürzen Sie diese hier."
+  odd: "Das lässt sich nicht lesen. Schreiben Sie es noch einmal als Text."

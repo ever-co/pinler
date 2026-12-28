@@ -1,0 +1,17 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .room {
+    container-type: inline-size;
+  }
+  /* In a narrow column the place in the list stands above the two buttons, so none of them stands alone. */
+  @container (width < 400px) {
+    .pager {
+      justify-content: space-between;
+      row-gap: 8px;
+    }
+    .place {
+      order: -1;
+      flex-basis: 100%;
+    }
+  }
+}

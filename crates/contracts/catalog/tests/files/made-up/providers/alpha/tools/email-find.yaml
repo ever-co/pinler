@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+kind: tool
+version: 1
+id: alpha.email-find
+does: people.email.find
+title: Find a work email
+about: Finds the work email of a person from the name and the domain of the company.
+docs: https://docs.alpha.test/email-find
+effect: read
+personal: true
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string }
+    fullName: { type: string }
+    firstName: { type: string }
+    lastName: { type: string }
+request:
+  method: GET
+  path: /email/${input.domain}
+  query: { full_name: "${input.fullName}", first: "${input.firstName}", last: "${input.lastName}" }
+answer:
+  form: json
+  empty: "data.email == null"
+  job:
+    email: data.email
+    confidence: { $from: data.score, $times: 0.01 }
+    checkedAt: { $from: data.checked_at, $as: date }
+price: { per: hit, amount: 1, unit: credit, usd: 0.02, source: https://alpha.test/pricing, checked: 2026-12-20 }
+example: examples/alpha/email-find.json
+emptyExample: examples/alpha/email-find-empty.json
+checked: 2026-12-20

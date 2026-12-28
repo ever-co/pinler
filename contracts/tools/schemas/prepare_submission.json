@@ -1,0 +1,44 @@
+{
+  "operationId": "prepareSubmission",
+  "name": "prepare_submission",
+  "description": "Prepare the exact entry for one destination from the product profile. Nothing is sent. Show the person the change, the problems and the checklist. A duplicate problem means the destination already shows the product, in its list or in its own search: tell the person instead of sending it again.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "destinationId": {
+        "type": "string",
+        "pattern": "^(github|registry|directory|platform):[a-z0-9][a-z0-9._/-]{0,158}$",
+        "description": "Destination id from search_destinations or recommend_destinations, such as github:owner/repo."
+      },
+      "section": {
+        "description": "Heading of the list section the product belongs in.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "requestKey": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_:.-]{1,160}$"
+      }
+    },
+    "required": [
+      "projectId",
+      "destinationId"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# A hosted supplier. Prices in US dollars per million tokens and per search, from the supplier's own page.
+id: openai
+title: OpenAI
+docs: https://developers.openai.com/api/docs/pricing
+checked: 2026-12-21
+address: https://api.openai.com/v1
+key_field: openai_api_key
+routes:
+  - id: nano
+    title: GPT-5.4 nano
+    model: gpt-5.4-nano
+    prices: { input: 0.20, output: 1.25 }
+  - id: search
+    title: GPT-5 search
+    model: gpt-5-search-api
+    search: web_search_options
+    prices: { input: 1.25, output: 10.00, search: 0.01 }

@@ -1,0 +1,64 @@
+{
+  "operationId": "createContentCmsConnection",
+  "name": "create_content_cms_connection",
+  "description": "Connect a WordPress or Ghost site. WordPress needs user and an application password made for Pinler; Ghost needs key, the Admin API key of a custom integration. They are sealed and never returned. Publishing an article then creates or updates its post there, and unpublishing turns the post back into a draft. publishAs draft leaves posts for the person to publish on the site. Ask the person before connecting a site.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "wordpress",
+          "ghost"
+        ]
+      },
+      "siteUrl": {
+        "type": "string",
+        "maxLength": 2048,
+        "format": "uri"
+      },
+      "user": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "password": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "key": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "publishAs": {
+        "type": "string",
+        "enum": [
+          "publish",
+          "draft"
+        ]
+      }
+    },
+    "required": [
+      "projectId",
+      "kind",
+      "siteUrl"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A CRM and its words",
+  "description": "What a plugin of a CRM reads: which field there holds what, what a stage means, and what the service calls it. A sentence on a page takes the words from here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["service", "read_on", "words", "people", "companies", "outcome"],
+  "properties": {
+    "service": { "description": "The name of the service, as on its own site.", "type": "string", "pattern": "^[A-Z][A-Za-z]+$" },
+    "read_on": { "$ref": "#/$defs/day" },
+    "words": {
+      "description": "What the service calls a person, a company and a deal.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["person", "people", "company", "companies", "deal", "deals"],
+      "properties": {
+        "person": { "$ref": "#/$defs/word" },
+        "people": { "$ref": "#/$defs/word" },
+        "company": { "$ref": "#/$defs/word" },
+        "companies": { "$ref": "#/$defs/word" },
+        "deal": { "$ref": "#/$defs/word" },
+        "deals": { "$ref": "#/$defs/word" }
+      }
+    },
+    "people": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fields", "no_email"],
+      "properties": {
+        "fields": {
+          "description": "Our field, and the one there. The company of a person is a link to a record and no field.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["first-name", "last-name", "email", "role", "phone", "country"],
+          "properties": {
+            "first-name": { "$ref": "#/$defs/field" },
+            "last-name": { "$ref": "#/$defs/field" },
+            "email": { "$ref": "#/$defs/field" },
+            "role": { "$ref": "#/$defs/field" },
+            "phone": { "$ref": "#/$defs/field" },
+            "country": { "$ref": "#/$defs/field" },
+            "language": { "$ref": "#/$defs/field" }
+          }
+        },
+        "has_no": {
+          "description": "Our fields that the service does not have, with a sentence for the page.",
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": { "language": { "$ref": "#/$defs/sentence" } }
+        },
+        "no_email": {
+          "description": "The mark that somebody wants no e-mail. It is only ever set and never taken away.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["how", "theirs", "called", "source", "read_on"],
+          "properties": {
+            "how": { "description": "A field of the record, or a call of its own.", "enum": ["field", "call"] },
+            "theirs": { "$ref": "#/$defs/name" },
+            "called": { "$ref": "#/$defs/label" },
+            "value": { "description": "What the field holds then.", "type": "string", "minLength": 1 },
+            "source": { "$ref": "#/$defs/link" },
+            "read_on": { "$ref": "#/$defs/day" },
+            "note": { "$ref": "#/$defs/sentence" }
+          }
+        }
+      }
+    },
+    "companies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fields"],
+      "properties": {
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "site", "country", "size", "industry"],
+          "properties": {
+            "name": { "$ref": "#/$defs/field" },
+            "site": { "$ref": "#/$defs/field" },
+            "country": { "$ref": "#/$defs/field" },
+            "size": { "$ref": "#/$defs/field" },
+            "industry": { "$ref": "#/$defs/field" }
+          }
+        }
+      }
+    },
+    "outcome": {
+      "description": "Won beats open, and open beats lost. A deal beats the stage of a person.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deals"],
+      "properties": {
+        "deals": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["theirs", "won", "lost", "day", "amount", "source", "read_on"],
+          "properties": {
+            "theirs": {
+              "description": "The field that says how a deal stands. With two, their values stand beside each other with a space.",
+              "anyOf": [
+                { "$ref": "#/$defs/name" },
+                { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/name" } }
+              ]
+            },
+            "won": { "$ref": "#/$defs/values" },
+            "lost": { "$ref": "#/$defs/values" },
+            "day": { "$ref": "#/$defs/place" },
+            "amount": { "$ref": "#/$defs/place" },
+            "source": { "$ref": "#/$defs/link" },
+            "read_on": { "$ref": "#/$defs/day" }
+          }
+        },
+        "people": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["theirs", "called", "stages", "source", "read_on"],
+          "properties": {
+            "theirs": { "$ref": "#/$defs/name" },
+            "called": { "$ref": "#/$defs/label" },
+            "source": { "$ref": "#/$defs/link" },
+            "read_on": { "$ref": "#/$defs/day" },
+            "note": { "$ref": "#/$defs/sentence" },
+            "stages": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["theirs", "called", "means"],
+                "properties": {
+                  "theirs": { "$ref": "#/$defs/name" },
+                  "called": { "$ref": "#/$defs/label" },
+                  "means": { "description": "`none`: it says nothing about a sale.", "enum": ["won", "lost", "open", "none"] }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "day": {
+      "description": "The day on which the name was found in the documentation, or null when nobody has seen it there yet.",
+      "type": ["string", "null"],
+      "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+    },
+    "word": { "type": "string", "pattern": "^[a-z]+$" },
+    "name": { "description": "The name in the interface of the service. A dot leads into a part.", "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$" },
+    "label": { "description": "What a person reads there.", "type": "string", "pattern": "^[A-Z][A-Za-z/ ]+$" },
+    "link": { "type": "string", "pattern": "^https://[a-z.]+/[A-Za-z0-9_./-]+$" },
+    "sentence": { "type": "string", "pattern": "^[A-Z].{8,240}\\.$" },
+    "place": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["theirs", "source", "read_on"],
+      "properties": {
+        "theirs": { "$ref": "#/$defs/name" },
+        "source": { "$ref": "#/$defs/link" },
+        "read_on": { "$ref": "#/$defs/day" }
+      }
+    },
+    "values": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["theirs", "called", "source", "read_on"],
+      "properties": {
+        "theirs": { "$ref": "#/$defs/name" },
+        "called": { "$ref": "#/$defs/label" },
+        "choice": { "description": "One of a fixed list, so our word is looked up in the list and left out when it is not there.", "const": true },
+        "only_in": { "description": "It is read and never written.", "const": true },
+        "source": { "$ref": "#/$defs/link" },
+        "read_on": { "$ref": "#/$defs/day" },
+        "note": { "$ref": "#/$defs/sentence" }
+      }
+    }
+  }
+}

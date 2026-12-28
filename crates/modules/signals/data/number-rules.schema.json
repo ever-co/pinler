@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rules",
+  "description": "The numbers of all rules.",
+  "type": "object",
+  "properties": {
+    "flat_part": {
+      "description": "Where most days are the same there is no spread, and one more would be far more than usual. There it is this part\nof the usual.",
+      "type": "number",
+      "format": "double",
+      "minimum": 0
+    },
+    "least": {
+      "description": "A figure below this raises nothing, apart from a line.",
+      "type": "number",
+      "format": "double",
+      "minimum": 0
+    },
+    "least_spread": {
+      "description": "The spread is how far a day usually lies from the usual. It is at least this.",
+      "type": "number",
+      "format": "double",
+      "minimum": 0.001
+    },
+    "moves_again": {
+      "description": "A start after quiet weeks.",
+      "$ref": "#/$defs/MovesAgain"
+    },
+    "own_numbers": {
+      "description": "The same for our own numbers, which are small.",
+      "$ref": "#/$defs/OwnNumbers"
+    },
+    "past_days": {
+      "description": "The usual comes from so many days before. A day that could not be read counts neither as a day nor as 0.",
+      "type": "integer",
+      "format": "uint",
+      "maximum": 366,
+      "minimum": 5
+    },
+    "rises": {
+      "description": "A rise over days.",
+      "$ref": "#/$defs/Rises"
+    },
+    "told_days": {
+      "description": "A day that is no further out than the last one is not told again. That one lies at most so many days back.",
+      "type": "integer",
+      "format": "uint",
+      "minimum": 0
+    },
+    "unusual": {
+      "description": "More than usual, and far more.",
+      "$ref": "#/$defs/Unusual"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "past_days",
+    "least",
+    "least_spread",
+    "flat_part",
+    "told_days",
+    "unusual",
+    "own_numbers",
+    "moves_again",
+    "rises"
+  ],
+  "$defs": {
+    "MovesAgain": {
+      "description": "When something moves again.",
+      "type": "object",
+      "properties": {
+        "more_than": {
+          "description": "Then more than this.",
+          "type": "number",
+          "format": "double",
+          "minimum": 0
+        },
+        "quiet_days": {
+          "description": "So many days without a change.",
+          "type": "integer",
+          "format": "uint",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "quiet_days",
+        "more_than"
+      ]
+    },
+    "OwnNumbers": {
+      "description": "When a day of our own numbers is told.",
+      "type": "object",
+      "properties": {
+        "days": {
+          "description": "So many days before have to be known.",
+          "type": "integer",
+          "format": "uint",
+          "minimum": 3
+        },
+        "more": {
+          "description": "It is told above this distance.",
+          "type": "number",
+          "format": "double",
+          "minimum": 0.001
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "days",
+        "more"
+      ]
+    },
+    "Rises": {
+      "description": "When something rises.",
+      "type": "object",
+      "properties": {
+        "days_in_a_row": {
+          "description": "On so many days in a row. It is told on the last of them, once.",
+          "type": "integer",
+          "format": "uint",
+          "minimum": 1
+        },
+        "known_days": {
+          "description": "So many days of the long time have to be known.",
+          "type": "integer",
+          "format": "uint",
+          "minimum": 1
+        },
+        "long_days": {
+          "description": "The days of the long time. The short one is a part of it.",
+          "type": "integer",
+          "format": "uint",
+          "minimum": 2
+        },
+        "short_days": {
+          "description": "The days of the short time. All of them have to be known.",
+          "type": "integer",
+          "format": "uint",
+          "minimum": 1
+        },
+        "times": {
+          "description": "The short mean is more than so many times the long one.",
+          "type": "number",
+          "format": "double",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "short_days",
+        "long_days",
+        "known_days",
+        "times",
+        "days_in_a_row"
+      ]
+    },
+    "Unusual": {
+      "description": "When a day is unusual. A distance is how many times the spread a day lies above the usual, in the measure of a\nstandard deviation.",
+      "type": "object",
+      "properties": {
+        "days": {
+          "description": "So many days before have to be known.",
+          "type": "integer",
+          "format": "uint",
+          "minimum": 3
+        },
+        "far_more": {
+          "description": "Far more than usual begins above this distance.",
+          "type": "number",
+          "format": "double",
+          "minimum": 0.001
+        },
+        "more": {
+          "description": "More than usual begins above this distance.",
+          "type": "number",
+          "format": "double",
+          "minimum": 0.001
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "days",
+        "more",
+        "far_more"
+      ]
+    }
+  }
+}

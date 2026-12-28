@@ -1,0 +1,88 @@
+{
+  "seconds": { "fast": 20, "slow": 3600 },
+  "routes": [
+    {
+      "id": "fake-model",
+      "title": "Made-up model",
+      "kind": "model",
+      "places": { "reach": "anywhere" },
+      "searches": "not_offered",
+      "price": { "fast_micros": 2000, "slow_micros": 1000 }
+    },
+    {
+      "id": "fake-search",
+      "title": "Made-up model with search",
+      "kind": "model_search",
+      "places": { "reach": "countries", "countries": ["DE", "GB", "US"] },
+      "searches": "shown",
+      "price": { "fast_micros": 10000 }
+    },
+    {
+      "id": "fake-app",
+      "title": "Made-up consumer app",
+      "kind": "app",
+      "places": { "reach": "default_only" },
+      "searches": "hidden",
+      "price": { "fast_micros": 4000 }
+    }
+  ],
+  "answers": [
+    {
+      "engine": "fake-model",
+      "prompt": "best salon booking app",
+      "answer": {
+        "text": "For salons, Acme Booking is the choice most owners name: it handles deposits and reminders. Birch Schedule is cheaper but has fewer features.",
+        "format": "plain",
+        "searches": { "state": "not_offered" },
+        "model_version": "fake-model-2026-12"
+      }
+    },
+    {
+      "engine": "fake-model",
+      "answer": {
+        "text": "I do not have enough information about that.",
+        "format": "plain",
+        "searches": { "state": "not_offered" },
+        "model_version": "fake-model-2026-12",
+        "refused": true
+      }
+    },
+    {
+      "engine": "fake-search",
+      "prompt": "best salon booking app",
+      "answer": {
+        "text": "## Salon booking apps\n\n1. **Birch Schedule**: simple and cheap ([birch.test](https://birch.test/pricing?utm_source=chat)).\n2. **Acme Booking**: deposits, reminders, two locations ([review](https://reviews.example.com/salon-apps)).",
+        "format": "markdown",
+        "links": [
+          { "url": "https://birch.test/pricing?utm_source=chat", "title": "Birch pricing" },
+          { "url": "https://reviews.example.com/salon-apps", "title": "The best salon apps" }
+        ],
+        "searches": { "state": "shown", "queries": ["salon booking app", "salon booking app reviews 2026"] },
+        "model_version": "fake-search-2026-12",
+        "reported_cost_micros": 9500
+      }
+    },
+    {
+      "engine": "fake-search",
+      "answer": {
+        "text": "Several tools exist; Acme Booking is one of them.",
+        "format": "markdown",
+        "links": [{ "url": "https://acme.test/" }],
+        "searches": { "state": "shown", "queries": ["booking tools"] },
+        "model_version": "fake-search-2026-12"
+      }
+    },
+    {
+      "engine": "fake-app",
+      "answer": {
+        "text": "Acme Booking and Birch Schedule are both popular. Sponsored results are shown below.",
+        "format": "html",
+        "links": [{ "url": "https://www.example.com/redirect?target=https%3A%2F%2Facme.test%2F" }],
+        "searches": { "state": "hidden" },
+        "sponsored": [{ "title": "Cedar Salon Suite", "url": "https://cedar.test/offer", "text": "Try it free." }],
+        "products": [{ "title": "Acme Booking Pro", "url": "https://acme.test/pro", "price": "29.00 USD", "seller": "Acme" }],
+        "default_place": true
+      }
+    }
+  ]
+}

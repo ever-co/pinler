@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The rules of a score",
+  "description": "The file of a score.",
+  "type": "object",
+  "properties": {
+    "about": {
+      "description": "What the score is about.",
+      "$ref": "#/$defs/About"
+    },
+    "rules": {
+      "description": "The rules, in the order of the table.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RuleFile"
+      },
+      "maxItems": 30,
+      "minItems": 1
+    },
+    "score": {
+      "description": "The name of the score: small letters and hyphens.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,59}$"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "score",
+    "about",
+    "rules"
+  ],
+  "$defs": {
+    "About": {
+      "description": "What a score is about. The two are never added together.",
+      "oneOf": [
+        {
+          "description": "People, only by what they did with us.",
+          "type": "string",
+          "const": "people"
+        },
+        {
+          "description": "Companies, by facts and signals.",
+          "type": "string",
+          "const": "companies"
+        }
+      ]
+    },
+    "HalfIn": {
+      "description": "The time in which points become half.",
+      "oneOf": [
+        {
+          "description": "A week.",
+          "type": "string",
+          "const": "7 days"
+        },
+        {
+          "description": "Two weeks.",
+          "type": "string",
+          "const": "14 days"
+        },
+        {
+          "description": "A month.",
+          "type": "string",
+          "const": "30 days"
+        },
+        {
+          "description": "Two months.",
+          "type": "string",
+          "const": "60 days"
+        },
+        {
+          "description": "Three months.",
+          "type": "string",
+          "const": "90 days"
+        },
+        {
+          "description": "Half a year.",
+          "type": "string",
+          "const": "6 months"
+        },
+        {
+          "description": "A year.",
+          "type": "string",
+          "const": "12 months"
+        }
+      ]
+    },
+    "RuleFile": {
+      "description": "One rule. It has one of `did`, `fact` and `active_people`.",
+      "type": "object",
+      "properties": {
+        "active_people": {
+          "description": "How many people of the company did something with us in this time, such as `30 days`.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "pattern": "^[1-9][0-9]{0,2} days$"
+        },
+        "at_most": {
+          "description": "All lines of the rule together give at most so many points.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null,
+          "minimum": 1
+        },
+        "did": {
+          "description": "Something that happened: the id of its declaration.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "fact": {
+          "description": "A fact about a company: its name.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "from": {
+          "description": "The number of the fact is this or more.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double",
+          "default": null
+        },
+        "half_in": {
+          "description": "The time in which its points become half. Every rule with `did` has one.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HalfIn"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "not_where": {
+          "description": "The setting has none of these values.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "default": {}
+        },
+        "once_for": {
+          "description": "Of several with the same value of this setting only the newest counts, and once.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "one_of": {
+          "description": "The fact says one of these words. An empty list is \"nobody has chosen yet\": the rule counts nothing.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "default": null,
+          "items": {
+            "type": "string"
+          }
+        },
+        "points": {
+          "description": "The points for each time, from -100 to 100, not 0.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0,
+          "maximum": 100,
+          "minimum": -100
+        },
+        "to": {
+          "description": "The number of the fact is this or less.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double",
+          "default": null
+        },
+        "where": {
+          "description": "The setting has one of these values. An empty list is \"nobody has chosen yet\": the rule counts nothing.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "default": {}
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

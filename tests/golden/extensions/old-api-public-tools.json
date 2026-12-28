@@ -1,0 +1,20 @@
+{
+"from": "apps/api/test/public-tools.test.mjs",
+"tests": [
+{"name": ["free tools answer without an account, within limits, and only for public addresses"], "line": 25, "passed": true, "calls": [
+{"fn":"keywordOverview","input":[["time tracking"],{"market":"GB","language":"en"}],"exchanges":[{"request":{"method":"POST","url":"https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_overview/live","headers":{"authorization":"Basic base64(<key:1>:<key:2>)","content-type":"application/json"},"body":{"json":[{"keywords":["time tracking"],"location_name":"United Kingdom","language_code":"en"}]}},"answer":{"status":200,"headers":{"content-type":"application/json"},"json":{"status_code":20000,"tasks":[{"status_code":20000,"result":[{"items":[{"keyword":"time tracking","keyword_info":{"search_volume":9900},"keyword_properties":{"keyword_difficulty":71}}]}]}]}}}],"settings":{"DATAFORSEO_LOGIN":"<key:1>","DATAFORSEO_PASSWORD":"<key:2>","PINLER_API_KEYS":"<key:3>","PINLER_PUBLIC_TOOLS_KEYWORD_DAILY_LIMIT":"<key:4>","PINLER_PUBLIC_TOOLS_MODEL":"writer","PINLER_PUBLIC_TOOLS_MODEL_KEY":"<key:5>","PINLER_PUBLIC_TOOLS_MODEL_URL":"<origin:1>/v1"},"output":{"keywords":[{"keyword":"time tracking","difficulty":71,"searchVolume":9900,"competition":null,"competitionLevel":null,"cpc":null}],"cost":null},"keys":{"<key:1>":["setting DATAFORSEO_LOGIN"],"<key:2>":["setting DATAFORSEO_PASSWORD"],"<key:3>":["setting PINLER_API_KEYS"],"<key:4>":["setting PINLER_PUBLIC_TOOLS_KEYWORD_DAILY_LIMIT"],"<key:5>":["setting PINLER_PUBLIC_TOOLS_MODEL_KEY"]}}
+]},
+{"name": ["counts IPv6 visitors per /64 and refuses past the per-network and daily limits"], "line": 160, "passed": true, "calls": [
+
+]},
+{"name": ["counts a forwarded address list by its last entry, the one the proxy added"], "line": 212, "passed": true, "calls": [
+
+]},
+{"name": ["a cached catalog answer varies by origin, whether or not the origin may read it"], "line": 222, "passed": true, "calls": [
+
+]},
+{"name": ["refuses FAQ and Q&A fields longer than the MCP tool allows"], "line": 231, "passed": true, "calls": [
+
+]}
+]
+}

@@ -1,0 +1,66 @@
+{
+  "about": "Requests the old code sent in the old test or fixture apps/api/test/connections.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "tenant credential custody, activation, PKCE grants and authorized property selection / call 6 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "access_token": "<token:5>",
+          "refresh_token": "<token:6>"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "tenant credential custody, activation, PKCE grants and authorized property selection / call 8 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "access_token": "<token:5>"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "tenant credential custody, activation, PKCE grants and authorized property selection / call 8 / request 2",
+      "request": {
+        "method": "GET",
+        "url": "https://www.googleapis.com/webmasters/v3/sites"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "siteEntry": [
+            {
+              "siteUrl": "sc-domain:example.com",
+              "permissionLevel": "siteOwner"
+            },
+            {
+              "siteUrl": "sc-domain:other.com",
+              "permissionLevel": "siteUnverifiedUser"
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* On demand: a feature that uses these names imports this file. */
+@reference "@ever-pinler/kit-tokens/tokens.css";
+@layer research {
+  .evidence {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+  }
+  .summary-band {
+    border-block: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border-radius: 4px;
+  }
+  .summary-band > div {
+    padding: 20px 24px;
+    flex: 1 1 132px;
+    min-width: 0;
+  }
+  .summary-band span {
+    font-size: 14px;
+    color: var(--secondary);
+  }
+  .summary-band strong {
+    display: block;
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+    font-size: 32px;
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+  .date,
+  .obs-index {
+    font-variant-numeric: tabular-nums;
+  }
+  .schedule-controls {
+    border-block: 1px solid var(--border);
+    padding: 12px 0 16px;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .schedule-controls legend {
+    padding-right: 8px;
+    font-weight: 500;
+  }
+  .kind,
+  .filter-label {
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .filter-label {
+    max-width: 260px;
+    margin: 0 0 16px;
+  }
+  .recommendations,
+  .observations {
+    list-style: none;
+    padding: 0;
+  }
+  .recommendations li,
+  .observations li {
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+  }
+  .recommendations p,
+  .obs-value {
+    margin-top: 4px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .evidence-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .observations li {
+    display: flex;
+    gap: 16px;
+    scroll-margin-top: 20px;
+  }
+  .observations li:target {
+    background: var(--tint);
+  }
+  .obs-index {
+    font: 13px/1.6 var(--font-mono);
+    color: var(--muted);
+    min-width: 20px;
+  }
+  .obs-content {
+    min-width: 0;
+    flex: 1;
+  }
+  .obs-header h3 {
+    overflow-wrap: anywhere;
+  }
+  .obs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  details .evidence {
+    margin-top: 20px;
+  }
+  .property-picker > button {
+    justify-self: start;
+  }
+  .settings-activation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .property-picker {
+    display: grid;
+    gap: 12px;
+  }
+  .period-picker {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .period-picker label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .period-picker select {
+    width: auto;
+    min-height: 36px;
+  }
+  .site-authority .summary-band + p {
+    margin-top: 12px;
+  }
+  .signals > h3:not(:first-child) {
+    margin-top: 20px;
+  }
+  .share {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .share-track {
+    width: 72px;
+    height: 3px;
+    background: var(--subtle);
+  }
+  .share-track i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+  }
+  .action-form {
+    margin-top: 12px;
+  }
+  .compare-value {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-width: 48ch;
+  }
+  @media (max-width: theme(--breakpoint-narrow)) {
+    .summary-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: theme(--breakpoint-phone)) {
+    .summary-band > div {
+      padding: 12px;
+      flex-basis: 90px;
+    }
+    .summary-band strong {
+      font-size: 24px;
+    }
+    .summary-band span {
+      font-size: 12px;
+    }
+  }
+}

@@ -1,0 +1,106 @@
+# SPDX-License-Identifier: Apache-2.0
+# Pipedrive: which of its fields hold what, and what its stages mean. `crm.schema.json` says what each word is for.
+service: Pipedrive
+read_on: 2026-12-23
+words:
+  person: person
+  people: people
+  company: organization
+  companies: organizations
+  deal: deal
+  deals: deals
+
+people:
+  fields:
+    first-name:
+      theirs: first_name
+      called: First name
+      source: https://developers.pipedrive.com/docs/api/v1/Persons
+      read_on: 2026-12-23
+    last-name:
+      theirs: last_name
+      called: Last name
+      source: https://developers.pipedrive.com/docs/api/v1/Persons
+      read_on: 2026-12-23
+    email:
+      theirs: emails
+      called: Email
+      source: https://developers.pipedrive.com/docs/api/v1/Persons
+      read_on: 2026-12-23
+      note: A list. The one that is marked as the first counts.
+    role:
+      theirs: job_title
+      called: Job title
+      source: https://developers.pipedrive.com/docs/api/v1/Persons
+      read_on: 2026-12-23
+    phone:
+      theirs: phones
+      called: Phone
+      source: https://developers.pipedrive.com/docs/api/v1/Persons
+      read_on: 2026-12-23
+      note: A list. Only the first one is written, and the others stay as they are.
+    country:
+      theirs: postal_address.country
+      called: Postal address
+      # The parts of an address are taken only with the whole of it, and that would write over a street.
+      only_in: true
+      source: https://developers.pipedrive.com/docs/api/v1/Persons
+      read_on: 2026-12-23
+  has_no:
+    language: Pipedrive has no field for the language of a person. A person can pick one of their own.
+  no_email:
+    how: field
+    theirs: marketing_status
+    called: Marketing status
+    value: unsubscribed
+    source: https://developers.pipedrive.com/docs/api/v1/Persons
+    read_on: 2026-12-23
+    note: Only accounts with the product for campaigns have it, and each state can be changed once.
+
+companies:
+  fields:
+    name:
+      theirs: name
+      called: Name
+      source: https://developers.pipedrive.com/docs/api/v1/Organizations
+      read_on: 2026-12-23
+    site:
+      theirs: website
+      called: Website
+      source: https://developers.pipedrive.com/docs/api/v1/Organizations
+      read_on: 2026-12-23
+    country:
+      theirs: address.country
+      called: Address
+      # As with a person: a country alone cannot be written.
+      only_in: true
+      source: https://developers.pipedrive.com/docs/api/v1/Organizations
+      read_on: 2026-12-23
+    size:
+      theirs: employee_count
+      called: Number of employees
+      source: https://developers.pipedrive.com/docs/api/v1/Organizations
+      read_on: 2026-12-23
+    industry:
+      theirs: industry
+      called: Industry
+      choice: true
+      source: https://developers.pipedrive.com/docs/api/v1/Organizations
+      read_on: 2026-12-23
+
+# Won, lost or open. A person has no stage, so only deals count.
+outcome:
+  deals:
+    theirs: status
+    won: [won]
+    lost: [lost]
+    source: https://developers.pipedrive.com/docs/api/v1/Deals
+    read_on: 2026-12-23
+    day:
+      theirs: close_time
+      source: https://developers.pipedrive.com/docs/api/v1/Deals
+      read_on: 2026-12-23
+    amount:
+      theirs: value
+      source: https://developers.pipedrive.com/docs/api/v1/Deals
+      read_on: 2026-12-23

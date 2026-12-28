@@ -1,0 +1,6 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a report link carries its token in the fragment only","input":["https://app.example.com","project-1","pssr_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],"output":"https://app.example.com/shared/submissions/project-1#pssr_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
+]
+}

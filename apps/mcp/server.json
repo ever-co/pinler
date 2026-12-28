@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ever-co/pinler",
+  "title": "Ever Pinler",
+  "description": "Research rankings and AI answer citations, get listed in directories and publish articles.",
+  "version": "0.1.0",
+  "websiteUrl": "https://docs.pinler.com/agent-skill/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.pinler.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer and a Pinler workspace key.",
+          "value": "Bearer {workspace_key}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "workspace_key": {
+              "description": "A key created under Integration keys in the Pinler workspace.",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

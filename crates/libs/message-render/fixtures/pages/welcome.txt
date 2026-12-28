@@ -1,0 +1,28 @@
+Hello Ada,
+
+You are on the list for News from the harbour. We write when a boat is ready, and not before.
+
+You signed up on site in May 2024, so this letter is late. We are sorry.
+
+Our boats are built by four people in one hall.
+
+You asked about our interest boats. Those come first.
+
+You also asked for a trip on the water. Answer with a day that suits you.
+
+Tom
+Acme Boats · https://boats.example.com
+
+---
+
+reason label (https://go.example.com/leave/2), one click.
+
+name · address
+
+---
+You joined News from the harbour.
+Leave (https://go.example.com/leave/2)
+Acme Boats is by Acme Boats Example Ltd, 1 Harbour Way, Exampletown
+Register number 000000
+Boats that float.
+Imprint (https://boats.example.com/imprint)

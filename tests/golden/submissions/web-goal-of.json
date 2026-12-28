@@ -1,0 +1,7 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a ranking goal falls back to fit and knows which figure it needs","input":["reach"],"output":"reach"},
+{"test":"apps/web/tests/submissions.test.mjs: a ranking goal falls back to fit and knows which figure it needs","input":["popularity"],"output":"fit"}
+]
+}

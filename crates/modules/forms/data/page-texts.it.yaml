@@ -1,0 +1,104 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=page-texts.schema.json
+# Every sentence of Pinler that a visitor of a page can read. A word in braces is replaced. Each error says how it is right.
+language: it
+name: "Italiano"
+direction: ltr
+# Nobody who speaks the language has read it yet.
+read_by: null
+read_on: null
+numbers:
+  decimal: ","
+  thousands: "."
+day: "{day} {month} {year}"
+day_and_time: "{day}, {time}"
+months:
+  - "gennaio"
+  - "febbraio"
+  - "marzo"
+  - "aprile"
+  - "maggio"
+  - "giugno"
+  - "luglio"
+  - "agosto"
+  - "settembre"
+  - "ottobre"
+  - "novembre"
+  - "dicembre"
+fields:
+  optional: "facoltativo"
+  choose: "Scelga una risposta"
+  at_most:
+    one: "Scelga una risposta."
+    other: "Scelga fino a {count} risposte."
+  only_if_chosen: "Solo se ha scelto «{choice}» in «{field}»."
+  only_if_ticked: "Solo se ha spuntato «{field}»."
+  day_help: "Scriva il giorno così: 2027-03-04, cioè anno, mese, giorno."
+  ticked: "Sì"
+  not_ticked: "No"
+form:
+  send: "Invia"
+  to_change:
+    one: "1 risposta da modificare"
+    other: "{count} risposte da modificare"
+  title_with_errors: "Errore: {title}"
+  error: "Errore:"
+  who_gets_it: "{company} riceve ciò che scrive qui."
+  privacy: "Privacy"
+  leave_empty: "Lasci vuoto questo campo"
+  languages: "Lingua"
+  questions: "Domande e risposte"
+  press_again: "Questa pagina è rimasta aperta a lungo. Prema di nuovo il pulsante. Tutto ciò che ha scritto è ancora qui."
+  try_again_in:
+    one: "Sono arrivate molte risposte dalla Sua rete. Riprovi tra 1 minuto. Tutto ciò che ha scritto è ancora qui."
+    other: "Sono arrivate molte risposte dalla Sua rete. Riprovi tra {count} minuti. Tutto ciò che ha scritto è ancora qui."
+  try_again_tomorrow: "Oggi questo modulo non accetta altre risposte. Riprovi domani. Tutto ciò che ha scritto è ancora qui."
+thanks:
+  heading: "Grazie!"
+  text: "La Sua risposta è arrivata."
+  news: "Grazie! Apra la Sua casella di posta per confermare l’iscrizione."
+  what_you_sent: "Ciò che ha inviato"
+states:
+  not_found: "Qui non c’è nessuna pagina."
+  not_found_help: "Controlli l’indirizzo o chieda alla persona che glielo ha dato."
+  planned: "Questo modulo si apre il {time}."
+  closed: "Questo modulo è chiuso."
+  offline: "Questa pagina non c’è più."
+  closed_meanwhile: "Questo modulo è stato chiuso mentre lo compilava e la Sua risposta non è stata inviata. Qui sotto trova ciò che ha scritto, così può copiarlo."
+  failed: "Qualcosa è andato storto. Riprovi tra qualche minuto."
+report:
+  link: "Segnala questa pagina"
+  who_reads_it: "Le persone che gestiscono questo server leggono la Sua segnalazione. L’azienda a cui appartiene la pagina non la vede."
+  reason: "Che cosa non va?"
+  fraud: "Chiede password, numeri di carta o denaro."
+  pretends: "Si spaccia per qualcun altro."
+  harmful: "È vietata o fa del male a qualcuno."
+  other: "Altro"
+  more: "Che cosa dovremmo sapere?"
+  send: "Invia la segnalazione"
+  thanks: "Grazie. La Sua segnalazione è arrivata."
+errors:
+  needed: "Compili questo campo."
+  needed_choice: "Scelga una risposta."
+  needed_tick: "Metta la spunta per continuare."
+  email: "Scriva l’indirizzo così: name@example.com."
+  email_letters: "Prima della @ usi solo le lettere dalla a alla z, per esempio name@example.com."
+  web_address: "Scriva l’indirizzo così: https://example.com."
+  phone: "Scriva il numero con cifre, spazi e +, per esempio +49 30 123456."
+  country: "Scelga un paese dall’elenco."
+  number: "Scriva un numero, per esempio 12."
+  number_low: "Scriva {number} o più."
+  number_high: "Scriva {number} o meno."
+  day: "Scriva il giorno così: 2027-03-04, cioè anno, mese, giorno."
+  day_early: "Scelga il giorno {day} o uno successivo."
+  day_late: "Scelga il giorno {day} o uno precedente."
+  too_long:
+    one: "Accorci il testo a 1 carattere. Ora ne ha {now}."
+    other: "Accorci il testo a {count} caratteri. Ora ne ha {now}."
+  choice: "Scelga una delle risposte di questa pagina."
+  too_many:
+    one: "Scelga una sola risposta."
+    other: "Scelga al massimo {count} risposte."
+  changed: "Questo valore non si può cambiare. Ricarichi la pagina e poi la invii."
+  too_large: "Nel complesso le Sue risposte sono troppo lunghe. Accorci questa."
+  odd: "Questo testo non si può leggere. Lo scriva di nuovo."

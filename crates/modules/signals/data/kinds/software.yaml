@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=../kinds.schema.json
+# A product that is asked for in the job ads of a company. The product is one of our words, found in an ad while it is
+# read; of the ad itself the title, the day and the link are kept.
+#
+# The catalog has the job jobs.technologies for this. None of its tools says in which ad it found a product, and a signal
+# without a source is not kept. So the ads are read here, which costs nothing on the public boards.
+kind: software
+version: 1
+title: { en: "Software in job ads", de: "Software in Stellenanzeigen" }
+about: [company]
+every: week
+words: must # the products
+
+reads:
+  - job: jobs.company
+    tools: free
+    for: [company]
+    ask: { board: "{board}", domain: "{site}", company: "{company}", limit: 200 }
+    gives: { title: title, day: publishedAt, link: url }
+    whose: { site: domain, name: company }
+    looks_in: [description, technologies]
+    leave_out: [id, location, country, remote, kind, department, salary]
+    same: [[word]]
+    tells: [asks-for]
+
+  - job: jobs.new
+    when: no-answer-before
+    for: [company]
+    ask: { domains: ["{site}"], query: "{words}", since: "{since}", limit: 50 }
+    gives: { title: title, day: publishedAt, link: url }
+    whose: { site: domain, name: company }
+    looks_in: [description, technologies]
+    leave_out: [id, location, country, remote, kind, department, salary]
+    same: [[word]]
+    tells: [asks-for]
+
+tells:
+  asks-for:
+    weight: 3
+    sentences:
+      en:
+        one: ["{thing} asks for people who know {word}."]
+        many: ["{thing} asks for people who know {n} of your products."]
+      de:
+        one: ["{thing} sucht Leute, die {word} kennen."]
+        many: ["{thing} sucht Leute, die {n} der Produkte kennen."]

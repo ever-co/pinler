@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=../kinds.schema.json
+# Money a company raised, and who bought whom. Who gave the money is not kept: it is often a person. A buyer can be one
+# too, so a name is kept only with the site of its company beside it.
+kind: money
+version: 1
+title: { en: "Money and owners", de: "Geld und Eigentümer" }
+about: [company]
+every: week
+
+reads:
+  - job: company.funding
+    for: [company]
+    ask: { domain: "{site}", company: "{company}", limit: 20 }
+    gives: { round: round, amount-usd: amountUsd, amount: amount, currency: currency, day: announcedAt, link: source }
+    leave_out: [investors, leadInvestors, valuationUsd]
+    same: [[round, month]]
+    tells: [raised]
+
+  # The company is the one that was bought or the one that buys.
+  - job: company.acquisitions
+    for: [company]
+    ask: { domain: "{site}", since: "{since}", limit: 20 }
+    gives: { target: company, target-site: domain, buyer: buyer, buyer-site: buyerDomain, day: announcedAt, amount-usd: amountUsd, link: source }
+    only_with: { target: domain, buyer: buyerDomain }
+    # Without a buyer the month or the source tells two purchases apart. Without a target nothing does, so it is not kept.
+    same: [[target, buyer], [target, month], [target, link]]
+    tells: [was-bought, bought]
+
+tells:
+  raised:
+    weight: 5
+    sentences:
+      en:
+        one: ["{thing} raised {amount} {currency}.", "{thing} raised ${amount-usd}.", "{thing} raised money."]
+        many: ["{thing} raised money {n} times."]
+      de:
+        one: ["{thing} hat {amount} {currency} Kapital bekommen.", "{thing} hat {amount-usd} US-Dollar Kapital bekommen.", "{thing} hat Kapital bekommen."]
+        many: ["{thing} hat {n} Mal Kapital bekommen."]
+  was-bought:
+    weight: 5
+    sentences:
+      en:
+        one: ["{thing} was bought by {buyer}.", "{thing} was bought."]
+        many: ["{thing} was bought."]
+      de:
+        one: ["{thing} wurde von {buyer} gekauft.", "{thing} wurde gekauft."]
+        many: ["{thing} wurde gekauft."]
+  bought:
+    weight: 4
+    sentences:
+      en:
+        one: ["{thing} bought {target}."]
+        many: ["{thing} bought {n} companies."]
+      de:
+        one: ["{thing} hat {target} gekauft."]
+        many: ["{thing} hat {n} Firmen gekauft."]

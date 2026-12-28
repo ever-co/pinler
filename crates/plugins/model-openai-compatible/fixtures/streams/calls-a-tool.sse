@@ -1,0 +1,12 @@
+data: {"id":"chatcmpl-made-up-2","object":"chat.completion.chunk","created":1767225600,"model":"made-up-model","choices":[{"index":0,"delta":{"role":"assistant","content":null,"tool_calls":[{"index":0,"id":"call-1","type":"function","function":{"name":"opening_hours","arguments":""}}]},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-made-up-2","object":"chat.completion.chunk","created":1767225600,"model":"made-up-model","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"{\"place\": \"the"}}]},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-made-up-2","object":"chat.completion.chunk","created":1767225600,"model":"made-up-model","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":" salon\"}"}}]},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-made-up-2","object":"chat.completion.chunk","created":1767225600,"model":"made-up-model","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}]}
+
+data: {"id":"chatcmpl-made-up-2","object":"chat.completion.chunk","created":1767225600,"model":"made-up-model","choices":[],"usage":{"prompt_tokens":320,"completion_tokens":42,"total_tokens":362}}
+
+data: [DONE]
+

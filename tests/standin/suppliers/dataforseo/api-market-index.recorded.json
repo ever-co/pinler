@@ -1,0 +1,149 @@
+{
+  "about": "Requests the old code sent in the old test or fixture apps/api/test/market-index.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "market index runs estimate one call, retain source and history evidence, and isolate stored research / call 10 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/llm_mentions/target_metrics/live",
+        "body": [
+          {
+            "location_name": "United States",
+            "language_code": "en",
+            "platform": "google",
+            "internal_list_limit": 10,
+            "target": [
+              {
+                "keyword": "storage",
+                "search_filter": "include",
+                "search_scope": [
+                  "question"
+                ],
+                "match_type": "word_match"
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "task-1",
+              "status_code": 20000,
+              "cost": 0.011,
+              "data": {
+                "location_name": "United States",
+                "language_code": "en",
+                "platform": "google",
+                "internal_list_limit": 10,
+                "target": [
+                  {
+                    "keyword": "storage",
+                    "search_filter": "include",
+                    "search_scope": [
+                      "question"
+                    ],
+                    "match_type": "word_match"
+                  }
+                ]
+              },
+              "result": [
+                {
+                  "aggregated_metrics": {
+                    "sources_domain": [
+                      {
+                        "key": "publisher.example",
+                        "mentions": 7,
+                        "ai_search_volume": 14
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "market index runs estimate one call, retain source and history evidence, and isolate stored research / call 14 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/llm_mentions/historical/live",
+        "body": [
+          {
+            "location_name": "United States",
+            "language_code": "en",
+            "platform": "google",
+            "target": [
+              {
+                "domain": "publisher.example",
+                "search_filter": "include",
+                "search_scope": [
+                  "sources"
+                ],
+                "include_subdomains": true
+              }
+            ],
+            "date_to": "2025-12-31"
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "task-2",
+              "status_code": 20000,
+              "cost": 0.011,
+              "data": {
+                "location_name": "United States",
+                "language_code": "en",
+                "platform": "google",
+                "target": [
+                  {
+                    "domain": "publisher.example",
+                    "search_filter": "include",
+                    "search_scope": [
+                      "sources"
+                    ],
+                    "include_subdomains": true
+                  }
+                ],
+                "date_to": "2025-12-31"
+              },
+              "result": [
+                {
+                  "items_count": 1,
+                  "items": [
+                    {
+                      "year": 2025,
+                      "month": 10,
+                      "metrics": {
+                        "mentions": 4,
+                        "ai_search_volume": 9
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

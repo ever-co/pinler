@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=../kinds.schema.json
+# Posts that name a company or a topic. Kept are place, day and link, and the link has no handle in it
+# (../post-links.yaml). Neither the text nor who wrote it is kept.
+kind: posts
+version: 1
+title: { en: "Posts that name something", de: "Beiträge, die etwas nennen" }
+about: [company, topic]
+every: week
+words: must
+
+reads:
+  - job: code.mentions
+    tools: free
+    for: [company, topic]
+    ask: { query: "{words}", since: "{since}", sort: newest, limit: 50 }
+    gives: { place: source, day: postedAt, link: url }
+    looks_in: [title, text, tags]
+    leave_out: [score, comments]
+    same: [[link]]
+    tells: [named]
+
+  - job: social.search
+    for: [company, topic]
+    ask: { network: "{network}", query: "{words}", since: "{since}", sort: newest, limit: 50 }
+    gives: { day: postedAt, link: url }
+    looks_in: [title, text]
+    leave_out: [author, likes, comments, shares, views, media, kind, id]
+    same: [[link]]
+    tells: [named]
+
+tells:
+  named:
+    weight: 2
+    sentences:
+      en:
+        one: ["A post on {place} names {words}.", "A post names {words}."]
+        many: ["{n} posts name {words}."]
+      de:
+        one: ["Ein Beitrag auf {place} nennt {words}.", "Ein Beitrag nennt {words}."]
+        many: ["{n} Beiträge nennen {words}."]

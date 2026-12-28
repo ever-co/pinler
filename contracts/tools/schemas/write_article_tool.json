@@ -1,0 +1,52 @@
+{
+  "operationId": "writeContentArticleTool",
+  "name": "write_article_tool",
+  "description": "Ask Pinler to write the mini-tool of an article from a one-line description, with a writing model the workspace connected (list_content_writers). It spends tokens on the workspace's model account, so ask the person first. It runs in the background: read the article with get_content_article until toolWriting is done or failed. The tool passes the same checks as set_article_tool: one with a check marked to fix is not saved and the failure lists those checks, and a saved tool is a new version, so the person approves the article again.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "articleId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "writerId": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{1,63}$"
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300,
+        "description": "What the tool should do, such as a tip calculator for salon bookings."
+      },
+      "height": {
+        "description": "The frame height in pixels. Without it the model chooses one.",
+        "type": "integer",
+        "minimum": 120,
+        "maximum": 2000
+      }
+    },
+    "required": [
+      "projectId",
+      "articleId",
+      "writerId",
+      "description"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: Apache-2.0
+# What can never be in a rule about a person. A part of Pinler that declares one of these words, in what somebody can do
+# or in a setting of it, stops the start of the server. The words are compared whole, between "." and "-": `age` stops
+# `people.age` and not `inbox.message`.
+names:
+  # Who somebody is.
+  - name
+  - first-name
+  - last-name
+  - birthday
+  - birth
+  - age
+  - gender
+  - sex
+  - pronoun
+  - salutation
+  - family
+  - married
+  - marital
+  - children
+
+  # What the law protects most (GDPR, articles 9 and 10), and what comes near it. The words are compared whole, so the
+  # adjective stands beside the noun, and the plural where people use one.
+  - origin
+  - nationality
+  - citizenship
+  - ethnicity
+  - ethnic
+  - race
+  - racial
+  - religion
+  - religious
+  - faith
+  - belief
+  - beliefs
+  - philosophical
+  - politics
+  - political
+  - party
+  - union
+  - health
+  - medical
+  - disability
+  - disabilities
+  - disabled
+  - pregnancy
+  - pregnant
+  - genetic
+  - biometric
+  - orientation
+  - sexual
+  - sexuality
+  - criminal
+  - conviction
+  - convictions
+  - offence
+  - offences
+
+  # Where somebody lives and which language they speak. A company has a country, a person has none here.
+  - language
+  - accent
+  - home
+  - address
+  - street
+  - city
+  - region
+  - country
+  - location
+  - time-zone
+
+  # What somebody looks like.
+  - photo
+  - picture
+  - avatar
+  - face
+
+  # What somebody owns or earns.
+  - salary
+  - income
+  - wealth
+  - credit
+
+  # How many listen to them, and what they do at other places.
+  - followers
+  - following
+  - stars
+  - starred
+  - karma
+  - reach
+  - influence
+  - popularity
+  - posts
+  - profile
+
+  # What somebody or a model guesses about them.
+  - guess
+  - prediction
+  - personality
+  - mood
+  - sentiment
+  - emotion
+  - intent
+  - seniority
+  - job-search
+
+  # What is not measured, so that nobody is judged by it.
+  - opened
+  - opens
+  - read

@@ -1,0 +1,15 @@
+# What tools leave behind. The history comes as a context of its own.
+.git
+**/node_modules
+**/dist
+**/.next
+**/.turbo
+**/.pinler*
+**/coverage
+**/playwright-report
+**/test-results
+**/*.tsbuildinfo
+**/.env
+**/.env.*
+apps/web/public/source
+target

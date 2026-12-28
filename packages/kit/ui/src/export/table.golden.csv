@@ -1,0 +1,28 @@
+﻿"run_id","label","value"
+"quotes","line, ""one""
+with éclair","-3"
+"windows line end","first
+second","a;b"
+"details","{""count"":1}",""""
+"empty","",""
+"empty text",""," "
+"numbers","0","1250000"
+"small numbers","-0.5","1e-7"
+"large numbers","1e+21","9007199254740991"
+"text that is a number","'-3","3"
+"signs","'=1+1","'+49 30 000000"
+"more signs","'@example","'-"
+"full-width signs","'＝1+1","'＋1"
+"more full-width signs","'＠example","'－1"
+"blanks in front","'  +something","' =1"
+"marks in front","'﻿=1","' -1"
+"control characters in front","'	tab","'return"
+"line end in front","'
+next","'
+=next"
+"already marked","'=1","'"
+"a sign later on","a=1","1-2"
+"writing systems","Füße, 東京, שלום","🙂"
+"separators","' =1","one two"
+
+"one cell"

@@ -1,0 +1,119 @@
+{
+  "operationId": "saveContentSettings",
+  "name": "save_content_settings",
+  "description": "Save the content settings. Fields left out keep their value. A pace of 0 writes nothing on its own. Autopilot sends new suggestions straight to the queue.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "audience": {
+        "type": "string",
+        "maxLength": 2000
+      },
+      "cover": {
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      },
+      "avoid": {
+        "description": "Topics no headline may mention.",
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      },
+      "excludedCompetitors": {
+        "description": "Names and domains no headline may mention.",
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 253
+        }
+      },
+      "language": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "paceCount": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "pacePeriod": {
+        "type": "string",
+        "enum": [
+          "day",
+          "week",
+          "month"
+        ]
+      },
+      "autopilot": {
+        "type": "boolean"
+      },
+      "nofollowExternalLinks": {
+        "description": "Mark links to other sites nofollow in the article HTML. Links to the project domain stay followed.",
+        "type": "boolean"
+      },
+      "followedDomains": {
+        "description": "Domains whose links stay followed when nofollowExternalLinks is on, subdomains included.",
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 253
+        }
+      },
+      "linkRefreshDays": {
+        "description": "Read the sitemaps and Search Console for pages to link to every 7 or 30 days, starting now. 0 reads them only on request.",
+        "anyOf": [
+          {
+            "type": "number",
+            "const": 0
+          },
+          {
+            "type": "number",
+            "const": 7
+          },
+          {
+            "type": "number",
+            "const": 30
+          }
+        ]
+      }
+    },
+    "required": [
+      "projectId"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

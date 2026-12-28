@@ -1,0 +1,91 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/video-search.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "video results keep their channel, length and receipt, and skip rows that are no YouTube video / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "youtube",
+          "search_query": "salon reminders",
+          "hl": "en",
+          "gl": "gb"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "video-search",
+            "status": "Success",
+            "created_at": "2026-12-08 09:00:00 UTC"
+          },
+          "video_results": [
+            {
+              "title": "Reminder texts that work",
+              "link": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+              "length": "12:04",
+              "published_date": "2 years ago",
+              "views": 48210,
+              "thumbnail": {
+                "static": "https://tracker.example/pixel.gif"
+              },
+              "channel": {
+                "name": "Salon Owners Club",
+                "link": "https://www.youtube.com/@salonowners"
+              }
+            },
+            {
+              "title": "A playlist",
+              "link": "https://www.youtube.com/playlist?list=PL123"
+            },
+            {
+              "title": "",
+              "link": "https://www.youtube.com/watch?v=aaaaaaaaaaa"
+            },
+            {
+              "title": "Deposits for salons",
+              "link": "https://www.youtube.com/shorts/bbbbbbbbbbb",
+              "length": "soon",
+              "channel": {
+                "name": " ",
+                "link": "javascript:alert(1)"
+              }
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "a video search refuses an empty or long phrase before any request, and a failed search says so / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "youtube",
+          "search_query": "salon",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Error"
+          },
+          "error": "Quota"
+        }
+      },
+      "times": 1
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "operationId": "extractSitemapUrls",
+  "name": "extract_sitemap_urls",
+  "description": "List page addresses from a sitemap or sitemap index, or from the sitemaps a site declares. Image entries are left out. Up to 5,000 addresses.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048,
+        "description": "A sitemap address, or a site address to find its sitemaps."
+      }
+    },
+    "required": [
+      "url"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

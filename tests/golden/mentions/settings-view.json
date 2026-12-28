@@ -1,0 +1,7 @@
+{
+"from": ["apps/api/src/prospects.service.ts"],
+"cases": [
+{"note":"no settings row","input":[null],"output":{"revision":0,"skipReasons":[],"languages":[],"blockedDomains":[],"updatedAt":null}},
+{"note":"a saved reason that is no longer offered is left out","input":[{"revision":2,"skipReasons":["cited","leaves-you-out","gone-reason"],"languages":["en"],"blockedDomains":["b.example"],"updatedAt":"2026-06-01T00:00:00.000Z"}],"output":{"revision":2,"skipReasons":["cited"],"languages":["en"],"blockedDomains":["b.example"],"updatedAt":"2026-06-01T00:00:00.000Z"}}
+]
+}

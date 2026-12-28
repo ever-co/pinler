@@ -1,0 +1,8 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a listed entry says when its listing page asks search engines not to index it","input":[false],"output":"The listing page asks search engines not to index it, so search results will not show it."},
+{"test":"apps/web/tests/submissions.test.mjs: a listed entry says when its listing page asks search engines not to index it","input":[true],"output":null},
+{"test":"apps/web/tests/submissions.test.mjs: a listed entry says when its listing page asks search engines not to index it","input":[null],"output":null}
+]
+}

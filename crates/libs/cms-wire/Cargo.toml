@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-cms-wire"
+description = "Requests to the site of a workspace: its address, the limits of one request, what a missing answer means, and what the site said without the sign-in."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of a plugin that publishes: the requests of the first release, replayed.
+testing = ["dep:base64", "dep:ever-pinler-test-utils", "ever-pinler-plugin-api/testing", "ever-pinler-publish-target-api/testing"]
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-publish-target-api.workspace = true
+ever-pinler-test-utils = { workspace = true, optional = true }
+
+base64 = { workspace = true, optional = true }
+percent-encoding.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+ever-pinler-plugin-api = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+tokio.workspace = true

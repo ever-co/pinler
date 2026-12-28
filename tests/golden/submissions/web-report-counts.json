@@ -1,0 +1,7 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: the printable report counts its entries by state, results first","input":[[{"state":"sent"},{"state":"listed"},{"state":"declined"},{"state":"listed"},{"state":"needs_you"}]],"output":[{"state":"listed","count":2},{"state":"sent","count":1},{"state":"needs_you","count":1},{"state":"declined","count":1}]},
+{"test":"apps/web/tests/submissions.test.mjs: the printable report counts its entries by state, results first","input":[[]],"output":[]}
+]
+}

@@ -1,0 +1,120 @@
+{
+  "about": "Made-up answers in the form of the supplier's recorded ones, for the rules every research provider keeps.",
+  "exchanges": [
+    {
+      "name": "a page of results",
+      "request": { "url": "https://serpapi.com/search.json", "query": { "engine": "google", "q": "salon booking" } },
+      "answer": {
+        "headers": { "serpapi-search-id": "0123456789abcdef01234567" },
+        "json": {
+          "search_metadata": { "id": "0123456789abcdef01234567", "status": "Success", "created_at": "2026-12-20 10:00:00 UTC" },
+          "organic_results": [
+            { "position": 1, "title": "Other", "link": "https://other.example.org/" },
+            { "position": 2, "title": "Salon", "link": "https://salon.example.com/booking", "snippet": "Book a chair." }
+          ]
+        }
+      }
+    },
+    {
+      "name": "nothing on the results page",
+      "request": { "url": "https://serpapi.com/search.json", "query": { "engine": "google", "q": "zxqv" } },
+      "answer": {
+        "json": {
+          "search_metadata": { "status": "Success" },
+          "error": "Google hasn't returned any results for this query."
+        }
+      }
+    },
+    {
+      "name": "nothing in the AI Mode",
+      "request": { "url": "https://serpapi.com/search.json", "query": { "engine": "google_ai_mode", "q": "zxqv" } },
+      "answer": {
+        "json": {
+          "search_metadata": { "status": "Success" },
+          "error": "Google AI Mode hasn't returned any results for this query."
+        }
+      }
+    },
+    {
+      "name": "nothing in the news",
+      "request": { "url": "https://serpapi.com/search.json", "query": { "engine": "google_news", "q": "zxqv" } },
+      "answer": {
+        "json": {
+          "search_metadata": { "status": "Success" },
+          "error": "Google News hasn't returned any results for this query."
+        }
+      }
+    },
+    {
+      "name": "nothing among the videos",
+      "request": { "url": "https://serpapi.com/search.json", "query": { "engine": "youtube", "search_query": "zxqv" } },
+      "answer": {
+        "json": {
+          "search_metadata": { "status": "Success" },
+          "error": "YouTube hasn't returned any results for this query."
+        }
+      }
+    },
+    {
+      "name": "nothing to suggest",
+      "request": { "url": "https://serpapi.com/search.json", "query": { "engine": "google_autocomplete", "q": "zxqv" } },
+      "answer": {
+        "json": {
+          "search_metadata": { "status": "Success" },
+          "error": "Google Autocomplete hasn't returned any results for this query."
+        }
+      }
+    },
+    {
+      "name": "results for another spelling",
+      "request": { "url": "https://serpapi.com/search.json", "query": { "engine": "google", "q": "salonn" } },
+      "answer": {
+        "json": {
+          "search_metadata": { "status": "Success" },
+          "search_information": {
+            "organic_results_state": "Some results for exact spelling but showing fixed spelling",
+            "query_displayed": "salonn",
+            "spelling_fix": "salon",
+            "showing_results_for": "salon"
+          },
+          "organic_results": [{ "position": 1, "title": "Salon", "link": "https://salon.example.com/" }]
+        }
+      }
+    },
+    {
+      "name": "an overview that is announced",
+      "request": { "url": "https://serpapi.com/search.json", "query": { "engine": "google", "q": "an announced overview" } },
+      "answer": { "json": { "search_metadata": { "status": "Success" }, "ai_overview": { "page_token": "made-up-token" } } }
+    },
+    {
+      "name": "the overview does not come",
+      "request": { "url": "https://serpapi.com/search.json", "query": { "engine": "google_ai_overview" } },
+      "answer": {
+        "json": {
+          "search_metadata": { "status": "Success" },
+          "error": "Google AI Overview hasn't returned any results for this query."
+        }
+      }
+    },
+    {
+      "name": "no answer to this question",
+      "request": { "url": "https://serpapi.com/search.json", "query": { "engine": "google_ai_mode" } },
+      "answer": { "json": { "search_metadata": { "status": "Success" } } }
+    },
+    {
+      "name": "no account",
+      "request": { "url": "https://serpapi.com/search.json", "query": { "q": "no account" } },
+      "answer": { "status": 401, "json": { "error": "Invalid API key: made-up-key" } }
+    },
+    {
+      "name": "the connection breaks",
+      "request": { "url": "https://serpapi.com/search.json", "query": { "q": "a broken line" } },
+      "answer": { "reason": "connection_closed" }
+    },
+    {
+      "name": "suggested phrases",
+      "request": { "url": "https://serpapi.com/search.json", "query": { "engine": "google_autocomplete" } },
+      "answer": { "json": { "search_metadata": { "status": "Success" }, "suggestions": [{ "value": "salon booking app" }] } }
+    }
+  ]
+}

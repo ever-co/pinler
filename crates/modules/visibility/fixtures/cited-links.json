@@ -1,0 +1,126 @@
+[
+  {
+    "engine": "answer-openai-compatible",
+    "shape": "every link carries a campaign tag the engine adds, and a page cited bare and tagged counts once",
+    "returned": [
+      "https://reviews.example.com/booking-apps?utm_source=engine",
+      "https://acme.example.com/salons?utm_source=engine",
+      "https://reviews.example.com/booking-apps",
+      "https://reviews.example.com/apps?page=2&utm_source=engine"
+    ],
+    "kept": [
+      {
+        "asReturned": "https://reviews.example.com/booking-apps?utm_source=engine",
+        "url": "https://reviews.example.com/booking-apps",
+        "pageKey": "reviews.example.com/booking-apps",
+        "domain": "reviews.example.com"
+      },
+      {
+        "asReturned": "https://acme.example.com/salons?utm_source=engine",
+        "url": "https://acme.example.com/salons",
+        "pageKey": "acme.example.com/salons",
+        "domain": "acme.example.com"
+      },
+      {
+        "asReturned": "https://reviews.example.com/apps?page=2&utm_source=engine",
+        "url": "https://reviews.example.com/apps?page=2",
+        "pageKey": "reviews.example.com/apps?page=2",
+        "domain": "reviews.example.com"
+      }
+    ]
+  },
+  {
+    "engine": "answer-perplexity",
+    "shape": "a link to a passage carries a text fragment, and a page cited three times counts once",
+    "returned": [
+      "https://reviews.example.com/booking-apps#:~:text=salon%20booking",
+      "https://acme.example.com/salons",
+      "https://reviews.example.com/booking-apps#:~:text=prices",
+      "https://reviews.example.com/booking-apps"
+    ],
+    "kept": [
+      {
+        "asReturned": "https://reviews.example.com/booking-apps#:~:text=salon%20booking",
+        "url": "https://reviews.example.com/booking-apps",
+        "pageKey": "reviews.example.com/booking-apps",
+        "domain": "reviews.example.com"
+      },
+      {
+        "asReturned": "https://acme.example.com/salons",
+        "url": "https://acme.example.com/salons",
+        "pageKey": "acme.example.com/salons",
+        "domain": "acme.example.com"
+      }
+    ]
+  },
+  {
+    "engine": "answer-anthropic",
+    "shape": "each cited passage repeats its page, written with capitals, www and a closing slash",
+    "returned": [
+      "https://www.Acme.example.com/salons",
+      "https://acme.example.com/salons",
+      "https://ACME.example.com/salons/",
+      "https://birch.example.com/"
+    ],
+    "kept": [
+      {
+        "asReturned": "https://www.Acme.example.com/salons",
+        "url": "https://www.acme.example.com/salons",
+        "pageKey": "acme.example.com/salons",
+        "domain": "acme.example.com"
+      },
+      {
+        "asReturned": "https://birch.example.com/",
+        "url": "https://birch.example.com/",
+        "pageKey": "birch.example.com/",
+        "domain": "birch.example.com"
+      }
+    ]
+  },
+  {
+    "engine": "answer-gemini",
+    "shape": "links come over http, with the default port, and with marks of an ad click",
+    "returned": [
+      "http://cedar.example.com/offer?gclid=abc123",
+      "https://cedar.example.com/offer",
+      "https://acme.example.com:443/salons?fbclid=xyz"
+    ],
+    "kept": [
+      {
+        "asReturned": "http://cedar.example.com/offer?gclid=abc123",
+        "url": "https://cedar.example.com/offer",
+        "pageKey": "cedar.example.com/offer",
+        "domain": "cedar.example.com"
+      },
+      {
+        "asReturned": "https://acme.example.com:443/salons?fbclid=xyz",
+        "url": "https://acme.example.com/salons",
+        "pageKey": "acme.example.com/salons",
+        "domain": "acme.example.com"
+      }
+    ]
+  },
+  {
+    "engine": "answer-xai",
+    "shape": "parameters that name the page stay, only the campaign tags go",
+    "returned": [
+      "https://social.example.com/acme/status/123?s=20&utm_campaign=share",
+      "https://acme.example.com/salons?lang=en",
+      "https://acme.example.com/salons?lang=en&utm_content=post"
+    ],
+    "kept": [
+      {
+        "asReturned": "https://social.example.com/acme/status/123?s=20&utm_campaign=share",
+        "url": "https://social.example.com/acme/status/123?s=20",
+        "pageKey": "social.example.com/acme/status/123?s=20",
+        "domain": "social.example.com"
+      },
+      {
+        "asReturned": "https://acme.example.com/salons?lang=en",
+        "url": "https://acme.example.com/salons?lang=en",
+        "pageKey": "acme.example.com/salons?lang=en",
+        "domain": "acme.example.com"
+      }
+    ]
+  }
+]

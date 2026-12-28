@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-web"
+description = "The files of the web app and the pages a browser asks for."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-auth.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-http.workspace = true
+
+axum.workspace = true
+percent-encoding.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+tower.workspace = true
+tower-http = { workspace = true, features = ["fs"] }
+tracing.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+ever-pinler-plugin-api.workspace = true
+
+tokio.workspace = true
+utoipa.workspace = true
+uuid.workspace = true

@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-plugin-api"
+description = "What a plugin declares, what it receives from the host, and the notes that turn operations into agent tools."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of contracts and plugins: the two forms of a kit, recorded exchanges, published schemas.
+testing = []
+
+[dependencies]
+ever-pinler-core.workspace = true
+
+async-trait.workspace = true
+base64.workspace = true
+schemars.workspace = true
+semver.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+ever-pinler-plugin-api = { path = ".", features = ["testing"] }
+
+tokio.workspace = true
+uuid.workspace = true

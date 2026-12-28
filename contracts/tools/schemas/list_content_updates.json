@@ -1,0 +1,25 @@
+{
+  "operationId": "listContentUpdates",
+  "name": "list_content_updates",
+  "description": "List the published articles worth updating. newerPages: articles that could link to pages found after they went out or to articles published since, up to three pages each, oldest article first. losingClicks: articles that had at least 20 clicks in the four weeks before the last 28 days and kept at most 70% of them, from the last refresh with Search Console connected. Update an article through update_content_article; it goes through approval again.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      }
+    },
+    "required": [
+      "projectId"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

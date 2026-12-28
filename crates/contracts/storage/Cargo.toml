@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-storage-api"
+description = "The seam for stored files: bytes under a key that is the same on every system."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of a provider: the suite that every one of them passes.
+testing = ["dep:ever-pinler-test-utils"]
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-test-utils = { workspace = true, optional = true }
+
+async-trait.workspace = true
+schemars.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

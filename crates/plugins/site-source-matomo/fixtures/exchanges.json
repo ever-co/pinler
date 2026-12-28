@@ -1,0 +1,193 @@
+{
+  "about": "Made-up answers in the form Matomo's public documentation of its Reporting API gives, for the tests of this plugin. No answer was asked of Matomo.",
+  "exchanges": [
+    {
+      "name": "a revoked token",
+      "request": {
+        "method": "POST",
+        "url": "https://example.matomo.cloud/index.php",
+        "bodyIncludes": ["token_auth=revoked-token"]
+      },
+      "answer": {
+        "status": 200,
+        "json": { "result": "error", "message": "Unable to authenticate with the provided token. It is either invalid or expired." }
+      }
+    },
+    {
+      "name": "a busy instance",
+      "request": {
+        "method": "POST",
+        "url": "https://example.matomo.cloud/index.php",
+        "bodyIncludes": ["token_auth=busy-token"]
+      },
+      "answer": {
+        "status": 503,
+        "headers": { "retry-after": "120" },
+        "text": "Service Unavailable"
+      }
+    },
+    {
+      "name": "a site the token may no longer view",
+      "request": {
+        "method": "POST",
+        "url": "https://example.matomo.cloud/index.php",
+        "query": { "method": "Live.getLastVisitsDetails", "idSite": "4" }
+      },
+      "answer": {
+        "status": 200,
+        "json": { "result": "error", "message": "You can't access this resource as it requires 'view' access for the website id = 4." }
+      }
+    },
+    {
+      "name": "a site without a visits log",
+      "request": {
+        "method": "POST",
+        "url": "https://example.matomo.cloud/index.php",
+        "query": { "method": "Live.getLastVisitsDetails", "idSite": "5" }
+      },
+      "answer": {
+        "status": 200,
+        "json": { "result": "error", "message": "Visits log is deactivated in website settings. A user with at least admin access can enable this feature in the settings for this website (idSite=5)." }
+      }
+    },
+    {
+      "name": "the sites of an own instance",
+      "request": {
+        "method": "POST",
+        "url": "https://matomo.example.com/matomo/index.php",
+        "query": { "module": "API", "method": "SitesManager.getSitesWithAtLeastViewAccess", "format": "JSON" },
+        "bodyIncludes": ["token_auth=made-up-token"]
+      },
+      "answer": {
+        "status": 200,
+        "json": [
+          { "idsite": "7", "name": "Docs", "main_url": "https://docs.example.com", "ts_created": "2025-04-02 08:00:00", "timezone": "UTC", "currency": "USD", "type": "website" }
+        ]
+      }
+    },
+    {
+      "name": "the sites the token may view",
+      "request": {
+        "method": "POST",
+        "url": "https://example.matomo.cloud/index.php",
+        "query": { "module": "API", "method": "SitesManager.getSitesWithAtLeastViewAccess", "format": "JSON" },
+        "bodyIncludes": ["token_auth=made-up-token"]
+      },
+      "answer": {
+        "status": 200,
+        "json": [
+          { "idsite": "1", "name": "Shop", "main_url": "https://www.example.com", "ts_created": "2025-01-10 09:00:00", "timezone": "Europe/Berlin", "currency": "EUR", "type": "website" },
+          { "idsite": 2, "name": "", "main_url": "https://Blog.Example.org/", "ts_created": "2025-03-01 10:00:00", "timezone": "UTC", "currency": "USD", "type": "website" },
+          { "idsite": "3", "name": "Intranet", "main_url": "intranet", "ts_created": "2024-06-01 10:00:00", "timezone": "UTC", "currency": "USD", "type": "website" }
+        ]
+      }
+    },
+    {
+      "name": "the shop, for its currency",
+      "request": {
+        "method": "POST",
+        "url": "https://example.matomo.cloud/index.php",
+        "query": { "method": "SitesManager.getSiteFromId", "idSite": "1" }
+      },
+      "answer": {
+        "status": 200,
+        "json": { "idsite": "1", "name": "Shop", "main_url": "https://www.example.com", "timezone": "Europe/Berlin", "currency": "EUR", "type": "website" }
+      }
+    },
+    {
+      "name": "the first page of three visits of the day",
+      "request": {
+        "method": "POST",
+        "url": "https://example.matomo.cloud/index.php",
+        "query": { "method": "Live.getLastVisitsDetails", "idSite": "1", "period": "day", "date": "2026-02-20", "filter_limit": "3", "filter_offset": "0" }
+      },
+      "answer": {
+        "status": 200,
+        "json": [
+          { "idSite": "1", "idVisit": "905", "visitorId": "a1b2c3d4e5f60718", "referrerType": "search", "referrerTypeName": "Search Engines", "referrerName": "Google", "referrerUrl": "https://www.google.com/", "goalConversions": 1, "actionDetails": [
+            { "type": "action", "url": "https://www.example.com/pricing?ref=a", "pageTitle": "Pricing", "timestamp": 1771596000 },
+            { "type": "goal", "goalId": "1", "goalName": "Trial", "revenue": 12.5, "timestamp": 1771596060 }
+          ] },
+          { "idSite": "1", "idVisit": "904", "visitorId": "b2c3d4e5f6071829", "referrerType": "search", "referrerTypeName": "Search Engines", "referrerName": "Google", "referrerUrl": "https://www.google.com/", "goalConversions": 0, "actionDetails": [
+            { "type": "action", "url": "https://www.example.com/pricing", "pageTitle": "Pricing", "timestamp": 1771590000 }
+          ] },
+          { "idSite": "1", "idVisit": "903", "visitorId": "c3d4e5f60718293a", "referrerType": "ai", "referrerTypeName": "AI Assistants", "referrerName": "ChatGPT", "referrerUrl": "https://chatgpt.com/", "goalConversions": "0", "actionDetails": [
+            { "type": "action", "url": "https://www.example.com/", "pageTitle": "Shop", "timestamp": 1771580000 },
+            { "type": "action", "url": "https://www.example.com/pricing", "pageTitle": "Pricing", "timestamp": 1771580060 }
+          ] }
+        ]
+      }
+    },
+    {
+      "name": "the second page of three visits of the day",
+      "request": {
+        "method": "POST",
+        "url": "https://example.matomo.cloud/index.php",
+        "query": { "method": "Live.getLastVisitsDetails", "idSite": "1", "date": "2026-02-20", "filter_limit": "3", "filter_offset": "3" }
+      },
+      "answer": {
+        "status": 200,
+        "json": [
+          { "idSite": "1", "idVisit": "902", "visitorId": "d4e5f60718293a4b", "referrerType": "direct", "referrerTypeName": "Direct Entry", "referrerName": "", "referrerUrl": "", "goalConversions": 2, "actionDetails": [
+            { "type": "action", "url": "https://www.example.com/", "pageTitle": "Shop", "timestamp": 1771570000 },
+            { "type": "ecommerceOrder", "orderId": "A-17", "revenue": "30.00", "timestamp": 1771570300 },
+            { "type": "goal", "goalId": "2", "goalName": "Newsletter", "revenue": 0, "timestamp": 1771570400 }
+          ] },
+          { "idSite": "1", "idVisit": "901", "visitorId": "e5f60718293a4b5c", "referrerType": "search", "referrerTypeName": "Search Engines", "referrerName": "DuckDuckGo", "referrerUrl": null, "goalConversions": 0, "actionDetails": [
+            { "type": "event", "url": "https://www.example.com/x", "eventCategory": "video", "timestamp": 1771560000 },
+            { "type": "action", "url": "https://www.example.com/blog/shoes", "pageTitle": "Shoes", "timestamp": 1771560010 }
+          ] }
+        ]
+      }
+    },
+    {
+      "name": "every visit of the day on one page",
+      "request": {
+        "method": "POST",
+        "url": "https://example.matomo.cloud/index.php",
+        "query": { "method": "Live.getLastVisitsDetails", "idSite": "1", "date": "2026-02-20", "filter_limit": "500", "filter_offset": "0" }
+      },
+      "answer": {
+        "status": 200,
+        "json": [
+          { "idSite": "1", "idVisit": "905", "referrerType": "search", "referrerName": "Google", "referrerUrl": "https://www.google.com/", "goalConversions": 1, "actionDetails": [
+            { "type": "action", "url": "https://www.example.com/pricing?ref=a" },
+            { "type": "goal", "goalId": "1", "revenue": 12.5 }
+          ] },
+          { "idSite": "1", "idVisit": "904", "referrerType": "search", "referrerName": "Google", "referrerUrl": "https://www.google.com/", "goalConversions": 0, "actionDetails": [
+            { "type": "action", "url": "https://www.example.com/pricing" }
+          ] },
+          { "idSite": "1", "idVisit": "903", "referrerType": "ai", "referrerName": "ChatGPT", "referrerUrl": "https://chatgpt.com/", "goalConversions": "0", "actionDetails": [
+            { "type": "action", "url": "https://www.example.com/" },
+            { "type": "action", "url": "https://www.example.com/pricing" }
+          ] },
+          { "idSite": "1", "idVisit": "902", "referrerType": "direct", "referrerName": "", "referrerUrl": "", "goalConversions": 2, "actionDetails": [
+            { "type": "action", "url": "https://www.example.com/" },
+            { "type": "ecommerceOrder", "orderId": "A-17", "revenue": "30.00" },
+            { "type": "goal", "goalId": "2", "revenue": 0 }
+          ] },
+          { "idSite": "1", "idVisit": "901", "referrerType": "search", "referrerName": "DuckDuckGo", "referrerUrl": null, "goalConversions": 0, "actionDetails": [
+            { "type": "event", "url": "https://www.example.com/x" },
+            { "type": "action", "url": "https://www.example.com/blog/shoes" }
+          ] }
+        ]
+      }
+    },
+    {
+      "name": "yesterday",
+      "request": {
+        "method": "POST",
+        "url": "https://example.matomo.cloud/index.php",
+        "query": { "method": "Live.getLastVisitsDetails", "idSite": "1", "date": "2026-03-01" }
+      },
+      "answer": {
+        "status": 200,
+        "json": [
+          { "idSite": "1", "idVisit": "990", "referrerType": "website", "referrerName": "news.example.org", "referrerUrl": "https://news.example.org/a", "goalConversions": 0, "actionDetails": [
+            { "type": "action", "url": "https://www.example.com/blog/shoes" }
+          ] }
+        ]
+      }
+    }
+  ]
+}

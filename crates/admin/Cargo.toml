@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-admin"
+description = "Commands for whoever runs or builds Ever Pinler."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+default-run = "ever-pinler-admin"
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "ever-pinler-admin"
+path = "src/main.rs"
+
+# The name this program had before. Cargo notes that the file belongs to two programs; that is meant.
+[[bin]]
+name = "ever-pinler-cli"
+path = "src/main.rs"
+test = false
+doc = false
+
+[features]
+default = ["full"]
+# Which modules and plugins the commands know.
+full = ["ever-pinler-api/full"]
+desktop = ["ever-pinler-api/desktop"]
+
+[dependencies]
+ever-pinler-api.workspace = true
+
+clap.workspace = true
+serde_json.workspace = true

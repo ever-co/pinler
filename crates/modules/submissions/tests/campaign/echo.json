@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:echo",
+  "kind": "directory",
+  "name": "echo",
+  "url": "https://echo.example.com",
+  "description": "A directory of research tools.",
+  "topics": [
+    "research"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://echo.example.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-02-20",
+  "staleAfterDays": 60
+}

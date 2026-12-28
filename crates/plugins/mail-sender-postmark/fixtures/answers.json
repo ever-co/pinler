@@ -1,0 +1,100 @@
+{
+  "about": "Answers in the form of the public documentation of Postmark (https://postmarkapp.com/developer), written by us with made-up values. Answers of a real account in test mode take their place later, without addresses and keys.",
+  "answers": {
+    "taken": {
+      "status": 200,
+      "json": {
+        "To": "somebody",
+        "SubmittedAt": "2026-03-02T07:00:00.0000000-05:00",
+        "MessageID": "{id}",
+        "ErrorCode": 0,
+        "Message": "OK"
+      }
+    },
+    "token": {
+      "status": 401,
+      "json": { "ErrorCode": 10, "Message": "The token is not one of a server." }
+    },
+    "pause": {
+      "status": 503,
+      "json": { "ErrorCode": 100, "Message": "The service is being looked after." }
+    },
+    "too-many": {
+      "status": 429,
+      "json": { "ErrorCode": 429, "Message": "Too many calls." }
+    },
+    "too-large": {
+      "status": 413,
+      "text": "The body is too large."
+    },
+    "not-valid": {
+      "status": 422,
+      "json": { "ErrorCode": 300, "Message": "The mail has neither a text nor HTML." }
+    },
+    "wrong-address": {
+      "status": 422,
+      "json": { "ErrorCode": 300, "Message": "Invalid 'To' address: 'somebody'." }
+    },
+    "inactive": {
+      "status": 422,
+      "json": { "ErrorCode": 406, "Message": "The address somebody is not written to any more." }
+    },
+    "test-mode": {
+      "status": 422,
+      "json": { "ErrorCode": 412, "Message": "The account waits for its approval." }
+    },
+    "no-credit": {
+      "status": 422,
+      "json": { "ErrorCode": 405, "Message": "The account may not send more." }
+    },
+    "not-proven": {
+      "status": 422,
+      "json": { "ErrorCode": 400, "Message": "The sender is not known." }
+    },
+    "no-stream": {
+      "status": 422,
+      "json": { "ErrorCode": 1235, "Message": "There is no such stream." }
+    },
+    "failed": {
+      "status": 500,
+      "json": { "ErrorCode": 101, "Message": "Something went wrong." }
+    },
+    "server": {
+      "status": 200,
+      "json": { "ID": 7, "Name": "News of Acme", "DeliveryType": "{delivery}", "ApiTokens": ["{token}"] }
+    },
+    "stream": {
+      "status": 200,
+      "json": {
+        "ID": "broadcast",
+        "MessageStreamType": "Broadcasts",
+        "SubscriptionManagementConfiguration": { "UnsubscribeHandlingType": "{handling}" }
+      }
+    },
+    "domains": {
+      "status": 200,
+      "json": {
+        "TotalCount": 2,
+        "Domains": [
+          { "ID": 41, "Name": "example.org", "DKIMVerified": true, "ReturnPathDomainVerified": true },
+          { "ID": 42, "Name": "News.example.com", "DKIMVerified": false, "ReturnPathDomainVerified": true }
+        ]
+      }
+    },
+    "domain": {
+      "status": 200,
+      "json": {
+        "ID": 42,
+        "Name": "news.example.com",
+        "DKIMVerified": false,
+        "DKIMHost": "20260301._domainkey.news.example.com",
+        "DKIMTextValue": "k=rsa;p=made-up",
+        "DKIMPendingHost": null,
+        "DKIMPendingTextValue": "",
+        "ReturnPathDomain": "bounce.news.example.com",
+        "ReturnPathDomainCNAMEValue": "returns.example.net",
+        "ReturnPathDomainVerified": true
+      }
+    }
+  }
+}

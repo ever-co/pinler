@@ -1,0 +1,311 @@
+{
+  "about": "Requests the old code sent in the old test or fixture apps/api/test/local-grid.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "grid estimates, quota reservations and idempotent collection use the same validated call plan / call 8 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "en",
+          "page": "1",
+          "ll": "@39.464496,-0.375824,15z",
+          "gl": "es"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-1",
+            "status": "Success"
+          },
+          "local_results": [
+            {
+              "place_id": "bike-shop",
+              "position": 4
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "grid estimates, quota reservations and idempotent collection use the same validated call plan / call 8 / request 2",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "en",
+          "page": "1",
+          "ll": "@39.464497,-0.37,15z",
+          "gl": "es"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-2",
+            "status": "Success"
+          },
+          "local_results": [
+            {
+              "place_id": "bike-shop",
+              "position": 4
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "grid estimates, quota reservations and idempotent collection use the same validated call plan / call 8 / request 3",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "en",
+          "page": "1",
+          "ll": "@39.464496,-0.364176,15z",
+          "gl": "es"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-3",
+            "status": "Success"
+          },
+          "local_results": [
+            {
+              "place_id": "bike-shop",
+              "position": 4
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "grid estimates, quota reservations and idempotent collection use the same validated call plan / call 8 / request 4",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "en",
+          "page": "1",
+          "ll": "@39.46,-0.375824,15z",
+          "gl": "es"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-4",
+            "status": "Success"
+          },
+          "local_results": [
+            {
+              "place_id": "bike-shop",
+              "position": 4
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "grid estimates, quota reservations and idempotent collection use the same validated call plan / call 8 / request 5",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "en",
+          "page": "1",
+          "ll": "@39.46,-0.37,15z",
+          "gl": "es"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-5",
+            "status": "Success"
+          },
+          "local_results": [
+            {
+              "place_id": "bike-shop",
+              "position": 4
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "grid estimates, quota reservations and idempotent collection use the same validated call plan / call 8 / request 6",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "en",
+          "page": "1",
+          "ll": "@39.46,-0.364176,15z",
+          "gl": "es"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-6",
+            "status": "Success"
+          },
+          "local_results": [
+            {
+              "place_id": "bike-shop",
+              "position": 4
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "grid estimates, quota reservations and idempotent collection use the same validated call plan / call 8 / request 7",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "en",
+          "page": "1",
+          "ll": "@39.455503,-0.375824,15z",
+          "gl": "es"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-7",
+            "status": "Success"
+          },
+          "local_results": [
+            {
+              "place_id": "bike-shop",
+              "position": 4
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "grid estimates, quota reservations and idempotent collection use the same validated call plan / call 8 / request 8",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "en",
+          "page": "1",
+          "ll": "@39.455503,-0.37,15z",
+          "gl": "es"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-8",
+            "status": "Success"
+          },
+          "local_results": [
+            {
+              "place_id": "bike-shop",
+              "position": 4
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "grid estimates, quota reservations and idempotent collection use the same validated call plan / call 8 / request 9",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "en",
+          "page": "1",
+          "ll": "@39.455503,-0.364176,15z",
+          "gl": "es"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-9",
+            "status": "Success"
+          },
+          "local_results": [
+            {
+              "place_id": "bike-shop",
+              "position": 4
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

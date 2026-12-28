@@ -1,0 +1,38 @@
+{
+  "about": "A provider with one secret and one plain credential field, for the provider settings tools.",
+  "id": "tenant-connection-fixture",
+  "name": "Tenant connection fixture",
+  "credentialFields": [
+    {
+      "name": "apiKey",
+      "label": "API key",
+      "secret": true
+    },
+    {
+      "name": "model",
+      "label": "Model",
+      "secret": false
+    }
+  ],
+  "enoughWith": [
+    [
+      "apiKey"
+    ]
+  ],
+  "operations": {
+    "sample": {
+      "description": "Read from a configured connection",
+      "metered": false,
+      "fields": []
+    }
+  },
+  "answers": [
+    {
+      "operation": "sample",
+      "result": {
+        "observations": [],
+        "recommendations": []
+      }
+    }
+  ]
+}

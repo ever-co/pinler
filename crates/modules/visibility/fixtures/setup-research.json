@@ -1,0 +1,18 @@
+{
+  "about": "Recorded answers of a writing model to set-up research: a draft, then a refusal. Made-up companies.",
+  "answers": [
+    {
+      "reply": {
+        "text": "{\"brand\": {\"name\": \"Acme Booking\", \"otherNames\": [\"Acme\"], \"description\": \"Online booking for hair and beauty salons.\", \"domains\": [\"acme.example.com\", \"social.example.com/acme\"]}, \"competitors\": [{\"name\": \"Birch Schedule\", \"otherNames\": [\"Birch\"], \"description\": null, \"domains\": [\"birch.example.com\"]}, {\"name\": \"Cedar Salon\", \"otherNames\": [], \"description\": \"Salon software with a till.\", \"domains\": [\"cedar.example.com\"]}], \"personas\": [{\"name\": \"Salon owner\", \"role\": \"Owner of one to three salons\", \"need\": \"Fewer missed bookings\", \"budget\": \"Under 50 US dollars a month\", \"place\": \"United States\"}, {\"name\": \"Front desk manager\", \"role\": \"Runs the desk of a busy salon\", \"need\": \"One calendar for every stylist\", \"budget\": null, \"place\": null}], \"prompts\": [{\"text\": \"What is the best booking app for a small hair salon?\", \"tags\": [\"booking\", \"small salons\"], \"persona\": \"Salon owner\"}, {\"text\": \"Which salon software sends reminders by text?\", \"tags\": [\"reminders\"], \"persona\": \"Front desk manager\"}, {\"text\": \"How do salons cut no-shows?\", \"tags\": [\"no-shows\", \"booking\"], \"persona\": null}, {\"text\": \"Salon scheduling software with a free plan\", \"tags\": [\"pricing\"], \"persona\": null}, {\"text\": \"Is Acme Booking worth it for a small salon?\", \"tags\": [\"reviews\"], \"persona\": \"Salon owner\"}, {\"text\": \"Acme Booking or Birch Schedule for a barber shop?\", \"tags\": [\"comparisons\"], \"persona\": null}]}",
+        "model": "fake-writer-2",
+        "input_tokens": 1800,
+        "output_tokens": 2400
+      }
+    },
+    {
+      "refusal": {
+        "person": "I can't research this company."
+      }
+    }
+  ]
+}

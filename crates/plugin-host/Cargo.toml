@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-plugin-host"
+description = "The registry of modules and plugins."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-module-api.workspace = true
+ever-pinler-db.workspace = true
+ever-pinler-events.workspace = true
+ever-pinler-http.workspace = true
+ever-pinler-jobs.workspace = true
+ever-pinler-metrics.workspace = true
+ever-pinler-projects-api.workspace = true
+ever-pinler-receivers-api.workspace = true
+ever-pinler-vault.workspace = true
+
+base64.workspace = true
+percent-encoding.workspace = true
+sea-orm.workspace = true
+sea-orm-migration.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio.workspace = true
+url.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+ever-pinler-agents-api.workspace = true
+ever-pinler-approvals-api.workspace = true
+ever-pinler-auth.workspace = true
+ever-pinler-automation-api.workspace = true
+ever-pinler-catalog-api.workspace = true
+ever-pinler-db = { workspace = true, features = ["testing"] }
+ever-pinler-inbox-api.workspace = true
+ever-pinler-projects-api.workspace = true
+ever-pinler-receivers-api = { workspace = true, features = ["testing"] }
+ever-pinler-subscribers-api.workspace = true
+ever-pinler-test-utils.workspace = true
+ever-pinler-turns-api = { workspace = true, features = ["testing"] }
+
+schemars.workspace = true
+tokio = { workspace = true, features = ["test-util"] }

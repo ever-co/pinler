@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-plugin-research-dataforseo"
+description = "Search figures from DataForSEO, with the account of a workspace or of the operator."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-host-rules.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-research-provider-api.workspace = true
+ever-pinler-stable-json.workspace = true
+ever-pinler-supplier-evidence.workspace = true
+ever-pinler-text-rules.workspace = true
+
+async-trait.workspace = true
+base64.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+ever-pinler-plugin-api = { workspace = true, features = ["testing"] }
+ever-pinler-research-provider-api = { workspace = true, features = ["testing"] }
+ever-pinler-supplier-evidence = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+tokio.workspace = true

@@ -1,0 +1,39 @@
+{
+  "gemini.flash-lite": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (gemini.flash-lite)",
+    "format": "markdown",
+    "links": [],
+    "searches": {
+      "state": "not_offered",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "gemini-3.1-flash-lite-test",
+    "default_place": false
+  },
+  "gemini.flash-lite-search": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (gemini.flash-lite-search)",
+    "format": "markdown",
+    "links": [
+      {
+        "url": "https://acme.example.com/salons",
+        "title": "Acme Booking"
+      },
+      {
+        "url": "https://reviews.example.com/booking-apps?utm_source=engine",
+        "title": "Booking apps compared"
+      }
+    ],
+    "searches": {
+      "state": "shown",
+      "queries": [
+        "salon booking app"
+      ]
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "gemini-3.1-flash-lite-test",
+    "default_place": true
+  }
+}

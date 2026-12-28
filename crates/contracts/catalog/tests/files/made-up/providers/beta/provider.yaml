@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+kind: provider
+version: 1
+id: beta
+title: Beta
+about: A made-up register of companies with a host for each region and a login with a password.
+home: https://beta.test
+docs: https://beta.test/docs
+areas: [company]
+origin: https://${access.region}.beta.test/api
+access:
+  way: basic
+  fields:
+    - { id: region, label: Region, secret: false, options: [eu, us] }
+    - { id: login, label: Login, secret: false }
+    - { id: password, label: Password, secret: true }
+  send: { user: "${login}", password: "${password}" }
+terms: { resale: allowed, source: https://beta.test/terms, checked: 2026-12-20 }
+checked: 2026-12-20

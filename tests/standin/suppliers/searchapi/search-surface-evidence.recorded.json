@@ -1,0 +1,243 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/search-surface-evidence.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "searchapi google_ai_mode explains explicit source IDs independently of array order and answer formatting / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_ai_mode",
+          "q": "Where is the evidence?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "<key:1>",
+            "status": "Success"
+          },
+          "text_blocks": [
+            {
+              "answer": "First observed claim.",
+              "reference_indexes": [
+                8,
+                8
+              ]
+            },
+            {
+              "items": [
+                {
+                  "answer": "An item under the group.",
+                  "reference_indexes": [
+                    1
+                  ]
+                }
+              ],
+              "reference_indexes": [
+                8
+              ]
+            },
+            {
+              "answer": "Third observed claim.",
+              "reference_indexes": [
+                8
+              ]
+            },
+            {
+              "answer": "Fourth observed claim.",
+              "reference_indexes": [
+                8
+              ]
+            }
+          ],
+          "reference_links": [
+            {
+              "index": 1,
+              "link": "https://example.org/help",
+              "title": "Help"
+            },
+            {
+              "index": 8,
+              "link": "https://source.example/item",
+              "title": "Source"
+            },
+            {
+              "index": 4,
+              "link": "https://unlinked.example/other",
+              "title": "Background"
+            }
+          ],
+          "markdown": "Supplier Markdown with different formatting."
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "searchapi google_ai_mode explains explicit source IDs independently of array order and answer formatting / call 2 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_ai_mode",
+          "q": "Where is the evidence?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "<key:1>",
+            "status": "Success"
+          },
+          "text_blocks": [
+            {
+              "answer": "Recorded text.",
+              "reference_indexes": [
+                8,
+                99
+              ]
+            }
+          ],
+          "reference_links": [
+            {
+              "index": 8,
+              "link": "https://source.example/item"
+            },
+            {
+              "index": 8,
+              "link": "https://ambiguous.example/"
+            }
+          ],
+          "markdown": ""
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "searchapi google_ai_mode explains explicit source IDs independently of array order and answer formatting / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_ai_mode",
+          "q": "Where is the evidence?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "<key:1>",
+            "status": "Success"
+          },
+          "text_blocks": [
+            {
+              "answer": "Recorded text.",
+              "reference_indexes": [
+                8,
+                99
+              ]
+            }
+          ],
+          "reference_links": [
+            {
+              "index": 8,
+              "link": "https://maps.google.com/url?target=unknown"
+            },
+            {
+              "index": 99,
+              "link": "https://other.example/line\nbreak"
+            }
+          ],
+          "markdown": ""
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "searchapi google_ai_mode explains explicit source IDs independently of array order and answer formatting / call 4 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_ai_mode",
+          "q": "Where is the evidence?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "<key:1>",
+            "status": "Success"
+          },
+          "text_blocks": [
+            {
+              "answer": "Recorded text.",
+              "reference_indexes": [
+                8,
+                99
+              ]
+            }
+          ],
+          "markdown": ""
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "searchapi google_ai_mode explains explicit source IDs independently of array order and answer formatting / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_ai_mode",
+          "q": "Where is the evidence?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "<key:1>",
+            "status": "Success"
+          },
+          "text_blocks": [
+            {
+              "undocumented": "unreadable"
+            }
+          ],
+          "markdown": ""
+        }
+      },
+      "times": 1
+    }
+  ]
+}

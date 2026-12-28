@@ -1,0 +1,148 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@reference "@ever-pinler/kit-tokens/tokens.css";
+
+@layer parts {
+  .opener {
+    gap: 8px;
+    min-width: 200px;
+    min-height: 32px;
+    padding: 0 6px 0 10px;
+    justify-content: flex-start;
+    border-color: var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .opener:hover {
+    background: var(--subtle);
+    color: var(--secondary);
+  }
+  .shortcut {
+    margin-inline-start: auto;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--subtle);
+    color: var(--muted);
+    font: 500 11px/1.2 var(--font-sans);
+  }
+  .palette {
+    display: grid;
+  }
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-inline: 16px 48px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .field input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    outline: none;
+  }
+  .list {
+    max-height: min(384px, 60dvh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px;
+  }
+  .group {
+    padding: 8px 8px 4px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 6px 8px;
+    border-radius: var(--control-radius);
+    color: var(--text);
+    cursor: default;
+    user-select: none;
+  }
+  .option svg {
+    flex: none;
+    color: var(--secondary);
+  }
+  .option[aria-selected='true'] {
+    background: var(--tint);
+  }
+  .noIcon {
+    flex: none;
+    width: 16px;
+  }
+  .label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .hint,
+  .state {
+    margin-inline-start: auto;
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .state {
+    flex: none;
+    color: var(--secondary);
+  }
+  .hint + .state {
+    margin-inline-start: 0;
+  }
+  .hint + .state::before {
+    content: '·';
+    margin-inline-end: 8px;
+  }
+  .hint {
+    max-width: 40%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .empty {
+    margin: 0;
+    padding: 24px 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .keys {
+    margin: 0;
+    padding: 8px 16px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  @media (max-width: theme(--breakpoint-phone)) {
+    .opener {
+      min-width: 0;
+      width: var(--control-height);
+      padding: 0;
+      justify-content: center;
+      border-color: transparent;
+      background: transparent;
+    }
+    .shortcut {
+      display: none;
+    }
+    /* Beside a long name there is room for one of the two, and why a page does not open matters more. */
+    .hint:has(+ .state) {
+      display: none;
+    }
+    .hint + .state {
+      margin-inline-start: auto;
+    }
+    .hint + .state::before {
+      content: none;
+    }
+  }
+}

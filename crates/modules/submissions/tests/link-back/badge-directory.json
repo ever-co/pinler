@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:badge",
+  "kind": "directory",
+  "name": "Badge Directory",
+  "url": "https://badges.example.net",
+  "topics": ["developer tools"],
+  "accepts": ["mcp-server"],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": { "url": "https://badges.example.net/submit" },
+  "policy": { "generatedText": "allowed" },
+  "backlink": { "required": "free-route", "kind": "badge", "where": "homepage", "checkAfterDays": 7 },
+  "plans": [
+    { "name": "Free with a badge", "price": 0, "currency": "USD", "period": "once" },
+    { "name": "Review in a day", "price": 19, "currency": "USD", "period": "once", "linkKind": "followed" }
+  ],
+  "cost": "freemium",
+  "verifiedAt": "2026-11-20"
+}

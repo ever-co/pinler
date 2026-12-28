@@ -1,0 +1,15 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .refusal {
+    --icon-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .refusal > svg {
+    flex: none;
+    color: var(--error);
+  }
+}

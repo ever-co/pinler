@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "pinler": {
+      "type": "http",
+      "url": "${PINLER_MCP_URL:-https://mcp.pinler.com/mcp}",
+      "headers": {
+        "Authorization": "Bearer ${PINLER_WORKSPACE_KEY}"
+      }
+    }
+  }
+}

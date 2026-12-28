@@ -1,0 +1,8 @@
+{
+"from": ["apps/api/src/pitches.service.ts"],
+"cases": [
+{"input":[null],"output":""},
+{"input":[{"summary":"Books visits.","description":"","facts":null}],"output":"Books visits.\n\n{}"},
+{"input":[{"summary":"Books visits.","description":"For salons.","facts":{"salons":300,"countries":["fr","de"]}}],"output":"Books visits.\nFor salons.\n{\"salons\":300,\"countries\":[\"fr\",\"de\"]}"}
+]
+}

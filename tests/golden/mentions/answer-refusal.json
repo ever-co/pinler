@@ -1,0 +1,14 @@
+{
+"from": ["apps/api/src/outreach.service.ts"],
+"cases": [
+{"input":[{"state":"sent"}],"output":"They have not answered yet. Paste their reply in the thread first."},
+{"input":[{"state":"replied"}],"output":null},
+{"input":[{"state":"needs-you"}],"output":"This reply asks for something only you can decide. Answer it yourself from your mail app."},
+{"input":[{"state":"agreed"}],"output":"This thread is agreed. Set it back to replied if you want to answer them."},
+{"input":[{"state":"live"}],"output":"This thread is live. Set it back to replied if you want to answer them."},
+{"input":[{"state":"removed"}],"output":"This thread is removed. Set it back to replied if you want to answer them."},
+{"input":[{"state":"declined"}],"output":"This thread is declined. Set it back to replied if you want to answer them."},
+{"input":[{"state":"no-answer"}],"output":"This thread is no-answer. Set it back to replied if you want to answer them."},
+{"input":[{"state":"redirected"}],"output":"This thread is redirected. Set it back to replied if you want to answer them."}
+]
+}

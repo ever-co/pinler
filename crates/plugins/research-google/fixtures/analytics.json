@@ -1,0 +1,502 @@
+{
+  "about": "Made-up answers in the form of Google's public documentation of Analytics (Admin API v1beta accountSummaries and dataStreams, Data API v1beta runReport), read on 2026-12-24, for the tests of this plugin. No answer was asked of Google.",
+  "exchanges": [
+    {
+      "name": "a token",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token",
+        "bodyIncludes": [
+          "refresh_token=made-up-refresh"
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "access_token": "made-up-token",
+          "expires_in": 3599,
+          "scope": "made-up-scope",
+          "token_type": "Bearer"
+        }
+      }
+    },
+    {
+      "name": "a sign-in that was taken back",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token",
+        "bodyIncludes": [
+          "refresh_token=revoked-refresh"
+        ]
+      },
+      "answer": {
+        "status": 400,
+        "json": {
+          "error": "invalid_grant",
+          "error_description": "Token has been expired or revoked."
+        }
+      }
+    },
+    {
+      "name": "no token now",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token",
+        "bodyIncludes": [
+          "refresh_token=unlucky-refresh"
+        ]
+      },
+      "answer": {
+        "status": 503,
+        "text": "made-up outage"
+      }
+    },
+    {
+      "name": "the second page of accounts",
+      "request": {
+        "method": "GET",
+        "url": "https://analyticsadmin.googleapis.com/v1beta/accountSummaries",
+        "query": {
+          "pageSize": "200",
+          "pageToken": "page two"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "accountSummaries": [
+            {
+              "account": "accounts/2",
+              "displayName": "Second",
+              "propertySummaries": [
+                {
+                  "property": "properties/4545",
+                  "displayName": "App only",
+                  "propertyType": "PROPERTY_TYPE_ORDINARY"
+                },
+                {
+                  "property": "properties/4646",
+                  "displayName": "Closed",
+                  "propertyType": "PROPERTY_TYPE_ORDINARY"
+                },
+                {
+                  "property": "properties/seven"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the first page of accounts",
+      "request": {
+        "method": "GET",
+        "url": "https://analyticsadmin.googleapis.com/v1beta/accountSummaries",
+        "query": {
+          "pageSize": "200"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "accountSummaries": [
+            {
+              "account": "accounts/1",
+              "displayName": "First",
+              "propertySummaries": [
+                {
+                  "property": "properties/4242",
+                  "displayName": "Example",
+                  "propertyType": "PROPERTY_TYPE_ORDINARY"
+                },
+                {
+                  "property": "properties/4343",
+                  "displayName": "Shops",
+                  "propertyType": "PROPERTY_TYPE_ORDINARY"
+                }
+              ]
+            },
+            {
+              "account": "accounts/3",
+              "displayName": "Empty"
+            }
+          ],
+          "nextPageToken": "page two"
+        }
+      }
+    },
+    {
+      "name": "the streams of one site",
+      "request": {
+        "method": "GET",
+        "url": "https://analyticsadmin.googleapis.com/v1beta/properties/4242/dataStreams"
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "dataStreams": [
+            {
+              "name": "properties/1/dataStreams/2",
+              "type": "WEB_DATA_STREAM",
+              "displayName": "Web",
+              "webStreamData": {
+                "measurementId": "G-MADEUP",
+                "defaultUri": "https://www.example.com"
+              }
+            },
+            {
+              "name": "properties/1/dataStreams/3",
+              "type": "IOS_APP_DATA_STREAM",
+              "displayName": "App",
+              "iosAppStreamData": {
+                "bundleId": "com.example.app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the streams of two sites",
+      "request": {
+        "method": "GET",
+        "url": "https://analyticsadmin.googleapis.com/v1beta/properties/4343/dataStreams"
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "dataStreams": [
+            {
+              "name": "properties/1/dataStreams/2",
+              "type": "WEB_DATA_STREAM",
+              "displayName": "Web",
+              "webStreamData": {
+                "measurementId": "G-MADEUP",
+                "defaultUri": "https://shop.example.com"
+              }
+            },
+            {
+              "name": "properties/1/dataStreams/2",
+              "type": "WEB_DATA_STREAM",
+              "displayName": "Web",
+              "webStreamData": {
+                "measurementId": "G-MADEUP",
+                "defaultUri": "https://shop.example.org"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the streams of an app",
+      "request": {
+        "method": "GET",
+        "url": "https://analyticsadmin.googleapis.com/v1beta/properties/4545/dataStreams"
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "dataStreams": [
+            {
+              "name": "properties/1/dataStreams/3",
+              "type": "IOS_APP_DATA_STREAM",
+              "displayName": "App",
+              "iosAppStreamData": {
+                "bundleId": "com.example.app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "streams the account may not see",
+      "request": {
+        "method": "GET",
+        "url": "https://analyticsadmin.googleapis.com/v1beta/properties/4646/dataStreams"
+      },
+      "answer": {
+        "status": 403,
+        "json": {
+          "error": {
+            "code": 403,
+            "message": "made-up words of Google",
+            "status": "PERMISSION_DENIED"
+          }
+        }
+      }
+    },
+    {
+      "name": "the visits of a day of one host",
+      "request": {
+        "method": "POST",
+        "url": "https://analyticsdata.googleapis.com/v1beta/properties/4242:runReport",
+        "bodyIncludes": [
+          "shop\\\\.example\\\\.com"
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "rows": [
+            {
+              "dimensionValues": [
+                {
+                  "value": "/"
+                },
+                {
+                  "value": "Direct"
+                },
+                {
+                  "value": "(direct)"
+                }
+              ],
+              "metricValues": [
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "0"
+                }
+              ]
+            }
+          ],
+          "rowCount": 1,
+          "metadata": {
+            "currencyCode": "EUR",
+            "timeZone": "Europe/Berlin"
+          }
+        }
+      }
+    },
+    {
+      "name": "the visits of a day",
+      "request": {
+        "method": "POST",
+        "url": "https://analyticsdata.googleapis.com/v1beta/properties/4242:runReport"
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "rows": [
+            {
+              "dimensionValues": [
+                {
+                  "value": "(not set)"
+                },
+                {
+                  "value": "Direct"
+                },
+                {
+                  "value": "(direct)"
+                }
+              ],
+              "metricValues": [
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "0"
+                }
+              ]
+            },
+            {
+              "dimensionValues": [
+                {
+                  "value": "/"
+                },
+                {
+                  "value": "Direct"
+                },
+                {
+                  "value": "(direct)"
+                }
+              ],
+              "metricValues": [
+                {
+                  "value": "30"
+                },
+                {
+                  "value": "28"
+                },
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "0"
+                }
+              ]
+            },
+            {
+              "dimensionValues": [
+                {
+                  "value": "/shoes"
+                },
+                {
+                  "value": "Organic Search"
+                },
+                {
+                  "value": "google"
+                }
+              ],
+              "metricValues": [
+                {
+                  "value": "12"
+                },
+                {
+                  "value": "11"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "59.9"
+                }
+              ]
+            },
+            {
+              "dimensionValues": [
+                {
+                  "value": "/shoes"
+                },
+                {
+                  "value": "Referral"
+                },
+                {
+                  "value": "Assistant.example.org"
+                }
+              ],
+              "metricValues": [
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "0"
+                }
+              ]
+            }
+          ],
+          "rowCount": 4,
+          "metadata": {
+            "currencyCode": "EUR",
+            "timeZone": "Europe/London"
+          },
+          "kind": "analyticsData#runReport"
+        }
+      }
+    },
+    {
+      "name": "the visits of the second site",
+      "request": {
+        "method": "POST",
+        "url": "https://analyticsdata.googleapis.com/v1beta/properties/4343:runReport",
+        "bodyIncludes": [
+          "shop\\\\.example\\\\.org"
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "rows": [
+            {
+              "dimensionValues": [
+                {
+                  "value": "(other)"
+                },
+                {
+                  "value": "(other)"
+                },
+                {
+                  "value": "(other)"
+                }
+              ],
+              "metricValues": [
+                {
+                  "value": "9"
+                },
+                {
+                  "value": "9"
+                },
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "0"
+                }
+              ]
+            },
+            {
+              "dimensionValues": [
+                {
+                  "value": "/"
+                },
+                {
+                  "value": "Referral"
+                },
+                {
+                  "value": "example.net"
+                }
+              ],
+              "metricValues": [
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "0"
+                }
+              ]
+            }
+          ],
+          "rowCount": 2,
+          "metadata": {
+            "currencyCode": "USD",
+            "dataLossFromOtherRow": true
+          }
+        }
+      }
+    },
+    {
+      "name": "a property the account may not read",
+      "request": {
+        "method": "POST",
+        "url": "https://analyticsdata.googleapis.com/v1beta/properties/4747:runReport"
+      },
+      "answer": {
+        "status": 403,
+        "json": {
+          "error": {
+            "code": 403,
+            "message": "made-up words of Google",
+            "status": "PERMISSION_DENIED"
+          }
+        }
+      }
+    }
+  ]
+}

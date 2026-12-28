@@ -1,0 +1,8 @@
+{
+"from": ["apps/api/src/buyer-questions.ts"],
+"cases": [
+{"input":["  a  b  "],"output":"a b"},
+{"input":["\tq\n"],"output":"q"},
+{"input":[""],"output":""}
+]
+}

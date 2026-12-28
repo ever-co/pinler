@@ -1,0 +1,6 @@
+{
+"from": ["apps/api/src/outreach.service.ts"],
+"cases": [
+{"input":[{"id":"r-1","threadId":"t-1","text":"Thanks!","receivedAt":"2026-12-08T09:00:00.000Z","origin":"agent","requests":[],"createdAt":"2026-12-08T09:00:00.001Z"}],"output":{"id":"r-1","threadId":"t-1","text":"Thanks!","receivedAt":"2026-12-08T09:00:00.000Z","origin":"agent","requests":[],"createdAt":"2026-12-08T09:00:00.001Z"}}
+]
+}

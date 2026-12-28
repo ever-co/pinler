@@ -1,0 +1,49 @@
+{
+  "operationId": "listCitedPages",
+  "name": "list_cited_pages",
+  "description": "List the pages the project's captured answers cited in the last days (default 90), the pages cited for the most questions first, with the questions, engines, whether the page is the project's, a competitor's or another site's, and its latest reading.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "days": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 365
+      },
+      "owner": {
+        "type": "string",
+        "enum": [
+          "project",
+          "competitor",
+          "other"
+        ]
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200
+      },
+      "offset": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2147483647
+      }
+    },
+    "required": [
+      "projectId"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

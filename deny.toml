@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: Apache-2.0
+# What a dependency must fulfil to be part of an Apache-2.0 product.
+[graph]
+all-features = true
+
+[licenses]
+allow = [
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "MIT",
+  "MIT-0",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "0BSD",
+  "Unlicense",
+  "Unicode-3.0",
+  "CDLA-Permissive-2.0",
+  "MPL-2.0",
+]
+confidence-threshold = 0.9
+private = { ignore = true }
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+deny = [
+  { name = "openssl", reason = "rustls is the one TLS stack" },
+  { name = "openssl-sys", reason = "rustls is the one TLS stack" },
+  { name = "native-tls", reason = "rustls is the one TLS stack" },
+]
+
+[advisories]
+version = 2
+yanked = "deny"
+# chrono is marked unmaintained, with no other release. sea-orm-migration 2.0.4, the newest, turns on the default features of
+# sea-orm, which include chrono; our code keeps time with the `time` crate. Read again when sea-orm-migration changes.
+ignore = [
+  { id = "RUSTSEC-2026-0543", reason = "unmaintained, not a weakness; pulled in by the default features sea-orm-migration 2.0.4 turns on" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

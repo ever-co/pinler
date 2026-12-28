@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-number-rules"
+description = "Figures of days against their own past: an unusual day, a start after quiet weeks, a rise, a line."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+schemars.workspace = true
+serde = { workspace = true, features = ["derive"] }
+serde-saphyr.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

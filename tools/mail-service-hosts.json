@@ -1,0 +1,30 @@
+{
+  "services": {
+    "mailgun": {
+      "plugin": "crates/plugins/mail-sender-mailgun",
+      "hosts": ["api.mailgun.net", "api.eu.mailgun.net"]
+    },
+    "postmark": {
+      "plugin": "crates/plugins/mail-sender-postmark",
+      "hosts": ["api.postmarkapp.com"]
+    },
+    "resend": {
+      "plugin": "crates/plugins/mail-sender-resend",
+      "hosts": ["api.resend.com"]
+    },
+    "sendgrid": {
+      "plugin": "crates/plugins/mail-sender-sendgrid",
+      "hosts": ["api.sendgrid.com", "api.eu.sendgrid.com"]
+    },
+    "ses": {
+      "plugin": "crates/plugins/mail-sender-ses",
+      "hosts": [
+        "email.*.amazonaws.com",
+        "email.*.amazonaws.com.cn",
+        "email.*.api.aws",
+        "email-fips.*.amazonaws.com",
+        "email-fips.*.api.aws"
+      ]
+    }
+  }
+}

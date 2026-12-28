@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-public-links-api"
+description = "Links that open one record without an account: a module opens the links it handed out."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of every crate that opens links: a fake in memory.
+testing = []
+
+[dependencies]
+ever-pinler-core.workspace = true
+
+async-trait.workspace = true
+schemars.workspace = true
+serde.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+ever-pinler-public-links-api = { path = ".", features = ["testing"] }
+
+time.workspace = true
+tokio.workspace = true

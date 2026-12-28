@@ -1,0 +1,302 @@
+{
+  "about": "The places finished articles go to: two webhooks, two publishing systems, a code host, search engines and an image library.",
+  "codeHost": {
+    "origin": "https://api.github.com",
+    "login": "slotwise-example",
+    "repositories": {
+      "slotwise-example/website": {
+        "files": {
+          "README.md": "# Website\n"
+        }
+      }
+    }
+  },
+  "exchanges": [
+    {
+      "name": "the webhook of the site",
+      "request": {
+        "method": "POST",
+        "url": "https://slotwise.example.com/hooks/pinler"
+      },
+      "answer": {
+        "status": 204
+      }
+    },
+    {
+      "name": "the webhook of a site that is down",
+      "request": {
+        "method": "POST",
+        "url": "https://old-site.example.com/hooks/pinler"
+      },
+      "answer": {
+        "status": 503,
+        "text": "Down for maintenance"
+      }
+    },
+    {
+      "name": "the editor account",
+      "request": {
+        "url": "https://journal.example.com/blog/wp-json/wp/v2/users/me"
+      },
+      "answer": {
+        "json": {
+          "name": "Editor",
+          "capabilities": {
+            "publish_posts": true
+          }
+        }
+      }
+    },
+    {
+      "name": "no image of this name yet",
+      "request": {
+        "url": "https://journal.example.com/blog/wp-json/wp/v2/media"
+      },
+      "answer": {
+        "json": []
+      }
+    },
+    {
+      "name": "the image is stored",
+      "request": {
+        "method": "POST",
+        "url": "https://journal.example.com/blog/wp-json/wp/v2/media"
+      },
+      "answer": {
+        "status": 201,
+        "json": {
+          "id": 77,
+          "source_url": "https://journal.example.com/blog/cover.png"
+        }
+      }
+    },
+    {
+      "name": "the image is described",
+      "request": {
+        "method": "POST",
+        "url": "https://journal.example.com/blog/wp-json/wp/v2/media/77"
+      },
+      "answer": {
+        "json": {
+          "id": 77
+        }
+      }
+    },
+    {
+      "name": "no post with this slug yet",
+      "request": {
+        "url": "https://journal.example.com/blog/wp-json/wp/v2/posts"
+      },
+      "answer": {
+        "json": []
+      }
+    },
+    {
+      "name": "the post is created",
+      "request": {
+        "method": "POST",
+        "url": "https://journal.example.com/blog/wp-json/wp/v2/posts"
+      },
+      "answer": {
+        "status": 201,
+        "json": {
+          "id": 41,
+          "link": "https://journal.example.com/blog/how-to-cut-no-shows-at-a-salon/"
+        }
+      }
+    },
+    {
+      "name": "the post is changed",
+      "request": {
+        "method": "POST",
+        "url": "https://journal.example.com/blog/wp-json/wp/v2/posts/*"
+      },
+      "answer": {
+        "json": {
+          "id": 41,
+          "link": "https://journal.example.com/blog/how-to-cut-no-shows-at-a-salon/"
+        }
+      }
+    },
+    {
+      "name": "the second system refuses its key for a read",
+      "request": {
+        "method": "GET",
+        "url": "https://news.example.com/ghost/api/admin/*"
+      },
+      "answer": {
+        "status": 401,
+        "json": {
+          "errors": [
+            {
+              "message": "Invalid token"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the second system refuses its key for a change",
+      "request": {
+        "method": "POST",
+        "url": "https://news.example.com/ghost/api/admin/*"
+      },
+      "answer": {
+        "status": 401,
+        "json": {
+          "errors": [
+            {
+              "message": "Invalid token"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the search engines take an address",
+      "request": {
+        "method": "POST",
+        "url": "https://api.indexnow.org/indexnow"
+      },
+      "answer": {
+        "status": 202
+      }
+    },
+    {
+      "name": "one picture by its title",
+      "request": {
+        "url": "https://commons.wikimedia.org/w/api.php",
+        "query": {
+          "titles": "File:Salon chair.jpg"
+        }
+      },
+      "answer": {
+        "json": {
+          "query": {
+            "pages": [
+              {
+                "title": "File:Salon chair.jpg",
+                "index": 1,
+                "imageinfo": [
+                  {
+                    "mime": "image/jpeg",
+                    "width": 4000,
+                    "thumbwidth": 1200,
+                    "thumbheight": 800,
+                    "thumburl": "https://upload.wikimedia.org/thumb/Salon_chair.jpg",
+                    "descriptionurl": "https://commons.wikimedia.org/wiki/File:Salon_chair.jpg",
+                    "extmetadata": {
+                      "LicenseShortName": {
+                        "value": "CC BY-SA 4.0"
+                      },
+                      "LicenseUrl": {
+                        "value": "https://creativecommons.org/licenses/by-sa/4.0"
+                      },
+                      "Artist": {
+                        "value": "Lena Example"
+                      },
+                      "AttributionRequired": {
+                        "value": "true"
+                      },
+                      "ImageDescription": {
+                        "value": "A salon chair by the window."
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "pictures for a search",
+      "request": {
+        "url": "https://commons.wikimedia.org/w/api.php"
+      },
+      "answer": {
+        "json": {
+          "query": {
+            "pages": [
+              {
+                "title": "File:Salon chair.jpg",
+                "index": 1,
+                "imageinfo": [
+                  {
+                    "mime": "image/jpeg",
+                    "width": 4000,
+                    "thumbwidth": 1200,
+                    "thumbheight": 800,
+                    "thumburl": "https://upload.wikimedia.org/thumb/Salon_chair.jpg",
+                    "descriptionurl": "https://commons.wikimedia.org/wiki/File:Salon_chair.jpg",
+                    "extmetadata": {
+                      "LicenseShortName": {
+                        "value": "CC BY-SA 4.0"
+                      },
+                      "LicenseUrl": {
+                        "value": "https://creativecommons.org/licenses/by-sa/4.0"
+                      },
+                      "Artist": {
+                        "value": "Lena Example"
+                      },
+                      "AttributionRequired": {
+                        "value": "true"
+                      },
+                      "ImageDescription": {
+                        "value": "A salon chair by the window."
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "title": "File:Salon mirror.jpg",
+                "index": 2,
+                "imageinfo": [
+                  {
+                    "mime": "image/jpeg",
+                    "width": 4000,
+                    "thumbwidth": 1200,
+                    "thumbheight": 800,
+                    "thumburl": "https://upload.wikimedia.org/thumb/Salon_mirror.jpg",
+                    "descriptionurl": "https://commons.wikimedia.org/wiki/File:Salon_mirror.jpg",
+                    "extmetadata": {
+                      "LicenseShortName": {
+                        "value": "CC BY-SA 4.0"
+                      },
+                      "LicenseUrl": {
+                        "value": "https://creativecommons.org/licenses/by-sa/4.0"
+                      },
+                      "Artist": {
+                        "value": "Tom Example"
+                      },
+                      "AttributionRequired": {
+                        "value": "true"
+                      },
+                      "ImageDescription": {
+                        "value": "Two mirrors in a small salon."
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "the picture itself",
+      "request": {
+        "url": "https://upload.wikimedia.org/thumb/*"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "image/png"
+        },
+        "file": "files/chair.png"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+"from": ["apps/api/src/demo.ts","apps/api/src/demo.controller.ts","apps/api/src/demo-workspaces.service.ts","apps/api/src/demo-content.ts","apps/api/test/demo.test.mjs"],
+"settings": {"NODE_ENV":"test","PINLER_DATA_DIR":"memory://","PINLER_AUTH_URL":"http://localhost:4311","PINLER_AUTH_SECRET":"g25-made-up-auth-secret-000000000000000000","PINLER_AUTH_SMTP_URL":"<mail box>","PINLER_AUTH_EMAIL_FROM":"Pinler <local@example.test>","PINLER_API_KEYS":"{\"operator\":\"g25-operator-key-made-up-000000000000000\"}"},
+"people": {},
+"steps": [
+{"case":"an installation that is no demo","at":"2026-03-02T09:00:01.000Z","request":{"method":"GET","path":"/v1/demo","headers":{"origin":"http://localhost:4311"}},"answer":{"status":404,"headers":{"cache-control":"no-store","content-type":"application/json; charset=utf-8"},"body":{"json":{"message":"This deployment is not a demo.","error":"Not Found","statusCode":404}}}},
+{"case":"a key derived from a demo secret opens nothing","at":"2026-03-02T09:00:02.000Z","request":{"method":"GET","path":"/v1/projects","headers":{"origin":"http://localhost:4311","authorization":"Bearer another-key-that-is-long-enough-to-check-0001"}},"answer":{"status":401,"headers":{"content-type":"application/json; charset=utf-8"},"body":{"json":{"message":"A valid project tenant credential is required.","error":"Unauthorized","statusCode":401}}}}
+]
+}

@@ -1,0 +1,249 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .layer {
+    z-index: 20;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+    outline: none;
+  }
+  .menu {
+    min-width: 180px;
+  }
+  .list {
+    max-height: 280px;
+    overflow: auto;
+  }
+  .options {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    outline: none;
+  }
+  .entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 36px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    outline: none;
+  }
+  .menu .entry {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .menu .entry > svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--secondary);
+  }
+  .entry[data-highlighted] {
+    background: var(--subtle);
+  }
+  .entry[data-selected] {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .entry[data-disabled] {
+    cursor: default;
+    opacity: 0.6;
+  }
+  .field {
+    display: grid;
+    gap: 4px;
+    font-size: 14px;
+  }
+  .field button {
+    justify-content: space-between;
+    min-height: var(--field-height);
+    padding-inline: 12px;
+    font-size: var(--text-size);
+    font-weight: 400;
+  }
+  .label {
+    font-weight: 500;
+  }
+  .chevron {
+    transform: rotate(90deg);
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+  }
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgb(0 0 0 / 50%);
+  }
+  .dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 11;
+    display: grid;
+    gap: 16px;
+    width: min(560px, 100% - 32px);
+    height: fit-content;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 24px;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--panel-radius);
+    background: var(--bg);
+    outline: none;
+  }
+  .dialogTop {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .dialogTop button {
+    width: 32px;
+    min-height: 32px;
+    padding: 4px;
+    border: 0;
+    background: transparent;
+  }
+  .drawer {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 11;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    width: min(320px, 100% - 48px);
+    border-inline-end: 1px solid var(--border);
+    background: var(--sidebar);
+    outline: none;
+  }
+  .drawerTop {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 56px;
+    padding: 0 12px;
+  }
+  .drawerTop > :first-child {
+    margin-inline-end: auto;
+  }
+  .drawerTop > button:last-child {
+    width: 36px;
+    min-height: 36px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--secondary);
+  }
+  .drawerTop > button:last-child:hover {
+    background: var(--subtle);
+    color: var(--text);
+  }
+  .searchDialog {
+    gap: 0;
+    width: min(576px, 100% - 32px);
+    margin: min(12dvh, 96px) auto auto;
+    padding: 0;
+    overflow: hidden;
+  }
+  .searchDialog .dialogTop {
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-end: 8px;
+  }
+  .hiddenTitle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* What one page shows, chosen among a few: small buttons that wrap, the chosen one filled. The underlined row belongs
+     to the pages of a section, so a page never stacks two of them. */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tab {
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--secondary);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .tab:hover {
+    color: var(--text);
+  }
+  .tab[data-selected] {
+    border-color: var(--text);
+    background: var(--subtle);
+    color: var(--text);
+  }
+  .popover {
+    display: grid;
+    gap: 12px;
+    width: min(320px, calc(100vw - 32px));
+    max-height: min(480px, calc(100vh - 96px));
+    overflow: auto;
+    padding: 12px;
+  }
+  .links {
+    min-width: max(232px, var(--kb-popper-anchor-width, 0px));
+    max-width: calc(100vw - 16px);
+    max-height: calc(100dvh - 72px);
+    overflow: auto;
+  }
+  .popoverTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .popoverTitle {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .popoverClose {
+    display: inline-grid;
+    place-items: center;
+    min-height: 28px;
+    width: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--secondary);
+  }
+  .popoverClose svg {
+    --icon-size: 16px;
+  }
+  .popoverButton {
+    gap: 6px;
+  }
+  .count {
+    min-width: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: var(--tint);
+    color: var(--secondary);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    line-height: 18px;
+  }
+}

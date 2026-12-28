@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+# A maker of models. Prices in US dollars per million tokens and per search, from the supplier's own page.
+id: xai
+title: xAI
+wire: responses
+docs: https://docs.grok.com/docs/models
+checked: 2026-12-21
+address: https://api.grok.com/v1
+key_field: xai_api_key
+routes:
+  - id: grok-4-3
+    title: Grok 4.3
+    model: grok-4.3
+    prices: { input: 1.25, output: 2.50 }
+  - id: grok-4-3-search
+    title: Grok 4.3 with web search
+    model: grok-4.3
+    search: web_search
+    prices: { input: 1.25, output: 2.50, search: 0.005 }

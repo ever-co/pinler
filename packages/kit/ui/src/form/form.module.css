@@ -1,0 +1,86 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .field {
+    display: grid;
+    gap: 4px;
+    /* Beside a field with a problem below it, the control of this one keeps its height. */
+    align-content: start;
+    justify-items: start;
+  }
+  .name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+  }
+  .help {
+    font-size: 13px;
+  }
+  .problem {
+    color: var(--error);
+    font-size: 13px;
+  }
+  .field [aria-invalid='true'] {
+    border-color: var(--error);
+  }
+  .switch {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    appearance: none;
+    width: 40px;
+    height: 24px;
+    margin: 0;
+    padding: 2px;
+    border: 1px solid var(--muted);
+    border-radius: 12px;
+    background: var(--bg);
+    cursor: pointer;
+  }
+  .switch::before {
+    content: '';
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--muted);
+  }
+  .switch:checked {
+    justify-content: flex-end;
+    border-color: var(--ink);
+    background: var(--ink);
+  }
+  .switch:checked::before {
+    background: var(--on-ink);
+  }
+  .switch:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+  .namedSwitch {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 640px;
+  }
+  .switchWords {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    padding-top: 1px;
+    overflow-wrap: anywhere;
+  }
+  .switchWords label {
+    justify-self: start;
+    font-weight: 500;
+  }
+  .switchWords p {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  @media (forced-colors: active) {
+    .switch {
+      appearance: auto;
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "operationId": "extractPageOutline",
+  "name": "extract_page_outline",
+  "description": "Read the H1 to H6 outline of a public page as text, Markdown and HTML, with missing H1, several H1 and skipped levels flagged.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048,
+        "description": "A public web address. A bare host name is read as https."
+      }
+    },
+    "required": [
+      "url"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

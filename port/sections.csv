@@ -1,0 +1,20 @@
+section,label,address,owner,status,target,proof
+actions,Action plan,/projects/{id}/actions,024,ported,packages/features/research/src/index.ts,"apps/app/tests/e2e/actions.spec.ts::shows urgent work first, with the findings behind it"
+agency-reports,,/projects/{id}/agency-reports,027,ported,packages/features/reports/src/index.ts,apps/app/tests/e2e/agency-reports.spec.ts::a client approves its counts for a new report and takes them back
+alerts,Alerts,/projects/{id}/alerts,026,open,,
+answer-cohorts,Answer comparisons,/projects/{id}/answer-cohorts,027,ported,packages/features/research/src/index.ts,apps/app/tests/e2e/cohorts.spec.ts::compares two windows and opens the runs behind the counts
+audit-history,Audit history,/projects/{id}/audit-history,027,open,,
+briefs,Briefs,/projects/{id}/briefs,024,ported,packages/features/research/src/index.ts,"apps/app/tests/e2e/briefs.spec.ts::a brief is read with its evidence, and a mark leads to its finding in that brief"
+content,Content,/projects/{id}/content,031,open,,
+mentions,Mentions,/projects/{id}/mentions,030,ported,packages/features/mentions/src/index.ts,apps/app/tests/e2e/mentions.spec.ts
+overview,Overview,/projects/{id}/overview,024,open,,
+press,Press,/projects/{id}/press,029,ported,packages/features/submissions/src/index.ts,apps/app/tests/e2e/press.spec.ts
+providers,Providers,/projects/{id}/providers,024,ported,packages/features/connections/src/index.ts,"apps/app/tests/e2e/providers.spec.ts::the page of a project is the same page, marked in the navigation of that project"
+reports,Reports,/projects/{id}/reports,027,ported,packages/features/reports/src/index.ts,"apps/app/tests/e2e/project-reports.spec.ts::a report shows its questions, and each answer leads to the finding that proves it"
+research,New research,/projects/{id}/research,024,ported,packages/features/research/src/index.ts,"apps/app/tests/e2e/research.spec.ts::is priced while the form is filled, then started, and its page fills itself"
+runs,Run history,/projects/{id}/runs,024,ported,packages/features/research/src/index.ts,apps/app/tests/e2e/research.spec.ts::lists the newest runs first and reads more
+saved-views,Saved views,/projects/{id}/saved-views,027,ported,packages/features/reports/src/index.ts,"apps/app/tests/e2e/saved-views.spec.ts::a comparison is saved, renamed and opened again with its windows"
+schedules,Schedules,/projects/{id}/schedules,024,ported,packages/features/research/src/index.ts,"apps/app/tests/e2e/plans.spec.ts::say what repeats, how often and when next, and pause and resume"
+si,,/projects/{id}/si,024,open,,
+submissions,Submissions,/projects/{id}/submissions,029,ported,packages/features/submissions/src/index.ts,apps/app/tests/e2e/submissions.spec.ts
+watchlist,Watchlist,/projects/{id}/watchlist,024,ported,packages/features/research/src/index.ts,apps/app/tests/e2e/plans.spec.ts::runs a saved check once its price was read

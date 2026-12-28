@@ -1,0 +1,9 @@
+{
+"from": ["packages/destinations/src/mcp-registry.ts"],
+"cases": [
+{"input":["io.github.example-org/pg-bridge"],"output":"https://registry.modelcontextprotocol.io/v0.1/servers/io.github.example-org%2Fpg-bridge/versions/latest"},
+{"input":["io.github.Example-Org/Pg.Bridge"],"output":"https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Example-Org%2FPg.Bridge/versions/latest"},
+{"input":["io.example/server name?#"],"output":"https://registry.modelcontextprotocol.io/v0.1/servers/io.example%2Fserver%20name%3F%23/versions/latest"},
+{"input":["数据/桥"],"output":"https://registry.modelcontextprotocol.io/v0.1/servers/%E6%95%B0%E6%8D%AE%2F%E6%A1%A5/versions/latest"}
+]
+}

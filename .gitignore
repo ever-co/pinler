@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.next/
+.turbo/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.pinler/
+coverage/
+playwright-report/
+test-results/
+
+# Rust build output
+/target/
+
+# What a recorded-answer test of the new code writes when an answer changed
+tests/golden/site-data/*.new
+# What the gate of the visibility judge writes when a report changed
+tests/judge-set/visibility/reports/*.new

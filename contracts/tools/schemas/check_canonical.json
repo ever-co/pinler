@@ -1,0 +1,27 @@
+{
+  "operationId": "checkCanonical",
+  "name": "check_canonical",
+  "description": "Check the canonical declarations of a page and follow the canonical chain: several or conflicting tags, tags in the body, cross-site targets, loops, redirects, errors and noindex.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048,
+        "description": "A public web address. A bare host name is read as https."
+      }
+    },
+    "required": [
+      "url"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

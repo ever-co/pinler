@@ -1,0 +1,78 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/suppliers.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "private Google properties stay scoped to the configured tenant and site / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://analyticsdata.googleapis.com/v1beta/properties/123:runReport",
+        "body": {
+          "dateRanges": [
+            {
+              "startDate": "2026-01-01",
+              "endDate": "2026-01-02"
+            }
+          ],
+          "dimensions": [
+            {
+              "name": "landingPagePlusQueryString"
+            }
+          ],
+          "dimensionFilter": {
+            "filter": {
+              "fieldName": "hostName",
+              "stringFilter": {
+                "matchType": "FULL_REGEXP",
+                "value": "([a-z0-9-]+\\.)*example\\.org",
+                "caseSensitive": false
+              }
+            }
+          },
+          "metrics": [
+            {
+              "name": "sessions"
+            },
+            {
+              "name": "activeUsers"
+            }
+          ],
+          "limit": "500",
+          "offset": "0",
+          "orderBys": [
+            {
+              "dimension": {
+                "dimensionName": "landingPagePlusQueryString"
+              }
+            }
+          ]
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "rows": [
+            {
+              "dimensionValues": [
+                {
+                  "value": "/docs"
+                }
+              ],
+              "metricValues": [
+                {
+                  "value": "7"
+                },
+                {
+                  "value": "4"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

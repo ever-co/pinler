@@ -1,0 +1,8 @@
+{
+"from": ["apps/api/src/pitches.service.ts"],
+"cases": [
+{"input":[{"state":"sent"}],"output":"This pitch was sent. Prepare a new one for the prospect to write another."},
+{"input":[{"state":"skipped"}],"output":"This pitch was skipped. Prepare a new one for the prospect to write another."},
+{"input":[{"state":"draft"}],"output":"This pitch was draft. Prepare a new one for the prospect to write another."}
+]
+}

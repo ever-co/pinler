@@ -1,0 +1,11 @@
+{
+"from": ["apps/api/src/prospects.service.ts"],
+"cases": [
+{"input":[{"kind":"organic-result","value":3},"salon app"],"output":"Ranks 3 for \"salon app\""},
+{"input":[{"kind":"organic-result","value":null},"salon app"],"output":"Ranks for \"salon app\""},
+{"input":[{"kind":"organic-result","value":1},null],"output":"Ranks 1"},
+{"input":[{"kind":"organic-result","value":null},null],"output":"Ranks in the search results"},
+{"input":[{"kind":"organic-result","value":"2"},"x"],"output":"Ranks for \"x\""},
+{"input":[{"kind":"organic-result","value":0},"quote \" in it"],"output":"Ranks 0 for \"quote \" in it\""}
+]
+}

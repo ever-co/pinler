@@ -1,0 +1,154 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=../kinds.schema.json
+# Numbers of others, one figure a day, compared with their own past (../number-rules.yaml).
+#
+# The registries of packages tell a sum of the last 30 or 90 days, never one day. So its change is judged, and nobody can
+# say here "three times as many downloads as usual".
+kind: numbers
+version: 1
+title: { en: "Numbers", de: "Zahlen" }
+about: [company, repository, package, app, product]
+every: day
+
+reads:
+  - with: host
+    job: code.repository
+    for: [repository]
+    ask: { repository: "{repository}" }
+    gives: { link: url }
+    counts: { stars: stars, forks: forks, issues: issues }
+    leave_out: [name, description, watchers, language, license, topics, createdAt, pushedAt, archived, homepage]
+    tells: [moves-again, far-more, more, rises, line-crossed]
+
+  - job: code.repository
+    tools: free
+    when: no-answer-before
+    for: [repository]
+    ask: { repository: "{repository}" }
+    gives: { link: url }
+    counts: { stars: stars, forks: forks, issues: issues }
+    leave_out: [name, description, watchers, language, license, topics, createdAt, pushedAt, archived, homepage]
+    tells: [moves-again, far-more, more, rises, line-crossed]
+
+  - job: code.package
+    tools: free
+    for: [package]
+    ask: { registry: "{registry}", package: "{package}" }
+    gives: { link: url }
+    counts: { downloads: downloads }
+    leave_out: [name, period, version, description, repository, license, updatedAt]
+    tells: [moves-again, far-more, more, rises, line-crossed]
+
+  - job: jobs.company
+    tools: free
+    for: [company]
+    ask: { board: "{board}", domain: "{site}", company: "{company}", limit: 200 }
+    whose: { site: domain, name: company }
+    counts: { open-jobs: rows }
+    leave_out: [title, location, country, remote, kind, department, salary, description, url, publishedAt, technologies, id]
+    tells: [moves-again, far-more, more, rises, line-crossed]
+
+  - job: app.profile
+    tools: free
+    for: [app]
+    ask: { store: "{store}", app: "{app}", country: "{country}" }
+    gives: { link: url }
+    counts: { reviews: ratings, rating: rating }
+    leave_out: [name, id, maker, makerSite, installs, price, currency, category, icon, description, version, updatedAt]
+    tells: [moves-again, far-more, more, rises, line-crossed]
+
+  - job: review.summary
+    for: [product]
+    ask: { site: "{review-site}", business: "{business}", country: "{country}" }
+    gives: { link: url }
+    counts: { reviews: reviews, rating: rating }
+    leave_out: [name, split]
+    tells: [moves-again, far-more, more, rises, line-crossed]
+
+  # Estimated for a month, so it is asked once a month. No tool of today tells all visits, only those from search.
+  - job: site.traffic
+    every: month
+    for: [company]
+    ask: { domain: "{site}", country: "{country}" }
+    counts: { visits: organicVisits }
+    leave_out: [domain, visits, paidVisits, rank, keywords, visitsUsd, month, history]
+    tells: [line-crossed]
+
+measures:
+  stars:
+    figures: level
+    title: { en: "Stars", de: "Sterne" }
+    new: { en: "new stars", de: "neue Sterne" }
+  forks:
+    figures: level
+    title: { en: "Forks", de: "Forks" }
+    new: { en: "new forks", de: "neue Forks" }
+  issues:
+    figures: level
+    title: { en: "Open issues", de: "Offene Issues" }
+    new: { en: "more open issues", de: "offene Issues mehr" }
+  downloads:
+    figures: level
+    title: { en: "Downloads", de: "Downloads" }
+    new: { en: "more downloads", de: "Downloads mehr" }
+  open-jobs:
+    figures: level
+    title: { en: "Open jobs", de: "Offene Stellen" }
+    new: { en: "more open jobs", de: "offene Stellen mehr" }
+  reviews:
+    figures: level
+    title: { en: "Reviews", de: "Bewertungen" }
+    new: { en: "new reviews", de: "neue Bewertungen" }
+  rating:
+    figures: mark
+    title: { en: "Rating", de: "Bewertung" }
+  visits:
+    figures: mark
+    title: { en: "Visits from search in a month", de: "Besuche aus der Suche im Monat" }
+
+tells:
+  moves-again:
+    weight: 3
+    sentences:
+      en:
+        one: ["{thing}: {value} {new} after {quiet} days without any."]
+        many: ["{thing}: {n} numbers move again."]
+      de:
+        one: ["{thing}: {value} {new} nach {quiet} Tagen ohne."]
+        many: ["{thing}: {n} Zahlen bewegen sich wieder."]
+  far-more:
+    weight: 4
+    sentences:
+      en:
+        one: ["{thing}: {value} {new} in one day, far more than usual."]
+        many: ["{thing}: {n} numbers are far higher than usual."]
+      de:
+        one: ["{thing}: {value} {new} an einem Tag, weit mehr als sonst."]
+        many: ["{thing}: {n} Zahlen sind weit höher als sonst."]
+  more:
+    weight: 2
+    sentences:
+      en:
+        one: ["{thing}: {value} {new} in one day, more than usual."]
+        many: ["{thing}: {n} numbers are higher than usual."]
+      de:
+        one: ["{thing}: {value} {new} an einem Tag, mehr als sonst."]
+        many: ["{thing}: {n} Zahlen sind höher als sonst."]
+  rises:
+    weight: 2
+    sentences:
+      en:
+        one: ["{thing}, {title}: rising for {days} days."]
+        many: ["{thing}: {n} numbers rise."]
+      de:
+        one: ["{thing}, {title}: Anstieg seit {days} Tagen."]
+        many: ["{thing}: {n} Zahlen steigen."]
+  line-crossed:
+    weight: 5
+    sentences:
+      en:
+        one: ["{thing}: {title} {value}, below your line of {below}.", "{thing}: {title} {value}, above your line of {above}.", "{thing}: {title} {value}, across your line."]
+        many: ["{thing}: {n} numbers crossed your lines."]
+      de:
+        one: ["{thing}: {title} {value}, unter der Grenze von {below}.", "{thing}: {title} {value}, über der Grenze von {above}.", "{thing}: {title} {value}, jenseits der Grenze."]
+        many: ["{thing}: {n} Zahlen haben ihre Grenze überschritten."]

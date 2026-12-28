@@ -1,0 +1,13 @@
+{
+"from": ["apps/api/src/prospects.service.ts"],
+"cases": [
+{"input":["salon-notes.example.org",["blocked.example","rival.example"],{"own":["chairbook.example.com"],"competitors":["rival.example"]}],"output":null},
+{"input":["blocked.example",["blocked.example","rival.example"],{"own":["chairbook.example.com"],"competitors":["rival.example"]}],"output":{"reason":"You blocked blocked.example.","blocked":true}},
+{"input":["shop.blocked.example",["blocked.example","rival.example"],{"own":["chairbook.example.com"],"competitors":["rival.example"]}],"output":{"reason":"You blocked blocked.example.","blocked":true}},
+{"input":["chairbook.example.com",["blocked.example","rival.example"],{"own":["chairbook.example.com"],"competitors":["rival.example"]}],"output":{"reason":"Your own site.","blocked":false}},
+{"input":["app.chairbook.example.com",["blocked.example","rival.example"],{"own":["chairbook.example.com"],"competitors":["rival.example"]}],"output":{"reason":"Your own site.","blocked":false}},
+{"input":["rival.example",["blocked.example","rival.example"],{"own":["chairbook.example.com"],"competitors":["rival.example"]}],"output":{"reason":"You blocked rival.example.","blocked":true}},
+{"input":["www.rival.example",["blocked.example","rival.example"],{"own":["chairbook.example.com"],"competitors":["rival.example"]}],"output":{"reason":"You blocked rival.example.","blocked":true}},
+{"input":["notrival.example",["blocked.example","rival.example"],{"own":["chairbook.example.com"],"competitors":["rival.example"]}],"output":null}
+]
+}

@@ -1,0 +1,26 @@
+Hello Ada,
+
+Thank you for waiting for product since May 2024. That is a long time.
+
+description
+
+You keep your place, and we write as soon as it is your turn.
+
+Until then: label (https://boats.example.com/audience.product_url).
+
+Tom
+product · label (https://boats.example.com/audience.product_url)
+
+---
+
+reason label (https://go.example.com/leave/2), one click.
+
+name · address
+
+---
+You joined News from the harbour.
+Leave (https://go.example.com/leave/2)
+Acme Boats is by Acme Boats Example Ltd, 1 Harbour Way, Exampletown
+Register number 000000
+Boats that float.
+Imprint (https://boats.example.com/imprint)

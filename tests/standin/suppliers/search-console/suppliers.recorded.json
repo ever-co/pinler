@@ -1,0 +1,54 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/suppliers.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "private Google properties stay scoped to the configured tenant and site / call 3 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.org/searchAnalytics/query",
+        "body": {
+          "startDate": "2026-01-01",
+          "endDate": "2026-01-02",
+          "dimensions": [
+            "query",
+            "page"
+          ],
+          "rowLimit": 500,
+          "startRow": 0,
+          "dimensionFilterGroups": [
+            {
+              "filters": [
+                {
+                  "dimension": "page",
+                  "operator": "includingRegex",
+                  "expression": "(?i)^https?://([a-z0-9-]+\\.)*example\\.org(:[0-9]+)?(/|$)"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "rows": [
+            {
+              "keys": [
+                "research",
+                "https://example.org/docs"
+              ],
+              "clicks": 2,
+              "impressions": 15,
+              "ctr": 0.13,
+              "position": 3
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

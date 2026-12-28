@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tag der offenen Tür</title>
+<meta name="robots" content="noindex">
+<style nonce="bm9uY2U">:root{color-scheme:dark;--face:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--paper:#121212;--field:#121212;--ink:#F2F2F2;--soft:#A9AEB4;--edge:#8A9097;--line:#3C4045;--main:#F2F2F2;--ring:#F2F2F2;--on-main:#000000;--link:#F2F2F2;--wrong:#FFB4AB}/* base.css */@supports selector(:has(*)){form:not(:has(#f-talks--lunch:checked)) #w-food{display:none}}</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+<span class="logo plate">
+<img src="/p/logo.png" alt="Acme" width="320" height="96" fetchpriority="high">
+</span>
+</header>
+<main>
+<div class="first">
+<img src="/p/team.jpg" alt="Sechs Menschen um einen Tisch" width="1600" height="900" fetchpriority="high">
+</div>
+<h1>Tag der offenen Tür</h1>
+<section class="ask" id="form">
+<form method="post" action="/f/event-0123456789?language=de" accept-charset="utf-8" novalidate>
+<div class="field" id="w-name">
+<label for="f-name">Ihr Name</label>
+<input type="text" class="line" id="f-name" name="name" required autocomplete="name" dir="auto">
+</div>
+<div class="field" id="w-email">
+<label for="f-email">E-Mail</label>
+<input type="email" class="line" id="f-email" name="email" required autocomplete="email" dir="ltr">
+</div>
+<div class="field" id="w-day">
+<label for="f-day">Welcher Tag passt Ihnen?</label>
+<p class="only">Schreiben Sie den Tag so: 2027-03-04, also Jahr, Monat, Tag.</p>
+<input type="date" class="line short" id="f-day" name="day" required autocomplete="off" min="2027-03-04" max="2027-03-06">
+</div>
+<fieldset class="field" id="w-talks" aria-describedby="h-talks">
+<legend>Was interessiert Sie? <span class="optional">(freiwillig)</span>
+</legend>
+<p class="help" id="h-talks">Der Raum ist klein. Wählen Sie bis zu 2.</p>
+<div class="choice">
+<input type="checkbox" id="f-talks--build" name="talks" value="build">
+<label for="f-talks--build">Wie wir bauen</label>
+</div>
+<div class="choice">
+<input type="checkbox" id="f-talks--plans" name="talks" value="plans">
+<label for="f-talks--plans">Was als Nächstes kommt</label>
+</div>
+<div class="choice">
+<input type="checkbox" id="f-talks--lunch" name="talks" value="lunch">
+<label for="f-talks--lunch">Nur das Mittagessen</label>
+</div>
+</fieldset>
+<div class="field" id="w-food">
+<p class="only">Nur wenn Sie bei „Was interessiert Sie?“ die Antwort „Nur das Mittagessen“ gewählt haben.</p>
+<label for="f-food">Was können Sie nicht essen? <span class="optional">(freiwillig)</span>
+</label>
+<input type="text" class="line" id="f-food" name="food" dir="auto">
+</div>
+<div class="trap" aria-hidden="true">
+<label for="your_website">Lassen Sie dieses Feld leer</label>
+<input id="your_website" name="your_website" tabindex="-1" autocomplete="off">
+</div>
+<input type="hidden" name="_page" value="v1.7.made-up">
+<div>
+<button type="submit">Senden</button>
+<p class="who">Acme Tools GmbH bekommt, was Sie hier schreiben.</p>
+</div>
+</form>
+</section>
+</main>
+<footer class="foot">
+<p>Acme Tools GmbH</p>
+<p>Musterweg 7
+10115 Berlin</p>
+<ul>
+<li>
+<a href="https://acme.example/imprint" rel="noopener">Imprint</a>
+</li>
+</ul>
+</footer>
+</div>
+</body>
+</html>

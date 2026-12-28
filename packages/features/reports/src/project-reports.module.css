@@ -1,0 +1,72 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .page {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+    container-type: inline-size;
+  }
+  .pick {
+    display: grid;
+    gap: 4px;
+    max-width: 320px;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .report {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+  }
+  .title {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .muted {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .group {
+    display: grid;
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    min-width: 0;
+  }
+  .group h3 {
+    margin: 0 0 2px;
+    font-size: 15px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .rows {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+  }
+  .row {
+    display: grid;
+    gap: 2px 24px;
+    min-width: 0;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  /* The answer on the left and its links in one column on the right, where there is room for both. */
+  @container (width >= 640px) {
+    .row {
+      grid-template-columns: minmax(200px, 2fr) 3fr;
+      align-items: baseline;
+    }
+  }
+}

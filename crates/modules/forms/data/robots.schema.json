@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Programs that open a page by themselves",
+  "type": "object",
+  "properties": {
+    "robots": {
+      "description": "Parts of the name a program gives itself.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RobotEntry"
+      },
+      "minItems": 1
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "robots"
+  ],
+  "$defs": {
+    "RobotEntry": {
+      "type": "object",
+      "properties": {
+        "because": {
+          "description": "What such programs do.",
+          "type": "string"
+        },
+        "part": {
+          "description": "The part, in small letters. It counts wherever it stands in the name.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9 ./_-]{2,40}$"
+        },
+        "unless": {
+          "description": "Names that hold the part and belong to browsers of people.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "part",
+        "because"
+      ]
+    }
+  }
+}

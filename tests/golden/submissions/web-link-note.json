@@ -1,0 +1,8 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a listed entry says whether its listing links to the product and whether that link is followed","input":[null],"output":"The listing page has no link to your website or repository."},
+{"test":"apps/web/tests/submissions.test.mjs: a listed entry says whether its listing links to the product and whether that link is followed","input":[{"href":"https://pg-bridge.example.com","rel":["noopener"]}],"output":"The listing links to your product, and search engines can follow that link."},
+{"test":"apps/web/tests/submissions.test.mjs: a listed entry says whether its listing links to the product and whether that link is followed","input":[{"href":"https://pg-bridge.example.com","rel":["ugc","nofollow"]}],"output":"The listing links to your product, marked ugc and nofollow, so search engines may not count it."}
+]
+}

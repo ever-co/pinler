@@ -1,0 +1,8 @@
+{
+"from": ["apps/api/src/prospects.service.ts"],
+"cases": [
+{"input":[["example.org","https://www.Example.org/path","shop.example.org"]],"output":["example.org","example.org","shop.example.org"]},
+{"input":[["example.org","nope"]],"error":"Give each domain as its site, such as example.com."},
+{"input":[[]],"output":[]}
+]
+}

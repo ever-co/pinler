@@ -1,0 +1,7 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a listed entry says when its listing page asks search engines not to index it","input":[[{"id":"linked","kind":"linked","state":"listed","detail":{"link":null,"indexable":false},"createdAt":"2026-12-08T09:00:00Z"},{"id":"checked","kind":"checked","state":"listed","detail":{"from":"sent","reason":"shown","indexable":true},"createdAt":"2026-12-08T09:00:00Z"}]],"output":false},
+{"test":"apps/web/tests/submissions.test.mjs: a listed entry says when its listing page asks search engines not to index it","input":[[{"id":"checked","kind":"checked","state":"listed","detail":{"from":"sent","reason":"shown","link":null},"createdAt":"2026-12-08T09:00:00Z"}]],"output":null}
+]
+}

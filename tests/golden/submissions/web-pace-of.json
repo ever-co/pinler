@@ -1,0 +1,7 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a campaign says its pace and why nothing is due","input":["week"],"output":"week"},
+{"test":"apps/web/tests/submissions.test.mjs: a campaign says its pace and why nothing is due","input":["month"],"output":"day"}
+]
+}

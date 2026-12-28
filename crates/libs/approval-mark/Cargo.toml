@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-approval-mark"
+description = "The mark of what a person reads, and the yes to exactly that."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-approvals-api.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-stable-json.workspace = true
+
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+
+[dev-dependencies]
+uuid.workspace = true

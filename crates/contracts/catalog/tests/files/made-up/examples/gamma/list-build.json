@@ -1,0 +1,15 @@
+{
+  "input": { "trade": "bakery" },
+  "call": {
+    "method": "POST",
+    "url": "https://gamma.test/lists",
+    "form": [["trade[]", "bakery"], ["size", "100"]]
+  },
+  "started": { "list": { "id": "list 1" } },
+  "polled": { "state": "ready" },
+  "answer": "Name;Domain\n\"Roe; Bakery\";roe.example.com\nExample Bakery;\n",
+  "job": [
+    { "name": "Roe; Bakery", "domain": "roe.example.com" },
+    { "name": "Example Bakery" }
+  ]
+}

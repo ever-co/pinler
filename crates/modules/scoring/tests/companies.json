@@ -1,0 +1,322 @@
+{"score": "worth-a-look", "cases": [
+  {"name": "Hearth & Loaf", "why": "Everything at once.", "did": [{"did": "signals.job-ads", "with": {"our-word": "yes"}, "on": "2027-03-01", "times": 1}, {"did": "signals.money", "with": {"what": "raised"}, "on": "2027-02-17", "times": 1}, {"did": "signals.news", "with": {}, "on": "2027-03-03", "times": 1}], "facts": [{"fact": "employees", "value": 45, "on": "2027-01-10", "has_source": true}, {"fact": "country", "value": "PT", "on": "2027-01-10", "has_source": true}, {"fact": "technology", "value": "Kettle", "on": "2027-01-10", "has_source": true}], "active": ["2027-02-20", "2027-03-01"], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 109, "value": 100, "gone": 0, "lines": [{"rule": 1, "on": "2027-02-17", "times": 1, "points": 25}, {"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}, {"rule": 6, "on": null, "times": 2, "points": 20}, {"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}, {"rule": 0, "on": "2027-03-01", "times": 1, "points": 14}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 2, "on": "2027-03-03", "times": 1, "points": 5}]},
+      {"day": "2027-03-10", "sum": 104, "value": 100, "gone": 0, "lines": [{"rule": 1, "on": "2027-02-17", "times": 1, "points": 23}, {"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}, {"rule": 6, "on": null, "times": 2, "points": 20}, {"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}, {"rule": 0, "on": "2027-03-01", "times": 1, "points": 12}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 2, "on": "2027-03-03", "times": 1, "points": 4}]},
+      {"day": "2027-04-02", "sum": 72, "value": 72, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}, {"rule": 1, "on": "2027-02-17", "times": 1, "points": 18}, {"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 0, "on": "2027-03-01", "times": 1, "points": 7}, {"rule": 2, "on": "2027-03-03", "times": 1, "points": 2}]},
+      {"day": "2027-06-01", "sum": 55, "value": 55, "gone": 1, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}, {"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 1, "on": "2027-02-17", "times": 1, "points": 9}, {"rule": 0, "on": "2027-03-01", "times": 1, "points": 1}]},
+      {"day": "2028-03-03", "sum": 22, "value": 22, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 5, "on": "2027-01-10", "times": 1, "points": 7}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 5}]}
+    ]},
+  {"name": "Oat Lane", "why": "45 people. A fact does not fade, and after twelve months it is half.", "did": [], "facts": [{"fact": "employees", "value": 45, "on": "2027-01-10", "has_source": true}], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2027-03-10", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2027-04-02", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2027-06-01", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2028-03-03", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 10}]}
+    ]},
+  {"name": "Nine Tins", "why": "9 people are too few.", "did": [], "facts": [{"fact": "employees", "value": 9, "on": "2027-01-10", "has_source": true}], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Ten Tins", "why": "10 people are enough.", "did": [], "facts": [{"fact": "employees", "value": 10, "on": "2027-01-10", "has_source": true}], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2027-03-10", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2027-04-02", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2027-06-01", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2028-03-03", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 10}]}
+    ]},
+  {"name": "Mill Two Hundred", "why": "200 people are not too many.", "did": [], "facts": [{"fact": "employees", "value": 200, "on": "2027-01-10", "has_source": true}], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2027-03-10", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2027-04-02", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2027-06-01", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2028-03-03", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 10}]}
+    ]},
+  {"name": "Mill Two Hundred One", "why": "201 people are.", "did": [], "facts": [{"fact": "employees", "value": 201, "on": "2027-01-10", "has_source": true}], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Rhine Bakers", "why": "In a country we sell to.", "did": [], "facts": [{"fact": "country", "value": "DE", "on": "2027-01-10", "has_source": true}], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}]},
+      {"day": "2027-03-10", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}]},
+      {"day": "2027-04-02", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}]},
+      {"day": "2027-06-01", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}]},
+      {"day": "2028-03-03", "sum": 5, "value": 5, "gone": 0, "lines": [{"rule": 4, "on": "2027-01-10", "times": 1, "points": 5}]}
+    ]},
+  {"name": "Loire Bakers", "why": "In another one.", "did": [], "facts": [{"fact": "country", "value": "FR", "on": "2027-01-10", "has_source": true}], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Copper Pan", "why": "Uses one of the products. Half of 15 is 7.", "did": [], "facts": [{"fact": "technology", "value": "Rondo", "on": "2027-01-10", "has_source": true}], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}]},
+      {"day": "2027-03-10", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}]},
+      {"day": "2027-04-02", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}]},
+      {"day": "2027-06-01", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}]},
+      {"day": "2028-03-03", "sum": 7, "value": 7, "gone": 0, "lines": [{"rule": 5, "on": "2027-01-10", "times": 1, "points": 7}]}
+    ]},
+  {"name": "Two Pans", "why": "Uses two of them. The better fact counts, and of two that are as good the newer.", "did": [], "facts": [{"fact": "technology", "value": "Kettle", "on": "2026-01-10", "has_source": true}, {"fact": "technology", "value": "Rondo", "on": "2027-01-10", "has_source": true}], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}]},
+      {"day": "2027-03-10", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}]},
+      {"day": "2027-04-02", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}]},
+      {"day": "2027-06-01", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}]},
+      {"day": "2028-03-03", "sum": 7, "value": 7, "gone": 0, "lines": [{"rule": 5, "on": "2027-01-10", "times": 1, "points": 7}]}
+    ]},
+  {"name": "Hearsay", "why": "The number of people has no source.", "did": [], "facts": [{"fact": "employees", "value": 45, "on": "2027-01-10", "has_source": false}], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "No Date", "why": "The number of people has no day.", "did": [], "facts": [{"fact": "employees", "value": 45, "on": null, "has_source": true}], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Old Mill", "why": "The fact is older than twelve months on every day.", "did": [], "facts": [{"fact": "employees", "value": 45, "on": "2026-01-10", "has_source": true}], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 3, "on": "2026-01-10", "times": 1, "points": 10}]},
+      {"day": "2027-03-10", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 3, "on": "2026-01-10", "times": 1, "points": 10}]},
+      {"day": "2027-04-02", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 3, "on": "2026-01-10", "times": 1, "points": 10}]},
+      {"day": "2027-06-01", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 3, "on": "2026-01-10", "times": 1, "points": 10}]},
+      {"day": "2028-03-03", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 3, "on": "2026-01-10", "times": 1, "points": 10}]}
+    ]},
+  {"name": "One Year Mill", "why": "365 days are not older than twelve months, 372 are.", "did": [], "facts": [{"fact": "employees", "value": 45, "on": "2026-03-03", "has_source": true}], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2026-03-03", "times": 1, "points": 20}]},
+      {"day": "2027-03-10", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 3, "on": "2026-03-03", "times": 1, "points": 10}]},
+      {"day": "2027-04-02", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 3, "on": "2026-03-03", "times": 1, "points": 10}]},
+      {"day": "2027-06-01", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 3, "on": "2026-03-03", "times": 1, "points": 10}]},
+      {"day": "2028-03-03", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 3, "on": "2026-03-03", "times": 1, "points": 10}]}
+    ]},
+  {"name": "New Mill", "why": "The fact is known since 4 March.", "did": [], "facts": [{"fact": "employees", "value": 45, "on": "2027-03-04", "has_source": true}], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-03-04", "times": 1, "points": 20}]},
+      {"day": "2027-04-02", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-03-04", "times": 1, "points": 20}]},
+      {"day": "2027-06-01", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-03-04", "times": 1, "points": 20}]},
+      {"day": "2028-03-03", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-03-04", "times": 1, "points": 20}]}
+    ]},
+  {"name": "Nobody Chose", "why": "No country and no product is chosen yet.", "did": [], "facts": [{"fact": "country", "value": "DE", "on": "2027-01-10", "has_source": true}, {"fact": "technology", "value": "Kettle", "on": "2027-01-10", "has_source": true}], "active": [], "chosen": {},
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Nobody Chose, 45 People", "why": "Only the size counts.", "did": [], "facts": [{"fact": "employees", "value": 45, "on": "2027-01-10", "has_source": true}, {"fact": "country", "value": "PT", "on": "2027-01-10", "has_source": true}, {"fact": "technology", "value": "Kettle", "on": "2027-01-10", "has_source": true}], "active": [], "chosen": {},
+    "right": [
+      {"day": "2027-03-03", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2027-03-10", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2027-04-02", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2027-06-01", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2028-03-03", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 10}]}
+    ]},
+  {"name": "Rye Works", "why": "A job ad with our words.", "did": [{"did": "signals.job-ads", "with": {"our-word": "yes"}, "on": "2027-03-03", "times": 1}], "facts": [], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 15}]},
+      {"day": "2027-03-10", "sum": 12, "value": 12, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 12}]},
+      {"day": "2027-04-02", "sum": 7, "value": 7, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 7}]},
+      {"day": "2027-06-01", "sum": 1, "value": 1, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 1}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Spelt Works", "why": "A job ad without them.", "did": [{"did": "signals.job-ads", "with": {"our-word": "no"}, "on": "2027-03-03", "times": 1}], "facts": [], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Barley Works", "why": "Three job ads on one day, together at most 30.", "did": [{"did": "signals.job-ads", "with": {"our-word": "yes"}, "on": "2027-03-03", "times": 3}], "facts": [], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 30, "value": 30, "gone": 1, "lines": [{"rule": 0, "on": "2027-03-03", "times": 2, "points": 30}]},
+      {"day": "2027-03-10", "sum": 30, "value": 30, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 3, "points": 30}]},
+      {"day": "2027-04-02", "sum": 21, "value": 21, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 3, "points": 21}]},
+      {"day": "2027-06-01", "sum": 3, "value": 3, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 3, "points": 3}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Corn Capital", "why": "Raised money.", "did": [{"did": "signals.money", "with": {"what": "raised"}, "on": "2027-03-03", "times": 1}], "facts": [], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 30, "value": 30, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 30}]},
+      {"day": "2027-03-10", "sum": 27, "value": 27, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 27}]},
+      {"day": "2027-04-02", "sum": 21, "value": 21, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 21}]},
+      {"day": "2027-06-01", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 10}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Corn Buyer", "why": "Bought a company. That is in no rule.", "did": [{"did": "signals.money", "with": {"what": "bought"}, "on": "2027-03-03", "times": 1}], "facts": [], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Two Rounds", "why": "Raised money twice, together at most 30.", "did": [{"did": "signals.money", "with": {"what": "raised"}, "on": "2027-03-03", "times": 1}, {"did": "signals.money", "with": {"what": "raised"}, "on": "2026-12-03", "times": 1}], "facts": [], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 30, "value": 30, "gone": 1, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 30}]},
+      {"day": "2027-03-10", "sum": 30, "value": 30, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 27}, {"rule": 1, "on": "2026-12-03", "times": 1, "points": 3}]},
+      {"day": "2027-04-02", "sum": 28, "value": 28, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 21}, {"rule": 1, "on": "2026-12-03", "times": 1, "points": 7}]},
+      {"day": "2027-06-01", "sum": 13, "value": 13, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 10}, {"rule": 1, "on": "2026-12-03", "times": 1, "points": 3}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Loud Oven", "why": "Four times in the news, together at most 15.", "did": [{"did": "signals.news", "with": {}, "on": "2027-03-03", "times": 1}, {"did": "signals.news", "with": {}, "on": "2027-03-02", "times": 1}, {"did": "signals.news", "with": {}, "on": "2027-03-01", "times": 1}, {"did": "signals.news", "with": {}, "on": "2027-02-24", "times": 1}], "facts": [], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 2, "on": "2027-03-03", "times": 1, "points": 5}, {"rule": 2, "on": "2027-03-02", "times": 1, "points": 4}, {"rule": 2, "on": "2027-03-01", "times": 1, "points": 4}, {"rule": 2, "on": "2027-02-24", "times": 1, "points": 2}]},
+      {"day": "2027-03-10", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 2, "on": "2027-03-03", "times": 1, "points": 4}, {"rule": 2, "on": "2027-03-02", "times": 1, "points": 4}, {"rule": 2, "on": "2027-03-01", "times": 1, "points": 4}, {"rule": 2, "on": "2027-02-24", "times": 1, "points": 3}]},
+      {"day": "2027-04-02", "sum": 8, "value": 8, "gone": 0, "lines": [{"rule": 2, "on": "2027-03-03", "times": 1, "points": 2}, {"rule": 2, "on": "2027-03-02", "times": 1, "points": 2}, {"rule": 2, "on": "2027-03-01", "times": 1, "points": 2}, {"rule": 2, "on": "2027-02-24", "times": 1, "points": 2}]},
+      {"day": "2027-06-01", "sum": 0, "value": 0, "gone": 4, "lines": []},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Quiet Oven", "why": "Once in the news.", "did": [{"did": "signals.news", "with": {}, "on": "2027-02-24", "times": 1}], "facts": [], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 4, "value": 4, "gone": 0, "lines": [{"rule": 2, "on": "2027-02-24", "times": 1, "points": 4}]},
+      {"day": "2027-03-10", "sum": 3, "value": 3, "gone": 0, "lines": [{"rule": 2, "on": "2027-02-24", "times": 1, "points": 3}]},
+      {"day": "2027-04-02", "sum": 2, "value": 2, "gone": 0, "lines": [{"rule": 2, "on": "2027-02-24", "times": 1, "points": 2}]},
+      {"day": "2027-06-01", "sum": 0, "value": 0, "gone": 1, "lines": []},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Dough One", "why": "One of our people was active. The 30th day still counts.", "did": [], "facts": [], "active": ["2027-03-03"], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 6, "on": null, "times": 1, "points": 10}]},
+      {"day": "2027-03-10", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 6, "on": null, "times": 1, "points": 10}]},
+      {"day": "2027-04-02", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 6, "on": null, "times": 1, "points": 10}]},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Dough Late", "why": "30 days ago today.", "did": [], "facts": [], "active": ["2027-02-01"], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 6, "on": null, "times": 1, "points": 10}]},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Dough Four", "why": "Four of our people, together at most 30.", "did": [], "facts": [], "active": ["2027-03-03", "2027-03-03", "2027-03-03", "2027-03-03"], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 30, "value": 30, "gone": 0, "lines": [{"rule": 6, "on": null, "times": 4, "points": 30}]},
+      {"day": "2027-03-10", "sum": 30, "value": 30, "gone": 0, "lines": [{"rule": 6, "on": null, "times": 4, "points": 30}]},
+      {"day": "2027-04-02", "sum": 30, "value": 30, "gone": 0, "lines": [{"rule": 6, "on": null, "times": 4, "points": 30}]},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Dough Two", "why": "One in February, one in March.", "did": [], "facts": [], "active": ["2027-02-24", "2027-03-08"], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 6, "on": null, "times": 1, "points": 10}]},
+      {"day": "2027-03-10", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 6, "on": null, "times": 2, "points": 20}]},
+      {"day": "2027-04-02", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 6, "on": null, "times": 1, "points": 10}]},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Two Counts", "why": "Two sources say 9 and 12. One of them fits.", "did": [], "facts": [{"fact": "employees", "value": 9, "on": "2027-02-01", "has_source": true}, {"fact": "employees", "value": 12, "on": "2027-01-10", "has_source": true}], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2027-03-10", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2027-04-02", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2027-06-01", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2028-03-03", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 10}]}
+    ]},
+  {"name": "Two Counts, One Source", "why": "Only the one with a source counts.", "did": [], "facts": [{"fact": "employees", "value": 45, "on": "2027-01-10", "has_source": false}, {"fact": "employees", "value": 60, "on": "2027-01-10", "has_source": true}], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2027-03-10", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2027-04-02", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2027-06-01", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}]},
+      {"day": "2028-03-03", "sum": 10, "value": 10, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 10}]}
+    ]},
+  {"name": "February", "why": "Money, a job ad and news on one day.", "did": [{"did": "signals.money", "with": {"what": "raised"}, "on": "2027-02-01", "times": 1}, {"did": "signals.job-ads", "with": {"our-word": "yes"}, "on": "2027-02-01", "times": 1}, {"did": "signals.news", "with": {}, "on": "2027-02-01", "times": 1}], "facts": [], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 30, "value": 30, "gone": 0, "lines": [{"rule": 1, "on": "2027-02-01", "times": 1, "points": 21}, {"rule": 0, "on": "2027-02-01", "times": 1, "points": 7}, {"rule": 2, "on": "2027-02-01", "times": 1, "points": 2}]},
+      {"day": "2027-03-10", "sum": 27, "value": 27, "gone": 0, "lines": [{"rule": 1, "on": "2027-02-01", "times": 1, "points": 19}, {"rule": 0, "on": "2027-02-01", "times": 1, "points": 6}, {"rule": 2, "on": "2027-02-01", "times": 1, "points": 2}]},
+      {"day": "2027-04-02", "sum": 19, "value": 19, "gone": 0, "lines": [{"rule": 1, "on": "2027-02-01", "times": 1, "points": 15}, {"rule": 0, "on": "2027-02-01", "times": 1, "points": 3}, {"rule": 2, "on": "2027-02-01", "times": 1, "points": 1}]},
+      {"day": "2027-06-01", "sum": 7, "value": 7, "gone": 2, "lines": [{"rule": 1, "on": "2027-02-01", "times": 1, "points": 7}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Long Ago", "why": "Raised money half a year ago.", "did": [{"did": "signals.money", "with": {"what": "raised"}, "on": "2026-09-04", "times": 1}], "facts": [], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 3, "value": 3, "gone": 0, "lines": [{"rule": 1, "on": "2026-09-04", "times": 1, "points": 3}]},
+      {"day": "2027-03-10", "sum": 3, "value": 3, "gone": 0, "lines": [{"rule": 1, "on": "2026-09-04", "times": 1, "points": 3}]},
+      {"day": "2027-04-02", "sum": 2, "value": 2, "gone": 0, "lines": [{"rule": 1, "on": "2026-09-04", "times": 1, "points": 2}]},
+      {"day": "2027-06-01", "sum": 1, "value": 1, "gone": 0, "lines": [{"rule": 1, "on": "2026-09-04", "times": 1, "points": 1}]},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Hundred", "why": "Exactly 100.", "did": [{"did": "signals.money", "with": {"what": "raised"}, "on": "2027-03-03", "times": 1}, {"did": "signals.news", "with": {}, "on": "2027-03-03", "times": 1}], "facts": [{"fact": "employees", "value": 45, "on": "2027-01-10", "has_source": true}, {"fact": "country", "value": "PT", "on": "2027-01-10", "has_source": true}, {"fact": "technology", "value": "Kettle", "on": "2027-01-10", "has_source": true}], "active": ["2027-03-03", "2027-03-03"], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 100, "value": 100, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 30}, {"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}, {"rule": 6, "on": null, "times": 2, "points": 20}, {"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 2, "on": "2027-03-03", "times": 1, "points": 5}]},
+      {"day": "2027-03-10", "sum": 96, "value": 96, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 27}, {"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}, {"rule": 6, "on": null, "times": 2, "points": 20}, {"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 2, "on": "2027-03-03", "times": 1, "points": 4}]},
+      {"day": "2027-04-02", "sum": 88, "value": 88, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 21}, {"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}, {"rule": 6, "on": null, "times": 2, "points": 20}, {"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 2, "on": "2027-03-03", "times": 1, "points": 2}]},
+      {"day": "2027-06-01", "sum": 55, "value": 55, "gone": 1, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}, {"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}, {"rule": 1, "on": "2027-03-03", "times": 1, "points": 10}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}]},
+      {"day": "2028-03-03", "sum": 22, "value": 22, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 5, "on": "2027-01-10", "times": 1, "points": 7}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 5}]}
+    ]},
+  {"name": "Hundred and Eighteen", "why": "118, shown as 100.", "did": [{"did": "signals.money", "with": {"what": "raised"}, "on": "2027-03-03", "times": 1}, {"did": "signals.job-ads", "with": {"our-word": "yes"}, "on": "2027-02-27", "times": 1}], "facts": [{"fact": "employees", "value": 45, "on": "2027-01-10", "has_source": true}, {"fact": "country", "value": "PT", "on": "2027-01-10", "has_source": true}, {"fact": "technology", "value": "Kettle", "on": "2027-01-10", "has_source": true}], "active": ["2027-03-03", "2027-03-03", "2027-03-03"], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 118, "value": 100, "gone": 0, "lines": [{"rule": 1, "on": "2027-03-03", "times": 1, "points": 30}, {"rule": 6, "on": null, "times": 3, "points": 30}, {"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}, {"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}, {"rule": 0, "on": "2027-02-27", "times": 1, "points": 13}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}]},
+      {"day": "2027-03-10", "sum": 113, "value": 100, "gone": 0, "lines": [{"rule": 6, "on": null, "times": 3, "points": 30}, {"rule": 1, "on": "2027-03-03", "times": 1, "points": 27}, {"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}, {"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}, {"rule": 0, "on": "2027-02-27", "times": 1, "points": 11}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}]},
+      {"day": "2027-04-02", "sum": 102, "value": 100, "gone": 0, "lines": [{"rule": 6, "on": null, "times": 3, "points": 30}, {"rule": 1, "on": "2027-03-03", "times": 1, "points": 21}, {"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}, {"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 0, "on": "2027-02-27", "times": 1, "points": 6}]},
+      {"day": "2027-06-01", "sum": 56, "value": 56, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}, {"rule": 5, "on": "2027-01-10", "times": 1, "points": 15}, {"rule": 1, "on": "2027-03-03", "times": 1, "points": 10}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 0, "on": "2027-02-27", "times": 1, "points": 1}]},
+      {"day": "2028-03-03", "sum": 22, "value": 22, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 5, "on": "2027-01-10", "times": 1, "points": 7}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 5}]}
+    ]},
+  {"name": "Next Year", "why": "Known since the next year.", "did": [{"did": "signals.money", "with": {"what": "raised"}, "on": "2028-03-01", "times": 1}], "facts": [{"fact": "country", "value": "PT", "on": "2028-02-01", "has_source": true}], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "sum": 39, "value": 39, "gone": 0, "lines": [{"rule": 1, "on": "2028-03-01", "times": 1, "points": 29}, {"rule": 4, "on": "2028-02-01", "times": 1, "points": 10}]}
+    ]},
+  {"name": "Half and Whole", "why": "One fact is old, the other is not.", "did": [], "facts": [{"fact": "employees", "value": 45, "on": "2026-01-10", "has_source": true}, {"fact": "country", "value": "PT", "on": "2027-01-10", "has_source": true}], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 3, "on": "2026-01-10", "times": 1, "points": 10}]},
+      {"day": "2027-03-10", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 3, "on": "2026-01-10", "times": 1, "points": 10}]},
+      {"day": "2027-04-02", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 3, "on": "2026-01-10", "times": 1, "points": 10}]},
+      {"day": "2027-06-01", "sum": 20, "value": 20, "gone": 0, "lines": [{"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 3, "on": "2026-01-10", "times": 1, "points": 10}]},
+      {"day": "2028-03-03", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 3, "on": "2026-01-10", "times": 1, "points": 10}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 5}]}
+    ]},
+  {"name": "Two Job Ads", "why": "One of them comes on 8 March.", "did": [{"did": "signals.job-ads", "with": {"our-word": "yes"}, "on": "2027-03-03", "times": 1}, {"did": "signals.job-ads", "with": {"our-word": "yes"}, "on": "2027-03-08", "times": 1}], "facts": [], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-03", "times": 1, "points": 15}]},
+      {"day": "2027-03-10", "sum": 26, "value": 26, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-08", "times": 1, "points": 14}, {"rule": 0, "on": "2027-03-03", "times": 1, "points": 12}]},
+      {"day": "2027-04-02", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-08", "times": 1, "points": 8}, {"rule": 0, "on": "2027-03-03", "times": 1, "points": 7}]},
+      {"day": "2027-06-01", "sum": 3, "value": 3, "gone": 0, "lines": [{"rule": 0, "on": "2027-03-08", "times": 1, "points": 2}, {"rule": 0, "on": "2027-03-03", "times": 1, "points": 1}]},
+      {"day": "2028-03-03", "sum": 0, "value": 0, "gone": 1, "lines": []}
+    ]},
+  {"name": "Blank", "why": "Nothing is known.", "did": [], "facts": [], "active": [], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "value": null},
+      {"day": "2027-03-10", "value": null},
+      {"day": "2027-04-02", "value": null},
+      {"day": "2027-06-01", "value": null},
+      {"day": "2028-03-03", "value": null}
+    ]},
+  {"name": "Forty", "why": "The example beside the person: 40.", "did": [], "facts": [{"fact": "employees", "value": 45, "on": "2027-01-10", "has_source": true}, {"fact": "country", "value": "DE", "on": "2027-01-10", "has_source": true}], "active": ["2027-03-01"], "chosen": {"country": ["DE", "PT"], "technology": ["Kettle", "Rondo"]},
+    "right": [
+      {"day": "2027-03-03", "sum": 40, "value": 40, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 6, "on": null, "times": 1, "points": 10}]},
+      {"day": "2027-03-10", "sum": 40, "value": 40, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 6, "on": null, "times": 1, "points": 10}]},
+      {"day": "2027-04-02", "sum": 30, "value": 30, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}]},
+      {"day": "2027-06-01", "sum": 30, "value": 30, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 20}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 10}]},
+      {"day": "2028-03-03", "sum": 15, "value": 15, "gone": 0, "lines": [{"rule": 3, "on": "2027-01-10", "times": 1, "points": 10}, {"rule": 4, "on": "2027-01-10", "times": 1, "points": 5}]}
+    ]}
+]}

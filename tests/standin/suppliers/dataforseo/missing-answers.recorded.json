@@ -1,0 +1,468 @@
+{
+  "about": "Requests the old code sent in the old test or fixture tests/record/extensions/runs/missing-answers.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "a failed rank task / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/serp/google/organic/live/advanced",
+        "body": [
+          {
+            "keyword": "g22 failed rank task",
+            "location_name": "United States",
+            "language_code": "en",
+            "device": "desktop",
+            "depth": 20
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "g22-task",
+              "cost": 0,
+              "status_code": 40501,
+              "status_message": "Invalid Field",
+              "result": null
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "a refused rank envelope / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/serp/google/organic/live/advanced",
+        "body": [
+          {
+            "keyword": "g22 refused envelope",
+            "location_name": "United States",
+            "language_code": "en",
+            "device": "desktop",
+            "depth": 20
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 40100,
+          "status_message": "Made-up refusal.",
+          "tasks": []
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "data supplier answers: g22 unreadable answer / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/chat_gpt/llm_responses/live",
+        "body": [
+          {
+            "user_prompt": "g22 unreadable answer",
+            "model_name": "g22-model",
+            "web_search": true
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html"
+        },
+        "text": "<html>Gateway</html>"
+      },
+      "times": 1
+    },
+    {
+      "name": "data supplier answers: g22 blank answer / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/chat_gpt/llm_responses/live",
+        "body": [
+          {
+            "user_prompt": "g22 blank answer",
+            "model_name": "g22-model",
+            "web_search": true
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "g22-task",
+              "cost": 0.01,
+              "status_code": 20000,
+              "result": [
+                {
+                  "model_name": "g22-model",
+                  "items": [
+                    {
+                      "sections": [
+                        {
+                          "text": "   "
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "rows with a missing number: competitors / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/competitors_domain/live",
+        "body": [
+          {
+            "target": "shop.example.test",
+            "location_name": "United States",
+            "language_code": "en",
+            "item_types": [
+              "organic"
+            ],
+            "limit": 30
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "g22-task",
+              "cost": 0.01,
+              "status_code": 20000,
+              "result": [
+                {
+                  "total_count": 3,
+                  "items_count": 3,
+                  "items": [
+                    {
+                      "domain": "one.example.test",
+                      "intersections": 41,
+                      "avg_position": 7.5
+                    },
+                    {
+                      "domain": "two.example.test",
+                      "avg_position": 12
+                    },
+                    {
+                      "domain": "three.example.test",
+                      "intersections": null,
+                      "avg_position": null
+                    }
+                  ],
+                  "location_code": 2840
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "rows with a missing number: domain / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/domain_rank_overview/live",
+        "body": [
+          {
+            "target": "shop.example.test",
+            "location_name": "United States",
+            "language_code": "en"
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "g22-task",
+              "cost": 0.01,
+              "status_code": 20000,
+              "result": [
+                {
+                  "total_count": 3,
+                  "items_count": 1,
+                  "items": [
+                    {
+                      "metrics": {
+                        "organic": {
+                          "count": 13,
+                          "etv": null,
+                          "pos_1": 2,
+                          "is_new": "three"
+                        }
+                      }
+                    }
+                  ],
+                  "location_code": 2840
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "rows with a missing number: keyword-gap / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/domain_intersection/live",
+        "body": [
+          {
+            "target1": "one.example.test",
+            "target2": "shop.example.test",
+            "intersections": false,
+            "item_types": [
+              "organic"
+            ],
+            "location_name": "United States",
+            "language_code": "en",
+            "order_by": [
+              "keyword_data.keyword_info.search_volume,desc"
+            ],
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "g22-task",
+              "cost": 0.01,
+              "status_code": 20000,
+              "result": [
+                {
+                  "total_count": 3,
+                  "items_count": 3,
+                  "items": [
+                    {
+                      "keyword_data": {
+                        "keyword": "packing case",
+                        "keyword_info": {
+                          "search_volume": 320,
+                          "cpc": 0.5
+                        }
+                      },
+                      "first_domain_serp_element": {
+                        "type": "organic",
+                        "rank_group": 2,
+                        "rank_absolute": 3,
+                        "url": "https://one.example.test/a"
+                      },
+                      "second_domain_serp_element": null
+                    },
+                    {
+                      "keyword_data": {
+                        "keyword": "packing crate",
+                        "keyword_info": {
+                          "cpc": 0.5
+                        }
+                      },
+                      "first_domain_serp_element": {
+                        "type": "organic",
+                        "rank_group": 2,
+                        "rank_absolute": 3,
+                        "url": "https://one.example.test/a"
+                      },
+                      "second_domain_serp_element": null
+                    },
+                    {
+                      "keyword_data": {
+                        "keyword": "packing box",
+                        "keyword_info": {
+                          "search_volume": -4,
+                          "cpc": 0.5
+                        }
+                      },
+                      "first_domain_serp_element": {
+                        "type": "organic",
+                        "rank_group": 2,
+                        "rank_absolute": 3,
+                        "url": "https://one.example.test/a"
+                      },
+                      "second_domain_serp_element": null
+                    }
+                  ],
+                  "location_code": 2840
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "rows with a missing number: links / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/backlinks/backlinks/live",
+        "body": [
+          {
+            "target": "shop.example.test",
+            "include_subdomains": true,
+            "backlinks_status_type": "live",
+            "mode": "as_is",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "g22-task",
+              "cost": 0.01,
+              "status_code": 20000,
+              "result": [
+                {
+                  "total_count": 3,
+                  "items_count": 3,
+                  "items": [
+                    {
+                      "domain_from": "guide.example.test",
+                      "url_from": "https://guide.example.test/a",
+                      "url_to": "https://shop.example.test/",
+                      "anchor": "cases",
+                      "dofollow": true
+                    },
+                    {
+                      "url_from": "https://blog.example.test/b",
+                      "url_to": "https://shop.example.test/x",
+                      "dofollow": false
+                    },
+                    {
+                      "domain_from": "news.example.test",
+                      "url_from": "not a link",
+                      "url_to": "https://shop.example.test/y",
+                      "anchor": ""
+                    }
+                  ],
+                  "location_code": 2840
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "rows with a missing number: link-gap / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/backlinks/domain_intersection/live",
+        "body": [
+          {
+            "targets": {
+              "1": "one.example.test"
+            },
+            "exclude_targets": [
+              "shop.example.test"
+            ],
+            "include_subdomains": true,
+            "backlinks_status_type": "live",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "g22-task",
+              "cost": 0.01,
+              "status_code": 20000,
+              "result": [
+                {
+                  "total_count": 3,
+                  "items_count": 3,
+                  "items": [
+                    {
+                      "domain_intersection": {
+                        "1": {
+                          "target": "guide.example.test",
+                          "backlinks": 9
+                        }
+                      }
+                    },
+                    {
+                      "domain_intersection": {
+                        "1": {
+                          "target": "blog.example.test"
+                        }
+                      }
+                    },
+                    {
+                      "domain_intersection": {
+                        "1": {
+                          "target": "news.example.test",
+                          "backlinks": 2.5
+                        }
+                      }
+                    }
+                  ],
+                  "location_code": 2840
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

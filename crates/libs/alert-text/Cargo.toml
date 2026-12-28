@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-alert-text"
+description = "The words of an alert as people read them outside of Pinler, and what a chat service answers to it."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of a channel: a chat service in memory, and the deliveries the old channels made.
+testing = ["ever-pinler-alert-sink-api/testing", "dep:ever-pinler-test-utils", "dep:serde"]
+
+[dependencies]
+ever-pinler-alert-sink-api.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-test-utils = { workspace = true, optional = true }
+
+serde = { workspace = true, features = ["derive"], optional = true }
+serde_json.workspace = true
+time.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+ever-pinler-alert-sink-api = { workspace = true, features = ["testing"] }

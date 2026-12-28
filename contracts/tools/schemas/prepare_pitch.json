@@ -1,0 +1,57 @@
+{
+  "operationId": "preparePitch",
+  "name": "prepare_pitch",
+  "description": "Start an empty pitch for a shortlisted prospect. Pinler reads the page once so quotes can be checked against it. The recipient defaults to an address the page shows and the proposed page to the product website. Asking again returns the open pitch, and reads the page again when it could not be read before. Nothing is sent. Once a pitch to the prospect was sent, its thread holds what comes next: see list_outreach.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "prospectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "link-mention",
+          "add-to-list",
+          "update-cited-page",
+          "suggest-resource"
+        ]
+      },
+      "recipient": {
+        "type": "string",
+        "format": "email",
+        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+      },
+      "recipientName": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "targetUrl": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "required": [
+      "projectId",
+      "prospectId"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

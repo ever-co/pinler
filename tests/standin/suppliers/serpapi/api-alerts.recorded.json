@@ -1,0 +1,169 @@
+{
+  "about": "Requests the old code sent in the old test or fixture apps/api/test/alerts.test.mjs, with the answers it gave (from-old-tests). 4 requests failed before an answer and have no exchange.",
+  "exchanges": [
+    {
+      "name": "rules deliver observed changes and failures with tenant grants, durable retries and project evidence / call 6 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google",
+          "q": "Rank",
+          "hl": "en",
+          "gl": "us",
+          "device": "desktop"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "a",
+            "created_at": "2026-08-01 12:00:00 UTC"
+          },
+          "organic_results": [
+            {
+              "position": 3,
+              "link": "https://example.org/",
+              "title": "Example"
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "rules deliver observed changes and failures with tenant grants, durable retries and project evidence / call 9 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google",
+          "q": "Rank",
+          "hl": "en",
+          "gl": "us",
+          "device": "desktop"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "b",
+            "created_at": "2026-08-02 12:00:00 UTC"
+          },
+          "organic_results": [
+            {
+              "position": 7,
+              "link": "https://example.org/",
+              "title": "Example"
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "rules deliver observed changes and failures with tenant grants, durable retries and project evidence / call 12 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google",
+          "q": "Rank",
+          "hl": "en",
+          "gl": "us",
+          "device": "desktop"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "b",
+            "created_at": "2026-08-03 12:00:00 UTC"
+          },
+          "organic_results": [
+            {
+              "position": 8,
+              "link": "https://example.org/",
+              "title": "Example"
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "rules deliver observed changes and failures with tenant grants, durable retries and project evidence / call 15 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google",
+          "q": "Rank",
+          "hl": "en",
+          "gl": "us",
+          "device": "desktop"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "c",
+            "created_at": "2026-08-04 12:00:00 UTC"
+          },
+          "organic_results": []
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "rules deliver observed changes and failures with tenant grants, durable retries and project evidence / call 18 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google",
+          "q": "Rank",
+          "hl": "en",
+          "gl": "us",
+          "device": "desktop"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "d",
+            "created_at": "2026-08-05 12:00:00 UTC"
+          },
+          "organic_results": [
+            {
+              "position": 2,
+              "link": "https://example.org/",
+              "title": "Example"
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

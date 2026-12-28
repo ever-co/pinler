@@ -1,0 +1,13 @@
+{
+"from": ["apps/api/src/site-authority.ts"],
+"cases": [
+{"name":"both numbers change","input":[{"runId":"r","providerId":"p","measuredAt":"2026-05-01T00:00:00.000Z","rank":50,"rankScale":[0,100],"referringDomains":120},{"runId":"r","providerId":"p","measuredAt":"2026-05-01T00:00:00.000Z","rank":40,"rankScale":[0,100],"referringDomains":100}],"output":{"rank":10,"referringDomains":20}},
+{"name":"a fall carries its sign","input":[{"runId":"r","providerId":"p","measuredAt":"2026-05-01T00:00:00.000Z","rank":30,"rankScale":[0,100],"referringDomains":80},{"runId":"r","providerId":"p","measuredAt":"2026-05-01T00:00:00.000Z","rank":40,"rankScale":[0,100],"referringDomains":100}],"output":{"rank":-10,"referringDomains":-20}},
+{"name":"no change is zero","input":[{"runId":"r","providerId":"p","measuredAt":"2026-05-01T00:00:00.000Z","rank":40,"rankScale":[0,100],"referringDomains":100},{"runId":"r","providerId":"p","measuredAt":"2026-05-01T00:00:00.000Z","rank":40,"rankScale":[0,100],"referringDomains":100}],"output":{"rank":0,"referringDomains":0}},
+{"name":"another scale gives no rank change","input":[{"runId":"r","providerId":"p","measuredAt":"2026-05-01T00:00:00.000Z","rank":50,"rankScale":[0,1000],"referringDomains":120},{"runId":"r","providerId":"p","measuredAt":"2026-05-01T00:00:00.000Z","rank":40,"rankScale":[0,100],"referringDomains":100}],"output":{"rank":null,"referringDomains":20}},
+{"name":"the same width elsewhere is another scale","input":[{"runId":"r","providerId":"p","measuredAt":"2026-05-01T00:00:00.000Z","rank":50,"rankScale":[1,101],"referringDomains":120},{"runId":"r","providerId":"p","measuredAt":"2026-05-01T00:00:00.000Z","rank":40,"rankScale":[0,100],"referringDomains":100}],"output":{"rank":null,"referringDomains":20}},
+{"name":"no rank before","input":[{"runId":"r","providerId":"p","measuredAt":"2026-05-01T00:00:00.000Z","rank":50,"rankScale":[0,100],"referringDomains":120},{"runId":"r","providerId":"p","measuredAt":"2026-05-01T00:00:00.000Z","rank":null,"rankScale":null,"referringDomains":100}],"output":{"rank":null,"referringDomains":20}},
+{"name":"no referring domains now","input":[{"runId":"r","providerId":"p","measuredAt":"2026-05-01T00:00:00.000Z","rank":50,"rankScale":[0,100],"referringDomains":null},{"runId":"r","providerId":"p","measuredAt":"2026-05-01T00:00:00.000Z","rank":40,"rankScale":[0,100],"referringDomains":100}],"output":{"rank":10,"referringDomains":null}},
+{"name":"fractions","input":[{"runId":"r","providerId":"p","measuredAt":"2026-05-01T00:00:00.000Z","rank":50.5,"rankScale":[0,100],"referringDomains":1},{"runId":"r","providerId":"p","measuredAt":"2026-05-01T00:00:00.000Z","rank":40.25,"rankScale":[0,100],"referringDomains":0.5}],"output":{"rank":10.25,"referringDomains":0.5}}
+]
+}

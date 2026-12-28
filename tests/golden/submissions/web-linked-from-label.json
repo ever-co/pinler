@@ -1,0 +1,8 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a linked list names the lists that link to it, two at most","input":[[{"id":"github:example-org/Awesome Research","name":"Awesome Research"}]],"output":"linked from Awesome Research"},
+{"test":"apps/web/tests/submissions.test.mjs: a linked list names the lists that link to it, two at most","input":[[{"id":"github:example-org/Awesome Research","name":"Awesome Research"},{"id":"github:example-org/Awesome Tools","name":"Awesome Tools"}]],"output":"linked from Awesome Research and Awesome Tools"},
+{"test":"apps/web/tests/submissions.test.mjs: a linked list names the lists that link to it, two at most","input":[[{"id":"github:example-org/Awesome Research","name":"Awesome Research"},{"id":"github:example-org/Awesome Tools","name":"Awesome Tools"},{"id":"github:example-org/Awesome Data","name":"Awesome Data"},{"id":"github:example-org/Awesome Graphs","name":"Awesome Graphs"}]],"output":"linked from Awesome Research, Awesome Tools and 2 more"}
+]
+}

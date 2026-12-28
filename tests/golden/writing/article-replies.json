@@ -1,0 +1,21 @@
+{
+"from": ["apps/api/src/article-prompt.ts","apps/api/src/article-checks.ts"],
+"cases": [
+{"input":["{\"title\":\"How to cut salon no-shows\",\"metaDescription\":\"Reminders and deposits.\",\"markdown\":\"## Why\\n\\nWords.\"}"],"output":{"title":"How to cut salon no-shows","metaDescription":"Reminders and deposits.","markdown":"## Why\n\nWords."}},
+{"input":["{\"title\":\"  ## How to cut  \",\"metaDescription\":\" m \",\"markdown\":\"\\n\\nWords.\\n\"}"],"output":{"title":"How to cut","metaDescription":"m","markdown":"Words."}},
+{"input":["{\"title\":\"# \",\"metaDescription\":\"m\",\"markdown\":\"Words.\"}"],"error":"The model returned an empty article. Try again."},
+{"input":["{\"title\":\"T\",\"markdown\":\"Words.\"}"],"output":{"title":"T","metaDescription":"","markdown":"Words."}},
+{"input":["{\"title\":\"T\",\"metaDescription\":7,\"markdown\":\"Words.\",\"more\":true}"],"output":{"title":"T","metaDescription":"","markdown":"Words."}},
+{"input":["{\"title\":\"T\",\"metaDescription\":\"m\"}"],"error":"The model returned an empty article. Try again."},
+{"input":["{\"title\":7,\"metaDescription\":\"m\",\"markdown\":\"Words.\"}"],"error":"The model returned an empty article. Try again."},
+{"input":["{\"title\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"metaDescription\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"markdown\":\"Words.\"}"],"output":{"title":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","metaDescription":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","markdown":"Words."}},
+{"input":["null"],"error":"The model returned an empty article. Try again."},
+{"input":["[]"],"error":"The model returned an empty article. Try again."},
+{"input":["\"text\""],"error":"The model returned an empty article. Try again."},
+{"input":["7"],"error":"The model returned an empty article. Try again."},
+{"input":["{}"],"error":"The model returned an empty article. Try again."},
+{"input":[""],"error":"The model answered with something other than an article. Try again."},
+{"input":["Here is your article: {}"],"error":"The model answered with something other than an article. Try again."},
+{"input":["{\"title\":\"T\""],"error":"The model answered with something other than an article. Try again."}
+]
+}

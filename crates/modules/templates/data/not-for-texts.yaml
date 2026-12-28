@@ -1,0 +1,93 @@
+# SPDX-License-Identifier: Apache-2.0
+# What a personal text must not say, and which facts never go to a model.
+#
+# `watched` are phrases that tell somebody they were watched. A sentence with one of them is held.
+# `topics` are things that are nobody's business. A fact whose value has one of these words is left out, and a sentence
+# with one of them is held.
+#
+# Capitals do not count and only whole words are found. A `*` at the end also finds longer words. The words are about a
+# person and not about a trade: a firm that builds hospitals may be told so.
+# A word that is also a usual name or has a second harmless meaning is not in the list and stands in `left_out`.
+languages:
+  en:
+    watched:
+      - i saw you
+      - i saw that you
+      - i see you
+      - i see that you
+      - i noticed you
+      - i noticed that you
+      - we saw you
+      - we saw that you
+      - we noticed you
+      - we noticed that you
+      - you opened
+      - you clicked
+      - you visited
+      - you were looking at
+      - you have been looking at
+      - you looked at
+      - you spent time on
+      - your visit to our
+      - your recent visit
+      - your activity on
+      - we have been following
+      - i have been following you
+      - i have been watching
+      - caught my eye on your profile
+    topics:
+      health:
+        [illness*, disease*, diagnos*, pregnan*, disabilit*, disabled, cancer, depression, depressed, burnout, therapy, addiction, addicted, sick leave, chronic pain, hiv, mental health, miscarriage, surgery]
+      faith:
+        [muslim*, islam, jewish, judaism, catholic*, protestant*, christianity, hindu*, buddhis*, atheis*, baptised, baptized, mosque, synagogue, churchgoer*, religio*]
+      politics:
+        [party member*, party membership, voted for, democrat, democrats, republican*, socialist*, communist*, left-wing, right-wing, political view*, political opinion*, activist*]
+      origin:
+        [ethnic*, racial, nationality, immigrant*, refugee*, asylum, migration background, skin colour, skin color, mother tongue, native country]
+      sexuality:
+        [gay, lesbian*, bisexual*, homosexual*, transgender, queer, sexual*, same-sex, coming out]
+      union:
+        [trade union*, labor union*, labour union*, union member*, union representative*, shop steward*, strike committee*]
+    left_out: [race, union, party, christian, conservative, liberal, recovery, orientation, patient, condition, origin]
+  de:
+    watched:
+      - ich habe gesehen, dass sie
+      - ich habe gesehen, dass du
+      - ich sehe, dass sie
+      - ich sehe, dass du
+      - mir ist aufgefallen, dass sie
+      - mir ist aufgefallen, dass du
+      - wir haben gesehen, dass sie
+      - wir haben gesehen, dass du
+      - uns ist aufgefallen, dass sie
+      - uns ist aufgefallen, dass du
+      - sie haben unsere mail geöffnet
+      - du hast unsere mail geöffnet
+      - sie haben geklickt
+      - du hast geklickt
+      - sie haben unsere seite besucht
+      - du hast unsere seite besucht
+      - sie haben sich angesehen
+      - du hast dir angesehen
+      - ihr besuch auf unserer
+      - dein besuch auf unserer
+      - ihr letzter besuch
+      - dein letzter besuch
+      - ihre aktivität auf
+      - deine aktivität auf
+      - wir verfolgen sie
+      - ich verfolge schon länger
+    topics:
+      health:
+        [krankheit*, erkrank*, diagnose*, schwanger*, behinder*, schwerbehinder*, krebs, krebserkrankung*, depression*, burnout, therapie*, suchtkrank*, suchterkrankung*, süchtig*, krankgeschrieben*, krankschreibung*, chronische schmerzen, hiv, psychische*, fehlgeburt*, operiert]
+      faith:
+        [muslim*, islam, islamisch*, jüdisch*, judentum, katholisch*, katholik*, evangelisch*, christentum, hindu*, buddhis*, atheis*, getauft, moschee*, synagoge*, kirchgänger*, religion, religiös*, religionszugehörigkeit, konfession*]
+      politics:
+        [parteimitglied*, parteibuch, gewählt hat, sozialdemokrat*, christdemokrat*, sozialist*, kommunist*, linksextrem*, rechtsextrem*, politische meinung*, politische einstellung*, aktivist*]
+      origin:
+        [ethnisch*, ethnie*, staatsangehörigkeit*, migrationshintergrund, einwander*, zuwander*, flüchtling*, geflüchtet*, asyl*, hautfarbe, muttersprache*, herkunftsland]
+      sexuality:
+        [schwul*, lesbisch*, lesbe*, bisexuell*, homosexuell*, transgender, transsexuell*, queer, sexuell*, sexualität, gleichgeschlechtlich*]
+      union:
+        [gewerkschaft*, betriebsrat, betriebsrät*, betriebsratsmitglied*, streikkomitee, streikleitung]
+    left_out: [sucht, rasse, partei, christian, konservativ, liberal, orientierung, geduldig, herkunft, wahl]

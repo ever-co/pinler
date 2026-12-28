@@ -1,0 +1,54 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--border);
+    border-radius: var(--panel-radius);
+    background: var(--bg);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    min-height: 56px;
+    padding: 12px 16px;
+  }
+  .row + .row {
+    border-top: 1px solid var(--border);
+  }
+  .lead {
+    display: flex;
+    flex: 1 1 240px;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .icon {
+    flex: none;
+    color: var(--secondary);
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .name {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .line {
+    color: var(--muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .action {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    margin-inline-start: auto;
+  }
+}

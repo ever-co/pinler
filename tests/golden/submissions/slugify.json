@@ -1,0 +1,22 @@
+{
+"from": ["packages/destinations/src/render.ts"],
+"cases": [
+{"input":["Pg Bridge"],"output":"pg-bridge"},
+{"input":["Éclair Notes"],"output":"e-clair-notes"},
+{"input":["Café"],"output":"cafe"},
+{"input":["naïve-Ölçer"],"output":"nai-ve-o-lc-er"},
+{"input":["数据桥"],"output":""},
+{"input":["🚀 Rocket"],"output":"rocket"},
+{"input":["  --Trim--  "],"output":"trim"},
+{"input":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"output":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+{"input":["AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA-b"],"output":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-"},
+{"input":["ǅemal"],"output":"dz-emal"},
+{"input":["ﬁle"],"output":"file"},
+{"input":["Ⅻ Kings"],"output":"xii-kings"},
+{"input":["x__y..z"],"output":"x-y-z"},
+{"input":["ß strasse"],"output":"strasse"},
+{"input":[""],"output":""},
+{"input":["1Password"],"output":"1password"},
+{"input":["İstanbul"],"output":"i-stanbul"}
+]
+}

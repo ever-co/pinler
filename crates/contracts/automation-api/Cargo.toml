@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-automation-api"
+description = "What a module declares for automations, what can start one and what one can do, and the service that lets a person in or takes them out."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of every crate that lets somebody into an automation: a fake, and the suite that the fake and the module both pass.
+testing = ["dep:ever-pinler-test-utils"]
+
+[dependencies]
+ever-pinler-approvals-api.workspace = true
+ever-pinler-catalog-api.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-events-api.workspace = true
+ever-pinler-inbox-api.workspace = true
+ever-pinler-people-api.workspace = true
+ever-pinler-projects-api.workspace = true
+ever-pinler-subscribers-api.workspace = true
+ever-pinler-test-utils = { workspace = true, optional = true }
+
+async-trait.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+ever-pinler-automation-api = { path = ".", features = ["testing"] }
+ever-pinler-delivery-api = { workspace = true, features = ["testing"] }
+
+tokio.workspace = true

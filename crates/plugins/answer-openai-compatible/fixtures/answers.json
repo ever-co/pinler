@@ -1,0 +1,279 @@
+{
+  "openai.search": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (openai.search)",
+    "format": "markdown",
+    "links": [
+      {
+        "url": "https://acme.example.com/salons",
+        "title": "Acme Booking"
+      },
+      {
+        "url": "https://reviews.example.com/booking-apps?utm_source=engine",
+        "title": "Booking apps compared"
+      }
+    ],
+    "searches": {
+      "state": "hidden",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "gpt-5-search-api-test",
+    "default_place": false
+  },
+  "openai.nano": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (openai.nano)",
+    "format": "markdown",
+    "links": [],
+    "searches": {
+      "state": "not_offered",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "gpt-5.4-nano-test",
+    "default_place": false
+  },
+  "openrouter.deepseek-flash-web": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (openrouter.deepseek-flash-web)",
+    "format": "markdown",
+    "links": [
+      {
+        "url": "https://acme.example.com/salons",
+        "title": "Acme Booking"
+      },
+      {
+        "url": "https://reviews.example.com/booking-apps?utm_source=engine",
+        "title": "Booking apps compared"
+      }
+    ],
+    "searches": {
+      "state": "hidden",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "deepseek/deepseek-flash-test",
+    "default_place": true,
+    "reported_cost_micros": 610
+  },
+  "openrouter.qwen-flash-web": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (openrouter.qwen-flash-web)",
+    "format": "markdown",
+    "links": [
+      {
+        "url": "https://acme.example.com/salons",
+        "title": "Acme Booking"
+      },
+      {
+        "url": "https://reviews.example.com/booking-apps?utm_source=engine",
+        "title": "Booking apps compared"
+      }
+    ],
+    "searches": {
+      "state": "hidden",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "qwen/qwen-flash-test",
+    "default_place": true,
+    "reported_cost_micros": 610
+  },
+  "deepseek.flash-search": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (deepseek.flash-search)",
+    "format": "markdown",
+    "links": [
+      {
+        "url": "https://acme.example.com/salons",
+        "title": "Acme Booking"
+      },
+      {
+        "url": "https://reviews.example.com/booking-apps?utm_source=engine",
+        "title": "Booking apps compared"
+      }
+    ],
+    "searches": {
+      "state": "hidden",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "deepseek-flash-test",
+    "default_place": true
+  },
+  "deepseek.flash": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (deepseek.flash)",
+    "format": "markdown",
+    "links": [],
+    "searches": {
+      "state": "not_offered",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "deepseek-flash-test",
+    "default_place": false
+  },
+  "deepseek.pro": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (deepseek.pro)",
+    "format": "markdown",
+    "links": [],
+    "searches": {
+      "state": "not_offered",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "deepseek-v4-pro-test",
+    "default_place": false
+  },
+  "qwen.flash-search": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (qwen.flash-search)",
+    "format": "markdown",
+    "links": [],
+    "searches": {
+      "state": "hidden",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "qwen-flash-test",
+    "default_place": true
+  },
+  "qwen.flash": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (qwen.flash)",
+    "format": "markdown",
+    "links": [],
+    "searches": {
+      "state": "not_offered",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "qwen-flash-test",
+    "default_place": false
+  },
+  "qwen.plus": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (qwen.plus)",
+    "format": "markdown",
+    "links": [],
+    "searches": {
+      "state": "not_offered",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "qwen3.7-plus-test",
+    "default_place": false
+  },
+  "kimi.k3-1-pro": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (kimi.k3-1-pro)",
+    "format": "markdown",
+    "links": [],
+    "searches": {
+      "state": "not_offered",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "kimi-k3.1-pro-test",
+    "default_place": false
+  },
+  "kimi.k3": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (kimi.k3)",
+    "format": "markdown",
+    "links": [],
+    "searches": {
+      "state": "not_offered",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "kimi-k3-test",
+    "default_place": false
+  },
+  "glm.flash-search": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (glm.flash-search)",
+    "format": "markdown",
+    "links": [
+      {
+        "url": "https://birch.example.com/",
+        "title": "Birch Schedule"
+      }
+    ],
+    "searches": {
+      "state": "hidden",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "glm-5.3-flash-test",
+    "default_place": true
+  },
+  "glm.flash": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (glm.flash)",
+    "format": "markdown",
+    "links": [],
+    "searches": {
+      "state": "not_offered",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "glm-5.3-flash-test",
+    "default_place": false
+  },
+  "glm.standard": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (glm.standard)",
+    "format": "markdown",
+    "links": [],
+    "searches": {
+      "state": "not_offered",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "glm-5.4-test",
+    "default_place": false
+  },
+  "doubao.seed-mini": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (doubao.seed-mini)",
+    "format": "markdown",
+    "links": [],
+    "searches": {
+      "state": "not_offered",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "seed-2-0-mini-260428-test",
+    "default_place": false
+  },
+  "doubao.seed-pro": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (doubao.seed-pro)",
+    "format": "markdown",
+    "links": [],
+    "searches": {
+      "state": "not_offered",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "seed-2-0-pro-260328-test",
+    "default_place": false
+  },
+  "local.llama3-2-3b": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (local.llama3-2-3b)",
+    "format": "markdown",
+    "links": [],
+    "searches": {
+      "state": "not_offered",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "llama3.2:3b-test",
+    "default_place": false
+  }
+}

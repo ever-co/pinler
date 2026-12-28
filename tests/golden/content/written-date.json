@@ -1,0 +1,24 @@
+{
+"from": ["apps/api/src/article-file.ts"],
+"cases": [
+{"input":["---\ntitle: \"A\"\ndate: \"2026-12-08T10:00:00.000Z\"\n---\n\nBody"],"output":"2026-12-08T10:00:00.000Z"},
+{"input":["---\ndate: \"2026-12-08\"\n---\n"],"output":"2026-12-08"},
+{"input":["# no front matter"],"output":null},
+{"input":[""],"output":null},
+{"input":[null],"output":null},
+{"input":["---\ntitle: \"A\"\n---\n\ndate: \"2026-12-08T10:00:00.000Z\""],"output":null},
+{"input":["---\ndate: 2026-12-08\n---\n"],"output":null},
+{"input":["---\ndate: \"unclosed\n---\n"],"output":null},
+{"input":["---\ndate: \"a \\\"quoted\\\" date\"\n---\n"],"output":"a \"quoted\" date"},
+{"input":["---\ndate: \"2026\"\ndate: \"2027\"\n---\n"],"output":"2026"},
+{"input":["---\r\ndate: \"2026-12-08\"\r\n---\r\n"],"output":null},
+{"input":[" ---\ndate: \"2026-12-08\"\n---\n"],"output":null},
+{"input":["---\n date: \"2026-12-08\"\n---\n"],"output":null},
+{"input":["---\ndate: \"2026-12-08\" \n---\n"],"output":null},
+{"input":["---\ndate: \"\"\n---\n"],"output":""},
+{"input":["---\ndate: \"\\u00e9t\\u00e9\"\n---\n"],"output":"été"},
+{"input":["---\n---\n"],"output":null},
+{"input":["---\ntitle: \"x\"\ndate: \"2026-12-08\"\n---"],"output":"2026-12-08"},
+{"input":["text\n---\ndate: \"2026\"\n---\n"],"output":null}
+]
+}

@@ -1,0 +1,20 @@
+{
+"from": ["apps/web/src/lib/legal-pages.ts"],
+"cases": [
+{"input":[{}],"output":{}},
+{"input":[{"PINLER_TERMS_URL":" https://example.com/terms ","PINLER_PRIVACY_URL":"https://example.com/privacy"}],"output":{"terms":"https://example.com/terms","privacy":"https://example.com/privacy"}},
+{"input":[{"PINLER_TERMS_URL":"https://example.com/terms"}],"output":{"terms":"https://example.com/terms"}},
+{"input":[{"PINLER_PRIVACY_URL":"http://example.com/privacy"}],"output":{"privacy":"http://example.com/privacy"}},
+{"input":[{"PINLER_TERMS_URL":""}],"output":{}},
+{"input":[{"PINLER_TERMS_URL":" "}],"output":{}},
+{"input":[{"PINLER_TERMS_URL":"example.com/terms"}],"output":{}},
+{"input":[{"PINLER_TERMS_URL":"javascript:alert(1)"}],"output":{}},
+{"input":[{"PINLER_TERMS_URL":"mailto:legal@example.com"}],"output":{}},
+{"input":[{"PINLER_TERMS_URL":"ftp://example.com/terms"}],"output":{}},
+{"input":[{"PINLER_TERMS_URL":"HTTPS://EXAMPLE.COM/Terms"}],"output":{"terms":"https://example.com/Terms"}},
+{"input":[{"PINLER_TERMS_URL":"https://example.com/terms?lang=en#part-2"}],"output":{"terms":"https://example.com/terms?lang=en#part-2"}},
+{"input":[{"PINLER_TERMS_URL":"https://example.com/ünder terms"}],"output":{"terms":"https://example.com/%C3%BCnder%20terms"}},
+{"input":[{"PINLER_TERMS_URL":"https://"}],"output":{}},
+{"input":[{"PINLER_TERMS_URL":"\thttps://example.com/terms\n"}],"output":{"terms":"https://example.com/terms"}}
+]
+}

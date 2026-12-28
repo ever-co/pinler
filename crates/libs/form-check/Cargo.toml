@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-form-check"
+description = "The fields of a form, what somebody sent for them, and the one decision about it, with the sentence they read."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-people-api.workspace = true
+ever-pinler-subscribers-api.workspace = true
+ever-pinler-text-rules.workspace = true
+
+schemars.workspace = true
+serde.workspace = true
+serde-saphyr.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+unicode-normalization.workspace = true
+unicode-properties.workspace = true

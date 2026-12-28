@@ -1,0 +1,11 @@
+{
+"from": ["apps/api/src/pitches.ts"],
+"cases": [
+{"input":[{"state":"shortlisted","host":"salon-notes.example.org"},[]],"output":null},
+{"input":[{"state":"open","host":"salon-notes.example.org"},["salon-notes.example.org"]],"output":"This prospect is no longer shortlisted. Shortlist it again under Prospects, or skip this pitch."},
+{"input":[{"state":"skipped","host":"salon-notes.example.org"},[]],"output":"This prospect is no longer shortlisted. Shortlist it again under Prospects, or skip this pitch."},
+{"input":[{"state":"shortlisted","host":"shop.salon-notes.example.org"},["other.example","salon-notes.example.org"]],"output":"You blocked salon-notes.example.org. Unblock it under Blocked sites first, or skip this pitch."},
+{"input":[{"state":"shortlisted","host":"notsalon-notes.example.org"},["salon-notes.example.org"]],"output":null},
+{"input":[{"state":"shortlisted","host":"salon-notes.example.org"},["example.org"]],"output":"You blocked example.org. Unblock it under Blocked sites first, or skip this pitch."}
+]
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Error: How was it?</title>
+<meta name="robots" content="noindex">
+<style nonce="bm9uY2U">:root{color-scheme:light dark;--face:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--paper:#FFFFFF;--field:#FFFFFF;--ink:#1A1A1A;--soft:#5A5F66;--edge:#70767D;--line:#D9DCE0;--main:#1A1A1A;--ring:#1A1A1A;--on-main:#FFFFFF;--link:#1A1A1A;--wrong:#B3261E}@media (prefers-color-scheme:dark){:root{--paper:#121212;--field:#121212;--ink:#F2F2F2;--soft:#A9AEB4;--edge:#8A9097;--line:#3C4045;--main:#F2F2F2;--ring:#F2F2F2;--on-main:#000000;--link:#F2F2F2;--wrong:#FFB4AB}}/* base.css */</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+<span class="name">Acme</span>
+</header>
+<main>
+<h1>How was it?</h1>
+<section class="ask" id="form">
+<form method="post" action="/f/feedback-0123456789?language=en" accept-charset="utf-8" novalidate>
+<div class="change" role="alert" tabindex="-1" autofocus>
+<h2>4 things to change</h2>
+<ul>
+<li>
+<a href="#f-stars">From 1 to 10, how was it?</a>: Write 10 or less.</li>
+<li>
+<a href="#f-again--yes">Would you come again?</a>: Choose one of these.</li>
+<li>
+<a href="#f-email">E-mail, if we may answer</a>: Write the address like name@example.com.</li>
+<li>
+<a href="#f-rules">You may quote me</a>: Set this tick to go on.</li>
+</ul>
+</div>
+<div class="field" id="w-stars">
+<label for="f-stars">From 1 to 10, how was it?</label>
+<p class="error" id="e-stars">
+<span class="unseen">Error: </span>Write 10 or less.</p>
+<input type="text" class="line short" id="f-stars" name="stars" aria-describedby="e-stars" aria-invalid="true" required inputmode="decimal" autocomplete="off" value="11">
+</div>
+<fieldset class="field" id="w-again" aria-describedby="e-again">
+<legend>Would you come again?</legend>
+<p class="error" id="e-again">
+<span class="unseen">Error: </span>Choose one of these.</p>
+<div class="choice">
+<input type="radio" id="f-again--yes" name="again" value="yes" aria-invalid="true" required>
+<label for="f-again--yes">Yes</label>
+</div>
+<div class="choice">
+<input type="radio" id="f-again--no" name="again" value="no" aria-invalid="true" required>
+<label for="f-again--no">No</label>
+</div>
+</fieldset>
+<div class="field" id="w-why">
+<label for="f-why">Why? <span class="optional">(optional)</span>
+</label>
+<textarea class="line" id="f-why" name="why" rows="6" dir="auto">
+Because &lt;b&gt;I&lt;/b&gt; said &quot;so&quot; &amp; more
+and a second line</textarea>
+</div>
+<div class="field" id="w-email">
+<label for="f-email">E-mail, if we may answer <span class="optional">(optional)</span>
+</label>
+<p class="error" id="e-email">
+<span class="unseen">Error: </span>Write the address like name@example.com.</p>
+<input type="email" class="line" id="f-email" name="email" aria-describedby="e-email" aria-invalid="true" autocomplete="email" dir="ltr" value="ada@">
+</div>
+<div class="field" id="w-rules">
+<div class="choice">
+<input type="checkbox" value="yes" class="tick" id="f-rules" name="rules" aria-describedby="e-rules" aria-invalid="true" required>
+<label for="f-rules">You may quote me</label>
+</div>
+<p class="error" id="e-rules">
+<span class="unseen">Error: </span>Set this tick to go on.</p>
+</div>
+<div class="trap" aria-hidden="true">
+<label for="your_website">Leave this field empty</label>
+<input id="your_website" name="your_website" tabindex="-1" autocomplete="off">
+</div>
+<input type="hidden" name="_page" value="v1.7.made-up">
+<div>
+<button type="submit">Send</button>
+<p class="who">Acme Tools GmbH gets what you write here.</p>
+</div>
+</form>
+</section>
+</main>
+<footer class="foot">
+<p>Acme Tools GmbH</p>
+<p>Musterweg 7
+10115 Berlin</p>
+<ul>
+<li>
+<a href="https://acme.example/imprint" rel="noopener">Imprint</a>
+</li>
+</ul>
+</footer>
+</div>
+</body>
+</html>

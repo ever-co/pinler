@@ -1,0 +1,104 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=page-texts.schema.json
+# Every sentence of Pinler that a visitor of a page can read. A word in braces is replaced. Each error says how it is right.
+language: nl
+name: "Nederlands"
+direction: ltr
+# Nobody who speaks the language has read it yet.
+read_by: null
+read_on: null
+numbers:
+  decimal: ","
+  thousands: "."
+day: "{day} {month} {year}"
+day_and_time: "{day}, {time} uur"
+months:
+  - "januari"
+  - "februari"
+  - "maart"
+  - "april"
+  - "mei"
+  - "juni"
+  - "juli"
+  - "augustus"
+  - "september"
+  - "oktober"
+  - "november"
+  - "december"
+fields:
+  optional: "niet verplicht"
+  choose: "Maak een keuze"
+  at_most:
+    one: "Kies één antwoord."
+    other: "Kies er hoogstens {count}."
+  only_if_chosen: "Alleen als u ‘{choice}’ hebt gekozen bij ‘{field}’."
+  only_if_ticked: "Alleen als u ‘{field}’ hebt aangevinkt."
+  day_help: "Schrijf de dag zo: 2027-03-04, dus jaar, maand, dag."
+  ticked: "Ja"
+  not_ticked: "Nee"
+form:
+  send: "Versturen"
+  to_change:
+    one: "1 antwoord aanpassen"
+    other: "{count} antwoorden aanpassen"
+  title_with_errors: "Fout: {title}"
+  error: "Fout:"
+  who_gets_it: "{company} krijgt wat u hier schrijft."
+  privacy: "Privacy"
+  leave_empty: "Laat dit veld leeg"
+  languages: "Taal"
+  questions: "Vragen en antwoorden"
+  press_again: "Deze pagina stond lang open. Druk nog een keer op de knop. Alles wat u hebt geschreven staat er nog."
+  try_again_in:
+    one: "Er kwamen veel antwoorden van uw netwerk. Probeer het over 1 minuut opnieuw. Alles wat u hebt geschreven staat er nog."
+    other: "Er kwamen veel antwoorden van uw netwerk. Probeer het over {count} minuten opnieuw. Alles wat u hebt geschreven staat er nog."
+  try_again_tomorrow: "Dit formulier neemt vandaag geen antwoorden meer aan. Probeer het morgen opnieuw. Alles wat u hebt geschreven staat er nog."
+thanks:
+  heading: "Bedankt!"
+  text: "Uw antwoord is aangekomen."
+  news: "Bedankt! Open uw mailbox om uw aanmelding te bevestigen."
+  what_you_sent: "Dit hebt u verstuurd"
+states:
+  not_found: "Hier is geen pagina."
+  not_found_help: "Controleer het adres, of vraag het aan degene die het u gaf."
+  planned: "Dit formulier gaat open op {time}."
+  closed: "Dit formulier is gesloten."
+  offline: "Deze pagina is er niet meer."
+  closed_meanwhile: "Dit formulier is gesloten terwijl u het invulde, en uw antwoord is niet verstuurd. Hieronder staat wat u hebt geschreven, zodat u het kunt kopiëren."
+  failed: "Er ging hier iets mis. Probeer het over een paar minuten opnieuw."
+report:
+  link: "Deze pagina melden"
+  who_reads_it: "De mensen die deze server beheren lezen uw melding. Het bedrijf van deze pagina ziet die niet."
+  reason: "Wat is er mis?"
+  fraud: "De pagina vraagt om wachtwoorden, kaartnummers of geld."
+  pretends: "De pagina doet zich voor als iemand anders."
+  harmful: "De pagina is verboden of kwetst iemand."
+  other: "Iets anders"
+  more: "Wat moeten we weten?"
+  send: "Melding versturen"
+  thanks: "Bedankt. Uw melding is aangekomen."
+errors:
+  needed: "Vul dit in."
+  needed_choice: "Kies een antwoord."
+  needed_tick: "Zet dit vinkje om verder te gaan."
+  email: "Schrijf het adres zo: name@example.com."
+  email_letters: "Gebruik voor de @ alleen de letters a tot en met z, zoals name@example.com."
+  web_address: "Schrijf het adres zo: https://example.com."
+  phone: "Schrijf het nummer met cijfers, spaties en +, zoals +49 30 123456."
+  country: "Kies een land uit de lijst."
+  number: "Schrijf een getal, zoals 12."
+  number_low: "Schrijf {number} of meer."
+  number_high: "Schrijf {number} of minder."
+  day: "Schrijf de dag zo: 2027-03-04, dus jaar, maand, dag."
+  day_early: "Kies {day} of een latere dag."
+  day_late: "Kies {day} of een eerdere dag."
+  too_long:
+    one: "Maak dit korter: 1 teken past. Nu zijn het er {now}."
+    other: "Maak dit korter: {count} tekens passen. Nu zijn het er {now}."
+  choice: "Kies een van de antwoorden op deze pagina."
+  too_many:
+    one: "Kies er maar één."
+    other: "Kies er hoogstens {count}."
+  changed: "Deze waarde kan niet worden gewijzigd. Laad de pagina opnieuw en verstuur die dan."
+  too_large: "Samen zijn uw antwoorden te lang. Maak dit antwoord korter."
+  odd: "Dit is niet te lezen. Schrijf het opnieuw als tekst."

@@ -1,0 +1,25 @@
+{
+  "operationId": "getDestination",
+  "name": "get_destination",
+  "description": "Read one destination with its full playbook: target file, entry format, requirements and rules.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "destinationId": {
+        "type": "string",
+        "pattern": "^(github|registry|directory|platform):[a-z0-9][a-z0-9._/-]{0,158}$",
+        "description": "Destination id from search_destinations or recommend_destinations, such as github:owner/repo."
+      }
+    },
+    "required": [
+      "destinationId"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

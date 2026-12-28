@@ -1,0 +1,18 @@
+{
+"from": ["apps/api/src/anonymous-workspaces.ts","apps/web/src/lib/visitor.ts"],
+"cases": [
+{"input":["v1.1772442300000.0123456789abcdef0123456789abcdef.SerCMrxuV7y_3pqaLvPrF8U1TCkcQzdtDaweFHFoAdw","ijk",1772442000000],"output":"v1.1772442300000.0123456789abcdef0123456789abcdef"},
+{"input":["v1.1772442300000.0123456789abcdef0123456789abcdef.SerCMrxuV7y_3pqaLvPrF8U1TCkcQzdtDaweFHFoAdw","ijk",1772442300000],"output":"v1.1772442300000.0123456789abcdef0123456789abcdef"},
+{"input":["v1.1772442300000.0123456789abcdef0123456789abcdef.SerCMrxuV7y_3pqaLvPrF8U1TCkcQzdtDaweFHFoAdw","ijk",1772442300001],"error":"This start link expired. Start again from the home page."},
+{"input":["v1.1772442300000.0123456789abcdef0123456789abcdef.SerCMrxuV7y_3pqaLvPrF8U1TCkcQzdtDaweFHFoAdw","0",1772442000000],"error":"Start again from the home page."},
+{"input":["v1.1772442300000.0123456789abcdef0123456789abcdef.SerCMrxuV7y_3pqaLvPrF8U1TCkcQzdtDaweFHFoAdw","IJKA",1772442000000],"error":"Start again from the home page."},
+{"input":["v1.1772442300000.0123456789abcdef0123456789abcdef.SerCMrxuV7y_3pqaLvPrF8U1TCkcQzdtDaweFHFoAdw","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",1772442000000],"error":"Start again from the home page."},
+{"input":["v1.1772442300000.0123456789abcdef0123456789abcdef.SerCMrxuV7y_3pqaLvPrF8U1TCkcQzdtDaweFHFoAdw",42,1772442000000],"error":"Start again from the home page."},
+{"input":["v1.1772442300000.0123456789abcdef0123456789abcdef.SerCMrxuV7y_3pqaLvPrF8U1TCkcQzdtDaweFHFoAdw","",1772442000000],"error":"Start again from the home page."},
+{"input":["v1.1772442300000.0123456789abcdef0123456789abcdef.SerCMrxuV7y_3pqaLvPrF8U1TCkcQzdtDaweFHFoAdA","ijk",1772442000000],"error":"This start link expired. Start again from the home page."},
+{"input":["v2.1772442300000.0123456789abcdef0123456789abcdef.WG_wZnITum2Nt49M595gKqxSNwlRcUJkq84dgzLUf_I","ijk",1772442000000],"error":"This start link expired. Start again from the home page."},
+{"input":["v1.1772442300000.0123456789ABCDEF0123456789ABCDEF.w-KYYQMzQzTFLbsN3WHcUUMAtjxsuj1a2hQeSdVXt-g","ijk",1772442000000],"error":"This start link expired. Start again from the home page."},
+{"input":["v1.1772442300000.0123456789abcdef0123456789abcdef.SerCMrxuV7y_3pqaLvPrF8U1TCkcQzdtDaweFHFoAdw ","ijk",1772442000000],"error":"This start link expired. Start again from the home page."},
+{"input":[null,"ijk",1772442000000],"error":"Start again from the home page."}
+]
+}

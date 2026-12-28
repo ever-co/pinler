@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-mod-content"
+description = "The articles of a project: what they cover, the headlines planned for them and the order they are written in."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-article-output.workspace = true
+ever-pinler-auth.workspace = true
+ever-pinler-connections-api.workspace = true
+ever-pinler-content-api.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-db.workspace = true
+ever-pinler-events.workspace = true
+ever-pinler-host-rules.workspace = true
+ever-pinler-http.workspace = true
+ever-pinler-jobs.workspace = true
+ever-pinler-model-api.workspace = true
+ever-pinler-module-api.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-projects-api.workspace = true
+ever-pinler-research-data-api.workspace = true
+ever-pinler-research-provider-api.workspace = true
+ever-pinler-text-rules.workspace = true
+ever-pinler-usage-api.workspace = true
+ever-pinler-vault.workspace = true
+ever-pinler-webhook-delivery-api.workspace = true
+ever-pinler-workspaces-api.workspace = true
+
+axum.workspace = true
+deunicode.workspace = true
+getrandom.workspace = true
+regex.workspace = true
+sea-orm.workspace = true
+sea-orm-migration.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+time.workspace = true
+url.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+ever-pinler-db = { workspace = true, features = ["testing"] }
+ever-pinler-connections-api = { workspace = true, features = ["testing"] }
+ever-pinler-golden-cases.workspace = true
+ever-pinler-identity-api = { workspace = true, features = ["testing"] }
+ever-pinler-module-api = { workspace = true, features = ["testing"] }
+ever-pinler-projects-api = { workspace = true, features = ["testing"] }
+ever-pinler-research-data-api = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+ever-pinler-usage-api = { workspace = true, features = ["testing"] }
+

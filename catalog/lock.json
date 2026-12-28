@@ -1,0 +1,17 @@
+{
+  "repository": "ever-co/pinler-catalog",
+  "commit": "cdc1cba2535e4277205292ba6e428f622f6c2ae4",
+  "version": "2026.12.22.1",
+  "hash": "sha256:bf4ae3de67ab97f9c70ebd26c5c9f8b9fef7abc1536079c521d46e5dd1570f9a",
+  "sha256": "58ac7c830884e5895a0bc0f925e5a80f6cd5ab8749968f4e3708d1740114dede",
+  "bytes": 301800,
+  "counts": {
+    "providers": 131,
+    "tools": 598,
+    "jobs": 196,
+    "destinations": 640,
+    "recipes": 9,
+    "skills": 1
+  },
+  "format": 1
+}

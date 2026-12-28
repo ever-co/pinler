@@ -1,0 +1,90 @@
+{
+  "about": "What is right for a first look over here.json and there.json (spec 059, items 27, 28 and 40). Worked out by hand from the groups below, which were fixed before the files were made. tools/crm-first-look.test.mjs counts the files a slow way and compares.",
+  "answers": {
+    "project": "shop",
+    "segment": "ready",
+    "list": "spring",
+    "fields": {
+      "first_name": "theirs",
+      "last_name": "theirs",
+      "role": "theirs",
+      "company": "theirs",
+      "country": "theirs",
+      "language": "theirs",
+      "plan": "newer"
+    }
+  },
+  "groups": {
+    "people_here": [
+      { "count": 408, "who": "their address is there once", "then": "on both sides" },
+      { "count": 4, "who": "a pair was made before, and the address there is another one", "then": "on both sides, with a question about the address" },
+      { "count": 6, "who": "their address is there two or three times", "then": "cannot be matched" },
+      { "count": 88, "who": "only here, in the segment", "then": "added with the segment" },
+      { "count": 400, "who": "only here, not in the segment", "then": "added with everybody" },
+      { "count": 27, "who": "only here, want no e-mail (7 of them in the segment)", "then": "never go" },
+      { "count": 10, "who": "only here, test people (4 of them in the segment)", "then": "never go" },
+      { "count": 38, "who": "without an address (5 of them in the segment)", "then": "never go" },
+      { "count": 19, "who": "of a project that is not ticked (9 of them in the segment); the address of 5 is there", "then": "never go, and are on no side together" }
+    ],
+    "people_there": [
+      { "count": 412, "who": "one for each of the first two groups here", "then": "on both sides" },
+      { "count": 13, "who": "three for one of the six, two for each of the other five", "then": "cannot be matched" },
+      { "count": 526, "who": "only there, 120 of them on the list", "then": "come with the list or with everybody" },
+      { "count": 5, "who": "their address is here in a project that is not ticked", "then": "come with everybody" },
+      { "count": 40, "who": "without an address, 3 of them on the list; those 3 have the name of somebody here", "then": "never come" },
+      { "count": 4, "who": "two addresses, each of them twice", "then": "never come" }
+    ],
+    "companies_here": [
+      { "count": 120, "who": "the site is there, written in one of ten ways, 12 each", "then": "matched by the site" },
+      { "count": 8, "who": "no site on one side, and the name is once on both", "then": "matched by the name" },
+      { "count": 6, "who": "no site on one side, and the name is twice on one", "then": "4 questions" },
+      { "count": 3, "who": "no site on one side, and one name is a word of the other", "then": "3 questions" },
+      { "count": 9, "who": "5 with a site below a site that is there, 4 with a name that is there and another site", "then": "only here" },
+      { "count": 20, "who": "only here, with somebody of the segment who goes", "then": "added with the segment" },
+      { "count": 10, "who": "only here, with somebody else who goes", "then": "added with everybody" },
+      { "count": 24, "who": "only here, with nobody who goes", "then": "stay" }
+    ],
+    "companies_there": [
+      { "count": 120, "who": "matched by the site", "then": "matched by the site" },
+      { "count": 8, "who": "matched by the name", "then": "matched by the name" },
+      { "count": 9, "who": "part of a question", "then": "7 questions" },
+      { "count": 9, "who": "nearly the site or the name of one here", "then": "only there" },
+      { "count": 54, "who": "only there", "then": "only there" }
+    ]
+  },
+  "people": {
+    "on_both_sides": 412,
+    "another_address": 4,
+    "cannot_be_matched": 6,
+    "only_there": 575,
+    "goes": { "nobody": 0, "segment": 88, "everybody": 488 },
+    "comes": { "known": 0, "list": 120, "everybody": 531 },
+    "want_no_email_only_there": 37,
+    "want_no_email_only_here": 5,
+    "want_no_email_on_both": 3,
+    "differ": 61,
+    "theirs_wins": 58,
+    "newer_wins": 3,
+    "newer_is_theirs": 2,
+    "filled_here": 90,
+    "filled_there": 45,
+    "never_go_and_want_no_email": 27
+  },
+  "companies": {
+    "by_site": 120,
+    "by_name": 8,
+    "questions_same_name": 4,
+    "questions_name_in_name": 3,
+    "only_here": 63,
+    "only_there": 63,
+    "added_with_segment": 20,
+    "added_with_everybody": 30
+  },
+  "after_start": {
+    "why": "Item 28: start with the segment and with only those both sides know, stopped ten times. Nobody is there twice who was there once.",
+    "people_here": 1000,
+    "people_there": 1088,
+    "companies_here": 200,
+    "companies_there": 220
+  }
+}

@@ -1,0 +1,10 @@
+{
+"from": ["apps/api/src/outreach.controller.ts"],
+"cases": [
+{"input":[],"output":null},
+{"input":["3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70"],"output":"3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70"},
+{"input":["3F2B8C1E-7A4D-4E9B-9C1A-2B3C4D5E6F70"],"output":"3F2B8C1E-7A4D-4E9B-9C1A-2B3C4D5E6F70"},
+{"input":["not-an-id"],"error":"Give prospectId as the id of a prospect."},
+{"input":[""],"error":"Give prospectId as the id of a prospect."}
+]
+}

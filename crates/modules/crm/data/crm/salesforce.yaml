@@ -1,0 +1,106 @@
+# SPDX-License-Identifier: Apache-2.0
+# Salesforce: which of its fields hold what, and what its stages mean. `crm.schema.json` says what each word is for.
+#
+# The documentation of Salesforce refuses tools, so nobody has compared these names with it yet. `read_on: null`
+# says so.
+service: Salesforce
+read_on: null
+words:
+  person: contact
+  people: contacts
+  company: account
+  companies: accounts
+  deal: opportunity
+  deals: opportunities
+
+people:
+  fields:
+    first-name:
+      theirs: FirstName
+      called: First Name
+      source: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_contact.htm
+      read_on: null
+    last-name:
+      theirs: LastName
+      called: Last Name
+      source: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_contact.htm
+      read_on: null
+      note: A contact cannot be added without it. Somebody without a last name goes there with the first name in it.
+    email:
+      theirs: Email
+      called: Email
+      source: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_contact.htm
+      read_on: null
+    role:
+      theirs: Title
+      called: Title
+      source: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_contact.htm
+      read_on: null
+    phone:
+      theirs: Phone
+      called: Phone
+      source: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_contact.htm
+      read_on: null
+    country:
+      theirs: MailingCountry
+      called: Mailing Country
+      source: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_contact.htm
+      read_on: null
+      note: An account can have a fixed list of countries. Then only a name from that list is taken.
+  has_no:
+    language: Salesforce has no field for the language of a contact. A person can pick one of their own.
+  no_email:
+    how: field
+    theirs: HasOptedOutOfEmail
+    called: Email Opt Out
+    value: "true"
+    source: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_contact.htm
+    read_on: null
+    note: Whether the user who signed in may see the field depends on their rights. Without it the link is refused.
+
+companies:
+  fields:
+    name:
+      theirs: Name
+      called: Account Name
+      source: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_account.htm
+      read_on: null
+    site:
+      theirs: Website
+      called: Website
+      source: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_account.htm
+      read_on: null
+    country:
+      theirs: BillingCountry
+      called: Billing Country
+      source: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_account.htm
+      read_on: null
+    size:
+      theirs: NumberOfEmployees
+      called: Employees
+      source: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_account.htm
+      read_on: null
+    industry:
+      theirs: Industry
+      called: Industry
+      choice: true
+      source: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_account.htm
+      read_on: null
+
+# Won, lost or open. A contact has no stage, so only opportunities count in which the contact has a role.
+outcome:
+  deals:
+    # Many stages can mean won, and each company names its own. So the two marks count and not the name of the stage.
+    theirs: [IsClosed, IsWon]
+    won: ["true true"]
+    lost: ["true false"]
+    source: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_opportunitystage.htm
+    read_on: null
+    day:
+      theirs: CloseDate
+      source: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_opportunity.htm
+      read_on: null
+    amount:
+      theirs: Amount
+      source: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_opportunity.htm
+      read_on: null

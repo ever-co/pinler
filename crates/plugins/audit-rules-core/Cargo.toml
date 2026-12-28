@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-plugin-audit-rules-core"
+description = "The rules of the site audit: answers, redirects, indexing, titles, headings, text, links, images, languages, sitemaps."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-audit-rule-api.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-plugin-api.workspace = true
+
+url.workspace = true
+
+[dev-dependencies]
+ever-pinler-audit-rule-api = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+tokio.workspace = true

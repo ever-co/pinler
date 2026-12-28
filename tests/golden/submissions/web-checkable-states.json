@@ -1,0 +1,9 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a listing is followed while it shows the product, a confirmation page never","input":[{"kind":"listing","url":"https://registry.modelcontextprotocol.io/v0.1/servers/x/versions/latest"}],"output":["sent","listed"]},
+{"test":"apps/web/tests/submissions.test.mjs: a listing is followed while it shows the product, a confirmation page never","input":[{"kind":"pull-request","url":"https://github.com/a/b/pull/1","number":1}],"output":["sent","needs_you"]},
+{"test":"apps/web/tests/submissions.test.mjs: a listing is followed while it shows the product, a confirmation page never","input":[{"kind":"listing","url":"https://directory.example.com/tools/pg-bridge"}],"output":["sent","listed"]},
+{"test":"apps/web/tests/submissions.test.mjs: a listing is followed while it shows the product, a confirmation page never","input":[{"kind":"form","url":"https://forms.example.org/thanks/pg-bridge"}],"output":[]}
+]
+}

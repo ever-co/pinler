@@ -1,0 +1,11 @@
+{
+"from": ["apps/api/src/prospects.service.ts"],
+"cases": [
+{"input":[null,"a.example"],"output":null},
+{"input":["","a.example"],"output":null},
+{"input":["a.example","a.example"],"output":null},
+{"input":["WWW.A.Example","a.example"],"output":null},
+{"input":["a.example.","a.example"],"output":null},
+{"input":["The best list","a.example"],"output":"The best list"}
+]
+}

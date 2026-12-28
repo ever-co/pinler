@@ -1,0 +1,44 @@
+{
+  "about": "What became of the people of people.json over three rounds, and who gets the e-mail in the next one. It is worked out by hand: 165 people in the second round, 15 in the third, nobody in a fourth.",
+  "first_round": [
+    {"what": "the server took it", "how_many": 480, "line": "got", "again": false},
+    {"what": "got it and marked it as spam", "how_many": 4, "line": "got", "then": "complaint", "again": false},
+    {"what": "got it and left the audience", "how_many": 6, "line": "got", "then": "left", "again": false},
+    {"what": "handed over, and nobody has said a word since", "how_many": 10, "line": "queued", "again": false},
+    {"what": "nobody knows whether it went out", "how_many": 3, "line": "unknown", "again": false},
+    {"what": "the mail service refused it", "how_many": 20, "line": "failed", "again": true},
+    {"what": "the same, for one of two people with one address", "how_many": 2, "line": "failed", "address": "of-a-pair", "again": true},
+    {"what": "the mail service was away for too long", "how_many": 25, "line": "stopped", "why": "waited-too-long", "again": true},
+    {"what": "the last day of the e-mail was over", "how_many": 30, "line": "too-late", "again": true},
+    {"what": "a person stopped the e-mail before", "how_many": 40, "line": "stopped", "again": true},
+    {"what": "the same, and they left the audience since", "how_many": 2, "line": "stopped", "then": "left", "again": false},
+    {"what": "the mailbox was full", "how_many": 12, "line": "back-for-now", "again": true},
+    {"what": "the address does not exist", "how_many": 8, "line": "back", "again": false},
+    {"what": "left the audience one minute before their turn", "how_many": 5, "line": "left-out", "why": "left", "again": false},
+    {"what": "asked never to get mail one minute before their turn", "how_many": 3, "line": "left-out", "why": "unsubscribe-all", "again": false},
+    {"what": "was erased one second before their turn", "how_many": 2, "line": "erased", "again": false}
+  ],
+  "left_out_of_the_first": [
+    {"what": "confirmed since", "how_many": 15, "line": "left-out", "was": "waiting-to-confirm", "again": true},
+    {"what": "did not confirm to this day", "how_many": 32, "line": "left-out", "was": "waiting-to-confirm", "again": false},
+    {"what": "joined the audience since", "how_many": 7, "line": "left-out", "was": "not-on-list", "again": true},
+    {"what": "never joined to this day", "how_many": 89, "line": "left-out", "was": "not-on-list", "again": false},
+    {"what": "somebody wrote down the right address", "how_many": 4, "line": "left-out", "was": "bounced", "again": true},
+    {"what": "somebody wrote down the company", "how_many": 10, "line": "left-out", "was": "empty-fields", "again": true}
+  ],
+  "new_people_of_the_segment": 5,
+  "second_round": [
+    {"what": "the server took it", "how_many": 150, "line": "got", "again": false},
+    {"what": "the mail service refused it", "how_many": 6, "line": "failed", "again": true},
+    {"what": "a person stopped the round before", "how_many": 5, "line": "stopped", "again": true},
+    {"what": "the mailbox was full", "how_many": 4, "line": "back-for-now", "again": true}
+  ],
+  "third_round": [
+    {"what": "the server took it", "how_many": 15, "line": "got", "again": false}
+  ],
+  "expected": {
+    "asked": [652, 165, 15, 0],
+    "asked_second_with_those_who_joined": 170,
+    "got_after_each": [490, 640, 655]
+  }
+}

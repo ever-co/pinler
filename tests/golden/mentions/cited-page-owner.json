@@ -1,0 +1,12 @@
+{
+"from": ["apps/api/src/buyer-questions.service.ts"],
+"cases": [
+{"input":[],"output":null},
+{"input":["project"],"output":"project"},
+{"input":["competitor"],"output":"competitor"},
+{"input":["other"],"output":"other"},
+{"input":["Other"],"error":"Give owner as project, competitor or other."},
+{"input":[""],"error":"Give owner as project, competitor or other."},
+{"input":["all"],"error":"Give owner as project, competitor or other."}
+]
+}

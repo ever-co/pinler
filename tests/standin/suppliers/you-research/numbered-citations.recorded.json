@@ -1,0 +1,113 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/numbered-citations.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "the research adapter resolves documented single and grouped markers to their original ordered sources / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.you.com/v1/research",
+        "body": {
+          "input": "Where are the sources?",
+          "research_effort": "lite"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "output": {
+            "content": "🕰 Opening time [[2, 1, 2]].\nSeasonal changes [[2]]. Other days [[2]]. Holidays [[2]].\nExamples: `[[3]]`, \\[[3]], [[[3]]], [a link [[3]]](https://other.example/).\n\n~~~\nIllustrative [[3]]\n~~~\n\n<code>[[3]]</code>",
+            "content_type": "text",
+            "sources": [
+              {
+                "title": "Reference 1",
+                "url": "https://source.example/1",
+                "snippets": [
+                  "",
+                  "Extract from the published page."
+                ]
+              },
+              {
+                "title": "Reference 2",
+                "url": "https://source.example/2"
+              },
+              {
+                "title": "Reference 3",
+                "url": "https://source.example/3"
+              }
+            ]
+          }
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the research adapter resolves documented single and grouped markers to their original ordered sources / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.you.com/v1/research",
+        "body": {
+          "input": "Where are the sources?",
+          "research_effort": "lite"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "output": {
+            "content": "Research [[1, 84]].",
+            "content_type": "text",
+            "sources": [
+              {
+                "title": "Reference 1",
+                "url": "https://source.example/1",
+                "snippets": [
+                  "",
+                  "Extract from the published page."
+                ]
+              },
+              {
+                "title": "Reference 2",
+                "url": "https://source.example/2"
+              },
+              {
+                "title": "Reference 3",
+                "url": "https://source.example/3"
+              }
+            ]
+          }
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the research adapter resolves documented single and grouped markers to their original ordered sources / call 3 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.you.com/v1/research",
+        "body": {
+          "input": "Where are the sources?",
+          "research_effort": "lite"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "output": {
+            "content": "Research [[1, 84]].",
+            "content_type": "text"
+          }
+        }
+      },
+      "times": 1
+    }
+  ]
+}

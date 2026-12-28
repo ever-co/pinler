@@ -1,0 +1,63 @@
+{
+  "operationId": "saveSubmissionCampaign",
+  "name": "save_submission_campaign",
+  "description": "Create or replace the campaign. Saving proposes destinations from the top of the goal ranking until the list reaches its size; approved and dropped targets keep their state. The pace caps how many entries come due in each window. Nothing is prepared or sent.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "goal": {
+        "description": "Ranking that orders the targets. Defaults to fit.",
+        "type": "string",
+        "enum": [
+          "fit",
+          "authority",
+          "reach"
+        ]
+      },
+      "size": {
+        "description": "Targets to aim at, approved ones included. Defaults to 25.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200
+      },
+      "paceCount": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "Entries that may go out in each window."
+      },
+      "pacePer": {
+        "type": "string",
+        "enum": [
+          "day",
+          "week"
+        ],
+        "description": "The window: the last 24 hours or the last 7 days."
+      },
+      "paused": {
+        "description": "A paused campaign keeps its targets and has nothing due.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "projectId",
+      "paceCount",
+      "pacePer"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

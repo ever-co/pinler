@@ -1,0 +1,2 @@
+ALTER TABLE "content_settings" ADD COLUMN "nofollow_external_links" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+ALTER TABLE "content_settings" ADD COLUMN "followed_domains" jsonb DEFAULT '[]'::jsonb NOT NULL;

@@ -1,0 +1,1107 @@
+{
+  "contract": "publish.target@1",
+  "envelope": {
+    "$defs": {
+      "Call": {
+        "additionalProperties": false,
+        "description": "What travels with every call beside its input. A member it does not know is refused, so a credential can never ride\nalong: credentials reach a plugin through its host handle, or beside the envelope in a transport of its own.",
+        "properties": {
+          "connection": {
+            "description": "The connected account the call uses, when there is one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "deadline": {
+            "description": "When the caller stops waiting.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/$defs/CallId",
+            "description": "The id of this call. A repeat carries the same one."
+          },
+          "workspace": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CallWorkspace"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The workspace. Absent when the contract keeps it from its plugins, or when the call is for the installation."
+          }
+        },
+        "required": [
+          "id",
+          "deadline"
+        ],
+        "type": "object"
+      },
+      "CallId": {
+        "description": "One call of a contract. A repeated call carries the same id, so the other side can notice it.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "CallWorkspace": {
+        "additionalProperties": false,
+        "description": "The workspace a call is made for, as much as the other side may know.",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/WorkspaceId",
+            "description": "Its id."
+          },
+          "kind": {
+            "$ref": "#/$defs/WorkspaceKind",
+            "description": "What kind it is."
+          }
+        },
+        "required": [
+          "id",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "ContractRef": {
+        "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*@[1-9][0-9]*$",
+        "type": "string"
+      },
+      "OperationName": {
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "WorkspaceId": {
+        "description": "A workspace: the row of the host's list every other table points at.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "WorkspaceKind": {
+        "description": "What kind of workspace it is.",
+        "oneOf": [
+          {
+            "const": "operator",
+            "description": "Named by the operator in the settings of the installation.",
+            "type": "string"
+          },
+          {
+            "const": "personal",
+            "description": "Belongs to one person with an account.",
+            "type": "string"
+          },
+          {
+            "const": "team",
+            "description": "Shared by people.",
+            "type": "string"
+          },
+          {
+            "const": "visitor",
+            "description": "Belongs to a visitor who has no account yet.",
+            "type": "string"
+          },
+          {
+            "const": "demo",
+            "description": "Belongs to the public demo.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "description": "A call in its JSON form. A member it does not know, such as credentials, is refused.",
+    "properties": {
+      "call": {
+        "$ref": "#/$defs/Call",
+        "description": "Who calls, for whom and until when."
+      },
+      "contract": {
+        "$ref": "#/$defs/ContractRef",
+        "description": "The contract and its major version."
+      },
+      "input": {
+        "description": "The input of the operation."
+      },
+      "operation": {
+        "$ref": "#/$defs/OperationName",
+        "description": "The operation."
+      }
+    },
+    "required": [
+      "contract",
+      "operation",
+      "call",
+      "input"
+    ],
+    "title": "Envelope",
+    "type": "object"
+  },
+  "error": {
+    "$defs": {
+      "Failure": {
+        "description": "What the caller does after a failure.",
+        "oneOf": [
+          {
+            "const": "retry",
+            "description": "Try again later. Never for an operation marked [`Resend::Never`].",
+            "type": "string"
+          },
+          {
+            "const": "permanent",
+            "description": "This call will never work.",
+            "type": "string"
+          },
+          {
+            "const": "halt",
+            "description": "Nothing with this account or this plugin will work until a person changes something.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Why a call failed.",
+    "properties": {
+      "code": {
+        "description": "A stable word for programs.",
+        "type": "string"
+      },
+      "kind": {
+        "$ref": "#/$defs/Failure",
+        "description": "What the caller does now."
+      },
+      "log": {
+        "description": "What happened, for the log. Never a secret, never shown to a person.",
+        "type": "string"
+      },
+      "person": {
+        "description": "The sentence a person may read, when the contract allows one.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "wait_seconds": {
+        "description": "How many seconds to wait before the next try, when the other side said so.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "kind",
+      "code",
+      "log"
+    ],
+    "title": "CallError",
+    "type": "object"
+  },
+  "operations": [
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "name": "about",
+      "output": {
+        "$defs": {
+          "VideoForm": {
+            "description": "How a video stands in the HTML a site gets.",
+            "oneOf": [
+              {
+                "const": "address",
+                "description": "Its address in a paragraph of its own. The site makes a player of it.",
+                "type": "string"
+              },
+              {
+                "const": "player",
+                "description": "The player itself.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A content system, as a person knows it.",
+        "properties": {
+          "name": {
+            "description": "Its name.",
+            "type": "string"
+          },
+          "signIn": {
+            "description": "What a person reads when the sign-in lacks something: what to enter, and where it comes from.",
+            "type": "string"
+          },
+          "videos": {
+            "$ref": "#/$defs/VideoForm",
+            "description": "The form of videos it takes."
+          }
+        },
+        "required": [
+          "name",
+          "videos",
+          "signIn"
+        ],
+        "title": "About",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "name": "sign-in",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A sign-in that can be one.",
+        "properties": {
+          "login": {
+            "description": "The name a person may see again, such as a user name. Nothing where the whole sign-in is secret.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "SignIn",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "name": "check",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The account, as the site describes it.",
+        "properties": {
+          "canPublish": {
+            "description": "Whether it can make a post live.",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "The name the site gives.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "canPublish"
+        ],
+        "title": "Account",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A place in the addresses of a site.",
+        "properties": {
+          "slug": {
+            "description": "The slug.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "title": "Slug",
+        "type": "object"
+      },
+      "name": "find-by-slug",
+      "output": {
+        "$defs": {
+          "PostStatus": {
+            "description": "Whether a post is live.",
+            "oneOf": [
+              {
+                "const": "publish",
+                "description": "Everybody reads it.",
+                "type": "string"
+              },
+              {
+                "const": "draft",
+                "description": "Only people who sign in at the site read it.",
+                "type": "string"
+              }
+            ]
+          },
+          "SavedPost": {
+            "description": "A post, as the site describes it.",
+            "properties": {
+              "editedAt": {
+                "default": null,
+                "description": "When it was last edited, by the clock of the site and to the millisecond. Nothing when the site says no time that\ncan be read.",
+                "format": "date-time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "Its id at the site.",
+                "type": "string"
+              },
+              "slug": {
+                "description": "Its slug, as the site keeps it. A site changes one that is taken or that holds signs it does not keep.",
+                "type": "string"
+              },
+              "status": {
+                "$ref": "#/$defs/PostStatus",
+                "description": "Whether it is live now."
+              },
+              "url": {
+                "description": "Its address, where the site says one. Always of the web, `http` or `https`: a person opens it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "slug",
+              "status"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SavedPost"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Nullable_SavedPost"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A post by its id at the site.",
+        "properties": {
+          "id": {
+            "description": "The id.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "PostId",
+        "type": "object"
+      },
+      "name": "find-by-id",
+      "output": {
+        "$defs": {
+          "PostStatus": {
+            "description": "Whether a post is live.",
+            "oneOf": [
+              {
+                "const": "publish",
+                "description": "Everybody reads it.",
+                "type": "string"
+              },
+              {
+                "const": "draft",
+                "description": "Only people who sign in at the site read it.",
+                "type": "string"
+              }
+            ]
+          },
+          "SavedPost": {
+            "description": "A post, as the site describes it.",
+            "properties": {
+              "editedAt": {
+                "default": null,
+                "description": "When it was last edited, by the clock of the site and to the millisecond. Nothing when the site says no time that\ncan be read.",
+                "format": "date-time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "Its id at the site.",
+                "type": "string"
+              },
+              "slug": {
+                "description": "Its slug, as the site keeps it. A site changes one that is taken or that holds signs it does not keep.",
+                "type": "string"
+              },
+              "status": {
+                "$ref": "#/$defs/PostStatus",
+                "description": "Whether it is live now."
+              },
+              "url": {
+                "description": "Its address, where the site says one. Always of the web, `http` or `https`: a person opens it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "slug",
+              "status"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SavedPost"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Nullable_SavedPost"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "Cover": {
+            "description": "The picture on top of a post.",
+            "properties": {
+              "alt": {
+                "description": "What it shows, for whoever cannot see it.",
+                "type": "string"
+              },
+              "credit": {
+                "description": "Who made it and under which licence, as text.",
+                "type": "string"
+              },
+              "url": {
+                "description": "Its address. A site that keeps pictures itself gets a copy.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url",
+              "alt",
+              "credit"
+            ],
+            "type": "object"
+          },
+          "Post": {
+            "description": "An article as a site gets it. Whether it is live comes beside it.",
+            "properties": {
+              "cover": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Cover"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Its cover. Without one the post keeps the picture it has on the site."
+              },
+              "excerpt": {
+                "description": "Its summary, as text.",
+                "type": "string"
+              },
+              "html": {
+                "description": "The finished HTML. A site never gets Markdown.",
+                "type": "string"
+              },
+              "slug": {
+                "description": "Its place in the address.",
+                "type": "string"
+              },
+              "title": {
+                "description": "Its title, as text.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "slug",
+              "html",
+              "excerpt"
+            ],
+            "type": "object"
+          },
+          "PostStatus": {
+            "description": "Whether a post is live.",
+            "oneOf": [
+              {
+                "const": "publish",
+                "description": "Everybody reads it.",
+                "type": "string"
+              },
+              {
+                "const": "draft",
+                "description": "Only people who sign in at the site read it.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A new post.",
+        "properties": {
+          "post": {
+            "$ref": "#/$defs/Post",
+            "description": "What it holds."
+          },
+          "status": {
+            "$ref": "#/$defs/PostStatus",
+            "description": "Live or waiting."
+          }
+        },
+        "required": [
+          "post",
+          "status"
+        ],
+        "title": "NewPost",
+        "type": "object"
+      },
+      "name": "create",
+      "output": {
+        "$defs": {
+          "PostStatus": {
+            "description": "Whether a post is live.",
+            "oneOf": [
+              {
+                "const": "publish",
+                "description": "Everybody reads it.",
+                "type": "string"
+              },
+              {
+                "const": "draft",
+                "description": "Only people who sign in at the site read it.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A post, as the site describes it.",
+        "properties": {
+          "editedAt": {
+            "default": null,
+            "description": "When it was last edited, by the clock of the site and to the millisecond. Nothing when the site says no time that\ncan be read.",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "Its id at the site.",
+            "type": "string"
+          },
+          "slug": {
+            "description": "Its slug, as the site keeps it. A site changes one that is taken or that holds signs it does not keep.",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/$defs/PostStatus",
+            "description": "Whether it is live now."
+          },
+          "url": {
+            "description": "Its address, where the site says one. Always of the web, `http` or `https`: a person opens it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "status"
+        ],
+        "title": "SavedPost",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "never"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "Cover": {
+            "description": "The picture on top of a post.",
+            "properties": {
+              "alt": {
+                "description": "What it shows, for whoever cannot see it.",
+                "type": "string"
+              },
+              "credit": {
+                "description": "Who made it and under which licence, as text.",
+                "type": "string"
+              },
+              "url": {
+                "description": "Its address. A site that keeps pictures itself gets a copy.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url",
+              "alt",
+              "credit"
+            ],
+            "type": "object"
+          },
+          "Known": {
+            "description": "What a caller knows of a post it made: how the site described it after the last writing, or as a person saw it who\nsaid yes to writing over it.",
+            "properties": {
+              "editedAt": {
+                "default": null,
+                "description": "When it was last edited. Nothing when the caller never learned it.",
+                "format": "date-time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "slug": {
+                "description": "Its slug at the site.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "slug"
+            ],
+            "type": "object"
+          },
+          "Post": {
+            "description": "An article as a site gets it. Whether it is live comes beside it.",
+            "properties": {
+              "cover": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Cover"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Its cover. Without one the post keeps the picture it has on the site."
+              },
+              "excerpt": {
+                "description": "Its summary, as text.",
+                "type": "string"
+              },
+              "html": {
+                "description": "The finished HTML. A site never gets Markdown.",
+                "type": "string"
+              },
+              "slug": {
+                "description": "Its place in the address.",
+                "type": "string"
+              },
+              "title": {
+                "description": "Its title, as text.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "slug",
+              "html",
+              "excerpt"
+            ],
+            "type": "object"
+          },
+          "PostStatus": {
+            "description": "Whether a post is live.",
+            "oneOf": [
+              {
+                "const": "publish",
+                "description": "Everybody reads it.",
+                "type": "string"
+              },
+              {
+                "const": "draft",
+                "description": "Only people who sign in at the site read it.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A post of the caller, with everything it shall hold.",
+        "properties": {
+          "id": {
+            "description": "Its id at the site.",
+            "type": "string"
+          },
+          "known": {
+            "$ref": "#/$defs/Known",
+            "description": "What the caller knows of it. Only a post that is still as known is written."
+          },
+          "post": {
+            "$ref": "#/$defs/Post",
+            "description": "What it shall hold."
+          },
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/PostStatus"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Live or waiting. Nothing leaves it as it is on the site, so a draft somebody published there stays public. To put\na post live, or to take it down, is a wish of a person of its own."
+          }
+        },
+        "required": [
+          "id",
+          "known",
+          "post"
+        ],
+        "title": "Change",
+        "type": "object"
+      },
+      "name": "update",
+      "output": {
+        "$defs": {
+          "PostStatus": {
+            "description": "Whether a post is live.",
+            "oneOf": [
+              {
+                "const": "publish",
+                "description": "Everybody reads it.",
+                "type": "string"
+              },
+              {
+                "const": "draft",
+                "description": "Only people who sign in at the site read it.",
+                "type": "string"
+              }
+            ]
+          },
+          "SavedPost": {
+            "description": "A post, as the site describes it.",
+            "properties": {
+              "editedAt": {
+                "default": null,
+                "description": "When it was last edited, by the clock of the site and to the millisecond. Nothing when the site says no time that\ncan be read.",
+                "format": "date-time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "Its id at the site.",
+                "type": "string"
+              },
+              "slug": {
+                "description": "Its slug, as the site keeps it. A site changes one that is taken or that holds signs it does not keep.",
+                "type": "string"
+              },
+              "status": {
+                "$ref": "#/$defs/PostStatus",
+                "description": "Whether it is live now."
+              },
+              "url": {
+                "description": "Its address, where the site says one. Always of the web, `http` or `https`: a person opens it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "slug",
+              "status"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What became of a change.",
+        "oneOf": [
+          {
+            "description": "The site wrote it. This is the post now, and what is known of it from now on.",
+            "properties": {
+              "outcome": {
+                "const": "saved",
+                "type": "string"
+              },
+              "post": {
+                "$ref": "#/$defs/SavedPost"
+              }
+            },
+            "required": [
+              "outcome",
+              "post"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "The post is gone from the site. A person decides whether the article goes out again: the caller makes no new post\nby itself.",
+            "properties": {
+              "outcome": {
+                "const": "gone",
+                "type": "string"
+              }
+            },
+            "required": [
+              "outcome"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "Somebody edited the post at the site since the caller last wrote it. Nothing was written.",
+            "properties": {
+              "outcome": {
+                "const": "changed-there",
+                "type": "string"
+              },
+              "post": {
+                "$ref": "#/$defs/SavedPost"
+              }
+            },
+            "required": [
+              "outcome",
+              "post"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "The id belongs to a post with another slug. Nothing was written.",
+            "properties": {
+              "outcome": {
+                "const": "another-post",
+                "type": "string"
+              },
+              "post": {
+                "$ref": "#/$defs/SavedPost"
+              }
+            },
+            "required": [
+              "outcome",
+              "post"
+            ],
+            "type": "object"
+          }
+        ],
+        "title": "Updated"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "Known": {
+            "description": "What a caller knows of a post it made: how the site described it after the last writing, or as a person saw it who\nsaid yes to writing over it.",
+            "properties": {
+              "editedAt": {
+                "default": null,
+                "description": "When it was last edited. Nothing when the caller never learned it.",
+                "format": "date-time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "slug": {
+                "description": "Its slug at the site.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "slug"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A post of the caller that shall go back to a draft.",
+        "properties": {
+          "id": {
+            "description": "Its id at the site.",
+            "type": "string"
+          },
+          "known": {
+            "$ref": "#/$defs/Known",
+            "description": "What the caller knows of it. A post that was edited since is taken back too: nothing of it is lost."
+          }
+        },
+        "required": [
+          "id",
+          "known"
+        ],
+        "title": "TakeBack",
+        "type": "object"
+      },
+      "name": "draft",
+      "output": {
+        "$defs": {
+          "PostStatus": {
+            "description": "Whether a post is live.",
+            "oneOf": [
+              {
+                "const": "publish",
+                "description": "Everybody reads it.",
+                "type": "string"
+              },
+              {
+                "const": "draft",
+                "description": "Only people who sign in at the site read it.",
+                "type": "string"
+              }
+            ]
+          },
+          "SavedPost": {
+            "description": "A post, as the site describes it.",
+            "properties": {
+              "editedAt": {
+                "default": null,
+                "description": "When it was last edited, by the clock of the site and to the millisecond. Nothing when the site says no time that\ncan be read.",
+                "format": "date-time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "Its id at the site.",
+                "type": "string"
+              },
+              "slug": {
+                "description": "Its slug, as the site keeps it. A site changes one that is taken or that holds signs it does not keep.",
+                "type": "string"
+              },
+              "status": {
+                "$ref": "#/$defs/PostStatus",
+                "description": "Whether it is live now."
+              },
+              "url": {
+                "description": "Its address, where the site says one. Always of the web, `http` or `https`: a person opens it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "slug",
+              "status"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What became of a post that shall go back to a draft.",
+        "oneOf": [
+          {
+            "description": "The site took it back. This is the post now.",
+            "properties": {
+              "outcome": {
+                "const": "done",
+                "type": "string"
+              },
+              "post": {
+                "$ref": "#/$defs/SavedPost"
+              }
+            },
+            "required": [
+              "outcome",
+              "post"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "The site answered with the post, and it is still live. A rule of the site can do that. Another try changes nothing:\nthe caller tells the person, and keeps what it knows of the post from now on.",
+            "properties": {
+              "outcome": {
+                "const": "still-live",
+                "type": "string"
+              },
+              "post": {
+                "$ref": "#/$defs/SavedPost"
+              }
+            },
+            "required": [
+              "outcome",
+              "post"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "The post is gone from the site.",
+            "properties": {
+              "outcome": {
+                "const": "gone",
+                "type": "string"
+              }
+            },
+            "required": [
+              "outcome"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "The id belongs to a post with another slug. It is as it was.",
+            "properties": {
+              "outcome": {
+                "const": "another-post",
+                "type": "string"
+              },
+              "post": {
+                "$ref": "#/$defs/SavedPost"
+              }
+            },
+            "required": [
+              "outcome",
+              "post"
+            ],
+            "type": "object"
+          }
+        ],
+        "title": "TakenBack"
+      },
+      "pieces": false,
+      "resend": "safe"
+    }
+  ],
+  "seam": "connection"
+}

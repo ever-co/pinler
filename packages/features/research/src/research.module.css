@@ -1,0 +1,669 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  /* The screens measure the room they have, not the window: with Ever SI open a wide window holds a narrow page. */
+  .page,
+  .plans,
+  .screen {
+    container: research / inline-size;
+  }
+  .page {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  /* The way back is as wide as its words, so a press beside it does not leave the page. */
+  .back {
+    justify-self: start;
+  }
+
+  .muted {
+    margin: 0;
+    color: var(--secondary);
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  /* New research: the form beside the price, the price under the fields on narrow screens. */
+  .layout {
+    display: grid;
+    gap: 24px;
+    align-items: start;
+  }
+  .form {
+    display: grid;
+    gap: 24px;
+    max-width: 640px;
+    min-width: 0;
+  }
+  .group {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .group legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .suppliers {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--border);
+    border-radius: var(--control-radius);
+  }
+  .supplier {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 2px 12px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+  }
+  .supplier:first-child {
+    border-top: 0;
+  }
+  .supplier input {
+    width: 16px;
+    height: 16px;
+    margin: 3px 0 0;
+    accent-color: var(--ink);
+  }
+  .supplier label {
+    display: grid;
+    gap: 2px;
+    font-weight: 500;
+  }
+  .supplier small {
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .supplier[data-off] label {
+    color: var(--secondary);
+  }
+  .choices {
+    display: grid;
+  }
+  .under {
+    display: grid;
+    gap: 12px;
+    padding: 4px 0 12px 24px;
+  }
+  .price {
+    display: grid;
+    gap: 12px;
+  }
+  .price h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .price p,
+  .figures p {
+    margin: 0;
+  }
+  .figures {
+    display: grid;
+    gap: 4px;
+  }
+  .figures .amount {
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .submit {
+    display: grid;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  @container research (width >= 800px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+    }
+    .layout > aside {
+      position: sticky;
+      top: 24px;
+    }
+  }
+
+  /* Run history */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px 16px;
+    margin: 16px 0;
+  }
+  .filters label,
+  .filter {
+    display: grid;
+    gap: 4px;
+    min-width: 160px;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .what {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .clock {
+    display: inline-flex;
+    color: var(--secondary);
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    color: var(--secondary);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .foot p {
+    margin: 0;
+  }
+
+  /* A run */
+  .title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .title ~ :global(.empty),
+  .panelTitle ~ :global(.empty) {
+    margin-top: 16px;
+  }
+  .heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 8px 24px;
+  }
+  .heading > details {
+    grid-column: 1 / -1;
+  }
+  .facts {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 0;
+    margin: 0;
+    padding: 0;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+    list-style: none;
+  }
+  .facts li:not(:last-child)::after {
+    content: '·';
+    margin: 0 8px;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+  }
+
+  /* A form or an estimate inside a conversation, one column as wide as the chat. */
+  .question {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+  .question:focus {
+    outline: none;
+  }
+  .question > button {
+    justify-self: start;
+  }
+  .answerTitle {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .comparison {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+    margin-top: 12px;
+  }
+  .comparison > :last-child {
+    width: 100%;
+  }
+  .comparison h2,
+  .comparison p {
+    margin: 0;
+  }
+  .comparison h2 {
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .changed {
+    display: grid;
+    gap: 2px;
+    padding: 8px 0;
+  }
+  .changed small {
+    color: var(--secondary);
+  }
+
+  /* The recommendations stand first on a narrow screen and beside the findings on a wide one. */
+  .evidence {
+    display: grid;
+    gap: 24px;
+    align-items: start;
+    min-width: 0;
+  }
+  @container research (width >= 800px) {
+    .evidence {
+      grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    }
+    .advice {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .found {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    /* Only a short list stays in sight: a long one could never be read to its end. */
+    .evidence[data-short] .advice {
+      position: sticky;
+      top: 24px;
+    }
+  }
+  /* A report inside a panel: its parts are set apart by space alone. */
+  .part {
+    min-width: 0;
+  }
+  .brief {
+    display: grid;
+    gap: 12px;
+    scroll-margin-top: 24px;
+  }
+  .brief details {
+    margin: 0;
+  }
+  .brief .evidence {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .panelTitle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 8px;
+  }
+  .panelTitle h2,
+  .panelHeading {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .panelTitle .filter {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .panelTitle button {
+    margin-left: auto;
+  }
+  .panelTitle button + .filter {
+    margin-left: 0;
+  }
+
+  .list,
+  .adviceList {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .finding {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 6px 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 24px;
+  }
+  .finding:first-child,
+  .adviceList li:first-child {
+    border-top: 0;
+  }
+  .finding:target {
+    background: var(--tint);
+    box-shadow:
+      -12px 0 0 var(--tint),
+      12px 0 0 var(--tint);
+  }
+  .number,
+  .marks a {
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--control-radius);
+    background: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .number {
+    padding: 0;
+    color: var(--secondary);
+  }
+  .label {
+    min-width: 0;
+  }
+  .label h3,
+  .adviceList h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .kind {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .value {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .body {
+    grid-column: 2 / -1;
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    max-width: 72ch;
+  }
+  .body:empty {
+    display: none;
+  }
+  .body > button {
+    justify-self: start;
+  }
+  .body details,
+  .heading > details {
+    margin: 0;
+  }
+  .body p,
+  .body blockquote {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .body p {
+    color: var(--secondary);
+  }
+  .body strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .body .long {
+    color: var(--text);
+    white-space: pre-wrap;
+  }
+  .body blockquote {
+    padding-left: 12px;
+    border-left: 2px solid var(--border);
+  }
+  .pairs {
+    display: grid;
+    grid-template-columns: fit-content(40%) minmax(0, 1fr);
+    gap: 4px 16px;
+    margin: 8px 0 0;
+    font-size: 13px;
+  }
+  .pairs dt {
+    color: var(--secondary);
+  }
+  .pairs dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  /* The schedules and the watchlist: a heading, then the list. */
+  .plans {
+    display: grid;
+    gap: 16px;
+  }
+  .plans > * {
+    min-width: 0;
+  }
+  .state {
+    display: inline-flex;
+    gap: 12px;
+  }
+
+  /* A saved check or an action: what it is, then what a person can do with it, with its form under both. */
+  .watch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 24px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 24px;
+  }
+  .watch:first-child {
+    border-top: 0;
+  }
+  .watch:target {
+    background: var(--tint);
+    box-shadow:
+      -12px 0 0 var(--tint),
+      12px 0 0 var(--tint);
+  }
+  .inlineForm {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+  }
+  .inlineForm > :not(button) {
+    min-width: 180px;
+  }
+  /* What a saved check costs, before it runs or repeats: the interval, the price, then the answer to it. */
+  .ask {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 12px 32px;
+    padding-top: 4px;
+  }
+  .ask > .figures {
+    flex: 1 1 280px;
+    max-width: 64ch;
+  }
+  .ask > .buttons {
+    align-self: end;
+    margin-inline-start: auto;
+  }
+  .ask > [role='alert'] {
+    flex-basis: 100%;
+  }
+  /* An action: what to do and why, where it stands, and the findings behind it. */
+  .advised {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    max-width: 72ch;
+  }
+  .advised h3,
+  .advised p {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .advised h3 {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .advised > p:not(.marks) {
+    color: var(--secondary);
+  }
+  .advised .facts {
+    font-size: 13px;
+  }
+  .advised .priority[data-high]::before {
+    display: inline-block;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .action {
+    align-items: start;
+  }
+  .decision {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    max-width: 640px;
+    padding-top: 8px;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px 16px;
+    width: 100%;
+  }
+  .fields > p {
+    grid-column: 1 / -1;
+  }
+
+  .rank {
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--control-radius);
+  }
+  .rank section {
+    display: grid;
+    gap: 12px;
+  }
+  .adviceList li {
+    display: grid;
+    gap: 6px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+  .adviceList p {
+    margin: 0;
+    color: var(--secondary);
+    overflow-wrap: anywhere;
+  }
+  .adviceList .priority {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .priority[data-high] {
+    color: var(--text);
+  }
+  .priority[data-high]::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .marks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .marks a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .marks a:hover {
+    border-color: var(--accent);
+  }
+
+  @container own-answer (width < 640px) {
+    .ask > .buttons {
+      margin-inline-start: 0;
+    }
+  }
+
+  @container research (width < 600px) {
+    /* The link to set a supplier up goes under its name, which needs the whole line. */
+    .supplier {
+      grid-template-columns: 16px minmax(0, 1fr);
+    }
+    .supplier > a {
+      grid-column: 2;
+      justify-self: start;
+    }
+    .filters label {
+      flex: 1 1 120px;
+      min-width: 0;
+    }
+    .heading {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .finding {
+      grid-template-columns: 28px minmax(0, 1fr);
+    }
+    .watch {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+    }
+    .ask > .buttons {
+      margin-inline-start: 0;
+    }
+    .supplier {
+      grid-template-columns: 16px minmax(0, 1fr);
+    }
+    .supplier > :last-child {
+      grid-column: 2;
+    }
+    .value {
+      grid-column: 2;
+      text-align: left;
+    }
+    .panelTitle .filter {
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+"from": ["apps/web/src/lib/press-releases.ts"],
+"cases": [
+{"test":"apps/web/tests/press-releases.test.mjs: the approval hint says what is left","input":[{"checks":[]},false],"output":null},
+{"test":"apps/web/tests/press-releases.test.mjs: the approval hint says what is left","input":[{"checks":[{"code":"missing-body","severity":"warning","message":"Write the announcement."}]},false],"output":null},
+{"test":"apps/web/tests/press-releases.test.mjs: the approval hint says what is left","input":[{"checks":[]},true],"output":"Save your edits first: the checks and the approval cover the saved release."},
+{"test":"apps/web/tests/press-releases.test.mjs: the approval hint says what is left","input":[{"checks":[{"code":"missing-body","severity":"blocking","message":"Write the announcement."}]},false],"output":"Fix the check marked to fix, then approve."},
+{"test":"apps/web/tests/press-releases.test.mjs: the approval hint says what is left","input":[{"checks":[{"code":"missing-body","severity":"blocking","message":"Write the announcement."},{"code":"missing-body","severity":"blocking","message":"Write the announcement."}]},false],"output":"Fix the 2 checks marked to fix, then approve."},
+{"note":"ready to approve","input":[{"checks":[]},false],"output":null},
+{"note":"ready to approve","input":[{"checks":[]},true],"output":"Save your edits first: the checks and the approval cover the saved release."},
+{"note":"everything missing","input":[{"checks":[{"code":"missing-headline","severity":"blocking","message":"Write a headline."},{"code":"missing-dateline","severity":"blocking","message":"Add the city and the release date. A release opens with both."},{"code":"missing-body","severity":"blocking","message":"Write the announcement."},{"code":"missing-about","severity":"blocking","message":"Add the paragraph about your product or company that closes the release."},{"code":"missing-contact","severity":"blocking","message":"Add a press contact with a name and an e-mail address."}]},false],"output":"Fix the 5 checks marked to fix, then approve."},
+{"note":"everything missing","input":[{"checks":[{"code":"missing-headline","severity":"blocking","message":"Write a headline."},{"code":"missing-dateline","severity":"blocking","message":"Add the city and the release date. A release opens with both."},{"code":"missing-body","severity":"blocking","message":"Write the announcement."},{"code":"missing-about","severity":"blocking","message":"Add the paragraph about your product or company that closes the release."},{"code":"missing-contact","severity":"blocking","message":"Add a press contact with a name and an e-mail address."}]},true],"output":"Save your edits first: the checks and the approval cover the saved release."},
+{"note":"a headline at its limit","input":[{"checks":[]},false],"output":null},
+{"note":"a headline at its limit","input":[{"checks":[]},true],"output":"Save your edits first: the checks and the approval cover the saved release."},
+{"note":"a headline one over, counted after trimming","input":[{"checks":[{"code":"long-headline","severity":"blocking","message":"The headline has 121 characters. Keep it to 120, since outlets cut longer ones."}]},false],"output":"Fix the check marked to fix, then approve."},
+{"note":"a headline one over, counted after trimming","input":[{"checks":[{"code":"long-headline","severity":"blocking","message":"The headline has 121 characters. Keep it to 120, since outlets cut longer ones."}]},true],"output":"Save your edits first: the checks and the approval cover the saved release."}
+]
+}

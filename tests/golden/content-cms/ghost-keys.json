@@ -1,0 +1,38 @@
+[
+  {
+    "key": "aaaaaaaaaaaaaaaaaaaaaaaa:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "valid": true
+  },
+  {
+    "key": "AAAAAAAAAAAAAAAAAAAAAAAA:BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "valid": false
+  },
+  {
+    "key": "aaaaaaaaaaaaaaaaaaaaaaaa",
+    "valid": false
+  },
+  {
+    "key": "aaaaaaaaaaaaaaaaaaaaaaaa:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "valid": false
+  },
+  {
+    "key": "aaaaaaaaaaaaaaaaaaaaaaaa:gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+    "valid": false
+  },
+  {
+    "key": " aaaaaaaaaaaaaaaaaaaaaaaa:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "valid": false
+  },
+  {
+    "key": "aaaaaaaaaaaaaaaaaaaaaaaa:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n",
+    "valid": false
+  },
+  {
+    "key": "",
+    "valid": false
+  },
+  {
+    "key": ":",
+    "valid": false
+  }
+]

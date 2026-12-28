@@ -1,0 +1,34 @@
+{
+  "name": "@ever-pinler/web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "next dev -p 4311",
+    "build": "next build",
+    "start": "next start -p 4311",
+    "type-check": "next typegen && tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "test:e2e:integrated": "playwright test --config playwright.integrated.config.ts"
+  },
+  "dependencies": {
+    "@ever-pinler/plugin-sdk": "workspace:*",
+    "@tanstack/react-query": "5.108.4",
+    "lucide-react": "1.84.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@playwright/test": "1.66.0",
+    "postcss": "8.5.34",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,7 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a cited site says how often answers cited it","input":[1],"output":"cited once"},
+{"test":"apps/web/tests/submissions.test.mjs: a cited site says how often answers cited it","input":[4],"output":"cited 4 times"}
+]
+}

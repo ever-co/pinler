@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=words.schema.json
+# The sentences around a signal, in English. The sentence of a signal itself stands in the file of its kind.
+
+# "How do we know?" of a number.
+how_we_know:
+  thousands: ","
+  decimal: "."
+  usual: "Usual: {least} to {most} a day over the last {days} days. {day}: {value}."
+  usual_one: "Usual: {least} a day over the last {days} days. {day}: {value}."
+  quiet: "Nothing for {days} days. {day}: {value}."
+  rises: "{short} a day over the last {short_days} days, {long} a day over the last {long_days}. {day}: {value}."
+  line: "{before} before, {value} on {day}. Your line is {line}."
+
+# What stands beside a signal, whatever its kind.
+beside:
+  happened: "Happened {day}, found {found}."
+  seen: "Seen on {found}. The source tells no day."
+  open: "Open the source"
+  has_word: "Has your word *{word}*."
+  more_that_day: { one: "One more of the same day.", many: "{n} more of the same day." }
+  source_gone: "The source answers {status} since {day}."
+  at_the_start: "{n} were there at the start. Only what comes later is a signal."
+  text_gone: "The text was kept for {days} days. Title, link and day stay."

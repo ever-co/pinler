@@ -1,0 +1,49 @@
+.shell {
+  justify-content: flex-start;
+}
+.card {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.request {
+  margin: 0;
+  padding: 16px 20px;
+  max-width: 48ch;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--bg);
+  border-radius: 4px;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 550;
+}
+.spinner {
+  animation: spin 1s linear infinite;
+  color: var(--accent);
+}
+.note {
+  color: var(--muted);
+  font-size: 14px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

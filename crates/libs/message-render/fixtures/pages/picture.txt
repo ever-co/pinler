@@ -1,0 +1,14 @@
+Four people beside a boat: https://boats.example.com/hall
+
+1. The hall
+2. The app of News from the harbour
+
+Leave (https://go.example.com/leave/2) or stay, Ada.
+
+---
+You joined News from the harbour.
+Leave (https://go.example.com/leave/2)
+Acme Boats is by Acme Boats Example Ltd, 1 Harbour Way, Exampletown
+Register number 000000
+Boats that float.
+Imprint (https://boats.example.com/imprint)

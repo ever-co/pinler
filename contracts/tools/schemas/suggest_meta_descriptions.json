@@ -1,0 +1,34 @@
+{
+  "operationId": "suggestMetaDescriptions",
+  "name": "suggest_meta_descriptions",
+  "description": "Suggest meta descriptions of 120 to 155 characters for a page with the operator's writing model. Unavailable until the operator sets one up.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "keywords": {
+        "type": "string",
+        "maxLength": 160
+      },
+      "summary": {
+        "type": "string",
+        "maxLength": 1000
+      }
+    },
+    "required": [
+      "title"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

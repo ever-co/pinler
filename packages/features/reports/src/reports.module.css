@@ -1,0 +1,108 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .library {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+    container-type: inline-size;
+  }
+  .show {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-self: start;
+    gap: 8px;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .muted {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .part {
+    display: inline-block;
+  }
+
+  /* A view: what it is on the left, what to do with it on the right, and below it in a narrow column. */
+  .view {
+    display: grid;
+    gap: 12px 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    min-width: 0;
+  }
+  .view:last-child {
+    padding-bottom: 0;
+  }
+  .label {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .label h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+  }
+  @container (width >= 640px) {
+    .view {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+    .view > :global(.notice) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 8px 12px;
+  }
+  .form label {
+    display: grid;
+    flex: 1 1 240px;
+    gap: 4px;
+    max-width: 360px;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    color: var(--secondary);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The view beside the settings of a report. */
+  .save {
+    margin: 0;
+    min-width: 0;
+  }
+  .inside {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    margin-top: 12px;
+  }
+  .inside .form {
+    width: 100%;
+  }
+  .inside p {
+    margin: 0;
+  }
+}

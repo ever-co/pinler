@@ -1,0 +1,13 @@
+{
+  "name": "@ever-pinler/alert-sink-slack",
+  "version": "0.1.0",
+  "description": "Post Pinler research alerts to a Slack channel through an operator-owned incoming webhook",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": "./index.mjs",
+  "files": ["index.mjs", "README.md"],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=26.15.0" }
+}

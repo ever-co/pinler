@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# The newest stable release. The image build uses the same one.
+[toolchain]
+channel = "1.100.1"
+components = ["clippy", "rustfmt"]
+profile = "minimal"

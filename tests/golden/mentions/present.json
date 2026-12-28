@@ -1,0 +1,6 @@
+{
+"from": ["apps/api/src/buyer-questions.service.ts"],
+"cases": [
+{"input":[["  a ","a",null,null,"","b"," b"]],"output":["a","b"]}
+]
+}

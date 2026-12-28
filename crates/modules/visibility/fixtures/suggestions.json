@@ -1,0 +1,165 @@
+{
+  "about": "Recorded answers of a writing model to 20 asks for prompt suggestions for a made-up salon booking app. Each gives 8 candidates: five new ones and three near repeats, of the saved prompt, of the answer before, and within the answer.",
+  "answers": [
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"app booking salon Best?\", \"Which salon booking app sends text reminders for a small hair salon?\", \"Which salon booking app sends text reminders for a nail studio?\", \"WHICH SALON BOOKING APP SENDS TEXT REMINDERS FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Which salon booking app sends text reminders for a barber shop?\", \"Which salon booking app sends text reminders for a spa with six rooms?\", \"Which salon booking app sends text reminders for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for reminders text sends app booking salon Which?\", \"Which salon booking app takes deposits for a small hair salon?\", \"Which salon booking app takes deposits for a nail studio?\", \"WHICH SALON BOOKING APP TAKES DEPOSITS FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Which salon booking app takes deposits for a barber shop?\", \"Which salon booking app takes deposits for a spa with six rooms?\", \"Which salon booking app takes deposits for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for deposits takes app booking salon Which?\", \"Which salon booking app handles walk-ins for a small hair salon?\", \"Which salon booking app handles walk-ins for a nail studio?\", \"WHICH SALON BOOKING APP HANDLES WALK-INS FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Which salon booking app handles walk-ins for a barber shop?\", \"Which salon booking app handles walk-ins for a spa with six rooms?\", \"Which salon booking app handles walk-ins for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for walk-ins handles app booking salon Which?\", \"Which salon booking app syncs with a calendar for a small hair salon?\", \"Which salon booking app syncs with a calendar for a nail studio?\", \"WHICH SALON BOOKING APP SYNCS WITH A CALENDAR FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Which salon booking app syncs with a calendar for a barber shop?\", \"Which salon booking app syncs with a calendar for a spa with six rooms?\", \"Which salon booking app syncs with a calendar for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for calendar a with syncs app booking salon Which?\", \"Which salon booking app lets clients rebook for a small hair salon?\", \"Which salon booking app lets clients rebook for a nail studio?\", \"WHICH SALON BOOKING APP LETS CLIENTS REBOOK FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Which salon booking app lets clients rebook for a barber shop?\", \"Which salon booking app lets clients rebook for a spa with six rooms?\", \"Which salon booking app lets clients rebook for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for rebook clients lets app booking salon Which?\", \"Which salon booking app manages several stylists for a small hair salon?\", \"Which salon booking app manages several stylists for a nail studio?\", \"WHICH SALON BOOKING APP MANAGES SEVERAL STYLISTS FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Which salon booking app manages several stylists for a barber shop?\", \"Which salon booking app manages several stylists for a spa with six rooms?\", \"Which salon booking app manages several stylists for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for stylists several manages app booking salon Which?\", \"Which salon booking app takes card payments for a small hair salon?\", \"Which salon booking app takes card payments for a nail studio?\", \"WHICH SALON BOOKING APP TAKES CARD PAYMENTS FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Which salon booking app takes card payments for a barber shop?\", \"Which salon booking app takes card payments for a spa with six rooms?\", \"Which salon booking app takes card payments for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for payments card takes app booking salon Which?\", \"Which salon booking app sells gift cards for a small hair salon?\", \"Which salon booking app sells gift cards for a nail studio?\", \"WHICH SALON BOOKING APP SELLS GIFT CARDS FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Which salon booking app sells gift cards for a barber shop?\", \"Which salon booking app sells gift cards for a spa with six rooms?\", \"Which salon booking app sells gift cards for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for cards gift sells app booking salon Which?\", \"Which salon booking app keeps client notes for a small hair salon?\", \"Which salon booking app keeps client notes for a nail studio?\", \"WHICH SALON BOOKING APP KEEPS CLIENT NOTES FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Which salon booking app keeps client notes for a barber shop?\", \"Which salon booking app keeps client notes for a spa with six rooms?\", \"Which salon booking app keeps client notes for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for notes client keeps app booking salon Which?\", \"Which salon booking app runs a waiting list for a small hair salon?\", \"Which salon booking app runs a waiting list for a nail studio?\", \"WHICH SALON BOOKING APP RUNS A WAITING LIST FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Which salon booking app runs a waiting list for a barber shop?\", \"Which salon booking app runs a waiting list for a spa with six rooms?\", \"Which salon booking app runs a waiting list for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for list waiting a runs app booking salon Which?\", \"Is there a booking app that sends text reminders for a small hair salon?\", \"Is there a booking app that sends text reminders for a nail studio?\", \"IS THERE A BOOKING APP THAT SENDS TEXT REMINDERS FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Is there a booking app that sends text reminders for a barber shop?\", \"Is there a booking app that sends text reminders for a spa with six rooms?\", \"Is there a booking app that sends text reminders for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for reminders text sends that app booking a there Is?\", \"Is there a booking app that takes deposits for a small hair salon?\", \"Is there a booking app that takes deposits for a nail studio?\", \"IS THERE A BOOKING APP THAT TAKES DEPOSITS FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Is there a booking app that takes deposits for a barber shop?\", \"Is there a booking app that takes deposits for a spa with six rooms?\", \"Is there a booking app that takes deposits for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for deposits takes that app booking a there Is?\", \"Is there a booking app that handles walk-ins for a small hair salon?\", \"Is there a booking app that handles walk-ins for a nail studio?\", \"IS THERE A BOOKING APP THAT HANDLES WALK-INS FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Is there a booking app that handles walk-ins for a barber shop?\", \"Is there a booking app that handles walk-ins for a spa with six rooms?\", \"Is there a booking app that handles walk-ins for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for walk-ins handles that app booking a there Is?\", \"Is there a booking app that syncs with a calendar for a small hair salon?\", \"Is there a booking app that syncs with a calendar for a nail studio?\", \"IS THERE A BOOKING APP THAT SYNCS WITH A CALENDAR FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Is there a booking app that syncs with a calendar for a barber shop?\", \"Is there a booking app that syncs with a calendar for a spa with six rooms?\", \"Is there a booking app that syncs with a calendar for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for calendar a with syncs that app booking a there Is?\", \"Is there a booking app that lets clients rebook for a small hair salon?\", \"Is there a booking app that lets clients rebook for a nail studio?\", \"IS THERE A BOOKING APP THAT LETS CLIENTS REBOOK FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Is there a booking app that lets clients rebook for a barber shop?\", \"Is there a booking app that lets clients rebook for a spa with six rooms?\", \"Is there a booking app that lets clients rebook for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for rebook clients lets that app booking a there Is?\", \"Is there a booking app that manages several stylists for a small hair salon?\", \"Is there a booking app that manages several stylists for a nail studio?\", \"IS THERE A BOOKING APP THAT MANAGES SEVERAL STYLISTS FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Is there a booking app that manages several stylists for a barber shop?\", \"Is there a booking app that manages several stylists for a spa with six rooms?\", \"Is there a booking app that manages several stylists for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for stylists several manages that app booking a there Is?\", \"Is there a booking app that takes card payments for a small hair salon?\", \"Is there a booking app that takes card payments for a nail studio?\", \"IS THERE A BOOKING APP THAT TAKES CARD PAYMENTS FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Is there a booking app that takes card payments for a barber shop?\", \"Is there a booking app that takes card payments for a spa with six rooms?\", \"Is there a booking app that takes card payments for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for payments card takes that app booking a there Is?\", \"Is there a booking app that sells gift cards for a small hair salon?\", \"Is there a booking app that sells gift cards for a nail studio?\", \"IS THERE A BOOKING APP THAT SELLS GIFT CARDS FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Is there a booking app that sells gift cards for a barber shop?\", \"Is there a booking app that sells gift cards for a spa with six rooms?\", \"Is there a booking app that sells gift cards for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for cards gift sells that app booking a there Is?\", \"Is there a booking app that keeps client notes for a small hair salon?\", \"Is there a booking app that keeps client notes for a nail studio?\", \"IS THERE A BOOKING APP THAT KEEPS CLIENT NOTES FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Is there a booking app that keeps client notes for a barber shop?\", \"Is there a booking app that keeps client notes for a spa with six rooms?\", \"Is there a booking app that keeps client notes for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    },
+    {
+      "reply": {
+        "text": "{\"suggestions\": [\"stylist mobile a for notes client keeps that app booking a there Is?\", \"Is there a booking app that runs a waiting list for a small hair salon?\", \"Is there a booking app that runs a waiting list for a nail studio?\", \"IS THERE A BOOKING APP THAT RUNS A WAITING LIST FOR A NAIL STUDIO!\", \"salon booking app, best (2026)\", \"Is there a booking app that runs a waiting list for a barber shop?\", \"Is there a booking app that runs a waiting list for a spa with six rooms?\", \"Is there a booking app that runs a waiting list for a mobile stylist?\"]}",
+        "model": "fixture writer",
+        "input_tokens": 900,
+        "output_tokens": 160
+      }
+    }
+  ]
+}

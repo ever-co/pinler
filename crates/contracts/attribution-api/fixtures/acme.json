@@ -1,0 +1,94 @@
+{
+  "about": "A made-up project, Acme Queue. Each thing has a number, and its id is made of it. People 1 to 412 get the mails, 501 to 505 found the project without one, 1001 to 1820 are in the comparisons. The project goes by a clock one hour ahead of UTC.",
+  "today": "2026-03-02",
+  "hours_ahead": 1,
+  "goals": [
+    { "id": 1, "what": "teams on a trial", "how_many": 40, "by": "2026-03-31", "since": "2026-01-01", "counted_by": "event", "is_project_goal": true, "state": "open", "health": "works" },
+    { "id": 2, "what": "payments", "since": "2026-02-01", "counted_by": "event", "is_project_goal": false, "state": "open", "health": { "quiet": { "since": "2026-02-20" } } },
+    { "id": 3, "what": "visits from search", "since": "2026-01-01", "counted_by": "days", "is_project_goal": false, "state": "open", "health": { "not-measured": { "because": "not-connected", "words": "no analytics account is connected" } } },
+    { "id": 5, "what": "sign-ups for the newsletter", "since": "2026-02-01", "counted_by": "sign-up", "is_project_goal": false, "state": "open", "health": "works" },
+    { "id": 4, "what": "answers to the old form", "since": "2026-01-01", "counted_by": "form", "is_project_goal": false, "state": "hidden", "health": "waits" }
+  ],
+  "ways": [
+    { "way": "e-mails", "words": "E-mails", "knows_who_got": true, "was": [
+      { "words": "{value} sent", "source": "Pinler", "told": { "counted": { "value": 3 } } },
+      { "words": "{value} of {of} people clicked", "source": "Pinler", "told": { "counted": { "value": 31, "of": 412 } } }
+    ] },
+    { "way": "ai-answers", "words": "AI answers", "knows_who_got": false, "was": [
+      { "words": "named in {value} of {of} answers", "source": "Pinler", "told": { "counted": { "value": 31, "of": 120, "before": { "value": 18, "of": 118 } } } }
+    ] },
+    { "way": "search", "words": "Search", "knows_who_got": false, "was": [
+      { "words": "{value} clicks", "source": "Example Search Console", "told": { "counted": { "value": 1204, "before": { "value": 900 }, "until": "2026-02-28" } } }
+    ] },
+    { "way": "entries", "words": "Entries", "knows_who_got": false, "was": [
+      { "words": "{value} live", "source": "Pinler", "told": { "counted": { "value": 14, "before": { "value": 12 } } } }
+    ] },
+    { "way": "press", "words": "Press", "knows_who_got": false, "was": [
+      { "words": "{value} pages took a release", "source": "Pinler", "told": { "counted": { "value": 6 } } }
+    ] }
+  ],
+  "visits": { "because": "not-connected", "words": "no analytics account is connected" },
+  "sent": [
+    { "record": 1, "group": 1, "version": 1, "at": "2026-01-12T09:00:00Z", "people": { "first": 1, "count": 400 } },
+    { "record": 2, "group": 2, "version": 2, "at": "2026-02-09T09:00:00Z", "people": { "first": 1, "count": 412 } },
+    { "record": 3, "group": 3, "version": 3, "at": "2026-02-23T09:00:00Z", "people": { "first": 1, "count": 380 } }
+  ],
+  "snapshots": [
+    { "id": 1, "people": { "first": 1, "count": 412 } },
+    { "id": 2, "people": { "first": 1001, "count": 200 } },
+    { "id": 3, "people": { "first": 1201, "count": 200 } },
+    { "id": 4, "people": { "first": 1401, "count": 200 } },
+    { "id": 5, "people": { "first": 1601, "count": 200 } },
+    { "id": 6, "people": { "first": 1801, "count": 10 } },
+    { "id": 7, "people": { "first": 1811, "count": 10 } }
+  ],
+  "verdicts": [
+    { "got": 2, "left_out": 3, "verdict": "because-of-it" },
+    { "got": 4, "left_out": 5, "verdict": "too-close" },
+    { "got": 6, "left_out": 7, "verdict": { "too-few": { "needed": 59 } } }
+  ],
+  "results": [
+    { "id": 1, "goal": 1, "at": "2026-01-14T10:00:00Z", "person": 3, "way": "e-mails", "mail": 1, "money": [190, "EUR"] },
+    { "id": 2, "goal": 1, "at": "2026-01-20T10:00:00Z", "person": 8, "way": "e-mails", "mail": 1, "money": [200, "EUR"] },
+    { "id": 3, "goal": 1, "at": "2026-02-10T10:00:00Z", "person": 21, "way": "e-mails", "mail": 2, "tag": "february-news", "money": [200, "EUR"] },
+    { "id": 4, "goal": 1, "at": "2026-02-12T10:00:00Z", "person": 34, "way": "e-mails", "mail": 2, "money": [200, "EUR"] },
+    { "id": 5, "goal": 1, "at": "2026-02-14T10:00:00Z", "person": 55, "way": "e-mails", "mail": 2, "money": [150, "EUR"] },
+    { "id": 6, "goal": 1, "at": "2026-02-24T10:00:00Z", "person": 89, "way": "e-mails", "mail": 3, "money": [150, "EUR"] },
+    { "id": 7, "goal": 1, "at": "2026-02-26T10:00:00Z", "person": 144, "way": "e-mails", "mail": 3, "money": [100, "EUR"] },
+    { "id": 8, "goal": 1, "at": "2026-01-05T10:00:00Z", "person": 501, "way": "search", "money": [200, "EUR"] },
+    { "id": 9, "goal": 1, "at": "2026-01-18T10:00:00Z", "person": 13, "way": "search", "money": [150, "EUR"] },
+    { "id": 10, "goal": 1, "at": "2026-01-25T10:00:00Z", "person": 502, "way": "search", "money": [150, "EUR"] },
+    { "id": 11, "goal": 1, "at": "2026-02-11T10:00:00Z", "person": 40, "way": "search", "money": [140, "EUR"] },
+    { "id": 12, "goal": 1, "at": "2026-02-15T10:00:00Z", "person": 41, "way": "search", "money": [150, "EUR"] },
+    { "id": 13, "goal": 1, "at": "2026-02-23T23:30:00Z", "person": 60, "way": "search", "money": [100, "EUR"] },
+    { "id": 14, "goal": 1, "at": "2026-01-30T10:00:00Z", "person": 503, "way": "ai-answers", "money": [100, "EUR"] },
+    { "id": 15, "goal": 1, "at": "2026-02-13T10:00:00Z", "person": 70, "way": "ai-answers", "money": [100, "EUR"] },
+    { "id": 16, "goal": 1, "at": "2026-02-17T10:00:00Z", "person": 71, "way": "ai-answers", "money": [100, "EUR"] },
+    { "id": 17, "goal": 1, "at": "2026-02-18T10:00:00Z", "person": 504, "way": "entries" },
+    { "id": 18, "goal": 1, "at": "2026-01-08T10:00:00Z", "why": "nobody-said", "money": [100, "EUR"] },
+    { "id": 19, "goal": 1, "at": "2026-01-09T10:00:00Z", "why": "nobody-said" },
+    { "id": 20, "goal": 1, "at": "2026-01-22T10:00:00Z", "person": 90, "why": "followed-nothing", "money": [60, "EUR"] },
+    { "id": 21, "goal": 1, "at": "2026-02-12T11:00:00Z", "person": 91, "why": "followed-nothing", "money": [50, "EUR"] },
+    { "id": 22, "goal": 1, "at": "2026-02-16T10:00:00Z", "person": 92, "why": "followed-nothing", "money": [50, "EUR"] },
+    { "id": 23, "goal": 1, "at": "2026-02-19T10:00:00Z", "person": 505, "why": "followed-nothing", "money": [50, "EUR"] },
+    { "id": 24, "goal": 1, "at": "2026-02-20T10:00:00Z", "why": "person-not-known", "money": [50, "EUR"] },
+    { "id": 25, "goal": 1, "at": "2026-02-27T10:00:00Z", "why": "not-to-be-linked", "money": [50, "EUR"] },
+    { "id": 26, "goal": 1, "at": "2026-03-01T10:00:00Z", "why": "nobody-said" },
+    { "id": 27, "goal": 1, "at": "2026-02-02T10:00:00Z", "person": 3, "state": "again", "way": "e-mails", "mail": 1, "money": [50, "EUR"] },
+    { "id": 28, "goal": 1, "at": "2026-02-06T10:00:00Z", "person": 10, "state": "back", "way": "e-mails", "mail": 1, "money": [500, "EUR"] },
+    { "id": 31, "goal": 2, "at": "2026-02-03T10:00:00Z", "person": 3, "way": "e-mails", "mail": 1, "money": [49, "EUR"] },
+    { "id": 32, "goal": 2, "at": "2026-02-05T10:00:00Z", "person": 8, "way": "search", "money": [300, "USD"] },
+    { "id": 33, "goal": 2, "at": "2026-02-10T10:00:00Z", "person": 3, "way": "e-mails", "mail": 1, "money": [49, "EUR"] },
+    { "id": 34, "goal": 2, "at": "2026-02-12T10:00:00Z", "person": 21, "way": "e-mails", "mail": 2, "money": [99, "CHF"] },
+    { "id": 35, "goal": 2, "at": "2026-02-13T10:00:00Z", "person": 8, "state": "back", "way": "search", "money": [300, "USD"] },
+    { "id": 36, "goal": 2, "at": "2026-02-20T10:00:00Z", "why": "nobody-said", "money": [1, "EUR"] }
+  ],
+  "many": [
+    { "first": 1001, "goal": 5, "at": "2026-02-20T10:00:00Z", "people": { "first": 1001, "count": 12 } },
+    { "first": 1201, "goal": 5, "at": "2026-02-20T11:00:00Z", "people": { "first": 1201, "count": 3 } },
+    { "first": 1401, "goal": 5, "at": "2026-02-20T12:00:00Z", "people": { "first": 1401, "count": 12 } },
+    { "first": 1601, "goal": 5, "at": "2026-02-20T13:00:00Z", "people": { "first": 1601, "count": 8 } },
+    { "first": 1801, "goal": 5, "at": "2026-02-20T14:00:00Z", "people": { "first": 1801, "count": 3 } },
+    { "first": 1811, "goal": 5, "at": "2026-02-20T15:00:00Z", "people": { "first": 1811, "count": 1 } }
+  ]
+}

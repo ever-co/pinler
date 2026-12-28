@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:news-wire",
+  "kind": "directory",
+  "name": "News Wire",
+  "url": "https://news-wire.example.com",
+  "description": "A made-up service that sends press releases to news sites.",
+  "topics": [
+    "press release"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://news-wire.example.com/send"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "One release a day."
+    ]
+  },
+  "plans": [
+    {
+      "name": "One release",
+      "price": 99,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "cost": "paid",
+  "verifiedAt": "2026-02-20",
+  "staleAfterDays": 60
+}

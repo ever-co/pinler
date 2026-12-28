@@ -1,0 +1,127 @@
+{
+  "about": "Which sites answers are drawn from, and how often one of them was named in a month, as the old browser tests had it.",
+  "exchanges": [
+    {
+      "name": "the sources of answers",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/llm_mentions/target_metrics/live",
+        "body": [
+          {
+            "location_name": "United States",
+            "language_code": "en",
+            "platform": "google",
+            "internal_list_limit": 10,
+            "target": [
+              {
+                "keyword": "inventory forecasting",
+                "search_scope": [
+                  "question"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "cost": 0,
+              "id": "recorded-market-index",
+              "result": [
+                {
+                  "items": null,
+                  "items_count": 0,
+                  "aggregated_metrics": {
+                    "sources_domain": [
+                      {
+                        "key": "library.example.test",
+                        "mentions": 18,
+                        "ai_search_volume": 2100
+                      },
+                      {
+                        "key": "archive.example.test",
+                        "mentions": 0,
+                        "ai_search_volume": null
+                      }
+                    ],
+                    "search_results_domain": [
+                      {
+                        "key": "search-only.example.test",
+                        "mentions": 55,
+                        "ai_search_volume": 300
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the months of one source",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/llm_mentions/historical/live",
+        "body": [
+          {
+            "location_name": "United States",
+            "language_code": "en",
+            "platform": "chat_gpt",
+            "target": [
+              {
+                "domain": "library.example.test",
+                "include_subdomains": true,
+                "search_scope": [
+                  "sources"
+                ]
+              }
+            ],
+            "date_from": "2025-09-01",
+            "date_to": "2025-11-30"
+          }
+        ]
+      },
+      "answer": {
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "cost": 0,
+              "id": "recorded-market-index",
+              "result": [
+                {
+                  "items_count": 2,
+                  "items": [
+                    {
+                      "year": 2025,
+                      "month": 11,
+                      "metrics": {
+                        "mentions": 4,
+                        "ai_search_volume": null
+                      }
+                    },
+                    {
+                      "year": 2025,
+                      "month": 9,
+                      "metrics": {
+                        "mentions": 0,
+                        "ai_search_volume": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

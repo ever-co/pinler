@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-visibility-judge-api"
+description = "The seam for the judge of answers: a verdict per company, each pointing at a passage of the stored text."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of a judge: the suite that every one of them passes, in both forms.
+testing = ["dep:ever-pinler-test-utils", "ever-pinler-plugin-api/testing"]
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-test-utils = { workspace = true, optional = true }
+
+async-trait.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+ever-pinler-visibility-judge-api = { path = ".", features = ["testing"] }
+
+tokio.workspace = true

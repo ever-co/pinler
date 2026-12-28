@@ -1,0 +1,22 @@
+{
+"from": ["apps/api/src/pitches.ts"],
+"cases": [
+{"test":"apps/api/test/pitches.test.mjs: one person's address on a UK or Canadian site is flagged, a shared mailbox is not","input":["blog.example.co.uk",null],"output":"uk"},
+{"test":"apps/api/test/pitches.test.mjs: one person's address on a UK or Canadian site is flagged, a shared mailbox is not","input":["blog.example.org","en-gb"],"output":"uk"},
+{"test":"apps/api/test/pitches.test.mjs: one person's address on a UK or Canadian site is flagged, a shared mailbox is not","input":["blog.example.org","fr-ca"],"output":"ca"},
+{"test":"apps/api/test/pitches.test.mjs: one person's address on a UK or Canadian site is flagged, a shared mailbox is not","input":["blog.example.org","en"],"output":null},
+{"input":["salon-notes.example.co.uk",null],"output":"uk"},
+{"input":["salon-notes.example.uk","fr"],"output":"uk"},
+{"input":["example.ca",null],"output":"ca"},
+{"input":["example.org","en-gb"],"output":"uk"},
+{"input":["example.org","en-ca"],"output":"ca"},
+{"input":["example.org","fr-ca"],"output":"ca"},
+{"input":["example.org","en-us"],"output":null},
+{"input":["example.org",null],"output":null},
+{"input":["example.ca","en-gb"],"output":"uk"},
+{"input":["example.UK",null],"output":null},
+{"input":["example.org","EN-GB"],"output":null},
+{"input":["uk.example.org",null],"output":null},
+{"input":["example.cat",null],"output":null}
+]
+}

@@ -1,0 +1,19 @@
+[
+  {"name":"the five marks","address":"https://acme.example/a?utm_source=ads&utm_medium=cpc&utm_campaign=spring&utm_content=top&utm_term=red+shoes#x","marks":{"source":"ads","medium":"cpc","campaign":"spring","content":"top","term":"red shoes"}},
+  {"name":"a path alone","address":"/pricing?ref=a&utm_source=press","marks":{"source":"press"}},
+  {"name":"a question alone","address":"?utm_source=press","marks":{"source":"press"}},
+  {"name":"no question","address":"https://acme.example/a","marks":{}},
+  {"name":"marks of others stay as they are","address":"/?utm_source=Newsletter&utm_medium=E-Mail&utm_campaign=Fr%C3%BChling%202027","marks":{"source":"Newsletter","medium":"E-Mail","campaign":"Frühling 2027"}},
+  {"name":"the first of two","address":"/?utm_source=a&utm_source=b","marks":{"source":"a"}},
+  {"name":"an empty one before a full one","address":"/?utm_source=&utm_source=b","marks":{"source":"b"}},
+  {"name":"capitals in the name","address":"/?UTM_SOURCE=a","marks":{"source":"a"}},
+  {"name":"a mark in the fragment","address":"/#?utm_source=a","marks":{}},
+  {"name":"a mark with an address is left out","address":"/?utm_source=news&utm_content=ana%40example.com","marks":{"source":"news"}},
+  {"name":"a mark with a number is left out","address":"/?utm_source=news&utm_term=%2B49%20171%200000000","marks":{"source":"news"}},
+  {"name":"a mark with an id is left out","address":"/?utm_source=news&utm_content=0197f3c2-7b1a-7c3e-9a41-0242ac120002","marks":{"source":"news"}},
+  {"name":"a mark that is too long ends","address":"/?utm_campaign=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabcd","marks":{"campaign":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"}},
+  {"name":"an address at the end of a long mark is seen","address":"/?utm_campaign=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaana@example.com","marks":{}},
+  {"name":"control characters are spaces","address":"/?utm_source=a%0D%0A%00b%09c","marks":{"source":"a b c"}},
+  {"name":"bytes that are no text","address":"/?utm_source=%FFa","marks":{"source":"�a"}},
+  {"name":"other parts of a campaign","address":"/?utm_id=7&gclid=x&utm_source_platform=y","marks":{}}
+]

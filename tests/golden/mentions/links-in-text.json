@@ -1,0 +1,15 @@
+{
+"from": ["apps/api/src/pitches.ts"],
+"cases": [
+{"input":["See https://a.example/x."],"output":["https://a.example/x"]},
+{"input":["Two: http://b.example/y, and https://c.example/z?q=1!"],"output":["http://b.example/y","https://c.example/z?q=1"]},
+{"input":["No link here."],"output":[]},
+{"input":["(https://d.example/in-brackets)"],"output":["https://d.example/in-brackets"]},
+{"input":["<https://e.example/angle>"],"output":["https://e.example/angle"]},
+{"input":["https://f.example/path...;:"],"output":["https://f.example/path"]},
+{"input":["HTTPS://G.EXAMPLE/UP"],"output":["HTTPS://G.EXAMPLE/UP"]},
+{"input":["ftp://h.example/no"],"output":[]},
+{"input":["https://i.example/é/ü"],"output":["https://i.example/é/ü"]},
+{"input":["https://j.example/\"quoted\""],"output":["https://j.example/"]}
+]
+}

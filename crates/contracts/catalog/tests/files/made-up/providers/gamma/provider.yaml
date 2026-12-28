@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+kind: provider
+version: 1
+id: gamma
+title: Gamma
+about: A made-up open service that builds long lists in the background and reads pages as text.
+home: https://gamma.test
+docs: https://gamma.test/docs
+areas: [company]
+origin: https://gamma.test
+extraOrigins: ["https://*.files.gamma.test"]
+access: { way: none }
+terms: { resale: allowed, source: https://gamma.test/terms, checked: 2026-12-20 }
+checked: 2026-12-20

@@ -1,0 +1,43 @@
+{
+  "operationId": "checkRobotsTxt",
+  "name": "check_robots_txt",
+  "description": "Validate a robots.txt, from its text or from a site address, and test which crawlers may fetch which paths.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "maxLength": 512000
+      },
+      "url": {
+        "type": "string",
+        "maxLength": 2048
+      },
+      "paths": {
+        "maxItems": 20,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 2048
+        }
+      },
+      "crawlers": {
+        "maxItems": 20,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        }
+      }
+    }
+  },
+  "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

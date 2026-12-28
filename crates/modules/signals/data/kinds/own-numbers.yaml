@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=../kinds.schema.json
+# Our own numbers, as new people or answers. A part of Pinler offers each as a count of a day, and brings its words along:
+# {title} is "New people" and {new} is "new people". Nobody is asked for people here.
+kind: own-numbers
+version: 1
+title: { en: "Our own numbers", de: "Unsere eigenen Zahlen" }
+about: [own]
+every: day
+
+reads:
+  - with: own-numbers
+    for: [own]
+    tells: [moves-again, far-more, more, rises, own-jump, line-crossed]
+
+tells:
+  moves-again:
+    weight: 3
+    sentences:
+      en:
+        one: ["{value} {new} after {quiet} days without any."]
+        many: ["{n} of your numbers move again."]
+      de:
+        one: ["{value} {new} nach {quiet} Tagen ohne."]
+        many: ["{n} eigene Zahlen bewegen sich wieder."]
+  far-more:
+    weight: 5
+    sentences:
+      en:
+        one: ["{value} {new} in one day, usually {usual}: far more than usual.", "{value} {new} in one day, far more than usual."]
+        many: ["{n} of your numbers are far higher than usual."]
+      de:
+        one: ["{value} {new} an einem Tag, sonst {usual}: weit mehr als sonst.", "{value} {new} an einem Tag, weit mehr als sonst."]
+        many: ["{n} eigene Zahlen sind weit höher als sonst."]
+  more:
+    weight: 3
+    sentences:
+      en:
+        one: ["{value} {new} in one day, usually {usual}.", "{value} {new} in one day, more than usual."]
+        many: ["{n} of your numbers are higher than usual."]
+      de:
+        one: ["{value} {new} an einem Tag, sonst {usual}.", "{value} {new} an einem Tag, mehr als sonst."]
+        many: ["{n} eigene Zahlen sind höher als sonst."]
+  own-jump:
+    weight: 3
+    sentences:
+      en:
+        one: ["{value} {new} in one day, usually {usual}.", "{value} {new} in one day, more than usual."]
+        many: ["{n} of your numbers are higher than usual."]
+      de:
+        one: ["{value} {new} an einem Tag, sonst {usual}.", "{value} {new} an einem Tag, mehr als sonst."]
+        many: ["{n} eigene Zahlen sind höher als sonst."]
+  rises:
+    weight: 2
+    sentences:
+      en:
+        one: ["{title}: rising for {days} days."]
+        many: ["{n} of your numbers rise."]
+      de:
+        one: ["{title}: Anstieg seit {days} Tagen."]
+        many: ["{n} eigene Zahlen steigen."]
+  line-crossed:
+    weight: 5
+    sentences:
+      en:
+        one: ["{title}: {value}, below your line of {below}.", "{title}: {value}, above your line of {above}.", "{title}: {value}, across your line."]
+        many: ["{n} of your numbers crossed your lines."]
+      de:
+        one: ["{title}: {value}, unter der Grenze von {below}.", "{title}: {value}, über der Grenze von {above}.", "{title}: {value}, jenseits der Grenze."]
+        many: ["{n} eigene Zahlen haben ihre Grenze überschritten."]

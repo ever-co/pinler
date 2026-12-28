@@ -1,0 +1,2 @@
+data: {"id":"chatcmpl-made-up-3","object":"chat.completion.chunk","created":1767225600,"model":"made-up-model","choices":[{"index":0,"delta":{"role":"assistant","content":"Open on"},"finish_reason":null}]}
+

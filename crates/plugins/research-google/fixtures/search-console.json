@@ -1,0 +1,565 @@
+{
+  "about": "Made-up answers in the form of Google's public documentation of Search Console (searchanalytics/query, sites/list, urlInspection.index/inspect), read on 2026-12-24, for the tests of this plugin. No answer was asked of Google.",
+  "exchanges": [
+    {
+      "name": "a token",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token",
+        "bodyIncludes": [
+          "refresh_token=made-up-refresh"
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "access_token": "made-up-token",
+          "expires_in": 3599,
+          "scope": "made-up-scope",
+          "token_type": "Bearer"
+        }
+      }
+    },
+    {
+      "name": "a sign-in that was taken back",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token",
+        "bodyIncludes": [
+          "refresh_token=revoked-refresh"
+        ]
+      },
+      "answer": {
+        "status": 400,
+        "json": {
+          "error": "invalid_grant",
+          "error_description": "Token has been expired or revoked."
+        }
+      }
+    },
+    {
+      "name": "no token now",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token",
+        "bodyIncludes": [
+          "refresh_token=unlucky-refresh"
+        ]
+      },
+      "answer": {
+        "status": 503,
+        "text": "made-up outage"
+      }
+    },
+    {
+      "name": "the sites of the account",
+      "request": {
+        "method": "GET",
+        "url": "https://www.googleapis.com/webmasters/v3/sites"
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "siteEntry": [
+            {
+              "siteUrl": "sc-domain:example.com",
+              "permissionLevel": "siteOwner"
+            },
+            {
+              "siteUrl": "https://shop.example.org/en/",
+              "permissionLevel": "siteFullUser"
+            },
+            {
+              "siteUrl": "https://blog.example.net/",
+              "permissionLevel": "siteRestrictedUser"
+            },
+            {
+              "siteUrl": "https://nobody.example.net/",
+              "permissionLevel": "siteUnverifiedUser"
+            },
+            {
+              "siteUrl": "https://someone@example.net/",
+              "permissionLevel": "siteOwner"
+            },
+            {
+              "siteUrl": "sc-domain:example.com",
+              "permissionLevel": "siteFullUser"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a day Google still collects",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.com/searchAnalytics/query",
+        "bodyIncludes": [
+          "\"startDate\":\"2026-02-28\""
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "rows": [
+            {
+              "keys": [
+                "2026-02-28",
+                "shoes",
+                "https://example.com/",
+                "usa",
+                "TABLET"
+              ],
+              "clicks": 1,
+              "impressions": 9,
+              "ctr": 0.1111111111111111,
+              "position": 3.0
+            }
+          ],
+          "responseAggregationType": "byPage",
+          "metadata": {
+            "first_incomplete_date": "2026-02-28"
+          }
+        }
+      }
+    },
+    {
+      "name": "the rows of a day, web",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.com/searchAnalytics/query",
+        "bodyIncludes": [
+          "\"type\":\"web\"",
+          "\"query\""
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "rows": [
+            {
+              "keys": [
+                "2026-02-20",
+                "blue shoes",
+                "https://www.example.com/shoes",
+                "usa",
+                "MOBILE"
+              ],
+              "clicks": 12,
+              "impressions": 300,
+              "ctr": 0.04,
+              "position": 4.25
+            },
+            {
+              "keys": [
+                "2026-02-20",
+                "shoes",
+                "https://www.example.com/shoes",
+                "usa",
+                "MOBILE"
+              ],
+              "clicks": 3,
+              "impressions": 100,
+              "ctr": 0.03,
+              "position": 8.5
+            },
+            {
+              "keys": [
+                "2026-02-20",
+                "blue shoes",
+                "https://example.com/",
+                "gbr",
+                "DESKTOP"
+              ],
+              "clicks": 1,
+              "impressions": 20,
+              "ctr": 0.05,
+              "position": 2.0
+            }
+          ],
+          "responseAggregationType": "byPage"
+        }
+      }
+    },
+    {
+      "name": "the totals of a day, web, of the pages of one host",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.com/searchAnalytics/query",
+        "bodyIncludes": [
+          "\"type\":\"web\"",
+          "\"aggregationType\":\"byPage\"",
+          "shop\\\\.example\\\\.com"
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "rows": [
+            {
+              "keys": [
+                "2026-02-20",
+                "usa",
+                "MOBILE"
+              ],
+              "clicks": 2,
+              "impressions": 40,
+              "ctr": 0.05,
+              "position": 7.5
+            }
+          ],
+          "responseAggregationType": "byPage"
+        }
+      }
+    },
+    {
+      "name": "the totals of a day, web",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.com/searchAnalytics/query",
+        "bodyIncludes": [
+          "\"type\":\"web\"",
+          "\"aggregationType\":\"byPage\""
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "rows": [
+            {
+              "keys": [
+                "2026-02-20",
+                "usa",
+                "MOBILE"
+              ],
+              "clicks": 20,
+              "impressions": 700,
+              "ctr": 0.02857142857142857,
+              "position": 5.5
+            },
+            {
+              "keys": [
+                "2026-02-20",
+                "gbr",
+                "DESKTOP"
+              ],
+              "clicks": 1,
+              "impressions": 25,
+              "ctr": 0.04,
+              "position": 2.4
+            }
+          ],
+          "responseAggregationType": "byPage"
+        }
+      }
+    },
+    {
+      "name": "the rows of a day, image",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.com/searchAnalytics/query",
+        "bodyIncludes": [
+          "\"type\":\"image\"",
+          "\"query\""
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "rows": [
+            {
+              "keys": [
+                "2026-02-20",
+                "blue shoes",
+                "https://www.example.com/shoes",
+                "usa",
+                "DESKTOP"
+              ],
+              "clicks": 1,
+              "impressions": 40,
+              "ctr": 0.025,
+              "position": 11.0
+            }
+          ],
+          "responseAggregationType": "byPage"
+        }
+      }
+    },
+    {
+      "name": "the totals of a day, image",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.com/searchAnalytics/query",
+        "bodyIncludes": [
+          "\"type\":\"image\"",
+          "\"aggregationType\":\"byPage\""
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "rows": [
+            {
+              "keys": [
+                "2026-02-20",
+                "usa",
+                "DESKTOP"
+              ],
+              "clicks": 2,
+              "impressions": 90,
+              "ctr": 0.022222222222222223,
+              "position": 12.0
+            }
+          ],
+          "responseAggregationType": "byPage"
+        }
+      }
+    },
+    {
+      "name": "the rows of a day, video",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.com/searchAnalytics/query",
+        "bodyIncludes": [
+          "\"type\":\"video\"",
+          "\"query\""
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "rows": [
+            {
+              "keys": [
+                "2026-02-20",
+                "blue shoes",
+                "https://www.example.com/shoes",
+                "usa",
+                "DESKTOP"
+              ],
+              "clicks": 1,
+              "impressions": 40,
+              "ctr": 0.025,
+              "position": 11.0
+            }
+          ],
+          "responseAggregationType": "byPage"
+        }
+      }
+    },
+    {
+      "name": "the totals of a day, video",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.com/searchAnalytics/query",
+        "bodyIncludes": [
+          "\"type\":\"video\"",
+          "\"aggregationType\":\"byPage\""
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "rows": [
+            {
+              "keys": [
+                "2026-02-20",
+                "usa",
+                "DESKTOP"
+              ],
+              "clicks": 2,
+              "impressions": 90,
+              "ctr": 0.022222222222222223,
+              "position": 12.0
+            }
+          ],
+          "responseAggregationType": "byPage"
+        }
+      }
+    },
+    {
+      "name": "the rows of a day, news",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.com/searchAnalytics/query",
+        "bodyIncludes": [
+          "\"type\":\"news\"",
+          "\"query\""
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "rows": [
+            {
+              "keys": [
+                "2026-02-20",
+                "blue shoes",
+                "https://www.example.com/shoes",
+                "usa",
+                "DESKTOP"
+              ],
+              "clicks": 1,
+              "impressions": 40,
+              "ctr": 0.025,
+              "position": 11.0
+            }
+          ],
+          "responseAggregationType": "byPage"
+        }
+      }
+    },
+    {
+      "name": "the totals of a day, news",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.com/searchAnalytics/query",
+        "bodyIncludes": [
+          "\"type\":\"news\"",
+          "\"aggregationType\":\"byPage\""
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "rows": [
+            {
+              "keys": [
+                "2026-02-20",
+                "usa",
+                "DESKTOP"
+              ],
+              "clicks": 2,
+              "impressions": 90,
+              "ctr": 0.022222222222222223,
+              "position": 12.0
+            }
+          ],
+          "responseAggregationType": "byPage"
+        }
+      }
+    },
+    {
+      "name": "a site the account may not read",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aother.example/searchAnalytics/query"
+      },
+      "answer": {
+        "status": 403,
+        "json": {
+          "error": {
+            "code": 403,
+            "message": "made-up words of Google",
+            "errors": [
+              {
+                "message": "made-up words of Google",
+                "domain": "global",
+                "reason": "forbidden"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "a quota that is used up",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Abusy.example/searchAnalytics/query"
+      },
+      "answer": {
+        "status": 403,
+        "json": {
+          "error": {
+            "code": 403,
+            "message": "made-up words of Google",
+            "errors": [
+              {
+                "message": "made-up words of Google",
+                "domain": "global",
+                "reason": "quotaExceeded"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "a failure of Google",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Adown.example/searchAnalytics/query"
+      },
+      "answer": {
+        "status": 500,
+        "text": "made-up failure"
+      }
+    },
+    {
+      "name": "the state of /shoes",
+      "request": {
+        "method": "POST",
+        "url": "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+        "bodyIncludes": [
+          "\"inspectionUrl\":\"https://www.example.com/shoes\""
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "inspectionResult": {
+            "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=x",
+            "indexStatusResult": {
+              "verdict": "PASS",
+              "coverageState": "Submitted and indexed",
+              "lastCrawlTime": "2026-02-27T08:15:00Z"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "the state of /new",
+      "request": {
+        "method": "POST",
+        "url": "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+        "bodyIncludes": [
+          "\"inspectionUrl\":\"https://www.example.com/new\""
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "inspectionResult": {
+            "inspectionResultLink": "https://elsewhere.example/inspect",
+            "indexStatusResult": {
+              "verdict": "NEUTRAL",
+              "coverageState": "Discovered - currently not indexed",
+              "lastCrawlTime": "never"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "the state of /unknown",
+      "request": {
+        "method": "POST",
+        "url": "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+        "bodyIncludes": [
+          "\"inspectionUrl\":\"https://www.example.com/unknown\""
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "inspectionResult": {
+            "inspectionResultLink": "",
+            "indexStatusResult": {}
+          }
+        }
+      }
+    }
+  ]
+}

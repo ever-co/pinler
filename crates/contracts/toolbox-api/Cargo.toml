@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-toolbox-api"
+description = "What other modules ask the toolbox: the price of a job, a run of it under a key, what came of it, and whether tools may look for people."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of every crate that runs a job: a fake that reads its jobs from a file, and the suite that the fake and the module
+# both pass.
+testing = ["dep:ever-pinler-catalog-api", "dep:ever-pinler-test-utils"]
+
+[dependencies]
+ever-pinler-catalog-api = { workspace = true, optional = true }
+ever-pinler-core.workspace = true
+ever-pinler-events-api.workspace = true
+ever-pinler-projects-api.workspace = true
+ever-pinler-test-utils = { workspace = true, optional = true }
+
+async-trait.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+ever-pinler-toolbox-api = { path = ".", features = ["testing"] }
+
+tokio.workspace = true

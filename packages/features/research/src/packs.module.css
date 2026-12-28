@@ -1,0 +1,75 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* The research packs under the watchlist: closed until a person opens them, then one pack with its checks. */
+@layer parts {
+  .packs summary {
+    color: var(--text);
+  }
+  .packs h2 {
+    display: inline;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .detail {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+    min-width: 0;
+    padding-top: 16px;
+  }
+  .detail p {
+    margin: 0;
+    max-width: 72ch;
+  }
+  .detail .facts {
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .checks {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--border);
+    list-style: none;
+  }
+  .checks li {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    overflow-wrap: anywhere;
+  }
+  .checks h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .checks p,
+  .checks dl {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .checks dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  .checks dl div {
+    display: flex;
+    gap: 4px;
+    min-width: 0;
+  }
+  .checks dt {
+    flex: none;
+  }
+  .checks dd {
+    margin: 0;
+    color: var(--text);
+  }
+  .save {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:closed",
+  "kind": "directory",
+  "name": "Closed Directory",
+  "url": "https://closed.example.com",
+  "description": "A directory that takes nothing any more.",
+  "topics": ["mcp"],
+  "accepts": ["mcp-server"],
+  "method": "none",
+  "automation": "closed",
+  "eligibility": [],
+  "requires": [],
+  "policy": { "generatedText": "allowed" },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

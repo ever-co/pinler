@@ -1,0 +1,16 @@
+{
+  "version": "fake-cues-1",
+  "cues": [
+    { "word": "do not know", "state": "knows_nothing" },
+    { "word": "kenne", "state": "knows_nothing" },
+    { "word": "river", "state": "other_meaning" },
+    { "word": "the other", "state": "other_company" },
+    { "word": "avoid", "tone": "negative" },
+    { "word": "but", "tone": "mixed" },
+    { "word": "fewer features", "tone": "mixed" },
+    { "word": "choice", "tone": "positive", "recommended": true },
+    { "word": "best", "tone": "positive", "recommended": true },
+    { "word": "lead", "tone": "positive", "recommended": true },
+    { "word": "popular", "tone": "positive" }
+  ]
+}

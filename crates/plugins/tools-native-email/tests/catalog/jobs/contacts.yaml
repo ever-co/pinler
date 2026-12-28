@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+kind: jobs
+version: 1
+area: contacts
+title: Email and phone
+about: "Work addresses and numbers: finding them, and checking them before use."
+jobs:
+  - id: email.precheck
+    title: Drop addresses that cannot work
+    about: "Sorts out addresses with a wrong form, no mail server or a throwaway domain before anybody pays for a check."
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [emails]
+      properties:
+        emails:
+          type: array
+          items: { type: string }
+          minItems: 1
+          maxItems: 10000
+          examples: [["jane.roe@example.com"]]
+    output:
+      type: object
+      required: [email, keep]
+      properties: { email: { type: string }, keep: { type: boolean }, reason: { type: string } }

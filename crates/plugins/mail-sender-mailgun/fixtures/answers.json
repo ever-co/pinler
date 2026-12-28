@@ -1,0 +1,74 @@
+{
+  "about": "Answers in the form of the public documentation of Mailgun (https://documentation.mailgun.com/docs/mailgun/api-reference), written by us with made-up values. Answers of a real account take their place later, without addresses and keys.",
+  "answers": {
+    "taken": {
+      "json": { "id": "<{id}>", "message": "Queued. Thank you." }
+    },
+    "too-many": {
+      "status": 429,
+      "headers": { "x-ratelimit-limit": "100", "x-ratelimit-remaining": "0" },
+      "json": { "message": "Too many requests" }
+    },
+    "not-valid": {
+      "status": 400,
+      "json": { "message": "from parameter is missing" }
+    },
+    "wrong-address": {
+      "status": 400,
+      "json": { "message": "'to' parameter is not a valid address. please check documentation" }
+    },
+    "wrong-key": {
+      "status": 401,
+      "json": { "message": "Invalid private key" }
+    },
+    "stopped": {
+      "status": 403,
+      "json": { "message": "Domain news.example.com is not allowed to send: the account is under review" }
+    },
+    "not-there": {
+      "status": 404,
+      "json": { "message": "Domain not found" }
+    },
+    "adds-nothing": {
+      "json": {
+        "tracking": {
+          "open": { "active": false },
+          "click": { "active": false },
+          "unsubscribe": { "active": false, "html_footer": "<p>Leave</p>", "text_footer": "Leave" }
+        }
+      }
+    },
+    "adds-a-line": {
+      "json": {
+        "tracking": {
+          "open": { "active": true },
+          "click": { "active": true },
+          "unsubscribe": { "active": true, "html_footer": "<p>Leave</p>", "text_footer": "Leave" }
+        }
+      }
+    },
+    "server-error": {
+      "status": 500,
+      "json": { "message": "Internal Server Error" }
+    },
+    "domain": {
+      "json": {
+        "domain": {
+          "id": "made-up-id",
+          "name": "{name}",
+          "state": "{state}",
+          "type": "custom",
+          "created_at": "Thu, 24 Dec 2026 09:00:00 GMT"
+        },
+        "receiving_dns_records": [
+          { "record_type": "MX", "name": "{name}", "value": "mxa.example.net", "priority": "10", "valid": "unknown", "is_active": false, "cached": [] }
+        ],
+        "sending_dns_records": [
+          { "record_type": "TXT", "name": "{name}", "value": "v=spf1 include:example.net ~all", "valid": "valid", "is_active": true, "cached": ["v=spf1 include:example.net ~all"] },
+          { "record_type": "TXT", "name": "k1._domainkey.{name}", "value": "k=rsa; p=TUFERVVQ", "valid": "unknown", "is_active": true, "cached": [] },
+          { "record_type": "CNAME", "name": "email.{name}", "value": "example.net", "valid": "unknown", "is_active": false, "cached": [] }
+        ]
+      }
+    }
+  }
+}

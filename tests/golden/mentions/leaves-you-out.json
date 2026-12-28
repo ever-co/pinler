@@ -1,0 +1,13 @@
+{
+"from": ["apps/api/src/prospects.ts"],
+"cases": [
+{"input":[null],"output":null},
+{"input":[{"state":"found","linksProduct":false,"mentionsProduct":false,"competitorsLinked":["rival.example"],"competitorsMentioned":[],"language":"en","checkedAt":"2026-06-01T12:00:00.000Z"}],"output":"Names rival.example, not your product"},
+{"input":[{"state":"found","linksProduct":false,"mentionsProduct":false,"competitorsLinked":["rival.example","other.example"],"competitorsMentioned":["rival.example","third.example"],"language":"en","checkedAt":"2026-06-01T12:00:00.000Z"}],"output":"Names rival.example, other.example, third.example, not your product"},
+{"input":[{"state":"found","linksProduct":false,"mentionsProduct":true,"competitorsLinked":[],"competitorsMentioned":["rival.example"],"language":"en","checkedAt":"2026-06-01T12:00:00.000Z"}],"output":null},
+{"input":[{"state":"found","linksProduct":true,"mentionsProduct":false,"competitorsLinked":["rival.example"],"competitorsMentioned":[],"language":"en","checkedAt":"2026-06-01T12:00:00.000Z"}],"output":null},
+{"input":[{"state":"gone","linksProduct":false,"mentionsProduct":false,"competitorsLinked":["rival.example"],"competitorsMentioned":[],"language":"en","checkedAt":"2026-06-01T12:00:00.000Z"}],"output":null},
+{"input":[{"state":"unreadable","linksProduct":false,"mentionsProduct":false,"competitorsLinked":["rival.example"],"competitorsMentioned":[],"language":"en","checkedAt":"2026-06-01T12:00:00.000Z"}],"output":null},
+{"input":[{"state":"found","linksProduct":false,"mentionsProduct":false,"competitorsLinked":[],"competitorsMentioned":[],"language":"en","checkedAt":"2026-06-01T12:00:00.000Z"}],"output":null}
+]
+}

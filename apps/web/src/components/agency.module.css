@@ -1,0 +1,44 @@
+.shared {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+.shared header {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+.counts {
+  display: grid;
+  gap: 0.4rem;
+  margin-block: 1rem;
+  max-width: 34rem;
+}
+.counts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.counts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.source {
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.source summary {
+  cursor: pointer;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.approval {
+  margin-block: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}

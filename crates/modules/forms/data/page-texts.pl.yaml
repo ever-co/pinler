@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=page-texts.schema.json
+# Every sentence of Pinler that a visitor of a page can read. A word in braces is replaced. Each error says how it is right.
+language: pl
+name: "Polski"
+direction: ltr
+# Nobody who speaks the language has read it yet.
+read_by: null
+read_on: null
+numbers:
+  decimal: ","
+  thousands: " "
+day: "{day} {month} {year}"
+day_and_time: "{day}, {time}"
+months:
+  - "stycznia"
+  - "lutego"
+  - "marca"
+  - "kwietnia"
+  - "maja"
+  - "czerwca"
+  - "lipca"
+  - "sierpnia"
+  - "września"
+  - "października"
+  - "listopada"
+  - "grudnia"
+fields:
+  optional: "nieobowiązkowe"
+  choose: "Proszę wybrać"
+  at_most:
+    one: "Proszę wybrać jedną odpowiedź."
+    few: "Proszę wybrać najwyżej {count} odpowiedzi."
+    other: "Proszę wybrać najwyżej {count} odpowiedzi."
+  only_if_chosen: "Tylko jeśli przy „{field}” wybrano „{choice}”."
+  only_if_ticked: "Tylko jeśli zaznaczono „{field}”."
+  day_help: "Proszę zapisać dzień tak: 2027-03-04, czyli rok, miesiąc, dzień."
+  ticked: "Tak"
+  not_ticked: "Nie"
+form:
+  send: "Wyślij"
+  to_change:
+    one: "1 odpowiedź do zmiany"
+    few: "{count} odpowiedzi do zmiany"
+    other: "{count} odpowiedzi do zmiany"
+  title_with_errors: "Błąd: {title}"
+  error: "Błąd:"
+  who_gets_it: "{company} otrzyma to, co tu wpisano."
+  privacy: "Prywatność"
+  leave_empty: "To pole proszę zostawić puste"
+  languages: "Język"
+  questions: "Pytania i odpowiedzi"
+  press_again: "Ta strona była długo otwarta. Proszę nacisnąć przycisk jeszcze raz. Wszystko, co wpisano, nadal tu jest."
+  try_again_in:
+    one: "Z tej sieci przyszło wiele odpowiedzi. Proszę spróbować ponownie za 1 minutę. Wszystko, co wpisano, nadal tu jest."
+    few: "Z tej sieci przyszło wiele odpowiedzi. Proszę spróbować ponownie za {count} minuty. Wszystko, co wpisano, nadal tu jest."
+    other: "Z tej sieci przyszło wiele odpowiedzi. Proszę spróbować ponownie za {count} minut. Wszystko, co wpisano, nadal tu jest."
+  try_again_tomorrow: "Ten formularz nie przyjmuje dziś więcej odpowiedzi. Proszę spróbować jutro. Wszystko, co wpisano, nadal tu jest."
+thanks:
+  heading: "Dziękujemy!"
+  text: "Odpowiedź dotarła."
+  news: "Dziękujemy! Proszę otworzyć swoją skrzynkę i potwierdzić zapis."
+  what_you_sent: "Wysłana odpowiedź"
+states:
+  not_found: "Tu nie ma żadnej strony."
+  not_found_help: "Proszę sprawdzić adres albo zapytać osobę, która go podała."
+  planned: "Ten formularz otworzy się {time}."
+  closed: "Ten formularz jest zamknięty."
+  offline: "Tej strony już tu nie ma."
+  closed_meanwhile: "Ten formularz zamknięto w trakcie wypełniania, a odpowiedź nie została wysłana. Poniżej jest to, co wpisano, aby można było to skopiować."
+  failed: "Coś poszło nie tak. Proszę spróbować ponownie za kilka minut."
+report:
+  link: "Zgłoś tę stronę"
+  who_reads_it: "Zgłoszenie czytają osoby prowadzące ten serwer. Firma, do której należy strona, go nie widzi."
+  reason: "Co jest nie tak?"
+  fraud: "Strona pyta o hasła, numery kart lub pieniądze."
+  pretends: "Strona podszywa się pod kogoś innego."
+  harmful: "Strona jest zabroniona lub kogoś krzywdzi."
+  other: "Coś innego"
+  more: "Co powinniśmy wiedzieć?"
+  send: "Wyślij zgłoszenie"
+  thanks: "Dziękujemy. Zgłoszenie dotarło."
+errors:
+  needed: "Proszę wypełnić to pole."
+  needed_choice: "Proszę wybrać odpowiedź."
+  needed_tick: "Proszę zaznaczyć to pole, aby przejść dalej."
+  email: "Proszę zapisać adres tak: name@example.com."
+  email_letters: "Przed znakiem @ proszę użyć tylko liter od a do z, na przykład name@example.com."
+  web_address: "Proszę zapisać adres tak: https://example.com."
+  phone: "Proszę zapisać numer cyframi, ze spacjami i znakiem +, na przykład +49 30 123456."
+  country: "Proszę wybrać kraj z listy."
+  number: "Proszę wpisać liczbę, na przykład 12."
+  number_low: "Proszę wpisać {number} lub więcej."
+  number_high: "Proszę wpisać {number} lub mniej."
+  day: "Proszę zapisać dzień tak: 2027-03-04, czyli rok, miesiąc, dzień."
+  day_early: "Proszę wybrać dzień {day} lub późniejszy."
+  day_late: "Proszę wybrać dzień {day} lub wcześniejszy."
+  too_long:
+    one: "Proszę skrócić tekst do 1 znaku. Teraz ma ich {now}."
+    few: "Proszę skrócić tekst do {count} znaków. Teraz ma ich {now}."
+    other: "Proszę skrócić tekst do {count} znaków. Teraz ma ich {now}."
+  choice: "Proszę wybrać jedną z odpowiedzi na tej stronie."
+  too_many:
+    one: "Proszę wybrać tylko jedną odpowiedź."
+    few: "Proszę wybrać najwyżej {count} odpowiedzi."
+    other: "Proszę wybrać najwyżej {count} odpowiedzi."
+  changed: "Tej wartości nie można zmienić. Proszę wczytać stronę ponownie i wtedy ją wysłać."
+  too_large: "Razem odpowiedzi są za długie. Proszę skrócić tę."
+  odd: "Tego nie da się odczytać. Proszę wpisać to jeszcze raz jako tekst."

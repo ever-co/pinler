@@ -1,0 +1,76 @@
+{
+  "about": "An offline news search for the browser suite. Every search finds the same three stories.",
+  "id": "news-sample",
+  "name": "Sample news",
+  "operations": {
+    "news": {
+      "metered": false,
+      "description": "Read sample news stories",
+      "fields": [
+        {
+          "name": "query",
+          "label": "Search phrase",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "order",
+          "label": "Order",
+          "type": "select",
+          "options": [
+            "most relevant",
+            "newest first"
+          ]
+        }
+      ]
+    }
+  },
+  "answers": [
+    {
+      "operation": "news",
+      "result": {
+        "observations": [
+          {
+            "kind": "news-search",
+            "label": "{input:query}",
+            "value": 3,
+            "details": {
+              "order": "{input:order|most relevant}"
+            }
+          },
+          {
+            "kind": "news",
+            "label": "Salons add deposits as no-shows climb",
+            "value": "{input:order|most relevant}",
+            "url": "https://news.example.com/salons-deposits",
+            "details": {
+              "publisher": "Example News",
+              "publishedAt": "2026-12-07T08:00:00Z"
+            }
+          },
+          {
+            "kind": "news",
+            "label": "Acme Salons opens its hundredth shop",
+            "value": "{input:order|most relevant}",
+            "url": "https://trade.example.org/acme",
+            "details": {
+              "publisher": "Trade Weekly",
+              "publishedAt": "2026-12-06T10:00:00Z"
+            }
+          },
+          {
+            "kind": "news",
+            "label": "Barbers try waiting lists for walk-in clients",
+            "value": "{input:order|most relevant}",
+            "url": "https://city.example.com/waiting-lists",
+            "details": {
+              "publisher": null,
+              "publishedAt": null
+            }
+          }
+        ],
+        "recommendations": []
+      }
+    }
+  ]
+}

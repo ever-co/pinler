@@ -1,0 +1,15 @@
+{
+"from": ["apps/api/src/listing-reader.ts"],
+"cases": [
+{"input":["acme/pg and more","Acme/PG"],"output":true},
+{"input":["acme/pg-bridge","Acme/PG"],"output":false},
+{"input":["see acme/pg.","Acme/PG"],"output":true},
+{"input":["acme/pg.js","Acme/PG"],"output":false},
+{"input":["xacme/pg","Acme/PG"],"output":false},
+{"input":["(acme/pg)","Acme/PG"],"output":true},
+{"input":["acme/pg_2","Acme/PG"],"output":false},
+{"input":["github.com/acme/pg","Acme/PG"],"output":true},
+{"input":["a+b","a+b"],"output":true},
+{"input":["aab","a+b"],"output":false}
+]
+}

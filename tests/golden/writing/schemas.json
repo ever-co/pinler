@@ -1,0 +1,7 @@
+{
+"from": ["apps/api/src/article-prompt.ts","apps/api/src/article-checks.ts","apps/api/src/tool-prompt.ts","apps/api/src/tool-checks.ts"],
+"cases": [
+{"input":["article"],"output":{"type":"object","properties":{"title":{"type":"string","description":"The page heading, without Markdown."},"metaDescription":{"type":"string","description":"The meta description, plain text."},"markdown":{"type":"string","description":"The article body in Markdown, without the title."}},"required":["title","metaDescription","markdown"],"additionalProperties":false}},
+{"input":["tool"],"output":{"type":"object","properties":{"title":{"type":"string","description":"The name of the tool, which screen readers read out, in plain text."},"html":{"type":"string","description":"What goes inside <body>: the markup with its inline styles and script."},"height":{"type":"integer","description":"The height in pixels the tool needs at 320 pixels wide."}},"required":["title","html","height"],"additionalProperties":false}}
+]
+}

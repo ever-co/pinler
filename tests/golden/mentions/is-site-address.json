@@ -1,0 +1,15 @@
+{
+"from": ["apps/api/src/prospects.ts"],
+"cases": [
+{"test":"apps/api/test/prospects.test.mjs: reads a pasted line as a page or a whole site","input":["https://example.com/"],"output":true},
+{"test":"apps/api/test/prospects.test.mjs: reads a pasted line as a page or a whole site","input":["https://example.com/a"],"output":false},
+{"test":"apps/api/test/prospects.test.mjs: reads a pasted line as a page or a whole site","input":["https://example.com/?q=1"],"output":false},
+{"input":["https://a.example/"],"output":true},
+{"input":["https://a.example"],"output":true},
+{"input":["https://a.example/x"],"output":false},
+{"input":["https://a.example/?q=1"],"output":false},
+{"input":["https://a.example/#x"],"output":true},
+{"input":["not a url"],"output":false},
+{"input":[""],"output":false}
+]
+}

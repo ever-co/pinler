@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@reference "@ever-pinler/kit-tokens/tokens.css";
+@layer parts {
+  .notice {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    max-width: 480px;
+  }
+  .notice > :last-child {
+    margin-top: 8px;
+  }
+}

@@ -1,0 +1,14 @@
+{
+"from": ["apps/api/src/prospects.ts"],
+"cases": [
+{"test":"apps/api/test/prospects.test.mjs: merges reasons without repeating one from the same run and observation","input":[[{"kind":"link-gap","detail":"Links rival.example","runId":"r2","observation":0},{"kind":"imported","detail":"Imported","runId":null,"observation":null}],["link-gap"]],"output":[{"kind":"imported","detail":"Imported","runId":null,"observation":null}]},
+{"input":[[{"kind":"cited","detail":"c","runId":"r1","observation":0},{"kind":"imported","detail":"Added by hand","runId":null,"observation":null}],[]],"output":[{"kind":"cited","detail":"c","runId":"r1","observation":0},{"kind":"imported","detail":"Added by hand","runId":null,"observation":null}]},
+{"input":[[{"kind":"cited","detail":"c","runId":"r1","observation":0},{"kind":"imported","detail":"Added by hand","runId":null,"observation":null}],["cited"]],"output":[{"kind":"imported","detail":"Added by hand","runId":null,"observation":null}]},
+{"input":[[{"kind":"cited","detail":"c","runId":"r1","observation":0},{"kind":"imported","detail":"Added by hand","runId":null,"observation":null}],["cited","imported"]],"output":[]},
+{"input":[[{"kind":"cited","detail":"c","runId":"r1","observation":0},{"kind":"leaves-you-out","detail":"Names rival.example, not your product","runId":null,"observation":null}],["cited"]],"output":[{"kind":"leaves-you-out","detail":"Names rival.example, not your product","runId":null,"observation":null}]},
+{"input":[[{"kind":"leaves-you-out","detail":"Names rival.example, not your product","runId":null,"observation":null}],[]],"output":[{"kind":"leaves-you-out","detail":"Names rival.example, not your product","runId":null,"observation":null}]},
+{"input":[[{"kind":"leaves-you-out","detail":"Names rival.example, not your product","runId":null,"observation":null}],["leaves-you-out"]],"output":[]},
+{"input":[[],[]],"output":[]},
+{"input":[[{"kind":"cited","detail":"c","runId":"r1","observation":0}],["unknown"]],"output":[{"kind":"cited","detail":"c","runId":"r1","observation":0}]}
+]
+}

@@ -1,0 +1,6 @@
+{
+"from": ["apps/api/src/press-releases.ts"],
+"cases": [
+{"input":[[{"code":"missing-headline","severity":"blocking","message":"Write a headline."},{"code":"missing-dateline","severity":"blocking","message":"Add the city and the release date. A release opens with both."},{"code":"missing-body","severity":"blocking","message":"Write the announcement."},{"code":"missing-about","severity":"blocking","message":"Add the paragraph about your product or company that closes the release."},{"code":"missing-contact","severity":"blocking","message":"Add a press contact with a name and an e-mail address."}]],"output":[{"code":"missing-headline","severity":"blocking","message":"Write a headline."},{"code":"missing-dateline","severity":"blocking","message":"Add the city and the release date. A release opens with both."},{"code":"missing-body","severity":"blocking","message":"Write the announcement."},{"code":"missing-about","severity":"blocking","message":"Add the paragraph about your product or company that closes the release."},{"code":"missing-contact","severity":"blocking","message":"Add a press contact with a name and an e-mail address."}]}
+]
+}

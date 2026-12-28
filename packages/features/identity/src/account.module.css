@@ -1,0 +1,69 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Sign-in methods and integration keys. Colours, motion and focus come from the tokens only. */
+@layer parts {
+  .page {
+    display: grid;
+    gap: 24px;
+    max-width: 680px;
+  }
+  .page > :global(.notice) {
+    margin: 0;
+  }
+  .group {
+    display: grid;
+    gap: 8px;
+  }
+  .group > h2,
+  .panel > h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .lead {
+    margin: 0;
+    color: var(--secondary);
+  }
+  .panel {
+    display: grid;
+    gap: 16px;
+  }
+  .panel > p {
+    margin: 0;
+  }
+  .form {
+    display: grid;
+    gap: 12px;
+  }
+  .form label,
+  .secretField {
+    display: grid;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--secondary);
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .secret {
+    font-family: var(--font-mono);
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .dates {
+    font-variant-numeric: tabular-nums;
+  }
+  .confirm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: var(--secondary);
+    font-size: 14px;
+  }
+}

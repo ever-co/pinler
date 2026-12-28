@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "source-availability",
+  "title": "Source availability",
+  "description": "Inspect observed questions that returned missing or partially supplied sources, grouped by engine.",
+  "capability": "answer-citation-evidence",
+  "groupBy": "question-engine",
+  "include": ["missing-list", "partial-list"]
+}

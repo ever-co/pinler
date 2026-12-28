@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The events that may leave Pinler",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "events",
+    "stays_inside"
+  ],
+  "properties": {
+    "events": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z]+(\\.[a-z]+(-[a-z]+)*){1,2}\\.v[1-9]$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "stays_inside": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "why",
+          "events"
+        ],
+        "properties": {
+          "why": {
+            "$ref": "#/$defs/sentence"
+          },
+          "events": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z]+(\\.[a-z]+(-[a-z]+)*){2}\\.v[1-9]$"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sentence": {
+      "type": "string",
+      "pattern": "^[A-Z].{8,118}\\.$"
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner",
+        "says",
+        "record",
+        "read_at",
+        "data"
+      ],
+      "properties": {
+        "inside": {
+          "type": "string",
+          "pattern": "^[a-z]+(\\.[a-z]+(-[a-z]+)*){2}\\.v[1-9]$"
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^0[0-9]{2}$"
+        },
+        "says": {
+          "$ref": "#/$defs/sentence"
+        },
+        "record": {
+          "type": "string",
+          "pattern": "^[a-z]+$"
+        },
+        "read_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^/v1/[a-z{}/-]+$"
+        },
+        "on_its_own": {
+          "const": true
+        },
+        "of_workspace": {
+          "const": true
+        },
+        "data": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[a-z]+([A-Z][a-z]+)*$"
+          },
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/$defs/plain"
+              },
+              {
+                "$ref": "#/$defs/reference"
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/plain"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "description": "A record of another module, by its kind and its id.",
+      "additionalProperties": false,
+      "required": [
+        "module",
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "module": {
+          "$ref": "#/$defs/plain"
+        },
+        "kind": {
+          "$ref": "#/$defs/plain"
+        },
+        "id": {
+          "$ref": "#/$defs/plain"
+        }
+      }
+    },
+    "plain": {
+      "type": "string",
+      "description": "An id, a day, or one of a few written values. Never a text.",
+      "pattern": "^([0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}|[0-9]{4}-[0-9]{2}-[0-9]{2}|[a-z]+(-[a-z]+)*)$"
+    }
+  }
+}

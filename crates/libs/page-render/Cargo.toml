@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-page-render"
+description = "Draws the public page of a form as HTML with its look, for a browser without scripts and without a network."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-form-check.workspace = true
+ever-pinler-readable-colour.workspace = true
+ever-pinler-templates-api.workspace = true
+
+schemars.workspace = true
+serde.workspace = true
+time.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+flate2.workspace = true
+scraper.workspace = true
+serde_json.workspace = true

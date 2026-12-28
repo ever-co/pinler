@@ -1,0 +1,13 @@
+{
+"from": ["apps/api/src/submission-handoff.ts"],
+"cases": [
+{"input":["https://salon-directory.example.org/listing/1","https://salon-directory.example.org/"],"output":true},
+{"input":["https://www.salon.example/1","https://salon.example"],"output":true},
+{"input":["https://shop.salon.example/1","https://salon.example"],"output":true},
+{"input":["https://salon.example/1","https://shop.salon.example"],"output":false},
+{"input":["http://salon.example/1","https://salon.example"],"output":false},
+{"input":["https://salon.example/1","http://salon.example"],"output":false},
+{"input":["salon.example","https://salon.example"],"output":false},
+{"input":["https://salon.example:8443/1","https://salon.example"],"output":true}
+]
+}

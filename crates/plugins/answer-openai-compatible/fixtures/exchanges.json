@@ -1,0 +1,795 @@
+{
+  "about": "Made-up replies in the documented form of each supplier, for the tests of this plugin. No reply was asked of a supplier.",
+  "exchanges": [
+    {
+      "name": "a busy supplier",
+      "request": {
+        "method": "POST",
+        "url": "https://api.deepseek.com/chat/completions",
+        "bodyIncludes": [
+          "the supplier is busy"
+        ]
+      },
+      "answer": {
+        "status": 429,
+        "json": {
+          "error": {
+            "message": "Rate limit reached for made-up tests."
+          }
+        }
+      }
+    },
+    {
+      "name": "a key that was revoked",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "bodyIncludes": [
+          "a key that was revoked"
+        ]
+      },
+      "answer": {
+        "status": 401,
+        "json": {
+          "error": {
+            "message": "Incorrect API key provided."
+          }
+        }
+      }
+    },
+    {
+      "name": "a supplier that is not there",
+      "request": {
+        "method": "POST",
+        "url": "https://api.moonshot.ai/v1/chat/completions",
+        "bodyIncludes": [
+          "nobody answers"
+        ]
+      },
+      "answer": {
+        "reason": "timed_out"
+      }
+    },
+    {
+      "name": "openai.search",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "bodyIncludes": [
+          "\"model\":\"gpt-5-search-api\"",
+          "web_search_options"
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-openai-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "gpt-5-search-api-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (openai.search)",
+                "annotations": [
+                  {
+                    "type": "url_citation",
+                    "url_citation": {
+                      "url": "https://acme.example.com/salons",
+                      "title": "Acme Booking",
+                      "start_index": 0,
+                      "end_index": 10
+                    }
+                  },
+                  {
+                    "type": "url_citation",
+                    "url_citation": {
+                      "url": "https://reviews.example.com/booking-apps?utm_source=engine",
+                      "title": "Booking apps compared",
+                      "start_index": 11,
+                      "end_index": 20
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    },
+    {
+      "name": "openai.nano",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "bodyIncludes": [
+          "\"model\":\"gpt-5.4-nano\""
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-openai-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "gpt-5.4-nano-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (openai.nano)"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    },
+    {
+      "name": "openrouter.deepseek-flash-web",
+      "request": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "bodyIncludes": [
+          "\"model\":\"deepseek/deepseek-flash\"",
+          "\"plugins\""
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-openrouter-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "deepseek/deepseek-flash-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (openrouter.deepseek-flash-web)",
+                "annotations": [
+                  {
+                    "type": "url_citation",
+                    "url_citation": {
+                      "url": "https://acme.example.com/salons",
+                      "title": "Acme Booking",
+                      "start_index": 0,
+                      "end_index": 10
+                    }
+                  },
+                  {
+                    "type": "url_citation",
+                    "url_citation": {
+                      "url": "https://reviews.example.com/booking-apps?utm_source=engine",
+                      "title": "Booking apps compared",
+                      "start_index": 11,
+                      "end_index": 20
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600,
+            "cost": 0.00061
+          }
+        }
+      }
+    },
+    {
+      "name": "openrouter.qwen-flash-web",
+      "request": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "bodyIncludes": [
+          "\"model\":\"qwen/qwen-flash\"",
+          "\"plugins\""
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-openrouter-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "qwen/qwen-flash-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (openrouter.qwen-flash-web)",
+                "annotations": [
+                  {
+                    "type": "url_citation",
+                    "url_citation": {
+                      "url": "https://acme.example.com/salons",
+                      "title": "Acme Booking",
+                      "start_index": 0,
+                      "end_index": 10
+                    }
+                  },
+                  {
+                    "type": "url_citation",
+                    "url_citation": {
+                      "url": "https://reviews.example.com/booking-apps?utm_source=engine",
+                      "title": "Booking apps compared",
+                      "start_index": 11,
+                      "end_index": 20
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600,
+            "cost": 0.00061
+          }
+        }
+      }
+    },
+    {
+      "name": "deepseek.flash-search",
+      "request": {
+        "method": "POST",
+        "url": "https://api.deepseek.com/chat/completions",
+        "bodyIncludes": [
+          "\"model\":\"deepseek-flash\"",
+          "deepseek_web_search"
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-deepseek-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "deepseek-flash-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (deepseek.flash-search)",
+                "annotations": [
+                  {
+                    "type": "url_citation",
+                    "url_citation": {
+                      "url": "https://acme.example.com/salons",
+                      "title": "Acme Booking",
+                      "start_index": 0,
+                      "end_index": 10
+                    }
+                  },
+                  {
+                    "type": "url_citation",
+                    "url_citation": {
+                      "url": "https://reviews.example.com/booking-apps?utm_source=engine",
+                      "title": "Booking apps compared",
+                      "start_index": 11,
+                      "end_index": 20
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    },
+    {
+      "name": "deepseek.flash",
+      "request": {
+        "method": "POST",
+        "url": "https://api.deepseek.com/chat/completions",
+        "bodyIncludes": [
+          "\"model\":\"deepseek-flash\""
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-deepseek-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "deepseek-flash-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (deepseek.flash)"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    },
+    {
+      "name": "deepseek.pro",
+      "request": {
+        "method": "POST",
+        "url": "https://api.deepseek.com/chat/completions",
+        "bodyIncludes": [
+          "\"model\":\"deepseek-v4-pro\""
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-deepseek-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "deepseek-v4-pro-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (deepseek.pro)"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    },
+    {
+      "name": "qwen.flash-search",
+      "request": {
+        "method": "POST",
+        "url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions",
+        "bodyIncludes": [
+          "\"model\":\"qwen-flash\"",
+          "enable_search"
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-qwen-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "qwen-flash-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (qwen.flash-search)"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    },
+    {
+      "name": "qwen.flash",
+      "request": {
+        "method": "POST",
+        "url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions",
+        "bodyIncludes": [
+          "\"model\":\"qwen-flash\""
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-qwen-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "qwen-flash-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (qwen.flash)"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    },
+    {
+      "name": "qwen.plus",
+      "request": {
+        "method": "POST",
+        "url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions",
+        "bodyIncludes": [
+          "\"model\":\"qwen3.7-plus\""
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-qwen-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "qwen3.7-plus-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (qwen.plus)"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    },
+    {
+      "name": "kimi.k3-1-pro",
+      "request": {
+        "method": "POST",
+        "url": "https://api.moonshot.ai/v1/chat/completions",
+        "bodyIncludes": [
+          "\"model\":\"kimi-k3.1-pro\""
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-kimi-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "kimi-k3.1-pro-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (kimi.k3-1-pro)"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    },
+    {
+      "name": "kimi.k3",
+      "request": {
+        "method": "POST",
+        "url": "https://api.moonshot.ai/v1/chat/completions",
+        "bodyIncludes": [
+          "\"model\":\"kimi-k3\""
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-kimi-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "kimi-k3-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (kimi.k3)"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    },
+    {
+      "name": "glm.flash-search",
+      "request": {
+        "method": "POST",
+        "url": "https://api.z.ai/api/paas/v4/chat/completions",
+        "bodyIncludes": [
+          "\"model\":\"glm-5.3-flash\"",
+          "\"web_search\""
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-glm-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "glm-5.3-flash-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (glm.flash-search)"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600
+          },
+          "web_search": [
+            {
+              "title": "Birch Schedule",
+              "link": "https://birch.example.com/",
+              "content": "Made-up result.",
+              "refer": "ref_1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "glm.flash",
+      "request": {
+        "method": "POST",
+        "url": "https://api.z.ai/api/paas/v4/chat/completions",
+        "bodyIncludes": [
+          "\"model\":\"glm-5.3-flash\""
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-glm-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "glm-5.3-flash-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (glm.flash)"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    },
+    {
+      "name": "glm.standard",
+      "request": {
+        "method": "POST",
+        "url": "https://api.z.ai/api/paas/v4/chat/completions",
+        "bodyIncludes": [
+          "\"model\":\"glm-5.4\""
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-glm-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "glm-5.4-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (glm.standard)"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    },
+    {
+      "name": "doubao.seed-mini",
+      "request": {
+        "method": "POST",
+        "url": "https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions",
+        "bodyIncludes": [
+          "\"model\":\"seed-2-0-mini-260428\""
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-doubao-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "seed-2-0-mini-260428-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (doubao.seed-mini)"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    },
+    {
+      "name": "doubao.seed-pro",
+      "request": {
+        "method": "POST",
+        "url": "https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions",
+        "bodyIncludes": [
+          "\"model\":\"seed-2-0-pro-260328\""
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-doubao-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "seed-2-0-pro-260328-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (doubao.seed-pro)"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    },
+    {
+      "name": "local.llama3-2-3b",
+      "request": {
+        "method": "POST",
+        "url": "http://models.test:11434/v1/chat/completions",
+        "bodyIncludes": [
+          "\"model\":\"llama3.2:3b\""
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "llama3.2:3b-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (local.llama3-2-3b)"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    }
+  ]
+}

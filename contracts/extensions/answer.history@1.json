@@ -1,0 +1,609 @@
+{
+  "contract": "answer.history@1",
+  "envelope": {
+    "$defs": {
+      "Call": {
+        "additionalProperties": false,
+        "description": "What travels with every call beside its input. A member it does not know is refused, so a credential can never ride\nalong: credentials reach a plugin through its host handle, or beside the envelope in a transport of its own.",
+        "properties": {
+          "connection": {
+            "description": "The connected account the call uses, when there is one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "deadline": {
+            "description": "When the caller stops waiting.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/$defs/CallId",
+            "description": "The id of this call. A repeat carries the same one."
+          },
+          "workspace": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CallWorkspace"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The workspace. Absent when the contract keeps it from its plugins, or when the call is for the installation."
+          }
+        },
+        "required": [
+          "id",
+          "deadline"
+        ],
+        "type": "object"
+      },
+      "CallId": {
+        "description": "One call of a contract. A repeated call carries the same id, so the other side can notice it.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "CallWorkspace": {
+        "additionalProperties": false,
+        "description": "The workspace a call is made for, as much as the other side may know.",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/WorkspaceId",
+            "description": "Its id."
+          },
+          "kind": {
+            "$ref": "#/$defs/WorkspaceKind",
+            "description": "What kind it is."
+          }
+        },
+        "required": [
+          "id",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "ContractRef": {
+        "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*@[1-9][0-9]*$",
+        "type": "string"
+      },
+      "OperationName": {
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "WorkspaceId": {
+        "description": "A workspace: the row of the host's list every other table points at.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "WorkspaceKind": {
+        "description": "What kind of workspace it is.",
+        "oneOf": [
+          {
+            "const": "operator",
+            "description": "Named by the operator in the settings of the installation.",
+            "type": "string"
+          },
+          {
+            "const": "personal",
+            "description": "Belongs to one person with an account.",
+            "type": "string"
+          },
+          {
+            "const": "team",
+            "description": "Shared by people.",
+            "type": "string"
+          },
+          {
+            "const": "visitor",
+            "description": "Belongs to a visitor who has no account yet.",
+            "type": "string"
+          },
+          {
+            "const": "demo",
+            "description": "Belongs to the public demo.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "description": "A call in its JSON form. A member it does not know, such as credentials, is refused.",
+    "properties": {
+      "call": {
+        "$ref": "#/$defs/Call",
+        "description": "Who calls, for whom and until when."
+      },
+      "contract": {
+        "$ref": "#/$defs/ContractRef",
+        "description": "The contract and its major version."
+      },
+      "input": {
+        "description": "The input of the operation."
+      },
+      "operation": {
+        "$ref": "#/$defs/OperationName",
+        "description": "The operation."
+      }
+    },
+    "required": [
+      "contract",
+      "operation",
+      "call",
+      "input"
+    ],
+    "title": "Envelope",
+    "type": "object"
+  },
+  "error": {
+    "$defs": {
+      "Failure": {
+        "description": "What the caller does after a failure.",
+        "oneOf": [
+          {
+            "const": "retry",
+            "description": "Try again later. Never for an operation marked [`Resend::Never`].",
+            "type": "string"
+          },
+          {
+            "const": "permanent",
+            "description": "This call will never work.",
+            "type": "string"
+          },
+          {
+            "const": "halt",
+            "description": "Nothing with this account or this plugin will work until a person changes something.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Why a call failed.",
+    "properties": {
+      "code": {
+        "description": "A stable word for programs.",
+        "type": "string"
+      },
+      "kind": {
+        "$ref": "#/$defs/Failure",
+        "description": "What the caller does now."
+      },
+      "log": {
+        "description": "What happened, for the log. Never a secret, never shown to a person.",
+        "type": "string"
+      },
+      "person": {
+        "description": "The sentence a person may read, when the contract allows one.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "wait_seconds": {
+        "description": "How many seconds to wait before the next try, when the other side said so.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "kind",
+      "code",
+      "log"
+    ],
+    "title": "CallError",
+    "type": "object"
+  },
+  "operations": [
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "One page of the stored answers of a project.",
+        "properties": {
+          "cursor": {
+            "description": "Where the page starts: the `next` of the page before, or nothing for the first.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "description": "How many answers at most, from 1 to [`LARGEST_PAGE`].",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "project": {
+            "description": "The project, as the source names it.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "limit"
+        ],
+        "title": "HistoryPage",
+        "type": "object"
+      },
+      "name": "list",
+      "output": {
+        "$defs": {
+          "AnswerFormat": {
+            "description": "How the text of an answer is written.",
+            "oneOf": [
+              {
+                "const": "plain",
+                "description": "Plain text.",
+                "type": "string"
+              },
+              {
+                "const": "markdown",
+                "description": "Markdown.",
+                "type": "string"
+              },
+              {
+                "const": "html",
+                "description": "HTML.",
+                "type": "string"
+              }
+            ]
+          },
+          "EngineAnswer": {
+            "description": "An answer, exactly as the engine gave it.",
+            "properties": {
+              "default_place": {
+                "default": false,
+                "description": "It was asked from the route's default place, not from the market's country.",
+                "type": "boolean"
+              },
+              "format": {
+                "$ref": "#/$defs/AnswerFormat",
+                "description": "How it is written."
+              },
+              "links": {
+                "default": [],
+                "description": "Its links, in the order the engine gave them.",
+                "items": {
+                  "$ref": "#/$defs/Link"
+                },
+                "type": "array"
+              },
+              "model_version": {
+                "description": "The version of the model that answered, where the engine says it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "products": {
+                "default": [],
+                "description": "Product cards.",
+                "items": {
+                  "$ref": "#/$defs/ProductCard"
+                },
+                "type": "array"
+              },
+              "refused": {
+                "description": "The engine marked the answer as a refusal. Nothing when it gives no such mark.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "reported_cost_micros": {
+                "description": "What the supplier reported it charged, in millionths of a US dollar.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "searches": {
+                "$ref": "#/$defs/Searches",
+                "description": "The searches behind it."
+              },
+              "sponsored": {
+                "default": [],
+                "description": "Sponsored blocks, apart from the links.",
+                "items": {
+                  "$ref": "#/$defs/Sponsored"
+                },
+                "type": "array"
+              },
+              "text": {
+                "description": "The text. Empty when the engine gave nothing.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text",
+              "format",
+              "searches"
+            ],
+            "type": "object"
+          },
+          "EngineKind": {
+            "description": "What kind of engine a route is.",
+            "oneOf": [
+              {
+                "const": "app",
+                "description": "A consumer app, read through a supplier as a buyer sees it.",
+                "type": "string"
+              },
+              {
+                "const": "model",
+                "description": "A model asked without a search of its own.",
+                "type": "string"
+              },
+              {
+                "const": "model_search",
+                "description": "A model that searches the web before it answers.",
+                "type": "string"
+              }
+            ]
+          },
+          "Link": {
+            "description": "A link of an answer, as the engine returned it.",
+            "properties": {
+              "title": {
+                "description": "Its title, where the engine gave one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url": {
+                "description": "The address exactly as returned, tracking marks and wrappers included.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "type": "object"
+          },
+          "Market": {
+            "description": "Where a question is asked from: a country and a language.",
+            "properties": {
+              "country": {
+                "description": "The country, as two capital letters, such as `DE`.",
+                "type": "string"
+              },
+              "language": {
+                "description": "The language, such as `de` or `pt-BR`.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "country",
+              "language"
+            ],
+            "type": "object"
+          },
+          "ProductCard": {
+            "description": "A product card inside an answer.",
+            "properties": {
+              "price": {
+                "description": "Its price as shown, such as `19.99 EUR`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "seller": {
+                "description": "Who sells it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "description": "The product's name.",
+                "type": "string"
+              },
+              "url": {
+                "description": "The address it leads to.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "type": "object"
+          },
+          "Searches": {
+            "description": "The web searches behind an answer.",
+            "properties": {
+              "queries": {
+                "default": [],
+                "description": "The searches it made, in order, when it shows them.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "state": {
+                "$ref": "#/$defs/SearchesOffer",
+                "description": "Whether the engine shows them."
+              }
+            },
+            "required": [
+              "state"
+            ],
+            "type": "object"
+          },
+          "SearchesOffer": {
+            "description": "Whether a route shows the web searches behind its answers.",
+            "oneOf": [
+              {
+                "const": "shown",
+                "description": "It shows them.",
+                "type": "string"
+              },
+              {
+                "const": "hidden",
+                "description": "It searches but keeps the searches to itself.",
+                "type": "string"
+              },
+              {
+                "const": "not_offered",
+                "description": "It has no way to show them, or does not search.",
+                "type": "string"
+              }
+            ]
+          },
+          "Sponsored": {
+            "description": "A sponsored block inside an answer.",
+            "properties": {
+              "text": {
+                "description": "Its text.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "description": "Its title.",
+                "type": "string"
+              },
+              "url": {
+                "description": "The address it leads to.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "type": "object"
+          },
+          "StoredAnswer": {
+            "description": "An answer asked before.",
+            "properties": {
+              "answer": {
+                "$ref": "#/$defs/EngineAnswer",
+                "description": "The answer, as the engine gave it."
+              },
+              "asked_at": {
+                "description": "When it was asked.",
+                "format": "date-time",
+                "type": "string"
+              },
+              "engine": {
+                "description": "The engine, as the source names it.",
+                "type": "string"
+              },
+              "kind": {
+                "$ref": "#/$defs/EngineKind",
+                "description": "What kind of engine it is."
+              },
+              "market": {
+                "$ref": "#/$defs/Market",
+                "description": "Where it was asked from."
+              },
+              "prompt": {
+                "description": "The question.",
+                "type": "string"
+              },
+              "received_at": {
+                "description": "When the answer came.",
+                "format": "date-time",
+                "type": "string"
+              },
+              "source_id": {
+                "description": "Its id in the source, the same each time it is read.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "source_id",
+              "engine",
+              "kind",
+              "prompt",
+              "market",
+              "asked_at",
+              "received_at",
+              "answer"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A page of stored answers, oldest first.",
+        "properties": {
+          "answers": {
+            "description": "The answers, by the time they were asked and then by their id.",
+            "items": {
+              "$ref": "#/$defs/StoredAnswer"
+            },
+            "type": "array"
+          },
+          "next": {
+            "description": "Where the next page starts, or nothing after the last one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "answers"
+        ],
+        "title": "StoredAnswers",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "How many answers a project has.",
+        "properties": {
+          "project": {
+            "description": "The project, as the source names it.",
+            "type": "string"
+          },
+          "since": {
+            "description": "Only those asked at this moment or later.",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "HistoryCount",
+        "type": "object"
+      },
+      "name": "count",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "format": "uint64",
+        "minimum": 0,
+        "title": "uint64",
+        "type": "integer"
+      },
+      "pieces": false,
+      "resend": "safe"
+    }
+  ],
+  "seam": "connection"
+}

@@ -1,0 +1,76 @@
+.accountLinks {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+.accountLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: var(--secondary);
+  font-weight: 500;
+}
+.accountLink:hover {
+  background: var(--subtle);
+}
+.accountLink[aria-current='page'] {
+  color: var(--accent);
+  background: var(--tint);
+}
+.settings {
+  display: grid;
+  gap: 20px;
+  max-width: 680px;
+}
+.group h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.group p {
+  color: var(--secondary);
+  margin: 8px 0 0;
+}
+.methods {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.methods li {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.methods li:last-child {
+  padding-bottom: 0;
+}
+.methods small {
+  margin-top: 4px;
+}
+.methods button {
+  flex-shrink: 0;
+}
+.textButton {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .accountLinks {
+    display: flex;
+    flex-wrap: wrap;
+    margin-inline: -8px;
+  }
+  .accountLink {
+    padding-inline: 8px;
+    gap: 8px;
+  }
+}

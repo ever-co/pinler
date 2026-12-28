@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+kind: provider
+version: 1
+id: epsilon
+title: Epsilon
+about: A made-up reader of pages that charges one cent a call and takes a language.
+home: https://epsilon.test
+docs: https://epsilon.test/docs
+areas: [web]
+origin: https://api.epsilon.test
+access: { way: none }
+terms:
+  resale: allowed
+  source: https://epsilon.test/terms
+  checked: 2026-12-20
+checked: 2026-12-20

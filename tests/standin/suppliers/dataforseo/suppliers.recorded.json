@@ -1,0 +1,208 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/suppliers.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "all ten answer collection routes preserve source and method using recorded protocol shapes / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/chat_gpt/llm_responses/live",
+        "body": [
+          {
+            "user_prompt": "Which source explains measurement?",
+            "model_name": "test-model",
+            "web_search": true
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "sample",
+              "status_code": 20000,
+              "cost": 0.02,
+              "result": [
+                {
+                  "model_name": "test-model",
+                  "items": [
+                    {
+                      "sections": [
+                        {
+                          "text": "Example is a source.",
+                          "annotations": [
+                            {
+                              "url": "https://example.org/source",
+                              "title": "Source"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "all ten answer collection routes preserve source and method using recorded protocol shapes / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/claude/llm_responses/live",
+        "body": [
+          {
+            "user_prompt": "Which source explains measurement?",
+            "model_name": "test-model",
+            "web_search": true
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "sample",
+              "status_code": 20000,
+              "cost": 0.02,
+              "result": [
+                {
+                  "model_name": "test-model",
+                  "items": [
+                    {
+                      "sections": [
+                        {
+                          "text": "Example is a source.",
+                          "annotations": [
+                            {
+                              "url": "https://example.org/source",
+                              "title": "Source"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "all ten answer collection routes preserve source and method using recorded protocol shapes / call 3 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/gemini/llm_responses/live",
+        "body": [
+          {
+            "user_prompt": "Which source explains measurement?",
+            "model_name": "test-model",
+            "web_search": true
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "sample",
+              "status_code": 20000,
+              "cost": 0.02,
+              "result": [
+                {
+                  "model_name": "test-model",
+                  "items": [
+                    {
+                      "sections": [
+                        {
+                          "text": "Example is a source.",
+                          "annotations": [
+                            {
+                              "url": "https://example.org/source",
+                              "title": "Source"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "all ten answer collection routes preserve source and method using recorded protocol shapes / call 4 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/perplexity/llm_responses/live",
+        "body": [
+          {
+            "user_prompt": "Which source explains measurement?",
+            "model_name": "test-model"
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "id": "sample",
+              "status_code": 20000,
+              "cost": 0.02,
+              "result": [
+                {
+                  "model_name": "test-model",
+                  "items": [
+                    {
+                      "sections": [
+                        {
+                          "text": "Example is a source.",
+                          "annotations": [
+                            {
+                              "url": "https://example.org/source",
+                              "title": "Source"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

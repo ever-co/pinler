@@ -1,0 +1,8 @@
+{
+"from": ["apps/api/src/prospects.ts"],
+"cases": [
+{"input":[["cited","leaves-you-out","imported"]],"output":["cited","imported"]},
+{"input":[[]],"output":[]},
+{"input":[["old-reason","link-gap"]],"output":["link-gap"]}
+]
+}

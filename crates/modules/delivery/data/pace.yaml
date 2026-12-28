@@ -1,0 +1,155 @@
+# SPDX-License-Identifier: Apache-2.0
+# How fast Pinler sends, when it slows down and when it stops. Each number has its reason. One without a source is our own
+# choice and was not measured.
+#
+# An operator can put a file of their own in the place of this one, with PINLER_DELIVERY_RULES. A wrong file stops the start.
+written_by: Pinler
+
+# First e-mails to people who did not ask for them.
+letters:
+  a_day:
+    is: 20
+    why: For one sender. A lower number is fine, a higher one is refused.
+  to_one_person:
+    is: 1
+    in_days: 90
+    why: Whoever did not answer has read enough. For one project.
+  reminders:
+    is: 1
+    why: One reminder and no more.
+  reminder_after_days:
+    is: 5
+    why: At the earliest. People are away for a few days, and it is what pitches do.
+
+newsletters:
+  to_one_person:
+    is: 3
+    in_days: 7
+    why: So that two campaigns at once do not both write daily. For one project.
+
+service_mail:
+  an_hour:
+    is: 500
+    why: For one sender. A sign-up must not wait for tomorrow, so the warm-up never holds it, and this stops a flood.
+
+# How much a domain sends on each day on which it sends. A day is a day in the time zone of the sender.
+warm_up:
+  steps:
+    - { to_day: 7, a_day: 50, why: A domain nobody knows begins with little. }
+    - { to_day: 14, a_day: 100, why: Twice as much after a good week. }
+    - { to_day: 28, a_day: 200, why: Two weeks on one step. }
+    - { to_day: 56, a_day: 500, why: Four weeks on one step. }
+    - { to_day: 63, a_day: 1000, why: "Doubling each week, in place of one jump from 500 to 10,000." }
+    - { to_day: 70, a_day: 2000, why: "Doubling each week, in place of one jump from 500 to 10,000." }
+    - { to_day: 77, a_day: 4000, why: "Doubling each week, in place of one jump from 500 to 10,000." }
+    - { to_day: 84, a_day: 8000, why: "Doubling each week, in place of one jump from 500 to 10,000." }
+  after_that_a_day:
+    is: 10000
+    why: For one domain.
+  a_step_back_after_silent_days:
+    is: 14
+    why: Receivers forget a domain that is silent.
+  from_the_start_after_silent_days:
+    is: 60
+    why: After two silent months it is a new domain again.
+  grows_under_bounced_percent:
+    is: 2
+    why: Over 7 days. Above it the warm-up stands still.
+  grows_under_spam_percent:
+    is: 0.1
+    why: Over 7 days. The large receivers ask for less than 0.1 percent and never 0.3.
+  known_domain_months:
+    is: 3
+    why: An owner can say that they have sent from a domain for longer than this.
+  known_domain_a_day:
+    is: 2000
+    why: At most so many a day are believed then, and the warm-up starts at that step.
+  steps_back_after_a_pause:
+    is: 1
+    why: Whoever starts again after a pause begins one step lower.
+
+limits:
+  hours_of_a_day:
+    is: 8
+    why: One hour takes at most this part of the day, so a day is spread over 8 hours.
+  an_hour_at_least:
+    is: 50
+    why: The part of an hour is never smaller than this, or a young domain would send six an hour.
+  to_one_provider_a_minute:
+    is: 100
+    why: A receiver that gets everything at once takes it for spam.
+  provider_wait_hours:
+    are: [1, 2, 4, 6]
+    why: A receiver that says "too many" gets nothing for so long, and longer each time.
+  of_a_workspace_a_day:
+    is: 100000
+    why: A net below the plans.
+  testing_a_day:
+    is: 10
+    why: As long as no domain is ready, enough to see how an e-mail looks.
+
+# A message that is held for a cause nobody planned ends as "Waited too long." after so many days. Later it would be odd.
+held_days:
+  service: { is: 1, why: A code or a confirmation is of no use the day after. }
+  answer: { is: 3, why: Somebody waits for it. }
+  newsletter: { is: 7, why: News of last week is no news. }
+  letter: { is: 14, why: A first letter is not in a hurry. }
+
+# How a server works on what waits.
+work:
+  batches_at_once:
+    is: 2
+    why: On one server, so that other jobs have places too.
+  single_at_once:
+    is: 4
+    why: On one server, for mails to one person who waits.
+  turn_seconds:
+    is: 10
+    why: A batch gives its place back after so long, so that no customer waits for another one.
+  turn_mails:
+    is: 100
+    why: Or after so many, whichever comes first.
+  calls_at_once:
+    is: 8
+    why: In one batch. Fewer when the service allows fewer a second.
+  places_at_once:
+    is: 50
+    why: A batch takes at most so many places of a day before it sends. Unused ones go back.
+  shared_in_turns_of:
+    is: 50
+    why: Between two groups of one sender, so that a second campaign starts while the first one runs.
+
+# When a sender is watched and when it is paused. The shares are counted over 7 days.
+health:
+  over_days:
+    is: 7
+    why: Long enough to have numbers, short enough to stop in time.
+  too_few_mails:
+    is: 50
+    why: Below it there is no judgement, only the counts.
+  bounced:
+    watch_over_percent: { is: 2, why: More than an address list in order has. }
+    pause_over_percent: { is: 3, why: Receivers begin to refuse a sender like this. }
+    pause_from: { is: 5, why: So that one bad address among 20 pauses nobody. }
+  spam:
+    watch_over_percent: { is: 0.1, why: The large receivers ask for less than this. }
+    pause_over_percent: { is: 0.1, why: The same share with more people behind it. }
+    pause_from: { is: 3, why: So that one click by mistake pauses nobody. }
+  one_group:
+    stop_over_percent: { is: 5, why: Not accepted or failed. This group stops and the sender goes on. }
+    after_mails: { is: 20, why: Before that a share says nothing. }
+  reports_missing_hours:
+    is: 24
+    why: Without reports nobody knows what bounced.
+  figures_kept_months:
+    is: 24
+    why: Figures of a day, without persons, for a look at last year.
+
+# In which hours people react, shown as an offer.
+good_hours:
+  over_days:
+    is: 90
+    why: A quarter has enough weeks for every weekday.
+  from_reactions:
+    is: 50
+    why: Below it the page says "Too few answers yet".

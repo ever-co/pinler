@@ -1,0 +1,145 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/observed-model.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "brave-answers distinguishes the configured model from the response identifier / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.search.brave.com/res/v1/chat/completions",
+        "body": {
+          "model": "brave",
+          "messages": [
+            {
+              "role": "user",
+              "content": "How is this measured?"
+            }
+          ],
+          "stream": true,
+          "country": "US",
+          "language": "en",
+          "enable_citations": true
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "text": "data: {\"choices\":[{\"delta\":{\"content\":\"Recorded answer.\"},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+      },
+      "times": 1
+    },
+    {
+      "name": "brave-answers distinguishes the configured model from the response identifier / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.search.brave.com/res/v1/chat/completions",
+        "body": {
+          "model": "brave",
+          "messages": [
+            {
+              "role": "user",
+              "content": "How is this measured?"
+            }
+          ],
+          "stream": true,
+          "country": "US",
+          "language": "en",
+          "enable_citations": true
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "text": "data: {\"model\":\"  \",\"choices\":[{\"delta\":{\"content\":\"Recorded answer.\"},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+      },
+      "times": 1
+    },
+    {
+      "name": "brave-answers distinguishes the configured model from the response identifier / call 3 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.search.brave.com/res/v1/chat/completions",
+        "body": {
+          "model": "brave",
+          "messages": [
+            {
+              "role": "user",
+              "content": "How is this measured?"
+            }
+          ],
+          "stream": true,
+          "country": "US",
+          "language": "en",
+          "enable_citations": true
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "text": "data: {\"model\":\"observed-v2\",\"choices\":[{\"delta\":{\"content\":\"Recorded answer.\"},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+      },
+      "times": 1
+    },
+    {
+      "name": "brave-answers distinguishes the configured model from the response identifier / call 4 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.search.brave.com/res/v1/chat/completions",
+        "body": {
+          "model": "brave",
+          "messages": [
+            {
+              "role": "user",
+              "content": "How is this measured?"
+            }
+          ],
+          "stream": true,
+          "country": "US",
+          "language": "en",
+          "enable_citations": true
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "text": "data: {\"model\":\"configured-alias\",\"choices\":[{\"delta\":{\"content\":\"Recorded answer.\"},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+      },
+      "times": 1
+    },
+    {
+      "name": "a stream with conflicting model identifiers preserves the answer and omits an ambiguous model / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.search.brave.com/res/v1/chat/completions",
+        "body": {
+          "model": "brave",
+          "messages": [
+            {
+              "role": "user",
+              "content": "How is this measured?"
+            }
+          ],
+          "stream": true,
+          "country": "US",
+          "language": "en",
+          "enable_citations": true
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "text": "data: {\"model\":\"a\",\"choices\":[{\"delta\":{\"content\":\"a\"}}]}\n\ndata: {\"model\":\"b\",\"choices\":[{\"delta\":{\"content\":\"b\"}}]}\n\ndata: [DONE]"
+      },
+      "times": 1
+    }
+  ]
+}

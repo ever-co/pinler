@@ -1,0 +1,33 @@
+{
+  "operationId": "shareSubmissionReport",
+  "name": "share_submission_report",
+  "description": "Issue a read-only link to the results report for someone outside the workspace, such as a client. It returns a token shown only once; the link is the workspace address followed by /shared/submissions/{projectId}#{token}. Whoever holds it reads the product name, kind and summary, the figures read on the product site and every report line until it expires after hours (default 168, at most 720). A new link replaces the previous one. Ask the person first and give the link only to the reader they name. A program with a key is always refused: the person then makes the link in Pinler.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "hours": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 720
+      }
+    },
+    "required": [
+      "projectId"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

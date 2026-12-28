@@ -1,0 +1,6 @@
+{
+"from": ["apps/api/src/prospects.service.ts"],
+"cases": [
+{"input":[["b","a","b","A","a"]],"output":["b","a","A"]}
+]
+}

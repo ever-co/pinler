@@ -1,0 +1,8 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: the draft says what the destination search showed when the entry was last prepared","input":[[{"id":"approved","kind":"approved","state":"draft","detail":{},"createdAt":"2026-12-08T09:00:00Z"},{"id":"refreshed","kind":"refreshed","state":"draft","detail":{"contentHash":"a","search":{"url":"https://directory.example.com/search?q=Pg%20Bridge","state":"unreadable"}},"createdAt":"2026-12-08T09:00:00Z"},{"id":"prepared","kind":"prepared","state":"draft","detail":{"contentHash":"a","search":{"url":"https://directory.example.com/search?q=Pg%20Bridge","state":"not-seen"}},"createdAt":"2026-12-08T09:00:00Z"}]],"output":{"url":"https://directory.example.com/search?q=Pg%20Bridge","state":"unreadable"}},
+{"test":"apps/web/tests/submissions.test.mjs: the draft says what the destination search showed when the entry was last prepared","input":[[{"id":"prepared","kind":"prepared","state":"draft","detail":{"contentHash":"a"},"createdAt":"2026-12-08T09:00:00Z"}]],"output":null},
+{"test":"apps/web/tests/submissions.test.mjs: the draft says what the destination search showed when the entry was last prepared","input":[[{"id":"prepared","kind":"prepared","state":"draft","detail":{"search":{"url":"https://directory.example.com/search?q=Pg%20Bridge","state":"found"}},"createdAt":"2026-12-08T09:00:00Z"}]],"output":null}
+]
+}

@@ -1,0 +1,16 @@
+{
+  "operationId": "tenantUsage",
+  "name": "get_usage",
+  "description": "Read metered research run allowances and reservations.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {}
+  },
+  "annotations": {
+    "readOnlyHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

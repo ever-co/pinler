@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .command {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 8px;
+    justify-self: stretch;
+  }
+  .command > label {
+    flex: 1 1 220px;
+  }
+  .command > p {
+    flex-basis: 100%;
+  }
+}

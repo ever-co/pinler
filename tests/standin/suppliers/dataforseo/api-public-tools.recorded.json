@@ -1,0 +1,51 @@
+{
+  "about": "Requests the old code sent in the old test or fixture apps/api/test/public-tools.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "free tools answer without an account, within limits, and only for public addresses / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_overview/live",
+        "body": [
+          {
+            "keywords": [
+              "time tracking"
+            ],
+            "location_name": "United Kingdom",
+            "language_code": "en"
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": [
+                    {
+                      "keyword": "time tracking",
+                      "keyword_info": {
+                        "search_volume": 9900
+                      },
+                      "keyword_properties": {
+                        "keyword_difficulty": 71
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

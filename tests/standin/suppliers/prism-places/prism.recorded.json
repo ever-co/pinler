@@ -1,0 +1,49 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/prism.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "local evidence preserves place identity, zero review counts, unknown sites and partial pages / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://places.supplier.example/v1/places/search",
+        "query": {
+          "q": "coffee",
+          "limit": "3",
+          "near": "Newark, DE"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "data": [
+            {
+              "place_id": "a",
+              "name": "Sample cafe",
+              "website": "store.example.org",
+              "rating": 4.2,
+              "reviews": 0,
+              "lat": 39.6,
+              "lng": -75.7,
+              "open_now": false
+            },
+            {
+              "place_id": "b",
+              "name": "Second cafe"
+            },
+            {
+              "name": "Missing identifier"
+            }
+          ],
+          "meta": {
+            "count": 3,
+            "next_page": "opaque"
+          }
+        }
+      },
+      "times": 1
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "about": "Requests the old code sent in the old test or fixture tests/record/extensions/runs/missing-answers.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "second answer service reports its cost / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.exa.ai/answer",
+        "body": {
+          "query": "g22 reported cost",
+          "stream": false
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "answer": "Ships in two days from the main store.",
+          "citations": [
+            {
+              "url": "https://shop.example.test/shipping",
+              "title": "Shipping",
+              "snippet": "Two days."
+            }
+          ],
+          "costDollars": {
+            "total": 0.005,
+            "search": {
+              "neural": 0.005
+            }
+          }
+        }
+      },
+      "times": 1
+    }
+  ]
+}

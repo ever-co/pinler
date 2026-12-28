@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=../kinds.schema.json
+# New job ads of a company. No text of an ad is kept, and nobody who is named in it.
+kind: job-ads
+version: 1
+title: { en: "Job ads", de: "Stellenanzeigen" }
+about: [company]
+every: week
+words: can
+
+reads:
+  # The public boards of jobs: they cost nothing. They know a company by its name in the address of the board, which is
+  # often the first part of its site, and else stands in the links of its page for jobs.
+  - job: jobs.company
+    tools: free
+    for: [company]
+    ask: { board: "{board}", domain: "{site}", company: "{company}", limit: 200 }
+    gives: { number: id, title: title, place: location, day: publishedAt, link: url }
+    whose: { site: domain, name: company }
+    looks_in: [description, technologies]
+    leave_out: [country, remote, kind, department, salary]
+    same: [[number], [title, place], [title, link]]
+    tells: [new-ad]
+
+  # For a company that has no public board there.
+  - job: jobs.new
+    when: no-answer-before
+    for: [company]
+    ask: { domains: ["{site}"], since: "{since}", limit: 50 }
+    gives: { number: id, title: title, place: location, day: publishedAt, link: url }
+    whose: { site: domain, name: company }
+    looks_in: [description, technologies]
+    leave_out: [country, remote, kind, department, salary]
+    same: [[number], [title, place], [title, link]]
+    tells: [new-ad]
+
+tells:
+  new-ad:
+    weight: 3
+    sentences:
+      en:
+        one: ["{thing} has a new job ad: “{title}” in {place}.", "{thing} has a new job ad: “{title}”."]
+        many: ["{thing} has {n} new job ads."]
+      de:
+        one: ["{thing} hat eine neue Stelle ausgeschrieben: „{title}“ in {place}.", "{thing} hat eine neue Stelle ausgeschrieben: „{title}“."]
+        many: ["{thing} hat {n} neue Stellen ausgeschrieben."]

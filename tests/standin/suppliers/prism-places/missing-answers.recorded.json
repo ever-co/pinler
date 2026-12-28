@@ -1,0 +1,66 @@
+{
+  "about": "Requests the old code sent in the old test or fixture tests/record/extensions/runs/missing-answers.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "places whose websites carry accented letters / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://places.supplier.example/v1/places/search",
+        "query": {
+          "q": "coffee",
+          "limit": "5",
+          "near": "Lyon"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "data": [
+            {
+              "place_id": "g22-ascii",
+              "name": "Place ascii",
+              "website": "store_1.example.test/menu",
+              "rating": 4.5,
+              "reviews": 3
+            },
+            {
+              "place_id": "g22-accented",
+              "name": "Place accented",
+              "website": "café.example.test/menu",
+              "rating": 4.5,
+              "reviews": 3
+            },
+            {
+              "place_id": "g22-capital-accented",
+              "name": "Place capital accented",
+              "website": "CAFÉ.EXAMPLE.TEST",
+              "rating": 4.5,
+              "reviews": 3
+            },
+            {
+              "place_id": "g22-encoded",
+              "name": "Place encoded",
+              "website": "xn--caf-dma.example.test",
+              "rating": 4.5,
+              "reviews": 3
+            },
+            {
+              "place_id": "g22-with-a-scheme-and-an-accent",
+              "name": "Place with a scheme and an accent",
+              "website": "https://café.example.test/",
+              "rating": 4.5,
+              "reviews": 3
+            }
+          ],
+          "meta": {
+            "count": 5
+          }
+        }
+      },
+      "times": 1
+    }
+  ]
+}

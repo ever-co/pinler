@@ -1,0 +1,22 @@
+{
+"from": ["apps/api/src/dto.ts"],
+"cases": [
+{"input":[""],"output":{"inRequest":0,"units":0}},
+{"input":["abc"],"output":{"inRequest":3,"units":3}},
+{"input":["😀😀😀"],"output":{"inRequest":3,"units":6}},
+{"input":["é"],"output":{"inRequest":1,"units":1}},
+{"input":["é"],"output":{"inRequest":2,"units":2}},
+{"input":["👩‍👩‍👧"],"output":{"inRequest":5,"units":8}},
+{"input":["❤️"],"output":{"inRequest":1,"units":2}},
+{"input":["❤︎"],"output":{"inRequest":1,"units":2}},
+{"input":["🇫🇷"],"output":{"inRequest":2,"units":4}},
+{"input":["日本語"],"output":{"inRequest":3,"units":3}},
+{"input":["️"],"output":{"inRequest":1,"units":1}},
+{"input":["a️️"],"output":{"inRequest":2,"units":3}},
+{"input":["😀️"],"output":{"inRequest":1,"units":3}},
+{"input":["1️⃣"],"output":{"inRequest":2,"units":3}},
+{"input":[" "],"output":{"inRequest":1,"units":1}},
+{"input":["\n"],"output":{"inRequest":1,"units":1}},
+{"input":["ﬁ"],"output":{"inRequest":1,"units":1}}
+]
+}

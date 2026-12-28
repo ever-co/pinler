@@ -1,0 +1,244 @@
+tool,file,line,owner,status,target,proof
+create_agency_report,apps/mcp/src/agency.ts,19,027,ported,crates/modules/reports/src/agency/tools.rs,crates/modules/reports/tests/reports/agency.rs::the_routes_answer_every_recorded_call
+issue_agency_invitation,apps/mcp/src/agency.ts,28,027,ported,crates/modules/reports/src/agency/tools.rs,crates/modules/reports/tests/reports/agency.rs::the_routes_answer_every_recorded_call
+revoke_agency_invitation,apps/mcp/src/agency.ts,38,027,ported,crates/modules/reports/src/agency/tools.rs,crates/modules/reports/tests/reports/agency.rs::the_routes_answer_every_recorded_call
+list_agency_sources,apps/mcp/src/agency.ts,48,027,ported,crates/modules/reports/src/agency/tools.rs,crates/modules/reports/tests/reports/agency.rs::the_routes_answer_every_recorded_call
+issue_agency_share,apps/mcp/src/agency.ts,58,027,ported,crates/modules/reports/src/agency/tools.rs,crates/modules/reports/tests/reports/agency.rs::the_routes_answer_every_recorded_call
+revoke_agency_share,apps/mcp/src/agency.ts,76,027,ported,crates/modules/reports/src/agency/tools.rs,crates/modules/reports/tests/reports/agency.rs::the_routes_answer_every_recorded_call
+preview_agency_invitation,apps/mcp/src/agency.ts,86,027,ported,crates/modules/reports/src/agency/tools.rs,crates/modules/reports/tests/reports/agency.rs::the_routes_answer_every_recorded_call
+approve_agency_source,apps/mcp/src/agency.ts,96,027,ported,crates/modules/reports/src/agency/tools.rs,crates/modules/reports/tests/reports/agency.rs::the_routes_answer_every_recorded_call
+list_agency_approvals,apps/mcp/src/agency.ts,106,027,ported,crates/modules/reports/src/agency/tools.rs,crates/modules/reports/tests/reports/agency.rs::the_routes_answer_every_recorded_call
+withdraw_agency_approval,apps/mcp/src/agency.ts,115,027,ported,crates/modules/reports/src/agency/tools.rs,crates/modules/reports/tests/reports/agency.rs::the_routes_answer_every_recorded_call
+list_alert_sinks,apps/mcp/src/alerts.ts,12,026,ported,crates/modules/alerts/src/http/tools.rs,crates/modules/alerts/src/http/tests.rs::every_operation_has_its_tool_and_the_access_of_the_old_route; crates/modules/alerts/src/http/tests.rs::the_channels_of_a_workspace_without_grants_are_its_inbox
+list_alert_rules,apps/mcp/src/alerts.ts,21,026,ported,crates/modules/alerts/src/http/tools.rs,crates/modules/alerts/src/http/tests.rs::every_operation_has_its_tool_and_the_access_of_the_old_route; crates/modules/alerts/src/http/tests.rs::a_new_project_has_no_rules_and_no_alerts; crates/modules/alerts/src/http/tests.rs::the_rules_of_a_project_come_newest_first
+list_research_alerts,apps/mcp/src/alerts.ts,26,026,ported,crates/modules/alerts/src/http/tools.rs,crates/modules/alerts/src/http/tests.rs::every_operation_has_its_tool_and_the_access_of_the_old_route; crates/modules/alerts/src/http/tests.rs::the_inbox_pages_by_25_and_the_project_comes_before_the_page; crates/modules/alerts/src/http/tests.rs::an_alert_shows_its_run_fields_empty_when_research_is_not_there
+create_alert_rule,apps/mcp/src/alerts.ts,40,026,ported,crates/modules/alerts/src/http/tools.rs,crates/modules/alerts/src/http/tests.rs::every_operation_has_its_tool_and_the_access_of_the_old_route; crates/modules/alerts/src/http/tests.rs::the_same_rule_again_gives_the_same_rule_paused_too; crates/modules/alerts/src/http/tests.rs::a_rule_is_refused_with_every_sentence_of_the_old_api; crates/modules/alerts/src/http/tests.rs::a_channel_the_workspace_may_not_use_is_unavailable
+set_alert_rule_state,apps/mcp/src/alerts.ts,59,026,ported,crates/modules/alerts/src/http/tools.rs,crates/modules/alerts/src/http/tests.rs::every_operation_has_its_tool_and_the_access_of_the_old_route; crates/modules/alerts/src/http/tests.rs::a_rule_is_paused_and_resumed_only_through_its_project
+mark_research_alert_read,apps/mcp/src/alerts.ts,69,026,ported,crates/modules/alerts/src/http/tools.rs,crates/modules/alerts/src/http/tests.rs::every_operation_has_its_tool_and_the_access_of_the_old_route; crates/modules/alerts/src/http/tests.rs::reading_an_alert_twice_keeps_the_first_time
+retry_alert_delivery,apps/mcp/src/alerts.ts,78,026,ported,crates/modules/alerts/src/http/tools.rs,crates/modules/alerts/src/http/tests.rs::every_operation_has_its_tool_and_the_access_of_the_old_route; crates/modules/alerts/src/http/tests.rs::an_inbox_alert_is_never_sent_again
+list_audit_history,apps/mcp/src/audit-history.ts,13,027,ported,crates/modules/audits/src/agents.rs,crates/modules/audits/tests/audits/old_routes.rs::the_old_routes_show_the_crawls
+get_audit_campaign,apps/mcp/src/audit-history.ts,23,027,ported,crates/modules/audits/src/agents.rs,crates/modules/audits/tests/audits/old_routes.rs::the_old_routes_show_the_crawls
+compare_audit_findings,apps/mcp/src/audit-history.ts,35,027,ported,crates/modules/audits/src/agents.rs,crates/modules/audits/tests/audits/old_routes.rs::the_old_routes_show_the_crawls
+get_content_settings,apps/mcp/src/content.ts,29,031,ported,crates/modules/content/src/http/settings.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+save_content_settings,apps/mcp/src/content.ts,39,031,ported,crates/modules/content/src/http/settings.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+add_content_headlines,apps/mcp/src/content.ts,66,031,ported,crates/modules/content/src/http/headlines.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+suggest_content_headlines,apps/mcp/src/content.ts,84,031,ported,crates/modules/content/src/http/suggestions.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+list_content_headlines,apps/mcp/src/content.ts,94,031,ported,crates/modules/content/src/http/headlines.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+get_content_queue,apps/mcp/src/content.ts,103,031,ported,crates/modules/content/src/http/queue.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+get_content_headline,apps/mcp/src/content.ts,113,031,ported,crates/modules/content/src/http/headlines.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+update_content_headline,apps/mcp/src/content.ts,122,031,ported,crates/modules/content/src/http/headlines.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+schedule_content_headline,apps/mcp/src/content.ts,139,031,ported,crates/modules/content/src/http/headlines.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+decline_content_headline,apps/mcp/src/content.ts,148,031,ported,crates/modules/content/src/http/headlines.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+list_news_options,apps/mcp/src/content.ts,174,031,open,,
+get_transcript_option,apps/mcp/src/content.ts,184,031,open,,
+add_sourced_headline,apps/mcp/src/content.ts,194,031,open,,
+list_page_sets,apps/mcp/src/content.ts,229,031,open,,
+create_page_set,apps/mcp/src/content.ts,238,031,open,,
+get_page_set,apps/mcp/src/content.ts,248,031,open,,
+update_page_set,apps/mcp/src/content.ts,257,031,open,,
+delete_page_set,apps/mcp/src/content.ts,268,031,open,,
+list_page_rows,apps/mcp/src/content.ts,277,031,open,,
+add_page_rows,apps/mcp/src/content.ts,286,031,open,,
+delete_page_row,apps/mcp/src/content.ts,295,031,open,,
+preview_page,apps/mcp/src/content.ts,304,031,open,,
+make_pages,apps/mcp/src/content.ts,313,031,open,,
+list_content_writers,apps/mcp/src/content.ts,326,031,ported,crates/modules/content/src/http/writing.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+write_content_article,apps/mcp/src/content.ts,336,031,ported,crates/modules/content/src/http/writing.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+get_content_writing,apps/mcp/src/content.ts,346,031,ported,crates/modules/content/src/http/writing.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+get_article_brief,apps/mcp/src/content.ts,371,031,ported,crates/modules/content/src/http/articles.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+submit_article_draft,apps/mcp/src/content.ts,381,031,ported,crates/modules/content/src/http/articles.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+list_content_articles,apps/mcp/src/content.ts,398,031,ported,crates/modules/content/src/http/articles.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+get_content_article,apps/mcp/src/content.ts,407,031,ported,crates/modules/content/src/http/articles.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+update_content_article,apps/mcp/src/content.ts,416,031,ported,crates/modules/content/src/http/articles.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+list_content_article_versions,apps/mcp/src/content.ts,434,031,ported,crates/modules/content/src/http/articles.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+get_content_article_version,apps/mcp/src/content.ts,444,031,ported,crates/modules/content/src/http/articles.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+approve_content_article,apps/mcp/src/content.ts,453,031,ported,crates/modules/content/src/http/articles.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+publish_content_article,apps/mcp/src/content.ts,469,031,ported,crates/modules/content/src/http/publishing.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+unpublish_content_article,apps/mcp/src/content.ts,479,031,ported,crates/modules/content/src/http/publishing.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+list_published_content,apps/mcp/src/content.ts,489,031,ported,crates/modules/content/src/http/publishing.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+get_published_content,apps/mcp/src/content.ts,498,031,ported,crates/modules/content/src/http/publishing.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+list_content_webhooks,apps/mcp/src/content.ts,512,031,ported,crates/modules/content/src/http/webhooks.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+create_content_webhook,apps/mcp/src/content.ts,521,031,ported,crates/modules/content/src/http/webhooks.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+update_content_webhook,apps/mcp/src/content.ts,531,031,ported,crates/modules/content/src/http/webhooks.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+remove_content_webhook,apps/mcp/src/content.ts,540,031,ported,crates/modules/content/src/http/webhooks.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+list_content_deliveries,apps/mcp/src/content.ts,549,031,ported,crates/modules/content/src/http/webhooks.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+retry_content_delivery,apps/mcp/src/content.ts,559,031,ported,crates/modules/content/src/http/webhooks.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+get_content_site,apps/mcp/src/content.ts,572,031,ported,crates/modules/content/src/http/site.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+update_content_site,apps/mcp/src/content.ts,581,031,ported,crates/modules/content/src/http/site.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+check_content_index_key,apps/mcp/src/content.ts,591,031,open,,
+list_content_index_pings,apps/mcp/src/content.ts,602,031,open,,
+retry_content_index_ping,apps/mcp/src/content.ts,612,031,open,,
+list_content_index_checks,apps/mcp/src/content.ts,621,031,open,,
+check_content_article_index,apps/mcp/src/content.ts,632,031,open,,
+get_content_repository,apps/mcp/src/content.ts,647,031,open,,
+update_content_repository,apps/mcp/src/content.ts,656,031,open,,
+check_content_repository,apps/mcp/src/content.ts,668,031,open,,
+list_content_repository_syncs,apps/mcp/src/content.ts,678,031,open,,
+retry_content_repository_sync,apps/mcp/src/content.ts,688,031,open,,
+list_content_cms_connections,apps/mcp/src/content.ts,704,031,open,,
+create_content_cms_connection,apps/mcp/src/content.ts,713,031,open,,
+update_content_cms_connection,apps/mcp/src/content.ts,724,031,open,,
+remove_content_cms_connection,apps/mcp/src/content.ts,735,031,open,,
+check_content_cms_connection,apps/mcp/src/content.ts,744,031,open,,
+list_content_cms_syncs,apps/mcp/src/content.ts,753,031,open,,
+retry_content_cms_sync,apps/mcp/src/content.ts,763,031,open,,
+list_content_link_pages,apps/mcp/src/content.ts,776,031,open,,
+list_content_link_refreshes,apps/mcp/src/content.ts,786,031,open,,
+list_content_updates,apps/mcp/src/content.ts,797,031,open,,
+add_content_link_page,apps/mcp/src/content.ts,807,031,open,,
+update_content_link_page,apps/mcp/src/content.ts,816,031,open,,
+refresh_content_link_pages,apps/mcp/src/content.ts,826,031,open,,
+get_content_link_suggestions,apps/mcp/src/content.ts,836,031,open,,
+search_cover_images,apps/mcp/src/content.ts,850,031,open,,
+set_article_cover,apps/mcp/src/content.ts,860,031,open,,
+set_article_tool,apps/mcp/src/content.ts,877,031,ported,crates/modules/content/src/http/article_tools.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+write_article_tool,apps/mcp/src/content.ts,895,031,ported,crates/modules/content/src/http/article_tools.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+remove_article_tool,apps/mcp/src/content.ts,911,031,ported,crates/modules/content/src/http/article_tools.rs,crates/modules/content/src/http/tests/tools.rs::every_tool_tells_an_agent_what_the_old_one_told
+remove_article_cover,apps/mcp/src/content.ts,922,031,open,,
+list_video_options,apps/mcp/src/content.ts,937,031,open,,
+read_video,apps/mcp/src/content.ts,947,031,open,,
+export_content,apps/mcp/src/content.ts,960,031,open,,
+prepare_keyword_rank_watch,apps/mcp/src/main.ts,86,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+save_keyword_rank_watch,apps/mcp/src/main.ts,90,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+list_projects,apps/mcp/src/main.ts,95,025,ported,crates/modules/projects/src/operations.rs,crates/modules/projects/tests/operations.rs::every_operation_is_declared_as_before; crates/modules/projects/tests/requests.rs::a_project_is_made_listed_and_read
+create_project,apps/mcp/src/main.ts,104,025,ported,crates/modules/projects/src/operations.rs,crates/modules/projects/tests/operations.rs::every_operation_is_declared_as_before; crates/modules/projects/tests/requests.rs::a_project_is_made_listed_and_read
+get_project,apps/mcp/src/main.ts,118,025,ported,crates/modules/projects/src/operations.rs,crates/modules/projects/tests/operations.rs::every_operation_is_declared_as_before; crates/modules/projects/tests/requests.rs::a_project_is_made_listed_and_read
+list_providers,apps/mcp/src/main.ts,127,024,ported,crates/modules/connections/src/agents.rs,crates/modules/connections/tests/operations.rs::every_operation_is_declared_as_before
+list_runs,apps/mcp/src/main.ts,136,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+get_run,apps/mcp/src/main.ts,145,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+estimate_research,apps/mcp/src/main.ts,154,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+run_research,apps/mcp/src/main.ts,163,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/src/http/tests.rs::starting_a_run_asks_a_person_first_with_the_price_its_pricer_reads; crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+create_brief,apps/mcp/src/main.ts,173,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+list_briefs,apps/mcp/src/main.ts,182,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+get_dashboard,apps/mcp/src/main.ts,191,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+compare_answer_cohorts,apps/mcp/src/main.ts,200,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+list_watchlist,apps/mcp/src/main.ts,219,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+list_actions,apps/mcp/src/main.ts,228,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+compare_runs,apps/mcp/src/main.ts,237,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+get_usage,apps/mcp/src/main.ts,247,024,ported,crates/modules/usage/src/http.rs,crates/modules/usage/src/tests.rs::the_operation_and_its_tool_are_declared_as_before
+list_estimates,apps/mcp/src/main.ts,257,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+list_agency_reports,apps/mcp/src/main.ts,261,027,ported,crates/modules/reports/src/agency/tools.rs,crates/modules/reports/tests/reports/agency.rs::the_routes_answer_every_recorded_call
+get_agency_coverage,apps/mcp/src/main.ts,265,027,ported,crates/modules/reports/src/agency/tools.rs,crates/modules/reports/tests/reports/agency.rs::the_routes_answer_every_recorded_call
+list_reports,apps/mcp/src/main.ts,270,027,ported,crates/modules/reports/src/agents.rs,crates/modules/reports/tests/reports/old_routes.rs::the_routes_answer_every_recorded_case
+get_report,apps/mcp/src/main.ts,274,027,ported,crates/modules/reports/src/agents.rs,crates/modules/reports/tests/reports/old_routes.rs::the_routes_answer_every_recorded_case
+get_buyer_questions,apps/mcp/src/mentions.ts,11,030,ported,crates/modules/mentions/src/http/questions.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+save_buyer_questions,apps/mcp/src/mentions.ts,21,030,ported,crates/modules/mentions/src/http/questions.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+suggest_buyer_questions,apps/mcp/src/mentions.ts,36,030,ported,crates/modules/mentions/src/http/questions.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+track_buyer_questions,apps/mcp/src/mentions.ts,46,030,ported,crates/modules/mentions/src/http/tracking.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+list_cited_pages,apps/mcp/src/mentions.ts,63,030,ported,crates/modules/mentions/src/http/cited_pages.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+check_cited_page,apps/mcp/src/mentions.ts,85,030,ported,crates/modules/mentions/src/http/cited_pages.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+list_outreach,apps/mcp/src/outreach.ts,22,030,ported,crates/modules/mentions/src/http/threads.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+get_outreach_report,apps/mcp/src/outreach.ts,38,030,ported,crates/modules/mentions/src/http/threads.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+get_outreach_thread,apps/mcp/src/outreach.ts,54,030,ported,crates/modules/mentions/src/http/threads.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+update_outreach_thread,apps/mcp/src/outreach.ts,64,030,ported,crates/modules/mentions/src/http/threads.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+record_outreach_reply,apps/mcp/src/outreach.ts,80,030,ported,crates/modules/mentions/src/http/replies.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+delete_outreach_reply,apps/mcp/src/outreach.ts,95,030,ported,crates/modules/mentions/src/http/replies.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+check_placement,apps/mcp/src/outreach.ts,105,030,ported,crates/modules/mentions/src/placements.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+prepare_follow_up,apps/mcp/src/outreach.ts,115,030,ported,crates/modules/mentions/src/http/follow_ups.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+draft_outreach_reply,apps/mcp/src/outreach.ts,125,030,ported,crates/modules/mentions/src/http/follow_ups.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+redirect_outreach_thread,apps/mcp/src/outreach.ts,135,030,ported,crates/modules/mentions/src/http/follow_ups.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+get_follow_up_settings,apps/mcp/src/outreach.ts,149,030,ported,crates/modules/mentions/src/http/follow_ups.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+save_follow_up_settings,apps/mcp/src/outreach.ts,158,030,ported,crates/modules/mentions/src/http/follow_ups.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+get_site_ownership,apps/mcp/src/ownership.ts,9,025,ported,crates/modules/projects/src/operations.rs,crates/modules/projects/tests/operations.rs::every_operation_is_declared_as_before; crates/api/tests/whole_server/ownership.rs::the_owner_of_a_site_gets_the_recorded_answers
+check_site_ownership,apps/mcp/src/ownership.ts,19,025,ported,crates/modules/projects/src/operations.rs,crates/modules/projects/tests/operations.rs::every_operation_is_declared_as_before; crates/api/tests/whole_server/ownership.rs::the_owner_of_a_site_gets_the_recorded_answers
+list_research_packs,apps/mcp/src/packs.ts,9,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+preview_research_pack,apps/mcp/src/packs.ts,11,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+apply_research_pack,apps/mcp/src/packs.ts,13,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+list_prospect_contacts,apps/mcp/src/pitches.ts,16,030,ported,crates/modules/mentions/src/http/contacts.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+refresh_prospect_contacts,apps/mcp/src/pitches.ts,26,030,ported,crates/modules/mentions/src/http/contacts.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+get_outreach_sender,apps/mcp/src/pitches.ts,36,030,ported,crates/modules/mentions/src/http/sender.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+save_outreach_sender,apps/mcp/src/pitches.ts,46,030,ported,crates/modules/mentions/src/http/sender.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+prepare_pitch,apps/mcp/src/pitches.ts,62,030,ported,crates/modules/mentions/src/http/pitches.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+list_pitches,apps/mcp/src/pitches.ts,79,030,ported,crates/modules/mentions/src/http/pitches.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+get_pitch,apps/mcp/src/pitches.ts,101,030,ported,crates/modules/mentions/src/http/pitches.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+update_pitch,apps/mcp/src/pitches.ts,111,030,ported,crates/modules/mentions/src/http/pitches.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+submit_pitch_draft,apps/mcp/src/pitches.ts,130,030,ported,crates/modules/mentions/src/http/pitches.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+write_pitch,apps/mcp/src/pitches.ts,145,030,ported,crates/modules/mentions/src/http/writing.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+approve_pitch,apps/mcp/src/pitches.ts,155,030,ported,crates/modules/mentions/src/http/approval.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+approve_pitches,apps/mcp/src/pitches.ts,166,030,ported,crates/modules/mentions/src/http/approval.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+get_pitch_handoff,apps/mcp/src/pitches.ts,181,030,ported,crates/modules/mentions/src/http/approval.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+record_pitch_sent,apps/mcp/src/pitches.ts,191,030,ported,crates/modules/mentions/src/http/approval.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+skip_pitch,apps/mcp/src/pitches.ts,206,030,ported,crates/modules/mentions/src/http/pitches.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+create_schedule,apps/mcp/src/plans.ts,18,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+list_schedules,apps/mcp/src/plans.ts,28,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+update_schedule,apps/mcp/src/plans.ts,38,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+save_watch,apps/mcp/src/plans.ts,48,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+run_watch,apps/mcp/src/plans.ts,62,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+schedule_watch,apps/mcp/src/plans.ts,72,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+update_action,apps/mcp/src/plans.ts,83,024,ported,crates/modules/research/src/http/tools.rs,crates/modules/research/tests/operations.rs::every_operation_is_declared_as_before
+list_press_releases,apps/mcp/src/press-releases.ts,32,029,ported,crates/modules/submissions/src/http/press.rs,crates/modules/submissions/src/http/tests/press.rs::an_archived_release_comes_back_as_it_was_and_the_list_counts_every_state
+create_press_release,apps/mcp/src/press-releases.ts,46,029,ported,crates/modules/submissions/src/http/press.rs,crates/modules/submissions/src/http/tests/press.rs::a_release_is_drafted_approved_as_read_and_exported
+get_press_release,apps/mcp/src/press-releases.ts,58,029,ported,crates/modules/submissions/src/http/press.rs,crates/modules/submissions/src/http/tests/press.rs::a_release_stays_in_its_workspace_and_a_viewer_changes_none
+update_press_release,apps/mcp/src/press-releases.ts,69,029,ported,crates/modules/submissions/src/http/press.rs,crates/modules/submissions/src/http/tests/press.rs::a_release_is_drafted_approved_as_read_and_exported
+approve_press_release,apps/mcp/src/press-releases.ts,96,029,ported,crates/modules/submissions/src/http/press.rs,crates/modules/submissions/src/http/tests/press.rs::a_release_is_drafted_approved_as_read_and_exported
+archive_press_release,apps/mcp/src/press-releases.ts,107,029,ported,crates/modules/submissions/src/http/press.rs,crates/modules/submissions/src/http/tests/press.rs::an_archived_release_comes_back_as_it_was_and_the_list_counts_every_state
+restore_press_release,apps/mcp/src/press-releases.ts,116,029,ported,crates/modules/submissions/src/http/press.rs,crates/modules/submissions/src/http/tests/press.rs::an_archived_release_comes_back_as_it_was_and_the_list_counts_every_state
+export_press_release,apps/mcp/src/press-releases.ts,125,029,ported,crates/modules/submissions/src/http/press.rs,crates/modules/submissions/src/http/tests/press.rs::an_approved_release_is_exported_and_a_change_to_nothing_keeps_it
+list_prospects,apps/mcp/src/prospects.ts,15,030,ported,crates/modules/mentions/src/http/prospects.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+get_prospect,apps/mcp/src/prospects.ts,38,030,ported,crates/modules/mentions/src/http/prospects.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+refresh_prospects,apps/mcp/src/prospects.ts,47,030,ported,crates/modules/mentions/src/http/prospects.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+import_prospects,apps/mcp/src/prospects.ts,57,030,ported,crates/modules/mentions/src/http/prospects.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+check_prospect,apps/mcp/src/prospects.ts,71,030,ported,crates/modules/mentions/src/http/prospects.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+update_prospect,apps/mcp/src/prospects.ts,81,030,ported,crates/modules/mentions/src/http/prospects.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+get_outreach_targeting,apps/mcp/src/prospects.ts,96,030,ported,crates/modules/mentions/src/http/targeting.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+save_outreach_targeting,apps/mcp/src/prospects.ts,106,030,ported,crates/modules/mentions/src/http/targeting.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+list_blocked_domains,apps/mcp/src/prospects.ts,121,030,ported,crates/modules/mentions/src/http/targeting.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+block_domains,apps/mcp/src/prospects.ts,130,030,ported,crates/modules/mentions/src/http/targeting.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+unblock_domains,apps/mcp/src/prospects.ts,140,030,ported,crates/modules/mentions/src/http/targeting.rs,crates/modules/mentions/src/http/tests/tools.rs::every_tool_says_and_takes_what_the_old_one_did
+get_provider_settings,apps/mcp/src/providers.ts,36,024,ported,crates/modules/connections/src/agents.rs,crates/modules/connections/tests/operations.rs::every_operation_is_declared_as_before
+connect_provider,apps/mcp/src/providers.ts,46,024,ported,crates/modules/connections/src/agents.rs,crates/modules/connections/src/agents.rs::the_link_leads_to_the_provider_on_the_providers_page
+update_provider_settings,apps/mcp/src/providers.ts,61,024,ported,crates/modules/connections/src/agents.rs,crates/modules/connections/src/agents.rs::a_secret_never_goes_through_an_agent; crates/modules/connections/tests/operations.rs::every_operation_is_declared_as_before
+disconnect_provider,apps/mcp/src/providers.ts,85,024,ported,crates/modules/connections/src/agents.rs,crates/modules/connections/tests/operations.rs::every_operation_is_declared_as_before
+list_reporting_properties,apps/mcp/src/providers.ts,94,024,open,,
+list_public_tools,apps/mcp/src/public-tools.ts,74,028,ported,crates/modules/public-tools/src/http/tools.rs,crates/modules/public-tools/tests/operations.rs::the_module_fits_together; crates/modules/public-tools/src/http/tests.rs::the_catalogue_lists_every_tool_with_its_limit
+get_crawler_identity,apps/mcp/src/public-tools.ts,78,028,ported,crates/modules/public-tools/src/http/tools.rs,crates/modules/public-tools/tests/operations.rs::the_module_fits_together; crates/modules/public-tools/src/http/tests.rs::the_crawler_says_who_it_is_and_where_it_calls_from
+extract_page_outline,apps/mcp/src/public-tools.ts,82,028,ported,crates/modules/public-tools/src/http/tools.rs,crates/modules/public-tools/tests/operations.rs::every_tool_tells_an_agent_what_the_old_one_told; crates/modules/public-tools/src/http/tests/pages.rs::each_check_reads_the_site_a_caller_names
+extract_sitemap_urls,apps/mcp/src/public-tools.ts,86,028,ported,crates/modules/public-tools/src/http/tools.rs,crates/modules/public-tools/tests/operations.rs::every_tool_tells_an_agent_what_the_old_one_told; crates/modules/public-tools/src/http/tests/pages.rs::each_check_reads_the_site_a_caller_names
+check_canonical,apps/mcp/src/public-tools.ts,90,028,ported,crates/modules/public-tools/src/http/tools.rs,crates/modules/public-tools/tests/operations.rs::every_tool_tells_an_agent_what_the_old_one_told; crates/modules/public-tools/src/http/tests/pages.rs::each_check_reads_the_site_a_caller_names
+check_broken_links,apps/mcp/src/public-tools.ts,94,028,ported,crates/modules/public-tools/src/http/tools.rs,crates/modules/public-tools/tests/operations.rs::every_tool_tells_an_agent_what_the_old_one_told; crates/modules/public-tools/src/http/tests/pages.rs::the_parameters_have_their_rules
+check_robots_txt,apps/mcp/src/public-tools.ts,99,028,ported,crates/modules/public-tools/src/http/tools.rs,crates/modules/public-tools/tests/operations.rs::every_tool_tells_an_agent_what_the_old_one_told; crates/modules/public-tools/src/http/tests/pages.rs::a_robots_file_comes_from_the_caller_or_from_the_site
+build_structured_data,apps/mcp/src/public-tools.ts,107,028,ported,crates/modules/public-tools/src/http/tools.rs,crates/modules/public-tools/tests/operations.rs::the_module_fits_together; crates/modules/public-tools/src/http/tests.rs::structured_data_comes_with_its_script_and_its_problems
+analyze_readability,apps/mcp/src/public-tools.ts,113,028,ported,crates/modules/public-tools/src/http/tools.rs,crates/modules/public-tools/tests/operations.rs::the_module_fits_together; crates/modules/public-tools/src/http/tests.rs::a_text_is_measured
+suggest_titles,apps/mcp/src/public-tools.ts,117,028,ported,crates/modules/public-tools/src/http/tools.rs,crates/modules/public-tools/tests/operations.rs::every_tool_tells_an_agent_what_the_old_one_told; crates/modules/public-tools/src/http/tests/writing.rs::the_model_is_asked_and_read_as_before
+suggest_meta_descriptions,apps/mcp/src/public-tools.ts,126,028,ported,crates/modules/public-tools/src/http/tools.rs,crates/modules/public-tools/tests/operations.rs::every_tool_tells_an_agent_what_the_old_one_told; crates/modules/public-tools/src/http/tests/writing.rs::the_model_is_asked_and_read_as_before
+check_keyword_difficulty,apps/mcp/src/public-tools.ts,131,028,open,,
+list_saved_views,apps/mcp/src/saved-views.ts,9,024,ported,crates/modules/reports/src/agents.rs,crates/modules/reports/tests/reports/saved_views.rs::the_routes_answer_every_recorded_call
+get_saved_view,apps/mcp/src/saved-views.ts,27,024,ported,crates/modules/reports/src/agents.rs,crates/modules/reports/tests/reports/saved_views.rs::the_routes_answer_every_recorded_call
+create_saved_view,apps/mcp/src/saved-views.ts,36,024,ported,crates/modules/reports/src/agents.rs,crates/modules/reports/tests/reports/saved_views.rs::the_routes_answer_every_recorded_call
+update_saved_view,apps/mcp/src/saved-views.ts,52,024,ported,crates/modules/reports/src/agents.rs,crates/modules/reports/tests/reports/saved_views.rs::the_routes_answer_every_recorded_call
+get_product_profile,apps/mcp/src/submissions.ts,38,029,ported,crates/modules/submissions/src/http/profile.rs,crates/modules/submissions/src/http/tests.rs::a_profile_is_saved_and_its_revision_rises_only_with_a_change
+save_product_profile,apps/mcp/src/submissions.ts,47,029,ported,crates/modules/submissions/src/http/profile.rs,crates/modules/submissions/src/http/tests.rs::a_profile_is_saved_and_its_revision_rises_only_with_a_change
+refresh_repository_facts,apps/mcp/src/submissions.ts,73,029,ported,crates/modules/submissions/src/http/profile.rs,crates/modules/submissions/src/http/tests/facts.rs::the_facts_of_the_repository_are_read_and_kept_with_the_profile
+search_destinations,apps/mcp/src/submissions.ts,82,029,ported,crates/modules/submissions/src/http/destinations.rs,crates/modules/submissions/src/http/tests.rs::the_catalog_is_searched_by_text_and_kind_in_the_order_of_names
+get_destination,apps/mcp/src/submissions.ts,96,029,ported,crates/modules/submissions/src/http/destinations.rs,crates/modules/submissions/src/http/tests.rs::a_destination_is_read_with_its_playbook
+recommend_destinations,apps/mcp/src/submissions.ts,105,029,ported,crates/modules/submissions/src/http/ranking.rs,crates/modules/submissions/src/http/tests/ranking.rs::a_project_ranks_the_catalog_with_its_entries_and_its_research
+list_destination_candidates,apps/mcp/src/submissions.ts,123,029,ported,crates/modules/submissions/src/http/ranking.rs,crates/modules/submissions/src/http/tests/ranking.rs::the_sites_and_lists_the_catalog_lacks_are_listed
+get_submission_campaign,apps/mcp/src/submissions.ts,134,029,ported,crates/modules/submissions/src/http/campaign.rs,crates/modules/submissions/src/http/tests/campaign.rs::approved_targets_come_due_as_the_pace_allows
+save_submission_campaign,apps/mcp/src/submissions.ts,146,029,ported,crates/modules/submissions/src/http/campaign.rs,crates/modules/submissions/src/http/tests/campaign.rs::saving_proposes_targets_and_keeps_the_decisions_of_the_person
+decide_campaign_target,apps/mcp/src/submissions.ts,165,029,ported,crates/modules/submissions/src/http/campaign.rs,crates/modules/submissions/src/http/tests/campaign.rs::saving_proposes_targets_and_keeps_the_decisions_of_the_person
+approve_campaign_targets,apps/mcp/src/submissions.ts,176,029,ported,crates/modules/submissions/src/http/campaign.rs,crates/modules/submissions/src/http/tests/campaign.rs::approved_targets_come_due_as_the_pace_allows
+list_linked_lists,apps/mcp/src/submissions.ts,185,029,ported,crates/modules/submissions/src/http/ranking.rs,crates/modules/submissions/src/http/tests/ranking.rs::the_sites_and_lists_the_catalog_lacks_are_listed
+prepare_submission,apps/mcp/src/submissions.ts,197,029,ported,crates/modules/submissions/src/http/prepare.rs,crates/modules/submissions/src/http/tests/prepare.rs::an_entry_is_prepared_against_the_list_as_it_is_now; crates/modules/submissions/src/http/tests/prepare.rs::a_request_key_gives_the_entry_it_made
+list_submissions,apps/mcp/src/submissions.ts,213,029,ported,crates/modules/submissions/src/http/entries.rs,crates/modules/submissions/src/http/tests.rs::an_entry_is_approved_handed_over_and_recorded
+get_submission_summary,apps/mcp/src/submissions.ts,222,029,ported,crates/modules/submissions/src/http/summary.rs,crates/modules/submissions/src/http/tests/summary.rs::the_summary_counts_the_stages_with_the_product_site
+get_submission_report,apps/mcp/src/submissions.ts,231,029,ported,crates/modules/submissions/src/http/report.rs,crates/modules/submissions/src/http/tests/summary.rs::the_report_has_a_line_per_entry_the_oldest_first
+get_submission_report_share,apps/mcp/src/submissions.ts,244,029,ported,crates/modules/submissions/src/http/share.rs,crates/modules/submissions/src/http/tests/links.rs::a_report_link_needs_a_profile_and_works_a_week_by_default
+share_submission_report,apps/mcp/src/submissions.ts,253,029,ported,crates/modules/submissions/src/http/share.rs,crates/modules/submissions/src/http/tests/links.rs::a_report_link_needs_a_profile_and_works_a_week_by_default
+revoke_submission_report_share,apps/mcp/src/submissions.ts,263,029,ported,crates/modules/submissions/src/http/share.rs,crates/modules/submissions/src/http/tests/links.rs::a_report_link_ends_when_it_is_replaced_runs_out_or_is_revoked
+get_listing_badge,apps/mcp/src/submissions.ts,272,029,ported,crates/modules/submissions/src/http/badge.rs,crates/modules/submissions/src/http/tests/links.rs::a_badge_needs_a_profile_and_stays_off_until_someone_turns_it_on
+enable_listing_badge,apps/mcp/src/submissions.ts,283,029,ported,crates/modules/submissions/src/http/badge.rs,crates/modules/submissions/src/http/tests/links.rs::a_badge_needs_a_profile_and_stays_off_until_someone_turns_it_on
+disable_listing_badge,apps/mcp/src/submissions.ts,296,029,ported,crates/modules/submissions/src/http/badge.rs,crates/modules/submissions/src/http/tests/links.rs::a_badge_ends_when_it_is_replaced_or_turned_off_and_not_before
+get_submission,apps/mcp/src/submissions.ts,305,029,ported,crates/modules/submissions/src/http/entries.rs,crates/modules/submissions/src/http/tests.rs::an_entry_is_approved_handed_over_and_recorded
+update_submission_draft,apps/mcp/src/submissions.ts,314,029,ported,crates/modules/submissions/src/http/prepare.rs,crates/modules/submissions/src/http/tests/prepare.rs::a_draft_is_changed_and_prepared_again
+suggest_submission_summary,apps/mcp/src/submissions.ts,329,029,ported,crates/modules/submissions/src/http/suggest.rs,crates/modules/submissions/src/http/tests/suggest.rs::the_connected_model_writes_a_summary_within_the_limit_without_saving_it
+refresh_submission,apps/mcp/src/submissions.ts,339,029,ported,crates/modules/submissions/src/http/prepare.rs,crates/modules/submissions/src/http/tests/prepare.rs::a_draft_is_changed_and_prepared_again
+withdraw_submission,apps/mcp/src/submissions.ts,349,029,ported,crates/modules/submissions/src/http/entries.rs,crates/modules/submissions/src/http/tests.rs::an_entry_is_skipped_withdrawn_and_refused_with_the_old_sentences
+skip_submission,apps/mcp/src/submissions.ts,358,029,ported,crates/modules/submissions/src/http/entries.rs,crates/modules/submissions/src/http/tests.rs::an_entry_is_skipped_withdrawn_and_refused_with_the_old_sentences
+approve_submission,apps/mcp/src/submissions.ts,367,029,ported,crates/modules/submissions/src/http/entries.rs,crates/modules/submissions/src/http/tests.rs::an_entry_is_approved_handed_over_and_recorded
+get_submission_handoff,apps/mcp/src/submissions.ts,377,029,ported,crates/modules/submissions/src/http/entries.rs,crates/modules/submissions/src/http/tests.rs::an_entry_is_approved_handed_over_and_recorded
+list_submission_replacements,apps/mcp/src/submissions.ts,387,029,ported,crates/modules/submissions/src/http/ranking.rs,crates/modules/submissions/src/http/tests/ranking.rs::an_entry_taken_back_is_replaced_by_the_next_destination
+record_submission_result,apps/mcp/src/submissions.ts,399,029,ported,crates/modules/submissions/src/http/entries.rs,crates/modules/submissions/src/http/tests.rs::an_entry_is_approved_handed_over_and_recorded
+check_submission,apps/mcp/src/submissions.ts,415,029,ported,crates/modules/submissions/src/http/check.rs,crates/modules/submissions/src/http/tests/check.rs::a_pull_request_is_followed_until_it_is_merged; crates/modules/submissions/src/http/tests/check.rs::a_listing_page_is_followed_with_its_link_until_it_goes_away
+get_github_connection,apps/mcp/src/submissions.ts,425,029,ported,crates/modules/submissions/src/http/connection.rs,crates/modules/submissions/src/http/tests/connection.rs::a_workspace_connects_one_github_account_with_a_classic_token_and_never_shows_it_again
+disconnect_github,apps/mcp/src/submissions.ts,435,029,ported,crates/modules/submissions/src/http/connection.rs,crates/modules/submissions/src/http/tests/connection.rs::a_workspace_connects_one_github_account_with_a_classic_token_and_never_shows_it_again
+list_workspace_members,apps/mcp/src/workspace.ts,7,025,ported,crates/modules/workspaces/src/operations/people.rs,crates/modules/workspaces/tests/operations.rs; crates/modules/workspaces/tests/requests.rs::an_owner_invites_people_by_link_sets_their_roles_and_removes_them

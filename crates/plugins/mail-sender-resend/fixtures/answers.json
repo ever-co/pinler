@@ -1,0 +1,131 @@
+{
+  "about": "Answers in the form of the public documentation of Resend (https://resend.com/docs/api-reference), written by us with made-up values. Answers of a real account in test mode take their place later, without addresses and keys.",
+  "answers": {
+    "taken": {
+      "status": 200,
+      "json": { "id": "{id}" }
+    },
+    "mail": {
+      "status": 200,
+      "json": {
+        "object": "email",
+        "id": "{id}",
+        "message_id": "{number}",
+        "to": ["somebody"],
+        "created_at": "2026-03-02T12:00:00.000000+00:00",
+        "last_event": "delivered"
+      }
+    },
+    "not-there": {
+      "status": 404,
+      "json": { "statusCode": 404, "name": "not_found", "message": "There is no such mail." }
+    },
+    "busy": {
+      "status": 503,
+      "json": { "statusCode": 503, "name": "service_unavailable", "message": "The service is not there now." }
+    },
+    "too-many": {
+      "status": 429,
+      "headers": { "ratelimit-limit": "10", "ratelimit-remaining": "0" },
+      "json": { "statusCode": 429, "name": "rate_limit_exceeded", "message": "Too many requests." }
+    },
+    "plan-used": {
+      "status": 429,
+      "json": { "statusCode": 429, "name": "monthly_quota_exceeded", "message": "The plan of this month is used." }
+    },
+    "not-valid": {
+      "status": 422,
+      "json": { "statusCode": 422, "name": "missing_required_field", "message": "A field is missing." }
+    },
+    "wrong-address": {
+      "status": 422,
+      "json": { "statusCode": 422, "name": "validation_error", "message": "Invalid `to` field: somebody." }
+    },
+    "wrong-key": {
+      "status": 401,
+      "json": { "statusCode": 401, "name": "validation_error", "message": "API key is invalid" }
+    },
+    "test-mode": {
+      "status": 403,
+      "json": { "statusCode": 403, "name": "validation_error", "message": "You can only send testing emails to yourself." }
+    },
+    "not-proven": {
+      "status": 403,
+      "json": { "statusCode": 403, "name": "validation_error", "message": "The example.com domain is not verified." }
+    },
+    "another-text": {
+      "status": 409,
+      "json": { "statusCode": 409, "name": "invalid_idempotent_request", "message": "This key came with another body." }
+    },
+    "only-sends": {
+      "status": 401,
+      "json": { "statusCode": 401, "name": "restricted_api_key", "message": "This API key is restricted to only send emails" }
+    },
+    "domains": {
+      "status": 200,
+      "json": {
+        "object": "list",
+        "has_more": true,
+        "data": [
+          { "id": "d-1", "name": "example.org", "status": "verified", "region": "eu-west-1" },
+          { "id": "d-2", "name": "example.net", "status": "failed", "region": "eu-west-1" }
+        ]
+      }
+    },
+    "more-domains": {
+      "status": 200,
+      "json": {
+        "object": "list",
+        "has_more": false,
+        "data": [{ "id": "d-3", "name": "news.example.com", "status": "pending", "region": "eu-west-1" }]
+      }
+    },
+    "no-domains": {
+      "status": 200,
+      "json": { "object": "list", "has_more": false, "data": [] }
+    },
+    "counts-nothing": {
+      "status": 200,
+      "json": {
+        "object": "domain", "id": "d-1", "name": "example.org", "status": "verified",
+        "open_tracking": false, "click_tracking": false, "records": []
+      }
+    },
+    "counts": {
+      "status": 200,
+      "json": {
+        "object": "domain", "id": "d-1", "name": "example.org", "status": "verified",
+        "open_tracking": true, "click_tracking": true, "records": []
+      }
+    },
+    "domain": {
+      "status": 200,
+      "json": {
+        "object": "domain",
+        "id": "d-3",
+        "name": "news.example.com",
+        "status": "pending",
+        "open_tracking": false,
+        "click_tracking": false,
+        "records": [
+          {
+            "record": "SPF", "name": "send.news", "type": "MX", "ttl": "Auto", "status": "verified",
+            "value": "feedback.example.net", "priority": 10
+          },
+          {
+            "record": "SPF", "name": "send.news", "type": "TXT", "ttl": "Auto", "status": "pending",
+            "value": "v=spf1 include:example.net ~all"
+          },
+          {
+            "record": "DKIM", "name": "resend._domainkey.news", "type": "TXT", "ttl": "Auto", "status": "not_started",
+            "value": "p=made-up"
+          },
+          {
+            "record": "Receiving", "name": "news", "type": "MX", "ttl": "Auto", "status": "not_started",
+            "value": "inbound.example.net", "priority": 10
+          }
+        ]
+      }
+    }
+  }
+}

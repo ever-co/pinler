@@ -1,0 +1,6 @@
+{
+  "site": "https://shelf.test",
+  "serves": ["github-pull-request", "web-form"],
+  "sends": ["github-pull-request"],
+  "steps": ["Open the shelf.", "Put the prepared entry on it."]
+}

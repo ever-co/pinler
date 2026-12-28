@@ -1,0 +1,16 @@
+data: {"id":"chatcmpl-made-up-1","object":"chat.completion.chunk","created":1767225600,"model":"made-up-model","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}],"usage":null}
+
+data: {"id":"chatcmpl-made-up-1","object":"chat.completion.chunk","created":1767225600,"model":"made-up-model","choices":[{"index":0,"delta":{"reasoning_content":"The question asks about Sundays."},"finish_reason":null}],"usage":null}
+
+: keep-alive
+
+data: {"id":"chatcmpl-made-up-1","object":"chat.completion.chunk","created":1767225600,"model":"made-up-model","choices":[{"index":0,"delta":{"content":"Open on Sundays "},"finish_reason":null}],"usage":null}
+
+data: {"id":"chatcmpl-made-up-1","object":"chat.completion.chunk","created":1767225600,"model":"made-up-model","choices":[{"index":0,"delta":{"content":"from 10 to 4."},"finish_reason":null}],"usage":null}
+
+data: {"id":"chatcmpl-made-up-1","object":"chat.completion.chunk","created":1767225600,"model":"made-up-model","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":null}
+
+data: {"id":"chatcmpl-made-up-1","object":"chat.completion.chunk","created":1767225600,"model":"made-up-model","choices":[],"usage":{"prompt_tokens":210,"completion_tokens":30,"total_tokens":240}}
+
+data: [DONE]
+

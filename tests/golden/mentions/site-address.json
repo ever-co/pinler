@@ -1,0 +1,7 @@
+{
+"from": ["apps/api/src/prospects.ts"],
+"cases": [
+{"input":["example.org"],"output":"https://example.org/"},
+{"input":["x.example"],"output":"https://x.example/"}
+]
+}

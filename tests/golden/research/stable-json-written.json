@@ -1,0 +1,22 @@
+{
+"from": ["apps/api/src/research.service.ts"],
+"cases": [
+{"name":"numbers as a supplier writes them","input":["{\"whole\":3.0,\"fraction\":2.50,\"large\":1e21,\"small\":1e-7,\"negative\":-0,\"exponent\":1e3}"],"output":"{\"exponent\":1000,\"fraction\":2.5,\"large\":1e+21,\"negative\":0,\"small\":1e-7,\"whole\":3}"},
+{"name":"the number written 3.0","input":["3.0"],"output":"3"},
+{"name":"the number written -0","input":["-0"],"output":"0"},
+{"name":"the number written -0.0","input":["-0.0"],"output":"0"},
+{"name":"the number written 1E3","input":["1E3"],"output":"1000"},
+{"name":"the number written 0.1","input":["0.1"],"output":"0.1"},
+{"name":"the number written 100000000000000000000","input":["100000000000000000000"],"output":"100000000000000000000"},
+{"name":"the number written 9007199254740993","input":["9007199254740993"],"output":"9007199254740992"},
+{"name":"the number written 1e400","input":["1e400"],"output":"null"},
+{"name":"the number written -1e400","input":["-1e400"],"output":"null"},
+{"name":"the number written 5e-324","input":["5e-324"],"output":"5e-324"},
+{"name":"the number written 2e-324","input":["2e-324"],"output":"0"},
+{"name":"a name twice: the last value counts","input":["{\"a\":1,\"a\":2}"],"output":"{\"a\":2}"},
+{"name":"an escaped letter","input":["\"T\\u00e9e\""],"output":"\"Tée\""},
+{"name":"half of a pair, escaped","input":["\"\\ud83d\""],"output":"\"\\ud83d\""},
+{"name":"a name that is the prototype of objects","input":["{\"__proto__\":1,\"a\":2}"],"output":"{\"__proto__\":1,\"a\":2}"},
+{"name":"spaces around and between","input":[" { \"b\" : 1 ,\n \"a\" : [ 2 , 1 ] } "],"output":"{\"a\":[2,1],\"b\":1}"}
+]
+}

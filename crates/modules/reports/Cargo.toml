@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-mod-reports"
+description = "The reports of a project: the questions of its stored answers, grouped as a report definition says, with their evidence, the views of reports people saved, and agency reports over the counts clients approved."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-audits-api.workspace = true
+ever-pinler-auth.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-db.workspace = true
+ever-pinler-http.workspace = true
+ever-pinler-module-api.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-projects-api.workspace = true
+ever-pinler-public-links-api.workspace = true
+ever-pinler-reports-api.workspace = true
+ever-pinler-research-data-api.workspace = true
+ever-pinler-stable-json.workspace = true
+
+axum.workspace = true
+sea-orm.workspace = true
+sea-orm-migration.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+time.workspace = true
+url.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+ever-pinler-audits-api = { workspace = true, features = ["testing"] }
+ever-pinler-db = { workspace = true, features = ["testing"] }
+ever-pinler-events.workspace = true
+ever-pinler-jobs = { workspace = true, features = ["testing"] }
+ever-pinler-metrics.workspace = true
+ever-pinler-plugin-host.workspace = true
+ever-pinler-projects-api = { workspace = true, features = ["testing"] }
+ever-pinler-reports-api = { workspace = true, features = ["testing"] }
+ever-pinler-research-data-api = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+ever-pinler-vault.workspace = true
+
+tempfile.workspace = true
+tokio.workspace = true
+tower.workspace = true

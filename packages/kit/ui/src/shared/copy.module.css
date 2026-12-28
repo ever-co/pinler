@@ -1,0 +1,11 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .token {
+    margin-block: 1rem;
+  }
+  .byHand {
+    display: grid;
+    gap: 4px;
+    font-size: 14px;
+  }
+}

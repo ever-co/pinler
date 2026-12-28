@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: Apache-2.0
+# The sentences that Pinler adds below a mail, in German. They are part of what a person approves.
+#
+# `read_by` names the person who speaks the language and has read them. Until then a text in this language cannot be
+# approved, the same as in a language without a file.
+language: de
+read_by: null
+read_on: null
+
+# Both ways to speak to somebody. The voice of the project says which one is taken.
+forms: [Sie, du]
+
+# Who stands behind the mail, in every mail.
+who: "{legal_name}, {postal_address}"
+who_with_name: "{name} ist ein Produkt von {legal_name}, {postal_address}"
+
+# A confirmation, or another mail that somebody caused.
+service:
+  why:
+    Sie: Sie erhalten diese E-Mail, weil {address} bei {name} eingetragen wurde.
+    du: Du erhältst diese E-Mail, weil {address} bei {name} eingetragen wurde.
+
+# News, a series, a welcome.
+marketing:
+  why:
+    Sie: Sie erhalten diese E-Mail, weil Sie sich für {audience} angemeldet haben.
+    du: Du erhältst diese E-Mail, weil du dich für {audience} angemeldet hast.
+  way_out: Diese Liste verlassen
+
+# A letter to somebody who did not sign up.
+outreach:
+  origin:
+    Sie: Ihre Adresse stand am {day} auf {place}.
+    du: Deine Adresse stand am {day} auf {place}.
+  origin_told:
+    Sie: "{who} hat uns am {day} Ihre Adresse gegeben."
+    du: "{who} hat uns am {day} deine Adresse gegeben."
+  write_back:
+    Sie: Antworten Sie kurz, wenn Sie nichts mehr von uns hören möchten.
+    du: Antworte kurz, wenn du nichts mehr von uns hören möchtest.
+  # Never "abmelden": as an answer, that one word asks for no more mail.
+  way_out: Oder hier klicken

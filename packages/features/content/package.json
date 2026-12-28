@@ -1,0 +1,27 @@
+{
+  "name": "@ever-pinler/feature-content",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ever-pinler/contract-feature": "workspace:*",
+    "@ever-pinler/kit-ui": "workspace:*",
+    "@ever-pinler/runtime-api-client": "workspace:*",
+    "@ever-pinler/runtime-data": "workspace:*",
+    "@ever-pinler/runtime-strings": "workspace:*",
+    "@solidjs/web": "2.0.5",
+    "solid-js": "2.0.5"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}

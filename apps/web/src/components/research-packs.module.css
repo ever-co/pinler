@@ -1,0 +1,17 @@
+.packs {
+  padding: 0.85rem 0;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--line, currentColor);
+}
+.packs summary { cursor: pointer; width: fit-content; font-weight: 600; }
+.detail { display: grid; gap: 0.8rem; min-width: 0; padding: 1rem 0 0.4rem; }
+.detail label { display: grid; gap: 0.4rem; max-width: 25rem; }
+.detail p { margin: 0; }
+.detail button + p { margin-top: 0.5rem; }
+.checks { display: grid; list-style: none; gap: 0.8rem; padding: 0; margin: 0; }
+.checks li { display: grid; gap: 0.3rem; min-width: 0; overflow-wrap: anywhere; }
+.checks span, .checks dl, .checks small { font-size: 0.88rem; }
+.checks dl { margin: 0; }
+.checks dl div { display: flex; gap: 0.45rem; align-items: baseline; flex-wrap: wrap; }
+.checks dt { font-weight: 600; }
+.checks dd { margin: 0; }

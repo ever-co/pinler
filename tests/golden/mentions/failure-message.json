@@ -1,0 +1,11 @@
+{
+"from": ["apps/api/src/pitches.service.ts"],
+"cases": [
+{"note":"the error is made from its kind","input":[{"kind":"unreadable","message":"The model returned an empty pitch. Try again."},"model"],"output":"The model returned an empty pitch. Try again."},
+{"note":"the error is made from its kind","input":[{"kind":"http","message":"The writer is not connected."},"save"],"output":"The writer is not connected."},
+{"note":"the error is made from its kind","input":[{"kind":"plain","message":"The model is busy. Try again in a minute."},"model"],"output":"The model is busy. Try again in a minute."},
+{"note":"the error is made from its kind","input":[{"kind":"plain","message":"Lost the connection."},"save"],"output":"Pinler could not finish this pitch. Try again."},
+{"note":"the error is made from its kind","input":[{"kind":"plain","message":""},"model"],"output":"Pinler could not finish this pitch. Try again."},
+{"note":"the error is made from its kind","input":[{"kind":"text","message":"A string thrown"},"model"],"output":"Pinler could not finish this pitch. Try again."}
+]
+}

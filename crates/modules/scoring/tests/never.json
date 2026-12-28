@@ -1,0 +1,13 @@
+[
+  {"article": "9", "says": "racial or ethnic origin", "refused": ["person.racial-origin", "person.ethnic-origin", "people.race", "people.ethnicity", "people.ethnic", "people.racial"]},
+  {"article": "9", "says": "political opinions", "refused": ["person.political-opinions", "people.politics", "people.political", "people.party"]},
+  {"article": "9", "says": "religious or philosophical beliefs", "refused": ["person.religious-beliefs", "person.philosophical-beliefs", "people.religion", "people.faith", "people.belief", "people.beliefs"]},
+  {"article": "9", "says": "trade union membership", "refused": ["person.trade-union-member", "people.union"]},
+  {"article": "9", "says": "genetic data", "refused": ["person.genetic-data", "people.genetic"]},
+  {"article": "9", "says": "biometric data", "refused": ["person.biometric-data", "people.biometric"]},
+  {"article": "9", "says": "data concerning health", "refused": ["person.health-data", "person.medical-record", "people.disability", "people.disabled", "people.pregnancy", "people.pregnant"]},
+  {"article": "9", "says": "sex life or sexual orientation", "refused": ["person.sex-life", "person.sexual-orientation", "people.sexual", "people.sexuality", "people.orientation"]},
+  {"article": "10", "says": "criminal convictions and offences", "refused": ["person.criminal-convictions", "people.criminal", "people.conviction", "people.offence", "people.offences"]},
+  {"article": "near it", "says": "who somebody is", "refused": ["person.citizenship", "people.nationality", "people.marital-status", "people.married", "people.age", "contact.firstName"]},
+  {"article": "none", "says": "what somebody did, and what only looks like a word of the list", "allowed": ["inbox.message", "inbox.replied", "forms.sent", "subscribers.confirmed", "content.page-view", "links.clicked", "deals.won", "company.employees", "people.title-changed", "bookings.kept"]}
+]

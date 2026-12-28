@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-link-marks"
+description = "Marks in a link that say where it stands: written, read, and never one that holds a person."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-host-rules.workspace = true
+ever-pinler-text-rules.workspace = true
+
+serde = { workspace = true, features = ["derive"] }
+thiserror.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

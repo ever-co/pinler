@@ -1,0 +1,171 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=spam-words.schema.json
+# Phrases an honest visitor of a form hardly writes. An answer with one of them goes to the list "looks like spam", where a
+# person can take it over. Nobody is refused because of a word. A phrase that stands in the form itself does not count: who
+# asks about loans gets answers about loans. A star at the beginning or the end of a word stands for more letters.
+phrases:
+  - language: en
+    reason: links-for-sale
+    words:
+      - "guest post on your site"
+      - "guest post on your website"
+      - "sponsored post on your site"
+      - "sponsored post on your website"
+      - "do follow link*"
+      - "dofollow link*"
+      - "dofollow backlink*"
+      - "buy backlinks"
+      - "high da backlinks"
+      - "link insertion*"
+      - "you on the first page"
+      - "your website on the first page"
+      - "your site on the first page"
+      - "targeted traffic to your"
+      - "buy website traffic"
+      - "increase your domain authority"
+  - language: en
+    reason: easy-money
+    words:
+      - "earn money online"
+      - "make money online"
+      - "passive income"
+      - "work from home and earn"
+      - "double your bitcoin"
+      - "double your investment"
+      - "guaranteed profit*"
+      - "guaranteed returns"
+      - "crypto investment platform"
+      - "forex signals"
+      - "instant loan*"
+      - "loan offer"
+      - "business loan without"
+      - "you have won"
+      - "lottery winner*"
+      - "unclaimed inheritance"
+      - "claim your prize"
+  - language: en
+    reason: betting
+    words: ["online casino*", "casino bonus*", "free spins", "sports betting tips", "betting site*", "slot games online"]
+  - language: en
+    reason: medicine
+    words: ["viagra", "cialis", "levitra", "without prescription", "no prescription needed", "cheap pills", "weight loss pills"]
+  - language: en
+    reason: adult
+    words: ["adult dating", "sex dating", "escort service*", "porn*", "hot girls", "nude photos"]
+  - language: de
+    reason: links-for-sale
+    words: ["gastbeitrag auf ihrer website", "gastartikel auf ihrer website", "backlinks kaufen", "dofollow links", "ihre website auf die erste seite", "ihre webseite auf die erste seite"]
+  - language: de
+    reason: easy-money
+    words: ["geld verdienen im internet", "online geld verdienen", "passives einkommen", "kredit ohne schufa", "sofortkredit*", "garantierte rendite", "sie haben gewonnen"]
+  - language: de
+    reason: betting
+    words: ["online casino*", "onlinecasino*", "casino bonus", "freispiele", "sportwetten tipps"]
+  - language: de
+    reason: medicine
+    words: ["ohne rezept bestellen", "rezeptfrei kaufen", "potenzmittel", "abnehmpillen"]
+  - language: de
+    reason: adult
+    words: ["sexkontakte", "sexdating", "erotikkontakte", "escortservice*"]
+  - language: fr
+    reason: links-for-sale
+    words: ["article invité sur votre site", "article sponsorisé sur votre site", "acheter des backlinks", "votre site en première page"]
+  - language: fr
+    reason: easy-money
+    words: ["gagner de l argent en ligne", "revenu passif", "revenus passifs", "offre de prêt entre particuliers", "prêt sans justificatif", "vous avez gagné"]
+  - language: fr
+    reason: betting
+    words: ["casino en ligne", "bonus de casino", "tours gratuits", "paris sportifs en ligne"]
+  - language: fr
+    reason: medicine
+    words: ["sans ordonnance", "pilules pour maigrir"]
+  - language: fr
+    reason: adult
+    words: ["plan cul", "rencontre* sexe", "rencontres adultes"]
+  - language: es
+    reason: links-for-sale
+    words: ["artículo patrocinado en su sitio", "artículo patrocinado en tu sitio", "comprar backlinks", "su sitio en la primera página", "tu sitio en la primera página"]
+  - language: es
+    reason: easy-money
+    words: ["ganar dinero en línea", "ganar dinero online", "ingresos pasivos", "préstamo* sin aval", "préstamos rápidos", "ha ganado un premio"]
+  - language: es
+    reason: betting
+    words: ["casino online", "casino en línea", "giros gratis", "apuestas deportivas en línea"]
+  - language: es
+    reason: medicine
+    words: ["sin receta médica", "pastillas para adelgazar"]
+  - language: es
+    reason: adult
+    words: ["citas sexuales", "contactos eróticos", "servicio de escorts"]
+  - language: it
+    reason: links-for-sale
+    words: ["articolo sponsorizzato sul tuo sito", "articolo sponsorizzato sul vostro sito", "comprare backlink", "il tuo sito in prima pagina", "il vostro sito in prima pagina"]
+  - language: it
+    reason: easy-money
+    words: ["guadagnare soldi online", "guadagnare online", "reddito passivo", "prestito tra privati", "prestiti veloci", "hai vinto un premio"]
+  - language: it
+    reason: betting
+    words: ["casinò online", "bonus casinò", "giri gratis", "scommesse sportive online"]
+  - language: it
+    reason: medicine
+    words: ["senza ricetta medica", "pillole dimagranti"]
+  - language: it
+    reason: adult
+    words: ["incontri sessuali", "incontri per adulti", "servizio escort"]
+  - language: nl
+    reason: links-for-sale
+    words: ["gastblog op uw website", "gastblog op je website", "backlinks kopen", "uw website op de eerste pagina", "je website op de eerste pagina"]
+  - language: nl
+    reason: easy-money
+    words: ["geld verdienen online", "online geld verdienen", "passief inkomen", "lening zonder bkr", "u heeft gewonnen"]
+  - language: nl
+    reason: betting
+    words: ["online casino*", "gratis spins", "casinobonus*"]
+  - language: nl
+    reason: medicine
+    words: ["zonder recept bestellen", "zonder recept kopen", "afslankpillen"]
+  - language: nl
+    reason: adult
+    words: ["sekscontact*", "seksdate*", "escortservice*"]
+  - language: pt
+    reason: links-for-sale
+    words: ["artigo patrocinado no seu site", "comprar backlinks", "seu site na primeira página"]
+  - language: pt
+    reason: easy-money
+    words: ["ganhar dinheiro online", "ganhar dinheiro na internet", "renda passiva", "rendimento passivo", "empréstimo sem consulta", "empréstimo entre particulares", "você ganhou um prêmio"]
+  - language: pt
+    reason: betting
+    words: ["cassino online", "casino online", "rodadas grátis", "apostas esportivas online"]
+  - language: pt
+    reason: medicine
+    words: ["sem receita médica", "comprimidos para emagrecer"]
+  - language: pt
+    reason: adult
+    words: ["encontros sexuais", "acompanhantes de luxo"]
+  - language: pl
+    reason: links-for-sale
+    words: ["artykuł sponsorowany na państwa stronie", "artykuł sponsorowany na twojej stronie", "kup backlinki", "twoją stronę na pierwszej stronie"]
+  - language: pl
+    reason: easy-money
+    words: ["zarabianie w internecie", "zarabiaj online", "dochód pasywny", "pożyczka bez bik", "chwilówki online", "wygrałeś nagrodę"]
+  - language: pl
+    reason: betting
+    words: ["kasyno online", "darmowe spiny", "bonus kasynowy"]
+  - language: pl
+    reason: medicine
+    words: ["bez recepty kup*", "tabletki na odchudzanie"]
+  - language: pl
+    reason: adult
+    words: ["seks randki", "sex randki", "anonse erotyczne"]
+  - language: ar
+    reason: easy-money
+    words: ["اربح المال من الإنترنت", "الربح من الإنترنت", "دخل سلبي", "قرض فوري", "لقد فزت"]
+  - language: ar
+    reason: betting
+    words: ["كازينو اون لاين", "كازينو أونلاين", "مراهنات رياضية"]
+  - language: he
+    reason: easy-money
+    words: ["להרוויח כסף מהבית", "הכנסה פסיבית", "הלוואה מיידית", "הלוואה ללא ערבים", "זכית בפרס"]
+  - language: he
+    reason: betting
+    words: ["קזינו אונליין", "הימורי ספורט", "ספינים חינם"]

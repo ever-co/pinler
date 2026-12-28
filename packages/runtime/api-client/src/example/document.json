@@ -1,0 +1,353 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Words",
+    "version": "1"
+  },
+  "paths": {
+    "/v1/words": {
+      "get": {
+        "summary": "Lists the words of the workspace.",
+        "operationId": "listWords",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/WordState"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WordView"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-pinler-policy": {
+          "access": {
+            "credential": "signed_in"
+          },
+          "request_key": {
+            "on_repeat": "none"
+          },
+          "rate": "standard",
+          "origins": "own"
+        }
+      },
+      "post": {
+        "summary": "Adds a word.",
+        "operationId": "addWord",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddWord"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WordView"
+                }
+              }
+            }
+          }
+        },
+        "x-pinler-policy": {
+          "access": {
+            "credential": "signed_in"
+          },
+          "request_key": {
+            "on_repeat": "stored_answer",
+            "required": false
+          },
+          "rate": "standard",
+          "origins": "own"
+        }
+      }
+    },
+    "/v1/words/{id}": {
+      "get": {
+        "summary": "Reads a word.",
+        "operationId": "readWord",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WordView"
+                }
+              }
+            }
+          }
+        },
+        "x-pinler-policy": {
+          "access": {
+            "credential": "signed_in"
+          },
+          "request_key": {
+            "on_repeat": "none"
+          },
+          "rate": "standard",
+          "origins": "own"
+        }
+      },
+      "delete": {
+        "summary": "Removes a word.",
+        "operationId": "removeWord",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "x-pinler-policy": {
+          "access": {
+            "credential": "signed_in"
+          },
+          "request_key": {
+            "on_repeat": "none"
+          },
+          "rate": "standard",
+          "origins": "own"
+        }
+      }
+    },
+    "/v1/words/{id}/orders": {
+      "post": {
+        "summary": "Orders a print of a word.",
+        "operationId": "orderPrint",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrintOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WordView"
+                }
+              }
+            }
+          }
+        },
+        "x-pinler-policy": {
+          "access": {
+            "credential": "signed_in"
+          },
+          "request_key": {
+            "on_repeat": "record_answers",
+            "required": true
+          },
+          "rate": "standard",
+          "origins": "own"
+        }
+      }
+    },
+    "/v1/words/{id}/picture.svg": {
+      "get": {
+        "summary": "A word as a picture.",
+        "operationId": "readPicture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "image/svg+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "x-pinler-policy": {
+          "access": {
+            "credential": "signed_in"
+          },
+          "request_key": {
+            "on_repeat": "none"
+          },
+          "rate": "standard",
+          "origins": "own"
+        }
+      }
+    },
+    "/hooks/words": {
+      "post": {
+        "summary": "Takes a word from another program.",
+        "operationId": "receiveWord",
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "x-pinler-policy": {
+          "access": {
+            "credential": "signed_in"
+          },
+          "request_key": {
+            "on_repeat": "none"
+          },
+          "rate": "standard",
+          "origins": "any"
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AddWord": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "additionalProperties": false
+      },
+      "PrintOrder": {
+        "type": "object",
+        "required": [
+          "copies"
+        ],
+        "properties": {
+          "copies": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "WordState": {
+        "type": "string",
+        "enum": [
+          "new",
+          "measured"
+        ]
+      },
+      "WordView": {
+        "type": "object",
+        "description": "A word.",
+        "required": [
+          "id",
+          "text",
+          "state"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "text": {
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/WordState"
+          },
+          "length": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Its length. Absent until it was measured."
+          }
+        }
+      }
+    }
+  }
+}

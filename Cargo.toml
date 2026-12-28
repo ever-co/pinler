@@ -1,0 +1,632 @@
+# SPDX-License-Identifier: Apache-2.0
+# Ever Pinler, the Rust workspace.
+#
+# Crates live in tiers. A crate depends on its own tier or a lower one, never on a higher one:
+#   T0 core          pure types, no input or output
+#   T1 contracts     the manifest, the host handle, one crate per seam and per module service
+#   T2 primitives    database, HTTP, sign-in, sealing, jobs, events, outbound calls, metrics
+#   T2 libraries     crates/libs/<name>, shared by two parts, without a database
+#   T3 host          the Module trait and the registry
+#   T4 modules       crates/modules/<id>, never another module or a plugin
+#   T4 plugins       crates/plugins/<id>, only T0, T1 and libraries
+#   T5 composition   the only place that names concrete modules and plugins
+#   T6 proof         tests across crates
+#   Clients          programs that speak the public HTTP API; they see the core, the contracts and the libraries
+# One member per line, under the heading of its tier.
+
+[workspace]
+resolver = "3"
+members = [
+  # T0 core
+  "crates/core",                    # ids, time, problems, principal, scope, settings from the environment
+  "crates/test-utils",              # for tests only: a database for each, a fixed clock, made-up workspaces
+  # T1 contracts
+  "crates/plugin-api",              # the manifest, what the host hands a plugin, agent tool notes
+  "crates/contracts/audit-rule",    # a page as a site audit read it
+  "crates/contracts/audits-api",    # the end of a crawl of a site
+  "crates/contracts/catalog",       # outside services and what they can do, described in files
+  "crates/contracts/tool-runner",   # runs a described tool: its price, the call, long work
+  "crates/contracts/events",        # the envelope of an event, the trait of a typed event
+  "crates/contracts/identity-api",  # sessions, people, places for visitors, the ways to sign in
+  "crates/contracts/identity-provider",  # signing in with an account of another server
+  "crates/contracts/source-control",  # a source-control host: reading repositories, writing as a connected account
+  "crates/contracts/research-provider",  # research providers: the plan of a run, the run, keyword figures
+  "crates/contracts/page-rule",     # rules that judge one page of a page audit, and the client that asks them
+  "crates/contracts/recommendation-rule",  # rules that add recommendations to the findings of a run
+  "crates/contracts/model",         # language models: one answer, the same in pieces, the models offered
+  "crates/contracts/mail",          # sending a message to people by mail, and its templates
+  "crates/contracts/platform-api",  # what changes about the parts of a workspace
+  "crates/contracts/projects-api",  # the projects of a workspace
+  "crates/contracts/public-links",  # links that open one record without an account, opened by their module
+  "crates/contracts/connections-api",  # accounts a workspace connected elsewhere, and where to connect one
+  "crates/contracts/site-source",   # a customer's own search and visit data: properties, days, index answers
+  "crates/contracts/site-data-api", # what others learn from a customer's own site data: a page that left the index
+  "crates/contracts/secrets",       # where the installation keeps its secrets
+  "crates/contracts/storage",       # stored files under keys that are the same on every system
+  "crates/contracts/webhook-delivery",  # one signed event for the site of a customer
+  "crates/contracts/alert-sink",    # one alert out of Pinler to a channel: its bytes and their reading
+  "crates/contracts/workspaces-api",  # members with their roles, integration keys
+  "crates/contracts/answer-engine",  # answer engines: the routes they serve, the price of a question, the answer
+  "crates/contracts/answer-history",  # answers asked before, in pages with a cursor
+  "crates/contracts/visibility-judge",  # the judge of answers: a verdict per company with its passage
+  "crates/contracts/visibility-api",  # the figures of visibility, the pages engines cite, the prompts
+  "crates/contracts/submissions-api",  # the product profile of a project, the words a listing shows
+  "crates/contracts/mentions-api",  # the name under which the pitches of a project are sent
+  "crates/contracts/destination",   # the playbook of a place to list a product, the change a person approves, the contract of a way in
+  "crates/contracts/research-api",       # what others ask the module research to do: start and record runs, track questions; the finished run
+  "crates/contracts/research-data-api",  # what others read of stored research: runs, cited sites and pages, audits
+  "crates/contracts/usage-api",     # the month of a workspace and the reservation of the calls of a run
+  "crates/contracts/reports-api",   # the report of topic gaps of a project, for the chat
+  "crates/contracts/content-api",   # headlines other modules add to the content plan of a project
+  "crates/contracts/alerts-api",    # the projects with an enabled rule of a kind of alert, across workspaces
+  "crates/contracts/turns-api",     # the rows that wait for a person in Your turn
+  "crates/contracts/ownership-proof",  # the proof that a site belongs to the people of a workspace
+  "crates/contracts/people-api",    # the people a project knows, and where their addresses come from
+  "crates/contracts/approvals",     # what a person said yes to
+  "crates/contracts/templates-api", # texts with their yes, and the finished message for each person
+  "crates/contracts/subscribers-api", # who may get the mail of an audience, with a proof for each
+  "crates/contracts/receivers-api", # how an event reads outside, and one event for one server of a workspace
+  "crates/contracts/forms-api",     # the forms of a project, what somebody sent and how many did
+  "crates/contracts/delivery-api",   # whom nobody writes to
+  "crates/contracts/emails-api",   # an e-mail for a record of another part, one person at a time, with its figures
+  "crates/contracts/campaigns-api", # the plan of a campaign: the kinds of row and numbers a module brings, and what it asks
+  "crates/contracts/inbox-api",   # conversations with people, and the right to answer them
+  "crates/contracts/automation-api", # what a module declares for automations: starts and steps
+  "crates/contracts/attribution-api",   # the goals of a project, and what brought their results
+  "crates/contracts/toolbox-api",   # jobs that other modules run with the tools of a workspace
+  "crates/contracts/signals-api",   # what a project watches, and what was found: each thing with its source and its day
+  "crates/contracts/mailbox",   # the seam for a mailbox: heads of new mails, a few read whole, nothing changed
+  "crates/contracts/mail-sender",   # the seam for a connected mail service: one mail to one person, and what is reported later
+  "crates/contracts/publish-target",  # the seam for a site articles are published on: a post found by its slug, made, kept current, taken back
+  "crates/contracts/agents-api",    # what an assistant may do in each part, its plan, its pack, its runs for others
+  # T2 primitives
+  "crates/db",                      # connections, transactions limited to a workspace, migration sets
+  "crates/http",                    # routes with their policy, problem answers, public pages
+  "crates/auth",                    # the caller of a request, the seam that resolves a credential
+  "crates/vault",                   # sealing for one workspace and one use
+  "crates/jobs",                    # background jobs, tasks on a clock
+  "crates/events",                  # outbox, consumers, audit entries
+  "crates/fetch",                   # the guarded outbound client
+  "crates/metrics",                 # counters and timings
+  # T2 libraries
+  "crates/libs/golden-cases",       # compares a function with what the old one answered, for tests only
+  "crates/libs/stable-json",        # one canonical form of JSON, with its hash
+  "crates/libs/text-rules",         # words, keys, slugs, quotes, lengths, addresses, limits
+  "crates/libs/tool-template",      # fills in a request and reads an answer as a file describes it
+  "crates/libs/host-rules",         # hosts, what belongs to a site, one address per page
+  "crates/libs/page-text",          # the lines, the visible text and the contact points of a page
+  "crates/libs/local-time",         # days and hours by the clock where a person is, the list of places
+  "crates/libs/mail-form",          # one mail in the bytes a mail service takes
+  "crates/libs/mail-heads",         # what the heads of a mail say, the addresses of a delivery report
+  "crates/libs/mail-service",       # one call to a mail service over HTTP, and what a failed one means for a mail
+  "crates/libs/smtp-talk",          # the words of SMTP over a connection of the host, and what a line that breaks means
+  "crates/libs/domain-mail",        # whether a domain is fit to send mail: SPF, DKIM, DMARC, alignment
+  "crates/libs/reply-text",         # own words, signature and quoted mail of an answer, until when somebody is away
+  "crates/libs/link-marks",         # marks in a link that say where it stands, never one that holds a person
+  "crates/libs/number-rules",       # figures of days against their own past: unusual, moves again, rises, a line
+  "crates/libs/crawler",            # reads the pages of one site: robots rules, sitemaps, links, page facts
+  "crates/libs/keyword-score",      # how a keyword is ranked as a headline
+  "crates/libs/visit-channels",     # where a visit came from: its channel, its answer engine
+  "crates/libs/oidc",               # the OpenID Connect client of the sign-in providers
+  "crates/libs/point-rules",        # a score as a list of reasons: rules, points that fade, lines that add up
+  "crates/libs/answer-text",        # answers cleaned, names found as whole words, passages cut
+  "crates/libs/destinations",       # reads playbooks, places a line in a list, prepares the change and its hash
+  "crates/libs/answer-wire",        # answer engines asked over HTTP: presets, the shared chat interface
+  "crates/libs/cms-wire",           # requests to the site of a workspace: its address, the limits, a missing answer
+  "crates/libs/field-agree",        # two records kept in step: what is written where, and what is lost by it
+  "crates/libs/alert-text",         # the words of an alert outside of Pinler, what a chat service answers
+  "crates/libs/answer-via-research", # a research provider that returns answers, asked as answer engines
+  "crates/libs/judge-model",        # the judge on a model: one request per answer, checked verdicts, a version
+  "crates/libs/article-output",     # articles as HTML and as files, mini-tools, nofollow, the hash a person approves
+  "crates/libs/robots-report",      # a robots file read, tested for crawlers and written, for the free tools
+  "crates/libs/structured-data",    # structured data for articles, questions and answers, with its problems
+  "crates/libs/text-difference",    # two looks at a page: lines that went and came, parts that change each time
+  "crates/libs/readability",        # how easy an English text is to read, with tips
+  "crates/libs/readable-colour",    # contrast of two colours, the nearest shade that reads
+  "crates/libs/text-comparison",    # which of two to four texts did better, and how many people it takes
+  "crates/libs/page-reader",        # pages of other sites: robots file obeyed, time, requests and bytes limited, sitemaps
+  "crates/libs/page-checks",        # headings, sitemaps, canonicals, robots file and links of a page a visitor names
+  "crates/libs/apart",              # rules of plugins asked on a thread of their own, for a limited time
+  "crates/libs/approval-mark",      # the mark of what a person reads, and the yes to exactly that
+  "crates/libs/page-render",        # the public page of a form as HTML, without a script
+  "crates/libs/form-check",         # the fields of a form, the decision about an answer, what is never asked
+  "crates/libs/audience-rule",      # which people belong together: checks a rule, says it in words and answers it
+  "crates/libs/message-render",     # makes blocks of a template and puts the values of one person into them
+  "crates/libs/template-words",     # the words of a template as the API takes and answers them
+  "crates/libs/supplier-evidence",  # what research suppliers share: values read with care, positions, suggestions
+  "crates/libs/video-lookup",       # the title and the channel of a public video, asked without a key
+  # T3 host
+  "crates/module-api",              # the Module trait and the context a module works in
+  "crates/plugin-host",             # the registry of modules and plugins
+  "crates/life-cycle",              # exports, erases, moves and fills the data of a workspace
+  "crates/test-controls",           # for tests only: sets the time of a running server and runs what is due
+  # T4 modules and plugins
+  "crates/modules/agents",          # assistants that do the work of a plan inside limits: so far their rules
+  "crates/modules/alerts",          # rules of what a project hears about, its inbox of alerts
+  "crates/modules/audits",          # crawls of the sites of projects, their issues and health
+  "crates/modules/chat",            # conversations of a person with a model that works with the tools of Pinler
+  "crates/modules/connections",     # the accounts a workspace connects at outside services, and their checks
+  "crates/modules/content",         # what the articles of a project cover, the headlines planned for them
+  "crates/modules/delivery",        # the one way out for mail to people: who writes, from where, and whom nobody writes to
+  "crates/modules/mentions",        # buyer questions, the pages answers cite, the pages worth asking for a mention
+  "crates/modules/research",        # the runs of research suppliers, their findings, briefs and estimates
+  "crates/modules/identity",        # accounts with the ways to sign in, visitors, the demo
+  "crates/modules/inbox",           # conversations with people: what they answered, whose turn it is
+  "crates/modules/people",          # the people of a workspace, what each project knows about them and where from
+  "crates/modules/platform",        # the parts of a workspace: on or off, settings, accounts, checks
+  "crates/modules/overview",        # the main measurements of each project side by side, from the modules that measure
+  "crates/modules/projects",        # the projects of a workspace, the proof that their sites are its own
+  "crates/modules/public-tools",    # the free checks anyone can run without an account, with their limits
+  "crates/modules/visibility",      # how answer engines speak of a brand, beside whom, from which pages
+  "crates/modules/reports",         # reports of a project made of its classified answers, with their evidence
+  "crates/modules/signals",         # the kinds of signals: where each is read, what is kept, its sentences
+  "crates/modules/site-data",       # the own search and visit data of a site, read daily and kept
+  "crates/modules/submissions",     # the product profile, the catalog of destinations, entries a person approves
+  "crates/modules/subscribers",     # the lists people join: consent, confirmation, leaving
+  "crates/modules/templates",       # the texts a project sends: drafts, versions, who said yes
+  "crates/modules/toolbox",         # finds, prices and runs the tools of the catalog
+  "crates/modules/usage",           # what a workspace used of the month's metered units, under the limit of the operator
+  "crates/modules/workspaces",      # members with their roles, invitations, integration keys
+  "crates/plugins/audit-rules-core",  # the rules of the site audit
+  "crates/plugins/identity-fake",   # a sign-in provider in memory, for tests
+  "crates/plugins/identity-ever-id", # signing in with Ever ID, over OpenID Connect
+  "crates/plugins/identity-google", # signing in with Google, over OpenID Connect
+  "crates/plugins/identity-facebook", # signing in with Facebook, over OAuth 2.0
+  "crates/plugins/identity-github", # signing in with GitHub, over OAuth 2.0
+  "crates/plugins/identity-linkedin", # signing in with LinkedIn, over OAuth 2.0
+  "crates/plugins/research-answer-services",  # answers with their sources from Brave, Exa, Grok and You.com
+  "crates/plugins/research-prism",  # businesses of a place and discussions in forums, through the gateways the operator names
+  "crates/plugins/source-fake",     # a source-control host in memory, for tests
+  "crates/plugins/source-github",   # lists read on GitHub, and the pull requests and issues of a connected account
+  "crates/plugins/research-dataforseo",  # search figures from DataForSEO
+  "crates/plugins/research-google",  # what Search Console and Google Analytics counted for the sites of a workspace
+  "crates/plugins/research-fake",   # research providers that answer from files, for tests
+  "crates/plugins/research-page-audit", # reads the pages of a site, or a pasted one, and says what is wrong; needs no account
+  "crates/plugins/research-answer-evidence", # an answer a person pasted, with its sources
+  "crates/plugins/rule-fake",       # page rules and recommendation rules written in a file, for tests
+  "crates/plugins/rule-answer-structure", # a page rule: questions among the headings, and those without an answer
+  "crates/plugins/rule-structured-page", # a page rule to choose: what structured data says of articles and questions
+  "crates/plugins/rule-broken-inbound-links", # a recommendation rule: broken links a supplier counted
+  "crates/plugins/tools-fake",       # runs described tools from the examples of a catalog, for tests
+  "crates/plugins/tools-http",       # runs any described tool over HTTP, inside the origins of its service
+  "crates/plugins/tools-native-domain", # our own keyless tools about domains: registration and mail records
+  "crates/plugins/tools-native-email", # our own keyless check of email addresses, without contacting a mailbox
+  "crates/plugins/tools-mcp",          # the tools a workspace runs on its own tool server
+  "crates/plugins/model-fake",      # a writing model that answers what a test set
+  "crates/plugins/model-anthropic", # writes with the models of Anthropic, with tools and streaming
+  "crates/plugins/model-openai-compatible", # writes with a model behind the shared chat interface, hosted or own
+  "crates/plugins/mail-fake",       # mail kept in memory, for tests
+  "crates/plugins/alert-email",     # alerts by mail, through the mail of the installation
+  "crates/plugins/alert-file",      # alerts as receipts in a folder of the operator
+  "crates/plugins/alert-slack",     # alerts into a Slack channel, through an incoming webhook
+  "crates/plugins/alert-telegram",  # alerts into a Telegram chat, through a bot
+  "crates/plugins/alert-webhook",   # alerts by webhook, signed, through the signed webhooks
+  "crates/plugins/mail-smtp",       # mail through a mail server of the operator
+  "crates/plugins/ownership-dns",   # a site is yours when you can write a record for its domain
+  "crates/plugins/ownership-meta",  # a site is yours when you can write into its home page
+  "crates/plugins/secrets-env",     # secrets from the environment of the server
+  "crates/plugins/storage-fs",      # stored files in a folder the operator names
+  "crates/plugins/webhooks-http",   # signed webhooks through the guarded client
+  "crates/plugins/answer-fake",     # answer engines that answer from a file, for tests and the demonstration
+  "crates/plugins/answer-anthropic",      # answer engines: the models of Anthropic, with its web search
+  "crates/plugins/answer-gemini",         # answer engines: the Gemini models, grounded in Google Search or not
+  "crates/plugins/answer-mistral",        # answer engines: the models of Mistral
+  "crates/plugins/answer-openai-compatible",  # answer engines behind the shared chat interface, one preset per supplier
+  "crates/plugins/answer-perplexity",     # answer engines: Perplexity, which searches for every answer
+  "crates/plugins/answer-xai",            # answer engines: the Grok models of xAI, with its web search
+  "crates/plugins/history-file",    # answers asked before, read from an export file
+  "crates/plugins/history-pinler-api",  # answers asked before, read from the live app's runs
+  "crates/plugins/destination-fake",  # a way into one made-up destination, for tests
+  "crates/plugins/destination-github", # lists on GitHub as a way into destinations
+  "crates/plugins/destination-mcp-registry", # the official registry of MCP servers as a way into destinations
+  "crates/plugins/destination-web-form", # forms and routes for agents as a way into destinations
+  "crates/plugins/judge-fake",      # a judge of answers that rules by cue words, for tests
+  "crates/plugins/judge-names",     # the judge by name alone, without a model
+  "crates/plugins/research-searchapi",  # positions in Google and on its maps, AI answers and suggested phrases, through SearchApi
+  "crates/plugins/research-serpapi",  # positions in Google, Google AI answers and suggested phrases, through SerpApi
+  "crates/plugins/site-source-bing",  # search figures of the customer's own sites at Bing Webmaster Tools
+  "crates/plugins/site-source-fake",  # made-up search rows, visits and index answers, for tests and the demo
+  "crates/plugins/site-source-matomo",  # visits of the customer's own sites at Matomo, cloud or own instance
+  "crates/plugins/site-source-plausible",  # visits of the customer's own sites at Plausible, cloud or own instance
+  "crates/plugins/site-source-posthog",  # visits of the customer's own sites at PostHog, either cloud or own instance
+  "crates/plugins/site-source-umami",  # visits of the customer's own sites at Umami, cloud or own instance
+  "crates/plugins/mail-sender-fake",   # keeps the mails of a workspace and sends none, for tests and the demo
+  "crates/plugins/cms-wordpress",  # articles on a WordPress site, signed in with an application password
+  "crates/plugins/cms-ghost",      # articles on a Ghost site, signed in with the key of a custom integration
+  "crates/plugins/mail-sender-postmark",  # a workspace's own mails through its account at Postmark
+  "crates/plugins/mail-sender-resend",  # a workspace's own mails through its account at Resend
+  "crates/plugins/mail-sender-smtp",  # sends the mails of a workspace through its own mail server
+  "crates/plugins/mail-sender-ses",  # a workspace's own mails through its account at Amazon SES
+  "crates/plugins/mail-sender-sendgrid",  # a workspace's own mails through its account at SendGrid
+  "crates/plugins/mail-sender-mailgun",  # a workspace's own mails through its account at Mailgun
+  "crates/plugins/mailbox-fake",       # a mailbox with the mails of a file, for tests and the demo
+  # T5 composition
+  "crates/api",                     # the routes of every module behind one guard
+  "crates/server",                  # the program: roles, listeners, start and stop
+  "crates/web",                     # the files of the web app and the pages a browser asks for
+  "crates/mcp",                     # the tools of every module for agents, behind the same guard
+  "crates/worker",                  # what runs in the background
+  "crates/admin",                   # commands for whoever runs or builds the product
+  # T6 proof
+  "crates/integration-tests",       # the whole program of this build, looked at from outside
+  # Clients
+  "crates/pinler",                  # the program `pinler`: the public API from the command line
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "Apache-2.0"
+repository = "https://github.com/ever-co/ever-pinler"
+authors = ["Ever Co. LTD and contributors"]
+publish = false
+
+# A crate that needs unsafe code writes its own lint table instead of `lints.workspace = true`, with the reason.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+must_use_candidate = "allow"
+doc_markdown = "allow"
+unused_async_trait_impl = "allow"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+[workspace.dependencies]
+# data
+serde = { version = "1.0.230", features = ["derive"] }
+# Without `float_roundtrip` a fraction can be read one step beside the number that was written, and its hash changes.
+serde_json = { version = "1.0.157", features = ["float_roundtrip"] }
+regex = "1.13.2"
+jmespath = { version = "0.5.0", features = ["sync"] }
+ruzstd = "0.9.1"
+serde_path_to_error = "0.1.20"
+sha1 = "0.11.0"
+sha2 = "0.11.3"
+# Writes a headline of any script in Latin letters, for the address of its article.
+deunicode = "1.6.2"
+schemars = { version = "1.2.3", features = ["uuid1", "url2", "semver1"] }
+uuid = { version = "1.29.3", features = ["v5", "v7", "serde"] }
+time = { version = "0.3.55", features = ["serde", "formatting", "parsing", "macros"] }
+# when a day begins in a time zone; the rules of the zones are in the program, the same on every system
+jiff = { version = "1.1.1", default-features = false, features = ["std", "tz-fat", "tzdb-bundle-always"] }
+url = { version = "2.5.9", features = ["serde"] }
+semver = { version = "1.0.28", features = ["serde"] }
+base64 = "0.23.1"
+getrandom = "0.4.4"
+# bytes as letters and digits that are the same in capitals, for a sign in a mail address
+data-encoding = "2.11.1"
+hmac = "0.13.0"
+# checks our signatures in the tests, the way a site of a customer does
+standardwebhooks = "1.4.2"
+ring = "0.17.14"
+# the hash of a password, about 32 MB for each try
+scrypt = { version = "0.12.0", default-features = false }
+percent-encoding = "2.3.2"
+sea-orm = { version = "2.0.4", default-features = false, features = ["macros", "runtime-tokio-rustls", "sqlx-postgres", "with-time", "with-uuid", "with-json", "postgres-array"] }
+sea-orm-migration = { version = "2.0.4", default-features = false, features = ["runtime-tokio-rustls", "sqlx-postgres"] }
+# sealing
+aes-gcm = { version = "0.11.1", default-features = false, features = ["aes", "alloc", "getrandom", "zeroize"] }
+# SQL text: only crates/db and crates/test-utils use it directly
+sqlx = { version = "0.9.1", default-features = false, features = ["postgres", "runtime-tokio"] }
+# HTTP
+axum = { version = "0.8.9", features = ["macros"] }
+tower = { version = "0.5.3", features = ["util"] }
+tower-http = { version = "0.7.1", default-features = false }
+utoipa = { version = "6.0.0", features = ["axum_extras", "time", "uuid", "url"] }
+utoipa-axum = "0.3.0"
+http = "1.6.0"
+http-body-util = "0.1.5"
+hyper = { version = "1.13.1", features = ["client", "http1"] }
+hyper-util = { version = "0.1.22", features = ["client-legacy", "http1", "tokio"] }
+# names and certificates of other servers: only crates/fetch uses these
+dns-lookup = "4.0.2"
+hickory-resolver = { version = "0.26.4", default-features = false, features = ["system-config", "tokio"] }
+rcgen = { version = "0.14.12", default-features = false, features = ["pem", "ring"] }
+rustls = { version = "0.23.49", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pki-types = "1.16.0"
+rustls-webpki = { version = "0.103.17", default-features = false, features = ["ring", "std"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["ring", "tls12"] }
+webpki-roots = "1.0.12"
+# mail
+lettre = { version = "0.11.26", default-features = false, features = ["builder", "hostname", "smtp-transport", "tokio1-rustls", "ring", "webpki-roots"] }
+minijinja = { version = "3.1.0", default-features = false, features = ["builtins", "serde"] }
+# reads a message back in the tests of a mail provider
+mail-parser = "1.0.5"
+# runtime
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros", "time", "sync"] }
+flate2 = "1.1.11"
+futures-util = { version = "0.3.34", default-features = false, features = ["std"] }
+clap = { version = "4.6.10", features = ["derive"] }
+tokio-util = { version = "0.7.20", features = ["rt"] }
+# the command line tool: only crates/pinler uses these
+anstream = "1.0.1"
+apple-native-keyring-store = { version = "1.0.3", features = ["keychain"] }
+clap_complete = "4.6.12"
+keyring-core = "1.1.0"
+rpassword = "7.5.5"
+serde-saphyr = { version = "3.1.0", default-features = false, features = ["deserialize"] }
+tempfile = "3.27.0"
+terminal_size = "0.4.4"
+unicode-width = "0.2.3"
+ureq = { version = "3.6.0", default-features = false, features = ["gzip", "platform-verifier", "rustls-no-provider"] }
+windows-native-keyring-store = "1.1.0"
+# watching
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["ansi", "env-filter", "fmt", "json"] }
+prometheus-client = "0.26.0"
+# errors and traits
+thiserror = "2.0.21"
+async-trait = "0.1.92"
+# text
+unicode-normalization = "0.1.26"
+unicode-properties = "0.1.5"
+icu_collator = "2.4.1"
+markdown = "1.0.0"
+# pages and sitemaps of other sites
+encoding_rs = "0.8.44"
+html5ever = "0.40.1"
+html5gum = "0.9.2"
+scraper = { version = "0.29.0", default-features = false }
+quick-xml = "0.42.0"
+# counts the memory of a test
+peak_alloc = "0.3.0"
+
+# crates of this workspace
+ever-pinler-core = { path = "crates/core" }
+ever-pinler-test-utils = { path = "crates/test-utils" }
+ever-pinler-plugin-api = { path = "crates/plugin-api" }
+ever-pinler-audit-rule-api = { path = "crates/contracts/audit-rule" }
+ever-pinler-audits-api = { path = "crates/contracts/audits-api" }
+ever-pinler-events-api = { path = "crates/contracts/events" }
+ever-pinler-catalog-api = { path = "crates/contracts/catalog" }
+ever-pinler-tool-runner-api = { path = "crates/contracts/tool-runner" }
+ever-pinler-identity-api = { path = "crates/contracts/identity-api" }
+ever-pinler-identity-provider-api = { path = "crates/contracts/identity-provider" }
+ever-pinler-model-api = { path = "crates/contracts/model" }
+ever-pinler-mail-api = { path = "crates/contracts/mail" }
+ever-pinler-platform-api = { path = "crates/contracts/platform-api" }
+ever-pinler-source-control-api = { path = "crates/contracts/source-control" }
+ever-pinler-research-provider-api = { path = "crates/contracts/research-provider" }
+ever-pinler-page-rule-api = { path = "crates/contracts/page-rule" }
+ever-pinler-recommendation-rule-api = { path = "crates/contracts/recommendation-rule" }
+ever-pinler-projects-api = { path = "crates/contracts/projects-api" }
+ever-pinler-public-links-api = { path = "crates/contracts/public-links" }
+ever-pinler-connections-api = { path = "crates/contracts/connections-api" }
+ever-pinler-site-source-api = { path = "crates/contracts/site-source" }
+ever-pinler-site-data-api = { path = "crates/contracts/site-data-api" }
+ever-pinler-secrets-api = { path = "crates/contracts/secrets" }
+ever-pinler-storage-api = { path = "crates/contracts/storage" }
+ever-pinler-webhook-delivery-api = { path = "crates/contracts/webhook-delivery" }
+ever-pinler-alert-sink-api = { path = "crates/contracts/alert-sink" }
+ever-pinler-workspaces-api = { path = "crates/contracts/workspaces-api" }
+ever-pinler-answer-engine-api = { path = "crates/contracts/answer-engine" }
+ever-pinler-answer-history-api = { path = "crates/contracts/answer-history" }
+ever-pinler-visibility-judge-api = { path = "crates/contracts/visibility-judge" }
+ever-pinler-visibility-api = { path = "crates/contracts/visibility-api" }
+ever-pinler-submissions-api = { path = "crates/contracts/submissions-api" }
+ever-pinler-mentions-api = { path = "crates/contracts/mentions-api" }
+ever-pinler-destination-api = { path = "crates/contracts/destination" }
+ever-pinler-research-api = { path = "crates/contracts/research-api" }
+ever-pinler-research-data-api = { path = "crates/contracts/research-data-api" }
+ever-pinler-reports-api = { path = "crates/contracts/reports-api" }
+ever-pinler-content-api = { path = "crates/contracts/content-api" }
+ever-pinler-alerts-api = { path = "crates/contracts/alerts-api" }
+ever-pinler-usage-api = { path = "crates/contracts/usage-api" }
+ever-pinler-turns-api = { path = "crates/contracts/turns-api" }
+ever-pinler-ownership-proof-api = { path = "crates/contracts/ownership-proof" }
+ever-pinler-people-api = { path = "crates/contracts/people-api" }
+ever-pinler-approvals-api = { path = "crates/contracts/approvals" }
+ever-pinler-templates-api = { path = "crates/contracts/templates-api" }
+ever-pinler-subscribers-api = { path = "crates/contracts/subscribers-api" }
+ever-pinler-receivers-api = { path = "crates/contracts/receivers-api" }
+ever-pinler-forms-api = { path = "crates/contracts/forms-api" }
+ever-pinler-delivery-api = { path = "crates/contracts/delivery-api" }
+ever-pinler-emails-api = { path = "crates/contracts/emails-api" }
+ever-pinler-campaigns-api = { path = "crates/contracts/campaigns-api" }
+ever-pinler-inbox-api = { path = "crates/contracts/inbox-api" }
+ever-pinler-automation-api = { path = "crates/contracts/automation-api" }
+ever-pinler-attribution-api = { path = "crates/contracts/attribution-api" }
+ever-pinler-toolbox-api = { path = "crates/contracts/toolbox-api" }
+ever-pinler-signals-api = { path = "crates/contracts/signals-api" }
+ever-pinler-mailbox-api = { path = "crates/contracts/mailbox" }
+ever-pinler-mail-sender-api = { path = "crates/contracts/mail-sender" }
+ever-pinler-publish-target-api = { path = "crates/contracts/publish-target" }
+ever-pinler-agents-api = { path = "crates/contracts/agents-api" }
+ever-pinler-db = { path = "crates/db" }
+ever-pinler-http = { path = "crates/http" }
+ever-pinler-auth = { path = "crates/auth" }
+ever-pinler-vault = { path = "crates/vault" }
+ever-pinler-fetch = { path = "crates/fetch" }
+ever-pinler-metrics = { path = "crates/metrics" }
+ever-pinler-jobs = { path = "crates/jobs" }
+ever-pinler-events = { path = "crates/events" }
+ever-pinler-module-api = { path = "crates/module-api" }
+ever-pinler-life-cycle = { path = "crates/life-cycle" }
+ever-pinler-plugin-host = { path = "crates/plugin-host" }
+ever-pinler-mod-agents = { path = "crates/modules/agents" }
+ever-pinler-mod-alerts = { path = "crates/modules/alerts" }
+ever-pinler-mod-public-tools = { path = "crates/modules/public-tools" }
+ever-pinler-mod-audits = { path = "crates/modules/audits" }
+ever-pinler-mod-chat = { path = "crates/modules/chat" }
+ever-pinler-mod-connections = { path = "crates/modules/connections" }
+ever-pinler-mod-content = { path = "crates/modules/content" }
+ever-pinler-mod-delivery = { path = "crates/modules/delivery" }
+ever-pinler-mod-mentions = { path = "crates/modules/mentions" }
+ever-pinler-mod-research = { path = "crates/modules/research" }
+ever-pinler-mod-identity = { path = "crates/modules/identity" }
+ever-pinler-mod-inbox = { path = "crates/modules/inbox" }
+ever-pinler-mod-overview = { path = "crates/modules/overview" }
+ever-pinler-mod-people = { path = "crates/modules/people" }
+ever-pinler-mod-platform = { path = "crates/modules/platform" }
+ever-pinler-mod-projects = { path = "crates/modules/projects" }
+ever-pinler-mod-visibility = { path = "crates/modules/visibility" }
+ever-pinler-mod-reports = { path = "crates/modules/reports" }
+ever-pinler-mod-signals = { path = "crates/modules/signals" }
+ever-pinler-mod-site-data = { path = "crates/modules/site-data" }
+ever-pinler-mod-submissions = { path = "crates/modules/submissions" }
+ever-pinler-mod-subscribers = { path = "crates/modules/subscribers" }
+ever-pinler-mod-templates = { path = "crates/modules/templates" }
+ever-pinler-mod-toolbox = { path = "crates/modules/toolbox" }
+ever-pinler-mod-usage = { path = "crates/modules/usage" }
+ever-pinler-mod-workspaces = { path = "crates/modules/workspaces" }
+ever-pinler-plugin-audit-rules-core = { path = "crates/plugins/audit-rules-core" }
+ever-pinler-plugin-identity-fake = { path = "crates/plugins/identity-fake" }
+ever-pinler-plugin-identity-ever-id = { path = "crates/plugins/identity-ever-id" }
+ever-pinler-plugin-identity-google = { path = "crates/plugins/identity-google" }
+ever-pinler-plugin-identity-facebook = { path = "crates/plugins/identity-facebook" }
+ever-pinler-plugin-identity-github = { path = "crates/plugins/identity-github" }
+ever-pinler-plugin-identity-linkedin = { path = "crates/plugins/identity-linkedin" }
+ever-pinler-plugin-research-answer-services = { path = "crates/plugins/research-answer-services" }
+ever-pinler-plugin-research-prism = { path = "crates/plugins/research-prism" }
+ever-pinler-plugin-source-fake = { path = "crates/plugins/source-fake" }
+ever-pinler-plugin-source-github = { path = "crates/plugins/source-github" }
+ever-pinler-plugin-ownership-dns = { path = "crates/plugins/ownership-dns" }
+ever-pinler-plugin-ownership-meta = { path = "crates/plugins/ownership-meta" }
+ever-pinler-plugin-research-dataforseo = { path = "crates/plugins/research-dataforseo" }
+ever-pinler-plugin-research-fake = { path = "crates/plugins/research-fake" }
+ever-pinler-plugin-research-page-audit = { path = "crates/plugins/research-page-audit" }
+ever-pinler-plugin-research-answer-evidence = { path = "crates/plugins/research-answer-evidence" }
+ever-pinler-plugin-research-google = { path = "crates/plugins/research-google" }
+ever-pinler-plugin-rule-fake = { path = "crates/plugins/rule-fake" }
+ever-pinler-plugin-rule-answer-structure = { path = "crates/plugins/rule-answer-structure" }
+ever-pinler-plugin-rule-structured-page = { path = "crates/plugins/rule-structured-page" }
+ever-pinler-plugin-rule-broken-inbound-links = { path = "crates/plugins/rule-broken-inbound-links" }
+ever-pinler-plugin-tools-fake = { path = "crates/plugins/tools-fake" }
+ever-pinler-plugin-tools-http = { path = "crates/plugins/tools-http" }
+ever-pinler-plugin-tools-native-domain = { path = "crates/plugins/tools-native-domain" }
+ever-pinler-plugin-tools-native-email = { path = "crates/plugins/tools-native-email" }
+ever-pinler-plugin-tools-mcp = { path = "crates/plugins/tools-mcp" }
+ever-pinler-plugin-model-fake = { path = "crates/plugins/model-fake" }
+ever-pinler-plugin-model-anthropic = { path = "crates/plugins/model-anthropic" }
+ever-pinler-plugin-model-openai-compatible = { path = "crates/plugins/model-openai-compatible" }
+ever-pinler-plugin-mail-fake = { path = "crates/plugins/mail-fake" }
+ever-pinler-plugin-alert-email = { path = "crates/plugins/alert-email" }
+ever-pinler-plugin-alert-file = { path = "crates/plugins/alert-file" }
+ever-pinler-plugin-alert-slack = { path = "crates/plugins/alert-slack" }
+ever-pinler-plugin-alert-telegram = { path = "crates/plugins/alert-telegram" }
+ever-pinler-plugin-alert-webhook = { path = "crates/plugins/alert-webhook" }
+ever-pinler-plugin-mail-smtp = { path = "crates/plugins/mail-smtp" }
+ever-pinler-plugin-secrets-env = { path = "crates/plugins/secrets-env" }
+ever-pinler-plugin-storage-fs = { path = "crates/plugins/storage-fs" }
+ever-pinler-plugin-webhooks-http = { path = "crates/plugins/webhooks-http" }
+ever-pinler-plugin-answer-fake = { path = "crates/plugins/answer-fake" }
+ever-pinler-plugin-answer-anthropic = { path = "crates/plugins/answer-anthropic" }
+ever-pinler-plugin-answer-gemini = { path = "crates/plugins/answer-gemini" }
+ever-pinler-plugin-answer-mistral = { path = "crates/plugins/answer-mistral" }
+ever-pinler-plugin-answer-openai-compatible = { path = "crates/plugins/answer-openai-compatible" }
+ever-pinler-plugin-answer-perplexity = { path = "crates/plugins/answer-perplexity" }
+ever-pinler-plugin-answer-xai = { path = "crates/plugins/answer-xai" }
+ever-pinler-plugin-history-file = { path = "crates/plugins/history-file" }
+ever-pinler-plugin-history-pinler-api = { path = "crates/plugins/history-pinler-api" }
+ever-pinler-plugin-destination-fake = { path = "crates/plugins/destination-fake" }
+ever-pinler-plugin-destination-github = { path = "crates/plugins/destination-github" }
+ever-pinler-plugin-destination-mcp-registry = { path = "crates/plugins/destination-mcp-registry" }
+ever-pinler-plugin-destination-web-form = { path = "crates/plugins/destination-web-form" }
+ever-pinler-plugin-judge-fake = { path = "crates/plugins/judge-fake" }
+ever-pinler-plugin-judge-names = { path = "crates/plugins/judge-names" }
+ever-pinler-plugin-research-searchapi = { path = "crates/plugins/research-searchapi" }
+ever-pinler-plugin-research-serpapi = { path = "crates/plugins/research-serpapi" }
+ever-pinler-plugin-site-source-fake = { path = "crates/plugins/site-source-fake" }
+ever-pinler-plugin-site-source-bing = { path = "crates/plugins/site-source-bing" }
+ever-pinler-plugin-site-source-matomo = { path = "crates/plugins/site-source-matomo" }
+ever-pinler-plugin-site-source-plausible = { path = "crates/plugins/site-source-plausible" }
+ever-pinler-plugin-site-source-posthog = { path = "crates/plugins/site-source-posthog" }
+ever-pinler-plugin-site-source-umami = { path = "crates/plugins/site-source-umami" }
+ever-pinler-plugin-mail-sender-fake = { path = "crates/plugins/mail-sender-fake" }
+ever-pinler-plugin-cms-wordpress = { path = "crates/plugins/cms-wordpress" }
+ever-pinler-plugin-cms-ghost = { path = "crates/plugins/cms-ghost" }
+ever-pinler-plugin-mail-sender-postmark = { path = "crates/plugins/mail-sender-postmark" }
+ever-pinler-plugin-mail-sender-resend = { path = "crates/plugins/mail-sender-resend" }
+ever-pinler-plugin-mail-sender-smtp = { path = "crates/plugins/mail-sender-smtp" }
+ever-pinler-plugin-mail-sender-ses = { path = "crates/plugins/mail-sender-ses" }
+ever-pinler-plugin-mail-sender-sendgrid = { path = "crates/plugins/mail-sender-sendgrid" }
+ever-pinler-plugin-mail-sender-mailgun = { path = "crates/plugins/mail-sender-mailgun" }
+ever-pinler-plugin-mailbox-fake = { path = "crates/plugins/mailbox-fake" }
+ever-pinler-worker = { path = "crates/worker" }
+ever-pinler-web = { path = "crates/web" }
+ever-pinler-mcp = { path = "crates/mcp" }
+ever-pinler-api = { path = "crates/api", default-features = false }
+ever-pinler-server = { path = "crates/server", default-features = false }
+ever-pinler-test-controls = { path = "crates/test-controls" }
+ever-pinler-golden-cases = { path = "crates/libs/golden-cases" }
+ever-pinler-stable-json = { path = "crates/libs/stable-json" }
+ever-pinler-crawler = { path = "crates/libs/crawler" }
+ever-pinler-page-text = { path = "crates/libs/page-text" }
+ever-pinler-text-rules = { path = "crates/libs/text-rules" }
+ever-pinler-tool-template = { path = "crates/libs/tool-template" }
+ever-pinler-host-rules = { path = "crates/libs/host-rules" }
+ever-pinler-local-time = { path = "crates/libs/local-time" }
+ever-pinler-mail-form = { path = "crates/libs/mail-form" }
+ever-pinler-mail-heads = { path = "crates/libs/mail-heads" }
+ever-pinler-mail-service = { path = "crates/libs/mail-service" }
+ever-pinler-smtp-talk = { path = "crates/libs/smtp-talk" }
+ever-pinler-domain-mail = { path = "crates/libs/domain-mail" }
+ever-pinler-reply-text = { path = "crates/libs/reply-text" }
+ever-pinler-link-marks = { path = "crates/libs/link-marks" }
+ever-pinler-number-rules = { path = "crates/libs/number-rules" }
+ever-pinler-keyword-score = { path = "crates/libs/keyword-score" }
+ever-pinler-visit-channels = { path = "crates/libs/visit-channels" }
+ever-pinler-oidc = { path = "crates/libs/oidc" }
+ever-pinler-point-rules = { path = "crates/libs/point-rules" }
+ever-pinler-readable-colour = { path = "crates/libs/readable-colour" }
+ever-pinler-text-comparison = { path = "crates/libs/text-comparison" }
+ever-pinler-destinations = { path = "crates/libs/destinations" }
+ever-pinler-answer-text = { path = "crates/libs/answer-text" }
+ever-pinler-answer-wire = { path = "crates/libs/answer-wire" }
+ever-pinler-cms-wire = { path = "crates/libs/cms-wire" }
+ever-pinler-field-agree = { path = "crates/libs/field-agree" }
+ever-pinler-alert-text = { path = "crates/libs/alert-text" }
+ever-pinler-answer-via-research = { path = "crates/libs/answer-via-research" }
+ever-pinler-judge-model = { path = "crates/libs/judge-model" }
+ever-pinler-article-output = { path = "crates/libs/article-output" }
+ever-pinler-robots-report = { path = "crates/libs/robots-report" }
+ever-pinler-structured-data = { path = "crates/libs/structured-data" }
+ever-pinler-text-difference = { path = "crates/libs/text-difference" }
+ever-pinler-readability = { path = "crates/libs/readability" }
+ever-pinler-page-checks = { path = "crates/libs/page-checks" }
+ever-pinler-page-reader = { path = "crates/libs/page-reader" }
+ever-pinler-apart = { path = "crates/libs/apart" }
+ever-pinler-approval-mark = { path = "crates/libs/approval-mark" }
+ever-pinler-form-check = { path = "crates/libs/form-check" }
+ever-pinler-page-render = { path = "crates/libs/page-render" }
+ever-pinler-audience-rule = { path = "crates/libs/audience-rule" }
+ever-pinler-message-render = { path = "crates/libs/message-render" }
+ever-pinler-template-words = { path = "crates/libs/template-words" }
+ever-pinler-supplier-evidence = { path = "crates/libs/supplier-evidence" }
+ever-pinler-video-lookup = { path = "crates/libs/video-lookup" }
+
+# Small build folders: line tables for our own code, nothing for dependencies.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+# The hash of a password is slow by design; without optimisation every test that signs in waits seconds for it.
+[profile.dev.package.scrypt]
+opt-level = 3
+
+[profile.dev.package.salsa20]
+opt-level = 3
+
+[profile.dev.package.pbkdf2]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = "debuginfo"

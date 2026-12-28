@@ -1,0 +1,9 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a listed entry says whether its listing links to the product and whether that link is followed","input":[[{"id":"checked","kind":"checked","state":"listed","detail":{"from":"listed","reason":"missing","url":"https://directory.example.com/pg-bridge"},"createdAt":"2026-12-08T09:00:00Z"},{"id":"linked","kind":"linked","state":"listed","detail":{"url":"https://directory.example.com/pg-bridge","link":{"href":"https://pg-bridge.example.com","rel":["nofollow","noopener"]}},"createdAt":"2026-12-08T09:00:00Z"},{"id":"checked","kind":"checked","state":"listed","detail":{"from":"sent","reason":"shown","link":{"href":"https://pg-bridge.example.com","rel":[]}},"createdAt":"2026-12-08T09:00:00Z"}]],"output":{"link":{"href":"https://pg-bridge.example.com","rel":["nofollow","noopener"]}}},
+{"test":"apps/web/tests/submissions.test.mjs: a listed entry says whether its listing links to the product and whether that link is followed","input":[[{"id":"linked","kind":"linked","state":"listed","detail":{"link":null},"createdAt":"2026-12-08T09:00:00Z"}]],"output":{"link":null}},
+{"test":"apps/web/tests/submissions.test.mjs: a listed entry says whether its listing links to the product and whether that link is followed","input":[[{"id":"checked","kind":"checked","state":"listed","detail":{"from":"sent","reason":"shown"},"createdAt":"2026-12-08T09:00:00Z"}]],"output":null},
+{"test":"apps/web/tests/submissions.test.mjs: a listed entry says whether its listing links to the product and whether that link is followed","input":[[{"id":"linked","kind":"linked","state":"listed","detail":{"link":{"href":"https://pg-bridge.example.com"}},"createdAt":"2026-12-08T09:00:00Z"}]],"output":null}
+]
+}

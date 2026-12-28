@@ -1,0 +1,30 @@
+{
+  "name": "@ever-pinler/kit-charts",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ever-pinler/kit-tokens": "workspace:*",
+    "@ever-pinler/kit-ui": "workspace:*",
+    "@ever-pinler/runtime-strings": "workspace:*",
+    "@solidjs/web": "2.0.5",
+    "d3-scale": "4.0.3",
+    "d3-shape": "3.2.1",
+    "solid-js": "2.0.5"
+  },
+  "devDependencies": {
+    "@solidjs/testing-library": "1.0.0-rc.2",
+    "@types/d3-scale": "4.0.9",
+    "@types/d3-shape": "3.2.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}

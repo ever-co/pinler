@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-page-reader"
+description = "Reads pages of other people's sites: their robots file is obeyed, and time, requests and bytes are limited."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-crawler.workspace = true
+ever-pinler-host-rules.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-robots-report.workspace = true
+ever-pinler-text-rules.workspace = true
+
+futures-util.workspace = true
+html5ever.workspace = true
+scraper.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["time"] }
+url.workspace = true
+
+[dev-dependencies]
+ever-pinler-golden-cases.workspace = true
+ever-pinler-plugin-api = { workspace = true, features = ["testing"] }
+
+peak_alloc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["macros", "rt", "test-util"] }

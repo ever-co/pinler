@@ -1,0 +1,44 @@
+{
+  "operationId": "recommendDestinations",
+  "name": "recommend_destinations",
+  "description": "Rank destinations for the product profile. Each one comes with the reasons for its score, unmet requirements and listings it needs first. A destination whose own site the project's AI answers cited in the last 90 days ranks higher and says how often. siteMetrics gives the site's referring domains and monthly visits from the project's newest backlinks and domain runs, with the day each was read; to measure a site, call estimate_research, show the cost to the person, then run_research with its site as target.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "goal": {
+        "description": "fit (default) orders by score; authority by referring domains and reach by visits a month, measured sites first.",
+        "type": "string",
+        "enum": [
+          "fit",
+          "authority",
+          "reach"
+        ]
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200
+      },
+      "offset": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2147483647
+      }
+    },
+    "required": [
+      "projectId"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

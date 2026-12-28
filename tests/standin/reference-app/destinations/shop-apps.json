@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "directory:example-shop-apps",
+  "revision": 1,
+  "kind": "directory",
+  "name": "Shop Apps",
+  "url": "https://shop-apps.example.org",
+  "topics": [
+    "salon booking",
+    "local business"
+  ],
+  "accepts": [
+    "saas"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://shop-apps.example.org/submit"
+  },
+  "policy": {
+    "generatedText": "allowed"
+  },
+  "verifiedAt": "2026-12-07",
+  "staleAfterDays": 365
+}

@@ -1,0 +1,22 @@
+{
+"from": ["apps/api/src/prospects.ts"],
+"cases": [
+{"test":"apps/api/test/prospects.test.mjs: finds the page language from its html element","input":["<!doctype html><html class=\"x\" lang=\"fr-CA\"><body>"],"output":"fr"},
+{"test":"apps/api/test/prospects.test.mjs: finds the page language from its html element","input":["<html lang='EN'>"],"output":"en"},
+{"test":"apps/api/test/prospects.test.mjs: finds the page language from its html element","input":["<html><body lang=\"de\">"],"output":null},
+{"input":["<html lang=\"en\">"],"output":"en"},
+{"input":["<html lang=\"EN-gb\">"],"output":"en"},
+{"input":["<html lang=fr>"],"output":"fr"},
+{"input":["<html lang=\"zh_Hant\">"],"output":"zh"},
+{"input":["<html lang=\"english\">"],"output":null},
+{"input":["<html lang=\"e\">"],"output":null},
+{"input":["<html>"],"output":null},
+{"input":["<html lang=\"\">"],"output":null},
+{"input":["<html data-lang=\"es\">"],"output":"es"},
+{"input":["<html\n  lang=\"de-CH\"\n>"],"output":"de"},
+{"input":["<body lang=\"it\">"],"output":null},
+{"input":["<html lang=\"pt\""],"output":"pt"},
+{"input":["<html lang='nl'>"],"output":"nl"},
+{"input":["<html lang=\"sr-Latn-RS\">"],"output":"sr"}
+]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:search-example",
+  "kind": "directory",
+  "name": "Search Example",
+  "url": "https://directory.example.com",
+  "description": "A directory of MCP servers with a submission form.",
+  "topics": ["mcp"],
+  "accepts": ["mcp-server"],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": { "url": "https://directory.example.com/submit" },
+  "search": {
+    "url": "https://directory.example.com/search?q={{name|url}}",
+    "match": "href=\"/tools/{{fullName}}\""
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://directory.example.com/submit",
+    "checklist": ["Fill in the form."]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07",
+  "staleAfterDays": 60
+}

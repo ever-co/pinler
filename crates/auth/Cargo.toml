@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-auth"
+description = "The caller of a request and the seam that resolves a credential."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-approvals-api.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-http.workspace = true
+ever-pinler-identity-api.workspace = true
+ever-pinler-public-links-api.workspace = true
+ever-pinler-workspaces-api.workspace = true
+
+aes-gcm.workspace = true
+axum.workspace = true
+base64.workspace = true
+hmac.workspace = true
+http-body-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio = { workspace = true, features = ["time"] }
+tracing.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+ever-pinler-golden-cases.workspace = true
+ever-pinler-identity-api = { workspace = true, features = ["testing"] }
+ever-pinler-plugin-api.workspace = true
+ever-pinler-public-links-api = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+ever-pinler-workspaces-api = { workspace = true, features = ["testing"] }
+
+futures-util.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+tower.workspace = true
+utoipa.workspace = true
+uuid.workspace = true

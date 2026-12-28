@@ -1,0 +1,3722 @@
+{
+  "about": "Requests the old code sent in the old test or fixture tests/record/extensions/runs/source-control.test.mjs, with the answers it gave (from-old-tests). 21 requests failed before an answer and have no exchange.",
+  "exchanges": [
+    {
+      "name": "the reader, when GitHub answers 401 / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 401 / call 2 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 401 / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 401 / call 4 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 401 / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/contents/README.md"
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 401 / call 6 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues/7"
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 401 / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/search/issues",
+        "query": {
+          "per_page": "5",
+          "q": "repo:g22-owner/g22-list is:pr \"g22 product\""
+        }
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 401 / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/user"
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 401 / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/forks",
+        "body": {
+          "default_branch_only": true
+        }
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 401 / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/branches/add-g22"
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 401 / call 4 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-fork/g22-list/git/refs",
+        "body": {
+          "ref": "refs/heads/add-g22",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 401 / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "query": {
+          "ref": "add-g22"
+        }
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 401 / call 6 / request 1",
+      "request": {
+        "method": "PUT",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "body": {
+          "message": "Add a product",
+          "branch": "add-g22",
+          "content": "TWFkZS11cCBsaXN0"
+        }
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 401 / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 401 / call 8 / request 1",
+      "request": {
+        "method": "DELETE",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "body": {
+          "branch": "add-g22",
+          "message": "Remove",
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 401 / call 9 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/pulls/7"
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 401 / call 10 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/pulls",
+        "query": {
+          "state": "all",
+          "per_page": "1",
+          "head": "g22-fork:add-g22"
+        }
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 401 / call 11 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/pulls",
+        "body": {
+          "title": "Add a product",
+          "body": "Made-up body",
+          "head": "g22-fork:add-g22",
+          "base": "main",
+          "maintainer_can_modify": true
+        }
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 401 / call 12 / request 1",
+      "request": {
+        "method": "PATCH",
+        "url": "/repos/g22-owner/g22-list/pulls/7",
+        "body": {
+          "title": "Add a product"
+        }
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 401 / call 13 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues",
+        "query": {
+          "state": "all",
+          "per_page": "100",
+          "creator": "g22-user"
+        }
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 401 / call 14 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/issues",
+        "body": {
+          "title": "Add a product",
+          "body": "Made-up body"
+        }
+      },
+      "answer": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 403 / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 403 / call 2 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 403 / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 403 / call 4 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 403 / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/contents/README.md"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 403 / call 6 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues/7"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 403 / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/search/issues",
+        "query": {
+          "per_page": "5",
+          "q": "repo:g22-owner/g22-list is:pr \"g22 product\""
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/user"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/forks",
+        "body": {
+          "default_branch_only": true
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/branches/add-g22"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 / call 4 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-fork/g22-list/git/refs",
+        "body": {
+          "ref": "refs/heads/add-g22",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "query": {
+          "ref": "add-g22"
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 / call 6 / request 1",
+      "request": {
+        "method": "PUT",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "body": {
+          "message": "Add a product",
+          "branch": "add-g22",
+          "content": "TWFkZS11cCBsaXN0"
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 / call 8 / request 1",
+      "request": {
+        "method": "DELETE",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "body": {
+          "branch": "add-g22",
+          "message": "Remove",
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 / call 9 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/pulls/7"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 / call 10 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/pulls",
+        "query": {
+          "state": "all",
+          "per_page": "1",
+          "head": "g22-fork:add-g22"
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 / call 11 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/pulls",
+        "body": {
+          "title": "Add a product",
+          "body": "Made-up body",
+          "head": "g22-fork:add-g22",
+          "base": "main",
+          "maintainer_can_modify": true
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 / call 12 / request 1",
+      "request": {
+        "method": "PATCH",
+        "url": "/repos/g22-owner/g22-list/pulls/7",
+        "body": {
+          "title": "Add a product"
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 / call 13 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues",
+        "query": {
+          "state": "all",
+          "per_page": "100",
+          "creator": "g22-user"
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 / call 14 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/issues",
+        "body": {
+          "title": "Add a product",
+          "body": "Made-up body"
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 403 with no requests left / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 403 with no requests left / call 2 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 403 with no requests left / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 403 with no requests left / call 4 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 403 with no requests left / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/contents/README.md"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 403 with no requests left / call 6 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues/7"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 403 with no requests left / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/search/issues",
+        "query": {
+          "per_page": "5",
+          "q": "repo:g22-owner/g22-list is:pr \"g22 product\""
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 with no requests left / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/user"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 with no requests left / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/forks",
+        "body": {
+          "default_branch_only": true
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 with no requests left / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/branches/add-g22"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 with no requests left / call 4 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-fork/g22-list/git/refs",
+        "body": {
+          "ref": "refs/heads/add-g22",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 with no requests left / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "query": {
+          "ref": "add-g22"
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 with no requests left / call 6 / request 1",
+      "request": {
+        "method": "PUT",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "body": {
+          "message": "Add a product",
+          "branch": "add-g22",
+          "content": "TWFkZS11cCBsaXN0"
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 with no requests left / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 with no requests left / call 8 / request 1",
+      "request": {
+        "method": "DELETE",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "body": {
+          "branch": "add-g22",
+          "message": "Remove",
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 with no requests left / call 9 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/pulls/7"
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 with no requests left / call 10 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/pulls",
+        "query": {
+          "state": "all",
+          "per_page": "1",
+          "head": "g22-fork:add-g22"
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 with no requests left / call 11 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/pulls",
+        "body": {
+          "title": "Add a product",
+          "body": "Made-up body",
+          "head": "g22-fork:add-g22",
+          "base": "main",
+          "maintainer_can_modify": true
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 with no requests left / call 12 / request 1",
+      "request": {
+        "method": "PATCH",
+        "url": "/repos/g22-owner/g22-list/pulls/7",
+        "body": {
+          "title": "Add a product"
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 with no requests left / call 13 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues",
+        "query": {
+          "state": "all",
+          "per_page": "100",
+          "creator": "g22-user"
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 403 with no requests left / call 14 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/issues",
+        "body": {
+          "title": "Add a product",
+          "body": "Made-up body"
+        }
+      },
+      "answer": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-remaining": "0"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 404 / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 404 / call 2 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 404 / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 404 / call 4 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 404 / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/contents/README.md"
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 404 / call 6 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues/7"
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 404 / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/search/issues",
+        "query": {
+          "per_page": "5",
+          "q": "repo:g22-owner/g22-list is:pr \"g22 product\""
+        }
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 404 / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/user"
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 404 / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/forks",
+        "body": {
+          "default_branch_only": true
+        }
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 404 / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/branches/add-g22"
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 404 / call 4 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-fork/g22-list/git/refs",
+        "body": {
+          "ref": "refs/heads/add-g22",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 404 / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "query": {
+          "ref": "add-g22"
+        }
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 404 / call 6 / request 1",
+      "request": {
+        "method": "PUT",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "body": {
+          "message": "Add a product",
+          "branch": "add-g22",
+          "content": "TWFkZS11cCBsaXN0"
+        }
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 404 / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 404 / call 8 / request 1",
+      "request": {
+        "method": "DELETE",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "body": {
+          "branch": "add-g22",
+          "message": "Remove",
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 404 / call 9 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/pulls/7"
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 404 / call 10 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/pulls",
+        "query": {
+          "state": "all",
+          "per_page": "1",
+          "head": "g22-fork:add-g22"
+        }
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 404 / call 11 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/pulls",
+        "body": {
+          "title": "Add a product",
+          "body": "Made-up body",
+          "head": "g22-fork:add-g22",
+          "base": "main",
+          "maintainer_can_modify": true
+        }
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 404 / call 12 / request 1",
+      "request": {
+        "method": "PATCH",
+        "url": "/repos/g22-owner/g22-list/pulls/7",
+        "body": {
+          "title": "Add a product"
+        }
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 404 / call 13 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues",
+        "query": {
+          "state": "all",
+          "per_page": "100",
+          "creator": "g22-user"
+        }
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 404 / call 14 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/issues",
+        "body": {
+          "title": "Add a product",
+          "body": "Made-up body"
+        }
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 409 / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 409 / call 2 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 409 / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 409 / call 4 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 409 / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/contents/README.md"
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 409 / call 6 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues/7"
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 409 / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/search/issues",
+        "query": {
+          "per_page": "5",
+          "q": "repo:g22-owner/g22-list is:pr \"g22 product\""
+        }
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 409 / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/user"
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 409 / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/forks",
+        "body": {
+          "default_branch_only": true
+        }
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 409 / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/branches/add-g22"
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 409 / call 4 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-fork/g22-list/git/refs",
+        "body": {
+          "ref": "refs/heads/add-g22",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 409 / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "query": {
+          "ref": "add-g22"
+        }
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 409 / call 6 / request 1",
+      "request": {
+        "method": "PUT",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "body": {
+          "message": "Add a product",
+          "branch": "add-g22",
+          "content": "TWFkZS11cCBsaXN0"
+        }
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 409 / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 409 / call 8 / request 1",
+      "request": {
+        "method": "DELETE",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "body": {
+          "branch": "add-g22",
+          "message": "Remove",
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 409 / call 9 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/pulls/7"
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 409 / call 10 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/pulls",
+        "query": {
+          "state": "all",
+          "per_page": "1",
+          "head": "g22-fork:add-g22"
+        }
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 409 / call 11 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/pulls",
+        "body": {
+          "title": "Add a product",
+          "body": "Made-up body",
+          "head": "g22-fork:add-g22",
+          "base": "main",
+          "maintainer_can_modify": true
+        }
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 409 / call 12 / request 1",
+      "request": {
+        "method": "PATCH",
+        "url": "/repos/g22-owner/g22-list/pulls/7",
+        "body": {
+          "title": "Add a product"
+        }
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 409 / call 13 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues",
+        "query": {
+          "state": "all",
+          "per_page": "100",
+          "creator": "g22-user"
+        }
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 409 / call 14 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/issues",
+        "body": {
+          "title": "Add a product",
+          "body": "Made-up body"
+        }
+      },
+      "answer": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 422 / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 422 / call 2 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 422 / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 422 / call 4 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 422 / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/contents/README.md"
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 422 / call 6 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues/7"
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 422 / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/search/issues",
+        "query": {
+          "per_page": "5",
+          "q": "repo:g22-owner/g22-list is:pr \"g22 product\""
+        }
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 422 / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/user"
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 422 / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/forks",
+        "body": {
+          "default_branch_only": true
+        }
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 422 / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/branches/add-g22"
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 422 / call 4 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-fork/g22-list/git/refs",
+        "body": {
+          "ref": "refs/heads/add-g22",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 422 / call 4 / request 2",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/git/ref/heads/add-g22"
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 422 / call 4 / request 3",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-fork/g22-list/merge-upstream",
+        "body": {
+          "branch": "main"
+        }
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 422 / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "query": {
+          "ref": "add-g22"
+        }
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 422 / call 6 / request 1",
+      "request": {
+        "method": "PUT",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "body": {
+          "message": "Add a product",
+          "branch": "add-g22",
+          "content": "TWFkZS11cCBsaXN0"
+        }
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 422 / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 422 / call 8 / request 1",
+      "request": {
+        "method": "DELETE",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "body": {
+          "branch": "add-g22",
+          "message": "Remove",
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 422 / call 9 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/pulls/7"
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 422 / call 10 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/pulls",
+        "query": {
+          "state": "all",
+          "per_page": "1",
+          "head": "g22-fork:add-g22"
+        }
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 422 / call 11 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/pulls",
+        "body": {
+          "title": "Add a product",
+          "body": "Made-up body",
+          "head": "g22-fork:add-g22",
+          "base": "main",
+          "maintainer_can_modify": true
+        }
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 422 / call 12 / request 1",
+      "request": {
+        "method": "PATCH",
+        "url": "/repos/g22-owner/g22-list/pulls/7",
+        "body": {
+          "title": "Add a product"
+        }
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 422 / call 13 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues",
+        "query": {
+          "state": "all",
+          "per_page": "100",
+          "creator": "g22-user"
+        }
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 422 / call 14 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/issues",
+        "body": {
+          "title": "Add a product",
+          "body": "Made-up body"
+        }
+      },
+      "answer": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 429 / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 429 / call 2 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 429 / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 429 / call 4 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 429 / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/contents/README.md"
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 429 / call 6 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues/7"
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 429 / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/search/issues",
+        "query": {
+          "per_page": "5",
+          "q": "repo:g22-owner/g22-list is:pr \"g22 product\""
+        }
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 429 / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/user"
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 429 / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/forks",
+        "body": {
+          "default_branch_only": true
+        }
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 429 / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/branches/add-g22"
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 429 / call 4 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-fork/g22-list/git/refs",
+        "body": {
+          "ref": "refs/heads/add-g22",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 429 / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "query": {
+          "ref": "add-g22"
+        }
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 429 / call 6 / request 1",
+      "request": {
+        "method": "PUT",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "body": {
+          "message": "Add a product",
+          "branch": "add-g22",
+          "content": "TWFkZS11cCBsaXN0"
+        }
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 429 / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 429 / call 8 / request 1",
+      "request": {
+        "method": "DELETE",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "body": {
+          "branch": "add-g22",
+          "message": "Remove",
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 429 / call 9 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/pulls/7"
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 429 / call 10 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/pulls",
+        "query": {
+          "state": "all",
+          "per_page": "1",
+          "head": "g22-fork:add-g22"
+        }
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 429 / call 11 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/pulls",
+        "body": {
+          "title": "Add a product",
+          "body": "Made-up body",
+          "head": "g22-fork:add-g22",
+          "base": "main",
+          "maintainer_can_modify": true
+        }
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 429 / call 12 / request 1",
+      "request": {
+        "method": "PATCH",
+        "url": "/repos/g22-owner/g22-list/pulls/7",
+        "body": {
+          "title": "Add a product"
+        }
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 429 / call 13 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues",
+        "query": {
+          "state": "all",
+          "per_page": "100",
+          "creator": "g22-user"
+        }
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 429 / call 14 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/issues",
+        "body": {
+          "title": "Add a product",
+          "body": "Made-up body"
+        }
+      },
+      "answer": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 500 / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 500 / call 2 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 500 / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 500 / call 4 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 500 / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/contents/README.md"
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 500 / call 6 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues/7"
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 500 / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/search/issues",
+        "query": {
+          "per_page": "5",
+          "q": "repo:g22-owner/g22-list is:pr \"g22 product\""
+        }
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 500 / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/user"
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 500 / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/forks",
+        "body": {
+          "default_branch_only": true
+        }
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 500 / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/branches/add-g22"
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 500 / call 4 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-fork/g22-list/git/refs",
+        "body": {
+          "ref": "refs/heads/add-g22",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 500 / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "query": {
+          "ref": "add-g22"
+        }
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 500 / call 6 / request 1",
+      "request": {
+        "method": "PUT",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "body": {
+          "message": "Add a product",
+          "branch": "add-g22",
+          "content": "TWFkZS11cCBsaXN0"
+        }
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 500 / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 500 / call 8 / request 1",
+      "request": {
+        "method": "DELETE",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "body": {
+          "branch": "add-g22",
+          "message": "Remove",
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 500 / call 9 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/pulls/7"
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 500 / call 10 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/pulls",
+        "query": {
+          "state": "all",
+          "per_page": "1",
+          "head": "g22-fork:add-g22"
+        }
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 500 / call 11 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/pulls",
+        "body": {
+          "title": "Add a product",
+          "body": "Made-up body",
+          "head": "g22-fork:add-g22",
+          "base": "main",
+          "maintainer_can_modify": true
+        }
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 500 / call 12 / request 1",
+      "request": {
+        "method": "PATCH",
+        "url": "/repos/g22-owner/g22-list/pulls/7",
+        "body": {
+          "title": "Add a product"
+        }
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 500 / call 13 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues",
+        "query": {
+          "state": "all",
+          "per_page": "100",
+          "creator": "g22-user"
+        }
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 500 / call 14 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/issues",
+        "body": {
+          "title": "Add a product",
+          "body": "Made-up body"
+        }
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "message": "made-up answer"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 200 with an empty object / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 200 with an empty object / call 2 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 200 with an empty object / call 2 / request 2",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/releases",
+        "query": {
+          "per_page": "100"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 200 with an empty object / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 200 with an empty object / call 4 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 200 with an empty object / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/contents/README.md"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 200 with an empty object / call 6 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues/7"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 200 with an empty object / call 6 / request 2",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues/7/comments",
+        "query": {
+          "per_page": "100"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, when GitHub answers 200 with an empty object / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/search/issues",
+        "query": {
+          "per_page": "5",
+          "q": "repo:g22-owner/g22-list is:pr \"g22 product\""
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 200 with an empty object / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/user"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 200 with an empty object / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/forks",
+        "body": {
+          "default_branch_only": true
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 200 with an empty object / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/branches/add-g22"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 200 with an empty object / call 4 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-fork/g22-list/git/refs",
+        "body": {
+          "ref": "refs/heads/add-g22",
+          "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 200 with an empty object / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "query": {
+          "ref": "add-g22"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 200 with an empty object / call 6 / request 1",
+      "request": {
+        "method": "PUT",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "body": {
+          "message": "Add a product",
+          "branch": "add-g22",
+          "content": "TWFkZS11cCBsaXN0"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 200 with an empty object / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 200 with an empty object / call 8 / request 1",
+      "request": {
+        "method": "DELETE",
+        "url": "/repos/g22-fork/g22-list/contents/README.md",
+        "body": {
+          "branch": "add-g22",
+          "message": "Remove",
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 200 with an empty object / call 9 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/pulls/7"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 200 with an empty object / call 10 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/pulls",
+        "query": {
+          "state": "all",
+          "per_page": "1",
+          "head": "g22-fork:add-g22"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 200 with an empty object / call 11 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/pulls",
+        "body": {
+          "title": "Add a product",
+          "body": "Made-up body",
+          "head": "g22-fork:add-g22",
+          "base": "main",
+          "maintainer_can_modify": true
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 200 with an empty object / call 12 / request 1",
+      "request": {
+        "method": "PATCH",
+        "url": "/repos/g22-owner/g22-list/pulls/7",
+        "body": {
+          "title": "Add a product"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 200 with an empty object / call 13 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list/issues",
+        "query": {
+          "state": "all",
+          "per_page": "100",
+          "creator": "g22-user"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the account client, when GitHub answers 200 with an empty object / call 14 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "/repos/g22-owner/g22-list/issues",
+        "body": {
+          "title": "Add a product",
+          "body": "Made-up body"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {}
+      },
+      "times": 1
+    },
+    {
+      "name": "the reader, for a file over 5 MB and a path that leaves the repository / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/repos/g22-owner/g22-list"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "type": "file",
+          "size": 5242881,
+          "sha": "cccccccccccccccccccccccccccccccccccccccc",
+          "path": "README.md"
+        }
+      },
+      "times": 1
+    }
+  ]
+}

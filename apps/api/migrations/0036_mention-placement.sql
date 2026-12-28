@@ -1,0 +1,1 @@
+ALTER TABLE "outreach_threads" ADD COLUMN "placement_url" text;

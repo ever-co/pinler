@@ -1,0 +1,332 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/searchapi.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "organic rank records the supplied position, result depth and localized device / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google",
+          "q": "source measurement",
+          "hl": "en",
+          "gl": "us",
+          "device": "mobile"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "fixture",
+            "status": "Success",
+            "created_at": "2026-07-01T10:30:00Z"
+          },
+          "organic_results": [
+            {
+              "position": 1,
+              "link": "https://other.example/",
+              "title": "Other"
+            },
+            {
+              "position": 3,
+              "link": "https://research.example.org/page",
+              "title": "Measurements"
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "a rank miss uses the observed result page and preserves a city market / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google",
+          "q": "source measurement",
+          "hl": "en",
+          "location": "Madrid, Spain",
+          "device": "desktop"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "fixture",
+            "status": "Success",
+            "created_at": "2026-07-01T10:30:00Z"
+          },
+          "organic_results": [
+            {
+              "position": 4,
+              "link": "https://other.example/"
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "AI Mode reports owned evidence, missing sources and unresolved links distinctly / supplied 1 / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_ai_mode",
+          "q": "Which page explains the measurement?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "fixture",
+            "status": "Success",
+            "created_at": "2026-07-01T10:30:00Z"
+          },
+          "markdown": "See [measurement](https://example.org/measurement).",
+          "reference_links": [
+            {
+              "link": "https://example.org/measurement",
+              "title": "Measurement"
+            }
+          ],
+          "web_results": [
+            {
+              "link": "https://other.example/"
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "AI Mode reports owned evidence, missing sources and unresolved links distinctly / supplied 0 / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_ai_mode",
+          "q": "Which page explains the measurement?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "fixture",
+            "status": "Success",
+            "created_at": "2026-07-01T10:30:00Z"
+          },
+          "markdown": "See [measurement](https://example.org/measurement).",
+          "reference_links": [],
+          "web_results": [
+            {
+              "link": "https://other.example/"
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "AI Mode reports owned evidence, missing sources and unresolved links distinctly / not supplied null / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_ai_mode",
+          "q": "Which page explains the measurement?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "fixture",
+            "status": "Success",
+            "created_at": "2026-07-01T10:30:00Z"
+          },
+          "markdown": "See [measurement](https://example.org/measurement).",
+          "web_results": [
+            {
+              "link": "https://other.example/"
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "AI Mode reports owned evidence, missing sources and unresolved links distinctly / partial null / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_ai_mode",
+          "q": "Which page explains the measurement?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "fixture",
+            "status": "Success",
+            "created_at": "2026-07-01T10:30:00Z"
+          },
+          "markdown": "See [measurement](https://example.org/measurement).",
+          "reference_links": [
+            {
+              "link": "https://www.google.com/goto?url=opaque"
+            }
+          ],
+          "web_results": [
+            {
+              "link": "https://other.example/"
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "structured blocks preserve an answer when markdown is absent / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_ai_mode",
+          "q": "Which page explains the measurement?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "fixture",
+            "status": "Success",
+            "created_at": "2026-07-01T10:30:00Z"
+          },
+          "text_blocks": [
+            {
+              "type": "ordered_list",
+              "items": [
+                {
+                  "type": "paragraph",
+                  "answer": "Observed answer."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "table": {
+                "headers": [
+                  "Count"
+                ],
+                "rows": [
+                  [
+                    "12"
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "a completed search with no answer is an availability observation / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_ai_mode",
+          "q": "Which page explains the measurement?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "fixture",
+            "status": "Success",
+            "created_at": "2026-07-01T10:30:00Z"
+          },
+          "web_results": [
+            {
+              "link": "https://example.org"
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "an unsuccessful request fails without copying supplier errors into a run / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_ai_mode",
+          "q": "Which page explains the measurement?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Error"
+          },
+          "error": "private fixture message"
+        }
+      },
+      "times": 1
+    }
+  ]
+}

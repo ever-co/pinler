@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+kind: provider
+version: 1
+id: alpha
+title: Alpha
+about: A made-up service that finds work emails. It answers in JSON and takes a key in a header.
+home: https://alpha.test
+docs: https://docs.alpha.test
+areas: [people]
+origin: https://api.alpha.test/v2
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Settings, then Keys" }
+  send: { header: X-Api-Key, as: "${key}" }
+headers: { Accept: application/json }
+pace: { perSecond: 2, atOnce: 1 }
+errors:
+  - { when: "status == 'error' && code == 'no_credits'", is: outOfCredit, say: message }
+terms: { resale: ownKeyOnly, source: https://alpha.test/terms, checked: 2026-12-20 }
+people: { from: [publicPages, patterns], mail: allowed, source: https://alpha.test/privacy, checked: 2026-12-20 }
+probe: { tool: alpha.account }
+checked: 2026-12-20

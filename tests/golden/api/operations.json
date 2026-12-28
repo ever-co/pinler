@@ -1,0 +1,2100 @@
+{
+ "leftOut": [
+  "anonymous-start.jsonl | a visitor starts without an account, stays within limits and keeps the work after Ever ID sign-in | GET | /v1/projects/{id}/runs"
+ ],
+ "withoutExample": [
+  {
+   "operation": "browserSignInError",
+   "method": "GET",
+   "path": "/api/auth/error"
+  },
+  {
+   "operation": "listProjectAgencyApprovals",
+   "method": "GET",
+   "path": "/v1/projects/{id}/agency-approvals"
+  },
+  {
+   "operation": "health",
+   "method": "GET",
+   "path": "/health"
+  },
+  {
+   "operation": "listResearchPacks",
+   "method": "GET",
+   "path": "/v1/projects/{id}/packs"
+  },
+  {
+   "operation": "scheduleWatch",
+   "method": "POST",
+   "path": "/v1/projects/{id}/watchlist/{itemId}/schedules"
+  },
+  {
+   "operation": "listContentPageSets",
+   "method": "GET",
+   "path": "/v1/projects/{id}/content/page-sets"
+  }
+ ],
+ "outsideTheOperations": [
+  "DELETE /v1/projects/<id:1>/saved-views/<id:4> 404",
+  "OPTIONS /v1/public-tools/outline 204"
+ ],
+ "counts": {
+  "browserSignInMethods": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "demoRoles": {
+   "examples": 2,
+   "statuses": {
+    "200": 1,
+    "404": 1
+   }
+  },
+  "browserWorkspaceMember": {
+   "examples": 28,
+   "statuses": {
+    "200": 19,
+    "401": 9
+   }
+  },
+  "startAnonymousChallenge": {
+   "examples": 13,
+   "statuses": {
+    "200": 12,
+    "404": 1
+   }
+  },
+  "startAnonymousWorkspace": {
+   "examples": 17,
+   "statuses": {
+    "201": 10,
+    "400": 3,
+    "403": 1,
+    "404": 1,
+    "429": 2
+   }
+  },
+  "listWorkspaces": {
+   "examples": 3,
+   "statuses": {
+    "200": 2,
+    "403": 1
+   }
+  },
+  "listWorkspaceMembers": {
+   "examples": 3,
+   "statuses": {
+    "200": 3
+   }
+  },
+  "changeWorkspaceMemberRole": {
+   "examples": 4,
+   "statuses": {
+    "200": 2,
+    "403": 1,
+    "404": 1
+   }
+  },
+  "removeWorkspaceMember": {
+   "examples": 5,
+   "statuses": {
+    "200": 2,
+    "400": 1,
+    "403": 1,
+    "404": 1
+   }
+  },
+  "listWorkspaceInvitations": {
+   "examples": 3,
+   "statuses": {
+    "200": 2,
+    "403": 1
+   }
+  },
+  "inviteToWorkspace": {
+   "examples": 10,
+   "statuses": {
+    "201": 5,
+    "400": 2,
+    "403": 3
+   }
+  },
+  "revokeWorkspaceInvitation": {
+   "examples": 2,
+   "statuses": {
+    "200": 1,
+    "404": 1
+   }
+  },
+  "previewWorkspaceInvitation": {
+   "examples": 3,
+   "statuses": {
+    "200": 2,
+    "404": 1
+   }
+  },
+  "acceptWorkspaceInvitation": {
+   "examples": 8,
+   "statuses": {
+    "200": 2,
+    "403": 1,
+    "404": 4,
+    "409": 1
+   }
+  },
+  "startBrowserProvider": {
+   "examples": 32,
+   "statuses": {
+    "200": 27,
+    "400": 5
+   }
+  },
+  "listAccountIntegrationKeys": {
+   "examples": 4,
+   "statuses": {
+    "200": 3,
+    "401": 1
+   }
+  },
+  "issueAccountIntegrationKey": {
+   "examples": 16,
+   "statuses": {
+    "201": 2,
+    "400": 10,
+    "401": 2,
+    "403": 2
+   }
+  },
+  "revokeAccountIntegrationKey": {
+   "examples": 5,
+   "statuses": {
+    "200": 2,
+    "401": 1,
+    "403": 1,
+    "404": 1
+   }
+  },
+  "listBrowserAccounts": {
+   "examples": 12,
+   "statuses": {
+    "200": 11,
+    "401": 1
+   }
+  },
+  "connectBrowserProvider": {
+   "examples": 8,
+   "statuses": {
+    "200": 7,
+    "403": 1
+   }
+  },
+  "disconnectBrowserProvider": {
+   "examples": 8,
+   "statuses": {
+    "200": 4,
+    "403": 1,
+    "404": 1,
+    "409": 2
+   }
+  },
+  "signInPassword": {
+   "examples": 4,
+   "statuses": {
+    "200": 3,
+    "403": 1
+   }
+  },
+  "registerBrowserAccount": {
+   "examples": 2,
+   "statuses": {
+    "200": 2
+   }
+  },
+  "requestEmailSignIn": {
+   "examples": 10,
+   "statuses": {
+    "200": 10
+   }
+  },
+  "requestBrowserPasswordReset": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "finishBrowserPasswordReset": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "endBrowserSession": {
+   "examples": 3,
+   "statuses": {
+    "200": 3
+   }
+  },
+  "finishBrowserProvider": {
+   "examples": 34,
+   "statuses": {
+    "302": 34
+   }
+  },
+  "verifyBrowserEmail": {
+   "examples": 2,
+   "statuses": {
+    "302": 2
+   }
+  },
+  "consumeBrowserMailLink": {
+   "examples": 11,
+   "statuses": {
+    "302": 11
+   }
+  },
+  "openBrowserResetForm": {
+   "examples": 1,
+   "statuses": {
+    "302": 1
+   }
+  },
+  "browserSignInError": {
+   "examples": 0,
+   "statuses": {}
+  },
+  "listAlertSinks": {
+   "examples": 2,
+   "statuses": {
+    "200": 1,
+    "404": 1
+   }
+  },
+  "listAlertRules": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "createAlertRule": {
+   "examples": 10,
+   "statuses": {
+    "200": 9,
+    "400": 1
+   }
+  },
+  "setAlertRuleState": {
+   "examples": 3,
+   "statuses": {
+    "200": 2,
+    "404": 1
+   }
+  },
+  "listResearchAlerts": {
+   "examples": 30,
+   "statuses": {
+    "200": 29,
+    "404": 1
+   }
+  },
+  "markResearchAlertRead": {
+   "examples": 3,
+   "statuses": {
+    "200": 2,
+    "404": 1
+   }
+  },
+  "retryAlertDelivery": {
+   "examples": 3,
+   "statuses": {
+    "200": 2,
+    "409": 1
+   }
+  },
+  "listAgencyReports": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "createAgencyReport": {
+   "examples": 3,
+   "statuses": {
+    "201": 1,
+    "403": 2
+   }
+  },
+  "issueAgencyInvitation": {
+   "examples": 1,
+   "statuses": {
+    "201": 1
+   }
+  },
+  "revokeAgencyInvitation": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "listAgencySources": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "issueAgencyShare": {
+   "examples": 8,
+   "statuses": {
+    "201": 4,
+    "400": 4
+   }
+  },
+  "revokeAgencyShare": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "getAgencyCoverage": {
+   "examples": 5,
+   "statuses": {
+    "200": 2,
+    "404": 3
+   }
+  },
+  "previewAgencyInvitation": {
+   "examples": 3,
+   "statuses": {
+    "200": 1,
+    "404": 2
+   }
+  },
+  "approveAgencySource": {
+   "examples": 6,
+   "statuses": {
+    "201": 4,
+    "400": 1,
+    "404": 1
+   }
+  },
+  "listProjectAgencyApprovals": {
+   "examples": 0,
+   "statuses": {}
+  },
+  "withdrawAgencyApproval": {
+   "examples": 2,
+   "statuses": {
+    "200": 1,
+    "404": 1
+   }
+  },
+  "getSharedAgencyCoverage": {
+   "examples": 14,
+   "statuses": {
+    "200": 7,
+    "400": 1,
+    "404": 6
+   }
+  },
+  "getSharedSubmissionReport": {
+   "examples": 8,
+   "statuses": {
+    "200": 3,
+    "404": 5
+   }
+  },
+  "getListingBadgeEvidence": {
+   "examples": 5,
+   "statuses": {
+    "200": 2,
+    "404": 3
+   }
+  },
+  "getListingBadgeImage": {
+   "examples": 4,
+   "statuses": {
+    "200": 2,
+    "404": 2
+   }
+  },
+  "listProjectReports": {
+   "examples": 2,
+   "statuses": {
+    "200": 1,
+    "404": 1
+   }
+  },
+  "getProjectReport": {
+   "examples": 13,
+   "statuses": {
+    "200": 6,
+    "400": 2,
+    "401": 1,
+    "404": 4
+   }
+  },
+  "health": {
+   "examples": 0,
+   "statuses": {}
+  },
+  "getContract": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "listProviders": {
+   "examples": 17,
+   "statuses": {
+    "200": 15,
+    "401": 2
+   }
+  },
+  "tenantUsage": {
+   "examples": 17,
+   "statuses": {
+    "200": 16,
+    "403": 1
+   }
+  },
+  "listProjects": {
+   "examples": 27,
+   "statuses": {
+    "200": 17,
+    "400": 1,
+    "401": 6,
+    "403": 3
+   }
+  },
+  "createProject": {
+   "examples": 189,
+   "statuses": {
+    "201": 184,
+    "400": 1,
+    "403": 4
+   }
+  },
+  "getProject": {
+   "examples": 22,
+   "statuses": {
+    "200": 8,
+    "401": 5,
+    "404": 9
+   }
+  },
+  "getProjectOwnership": {
+   "examples": 3,
+   "statuses": {
+    "200": 2,
+    "404": 1
+   }
+  },
+  "checkProjectOwnership": {
+   "examples": 6,
+   "statuses": {
+    "200": 4,
+    "403": 1,
+    "404": 1
+   }
+  },
+  "listRuns": {
+   "examples": 7,
+   "statuses": {
+    "200": 6,
+    "400": 1
+   }
+  },
+  "startRun": {
+   "examples": 117,
+   "statuses": {
+    "202": 101,
+    "400": 5,
+    "403": 7,
+    "404": 1,
+    "409": 1,
+    "503": 2
+   }
+  },
+  "getRun": {
+   "examples": 97,
+   "statuses": {
+    "200": 92,
+    "404": 5
+   }
+  },
+  "compareRuns": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "createBrief": {
+   "examples": 4,
+   "statuses": {
+    "201": 3,
+    "403": 1
+   }
+  },
+  "listBriefs": {
+   "examples": 3,
+   "statuses": {
+    "200": 2,
+    "404": 1
+   }
+  },
+  "estimateCost": {
+   "examples": 13,
+   "statuses": {
+    "201": 8,
+    "400": 4,
+    "403": 1
+   }
+  },
+  "listEstimates": {
+   "examples": 5,
+   "statuses": {
+    "200": 4,
+    "404": 1
+   }
+  },
+  "createSchedule": {
+   "examples": 10,
+   "statuses": {
+    "201": 4,
+    "400": 4,
+    "403": 2
+   }
+  },
+  "listSchedules": {
+   "examples": 9,
+   "statuses": {
+    "200": 9
+   }
+  },
+  "updateSchedule": {
+   "examples": 4,
+   "statuses": {
+    "200": 3,
+    "404": 1
+   }
+  },
+  "getDashboard": {
+   "examples": 10,
+   "statuses": {
+    "200": 8,
+    "400": 1,
+    "404": 1
+   }
+  },
+  "getBuyerQuestions": {
+   "examples": 6,
+   "statuses": {
+    "200": 5,
+    "404": 1
+   }
+  },
+  "saveBuyerQuestions": {
+   "examples": 25,
+   "statuses": {
+    "200": 22,
+    "400": 2,
+    "409": 1
+   }
+  },
+  "suggestBuyerQuestions": {
+   "examples": 2,
+   "statuses": {
+    "200": 1,
+    "409": 1
+   }
+  },
+  "trackBuyerQuestions": {
+   "examples": 17,
+   "statuses": {
+    "200": 10,
+    "400": 3,
+    "403": 1,
+    "409": 2,
+    "503": 1
+   }
+  },
+  "listCitedPages": {
+   "examples": 8,
+   "statuses": {
+    "200": 6,
+    "400": 2
+   }
+  },
+  "checkCitedPage": {
+   "examples": 8,
+   "statuses": {
+    "200": 5,
+    "403": 1,
+    "404": 2
+   }
+  },
+  "listProspects": {
+   "examples": 30,
+   "statuses": {
+    "200": 26,
+    "400": 3,
+    "404": 1
+   }
+  },
+  "refreshProspects": {
+   "examples": 19,
+   "statuses": {
+    "200": 19
+   }
+  },
+  "importProspects": {
+   "examples": 8,
+   "statuses": {
+    "200": 8
+   }
+  },
+  "getProspect": {
+   "examples": 8,
+   "statuses": {
+    "200": 6,
+    "404": 2
+   }
+  },
+  "updateProspect": {
+   "examples": 24,
+   "statuses": {
+    "200": 12,
+    "400": 1,
+    "409": 11
+   }
+  },
+  "checkProspect": {
+   "examples": 15,
+   "statuses": {
+    "200": 14,
+    "403": 1
+   }
+  },
+  "getOutreachTargeting": {
+   "examples": 3,
+   "statuses": {
+    "200": 3
+   }
+  },
+  "saveOutreachTargeting": {
+   "examples": 10,
+   "statuses": {
+    "200": 7,
+    "400": 2,
+    "409": 1
+   }
+  },
+  "listBlockedDomains": {
+   "examples": 2,
+   "statuses": {
+    "200": 2
+   }
+  },
+  "blockDomains": {
+   "examples": 7,
+   "statuses": {
+    "200": 7
+   }
+  },
+  "unblockDomains": {
+   "examples": 4,
+   "statuses": {
+    "200": 3,
+    "400": 1
+   }
+  },
+  "listProspectContacts": {
+   "examples": 2,
+   "statuses": {
+    "200": 1,
+    "404": 1
+   }
+  },
+  "refreshProspectContacts": {
+   "examples": 2,
+   "statuses": {
+    "200": 1,
+    "403": 1
+   }
+  },
+  "getOutreachSender": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "saveOutreachSender": {
+   "examples": 17,
+   "statuses": {
+    "200": 17
+   }
+  },
+  "listPitches": {
+   "examples": 5,
+   "statuses": {
+    "200": 4,
+    "400": 1
+   }
+  },
+  "preparePitch": {
+   "examples": 39,
+   "statuses": {
+    "200": 33,
+    "403": 1,
+    "409": 5
+   }
+  },
+  "getPitch": {
+   "examples": 15,
+   "statuses": {
+    "200": 14,
+    "404": 1
+   }
+  },
+  "updatePitch": {
+   "examples": 32,
+   "statuses": {
+    "200": 29,
+    "400": 1,
+    "409": 2
+   }
+  },
+  "submitPitchDraft": {
+   "examples": 3,
+   "statuses": {
+    "200": 3
+   }
+  },
+  "writePitch": {
+   "examples": 11,
+   "statuses": {
+    "202": 5,
+    "403": 1,
+    "409": 5
+   }
+  },
+  "approvePitches": {
+   "examples": 4,
+   "statuses": {
+    "200": 2,
+    "400": 1,
+    "404": 1
+   }
+  },
+  "approvePitch": {
+   "examples": 26,
+   "statuses": {
+    "200": 22,
+    "409": 4
+   }
+  },
+  "getPitchHandoff": {
+   "examples": 7,
+   "statuses": {
+    "200": 3,
+    "409": 4
+   }
+  },
+  "recordPitchSent": {
+   "examples": 24,
+   "statuses": {
+    "200": 18,
+    "400": 1,
+    "409": 5
+   }
+  },
+  "skipPitch": {
+   "examples": 4,
+   "statuses": {
+    "200": 4
+   }
+  },
+  "getFollowUpSettings": {
+   "examples": 2,
+   "statuses": {
+    "200": 2
+   }
+  },
+  "saveFollowUpSettings": {
+   "examples": 4,
+   "statuses": {
+    "200": 2,
+    "400": 2
+   }
+  },
+  "getOutreachReport": {
+   "examples": 4,
+   "statuses": {
+    "200": 3,
+    "404": 1
+   }
+  },
+  "listOutreachThreads": {
+   "examples": 7,
+   "statuses": {
+    "200": 5,
+    "400": 1,
+    "404": 1
+   }
+  },
+  "getOutreachThread": {
+   "examples": 16,
+   "statuses": {
+    "200": 15,
+    "404": 1
+   }
+  },
+  "updateOutreachThread": {
+   "examples": 13,
+   "statuses": {
+    "200": 10,
+    "400": 2,
+    "409": 1
+   }
+  },
+  "recordOutreachReply": {
+   "examples": 12,
+   "statuses": {
+    "201": 10,
+    "400": 2
+   }
+  },
+  "deleteOutreachReply": {
+   "examples": 3,
+   "statuses": {
+    "200": 1,
+    "404": 2
+   }
+  },
+  "prepareFollowUp": {
+   "examples": 8,
+   "statuses": {
+    "200": 3,
+    "409": 5
+   }
+  },
+  "draftOutreachReply": {
+   "examples": 4,
+   "statuses": {
+    "200": 3,
+    "409": 1
+   }
+  },
+  "checkOutreachPlacement": {
+   "examples": 10,
+   "statuses": {
+    "200": 6,
+    "403": 1,
+    "404": 1,
+    "409": 2
+   }
+  },
+  "redirectOutreachThread": {
+   "examples": 3,
+   "statuses": {
+    "200": 1,
+    "400": 1,
+    "409": 1
+   }
+  },
+  "compareAnswerCohorts": {
+   "examples": 20,
+   "statuses": {
+    "200": 8,
+    "400": 9,
+    "401": 1,
+    "404": 2
+   }
+  },
+  "listAuditHistory": {
+   "examples": 7,
+   "statuses": {
+    "200": 3,
+    "400": 3,
+    "404": 1
+   }
+  },
+  "getAuditCampaign": {
+   "examples": 22,
+   "statuses": {
+    "200": 8,
+    "400": 6,
+    "404": 5,
+    "409": 3
+   }
+  },
+  "compareAuditHistory": {
+   "examples": 7,
+   "statuses": {
+    "200": 2,
+    "404": 2,
+    "409": 3
+   }
+  },
+  "listSavedViews": {
+   "examples": 7,
+   "statuses": {
+    "200": 6,
+    "404": 1
+   }
+  },
+  "createSavedView": {
+   "examples": 16,
+   "statuses": {
+    "201": 3,
+    "400": 10,
+    "404": 2,
+    "409": 1
+   }
+  },
+  "getSavedView": {
+   "examples": 3,
+   "statuses": {
+    "200": 2,
+    "404": 1
+   }
+  },
+  "updateSavedView": {
+   "examples": 7,
+   "statuses": {
+    "200": 4,
+    "400": 1,
+    "404": 1,
+    "409": 1
+   }
+  },
+  "listResearchPacks": {
+   "examples": 0,
+   "statuses": {}
+  },
+  "previewResearchPack": {
+   "examples": 3,
+   "statuses": {
+    "200": 1,
+    "404": 2
+   }
+  },
+  "applyResearchPack": {
+   "examples": 9,
+   "statuses": {
+    "200": 5,
+    "400": 1,
+    "404": 1,
+    "409": 2
+   }
+  },
+  "prepareKeywordRankWatch": {
+   "examples": 7,
+   "statuses": {
+    "200": 3,
+    "404": 3,
+    "409": 1
+   }
+  },
+  "saveKeywordRankWatch": {
+   "examples": 15,
+   "statuses": {
+    "201": 3,
+    "400": 6,
+    "404": 3,
+    "409": 3
+   }
+  },
+  "saveWatch": {
+   "examples": 2,
+   "statuses": {
+    "201": 2
+   }
+  },
+  "listWatch": {
+   "examples": 8,
+   "statuses": {
+    "200": 8
+   }
+  },
+  "runWatch": {
+   "examples": 2,
+   "statuses": {
+    "202": 2
+   }
+  },
+  "scheduleWatch": {
+   "examples": 0,
+   "statuses": {}
+  },
+  "listActions": {
+   "examples": 7,
+   "statuses": {
+    "200": 7
+   }
+  },
+  "updateAction": {
+   "examples": 6,
+   "statuses": {
+    "200": 2,
+    "404": 1,
+    "409": 3
+   }
+  },
+  "getGitHubConnection": {
+   "examples": 4,
+   "statuses": {
+    "200": 4
+   }
+  },
+  "connectGitHub": {
+   "examples": 19,
+   "statuses": {
+    "200": 11,
+    "400": 5,
+    "403": 3
+   }
+  },
+  "disconnectGitHub": {
+   "examples": 4,
+   "statuses": {
+    "200": 2,
+    "403": 2
+   }
+  },
+  "getProviderSettings": {
+   "examples": 3,
+   "statuses": {
+    "200": 2,
+    "403": 1
+   }
+  },
+  "patchProviderSettings": {
+   "examples": 47,
+   "statuses": {
+    "200": 41,
+    "400": 3,
+    "403": 3
+   }
+  },
+  "disconnectProvider": {
+   "examples": 5,
+   "statuses": {
+    "200": 4,
+    "403": 1
+   }
+  },
+  "startProviderOAuth": {
+   "examples": 4,
+   "statuses": {
+    "200": 2,
+    "403": 2
+   }
+  },
+  "completeProviderOAuth": {
+   "examples": 4,
+   "statuses": {
+    "200": 1,
+    "400": 3
+   }
+  },
+  "listReportingProperties": {
+   "examples": 4,
+   "statuses": {
+    "200": 2,
+    "409": 1,
+    "503": 1
+   }
+  },
+  "searchDestinations": {
+   "examples": 2,
+   "statuses": {
+    "200": 1,
+    "400": 1
+   }
+  },
+  "getDestination": {
+   "examples": 2,
+   "statuses": {
+    "200": 1,
+    "404": 1
+   }
+  },
+  "getProductProfile": {
+   "examples": 5,
+   "statuses": {
+    "200": 3,
+    "404": 2
+   }
+  },
+  "saveProductProfile": {
+   "examples": 37,
+   "statuses": {
+    "200": 34,
+    "400": 3
+   }
+  },
+  "refreshRepositoryFacts": {
+   "examples": 3,
+   "statuses": {
+    "200": 1,
+    "403": 1,
+    "409": 1
+   }
+  },
+  "listDestinationCandidates": {
+   "examples": 3,
+   "statuses": {
+    "200": 2,
+    "404": 1
+   }
+  },
+  "listPressReleases": {
+   "examples": 4,
+   "statuses": {
+    "200": 2,
+    "400": 1,
+    "404": 1
+   }
+  },
+  "createPressRelease": {
+   "examples": 2,
+   "statuses": {
+    "201": 2
+   }
+  },
+  "getPressRelease": {
+   "examples": 2,
+   "statuses": {
+    "404": 2
+   }
+  },
+  "updatePressRelease": {
+   "examples": 22,
+   "statuses": {
+    "200": 5,
+    "400": 15,
+    "409": 2
+   }
+  },
+  "approvePressRelease": {
+   "examples": 4,
+   "statuses": {
+    "200": 1,
+    "400": 2,
+    "409": 1
+   }
+  },
+  "archivePressRelease": {
+   "examples": 2,
+   "statuses": {
+    "200": 1,
+    "404": 1
+   }
+  },
+  "restorePressRelease": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "exportPressRelease": {
+   "examples": 4,
+   "statuses": {
+    "200": 2,
+    "400": 1,
+    "404": 1
+   }
+  },
+  "getSubmissionCampaign": {
+   "examples": 4,
+   "statuses": {
+    "200": 3,
+    "404": 1
+   }
+  },
+  "saveSubmissionCampaign": {
+   "examples": 10,
+   "statuses": {
+    "200": 5,
+    "400": 4,
+    "404": 1
+   }
+  },
+  "decideCampaignTarget": {
+   "examples": 6,
+   "statuses": {
+    "200": 3,
+    "400": 2,
+    "404": 1
+   }
+  },
+  "approveCampaignTargets": {
+   "examples": 2,
+   "statuses": {
+    "200": 1,
+    "404": 1
+   }
+  },
+  "listLinkedLists": {
+   "examples": 5,
+   "statuses": {
+    "200": 4,
+    "404": 1
+   }
+  },
+  "recommendDestinations": {
+   "examples": 11,
+   "statuses": {
+    "200": 10,
+    "400": 1
+   }
+  },
+  "prepareSubmission": {
+   "examples": 34,
+   "statuses": {
+    "201": 30,
+    "403": 1,
+    "404": 1,
+    "409": 2
+   }
+  },
+  "listSubmissions": {
+   "examples": 4,
+   "statuses": {
+    "200": 2,
+    "400": 1,
+    "404": 1
+   }
+  },
+  "getSubmissionSummary": {
+   "examples": 6,
+   "statuses": {
+    "200": 5,
+    "404": 1
+   }
+  },
+  "getSubmissionReport": {
+   "examples": 5,
+   "statuses": {
+    "200": 3,
+    "400": 1,
+    "404": 1
+   }
+  },
+  "getSubmissionReportShare": {
+   "examples": 3,
+   "statuses": {
+    "200": 3
+   }
+  },
+  "shareSubmissionReport": {
+   "examples": 7,
+   "statuses": {
+    "201": 2,
+    "400": 2,
+    "403": 1,
+    "404": 2
+   }
+  },
+  "revokeSubmissionReportShare": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "getListingBadge": {
+   "examples": 4,
+   "statuses": {
+    "200": 3,
+    "404": 1
+   }
+  },
+  "enableListingBadge": {
+   "examples": 5,
+   "statuses": {
+    "201": 2,
+    "403": 1,
+    "404": 2
+   }
+  },
+  "disableListingBadge": {
+   "examples": 2,
+   "statuses": {
+    "200": 1,
+    "404": 1
+   }
+  },
+  "getSubmission": {
+   "examples": 26,
+   "statuses": {
+    "200": 25,
+    "404": 1
+   }
+  },
+  "updateSubmissionDraft": {
+   "examples": 10,
+   "statuses": {
+    "200": 7,
+    "400": 1,
+    "409": 2
+   }
+  },
+  "suggestSubmissionSummary": {
+   "examples": 11,
+   "statuses": {
+    "200": 2,
+    "400": 1,
+    "403": 1,
+    "404": 1,
+    "409": 3,
+    "502": 3
+   }
+  },
+  "approveSubmission": {
+   "examples": 21,
+   "statuses": {
+    "200": 13,
+    "400": 1,
+    "404": 1,
+    "409": 6
+   }
+  },
+  "getSubmissionHandoff": {
+   "examples": 7,
+   "statuses": {
+    "200": 3,
+    "400": 1,
+    "404": 1,
+    "409": 2
+   }
+  },
+  "listSubmissionReplacements": {
+   "examples": 6,
+   "statuses": {
+    "200": 3,
+    "404": 2,
+    "409": 1
+   }
+  },
+  "recordSubmissionResult": {
+   "examples": 17,
+   "statuses": {
+    "200": 10,
+    "400": 4,
+    "409": 3
+   }
+  },
+  "refreshSubmission": {
+   "examples": 11,
+   "statuses": {
+    "200": 11
+   }
+  },
+  "sendSubmission": {
+   "examples": 10,
+   "statuses": {
+    "200": 4,
+    "403": 1,
+    "409": 5
+   }
+  },
+  "checkSubmission": {
+   "examples": 23,
+   "statuses": {
+    "200": 16,
+    "403": 1,
+    "404": 1,
+    "409": 5
+   }
+  },
+  "withdrawSubmission": {
+   "examples": 5,
+   "statuses": {
+    "200": 2,
+    "409": 3
+   }
+  },
+  "skipSubmission": {
+   "examples": 2,
+   "statuses": {
+    "200": 2
+   }
+  },
+  "listPublicTools": {
+   "examples": 7,
+   "statuses": {
+    "200": 6,
+    "404": 1
+   }
+  },
+  "getCrawlerIdentity": {
+   "examples": 2,
+   "statuses": {
+    "200": 2
+   }
+  },
+  "extractPageOutline": {
+   "examples": 11,
+   "statuses": {
+    "200": 1,
+    "400": 1,
+    "401": 1,
+    "403": 1,
+    "404": 1,
+    "422": 4,
+    "429": 2
+   }
+  },
+  "extractSitemapUrls": {
+   "examples": 1,
+   "statuses": {
+    "422": 1
+   }
+  },
+  "checkCanonical": {
+   "examples": 4,
+   "statuses": {
+    "422": 4
+   }
+  },
+  "checkBrokenLinks": {
+   "examples": 6,
+   "statuses": {
+    "400": 1,
+    "422": 4,
+    "429": 1
+   }
+  },
+  "checkRobotsTxt": {
+   "examples": 4,
+   "statuses": {
+    "200": 1,
+    "400": 2,
+    "422": 1
+   }
+  },
+  "buildStructuredData": {
+   "examples": 9,
+   "statuses": {
+    "200": 3,
+    "400": 6
+   }
+  },
+  "analyzeReadability": {
+   "examples": 2,
+   "statuses": {
+    "200": 2
+   }
+  },
+  "suggestTitles": {
+   "examples": 4,
+   "statuses": {
+    "200": 1,
+    "400": 1,
+    "403": 1,
+    "503": 1
+   }
+  },
+  "suggestMetaDescriptions": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "checkKeywordDifficulty": {
+   "examples": 4,
+   "statuses": {
+    "200": 1,
+    "400": 1,
+    "503": 2
+   }
+  },
+  "getContentSettings": {
+   "examples": 4,
+   "statuses": {
+    "200": 3,
+    "404": 1
+   }
+  },
+  "saveContentSettings": {
+   "examples": 35,
+   "statuses": {
+    "200": 29,
+    "400": 6
+   }
+  },
+  "addContentHeadlines": {
+   "examples": 72,
+   "statuses": {
+    "200": 69,
+    "400": 2,
+    "404": 1
+   }
+  },
+  "listContentHeadlines": {
+   "examples": 3,
+   "statuses": {
+    "200": 2,
+    "400": 1
+   }
+  },
+  "getContentQueue": {
+   "examples": 5,
+   "statuses": {
+    "200": 5
+   }
+  },
+  "getContentHeadline": {
+   "examples": 6,
+   "statuses": {
+    "200": 6
+   }
+  },
+  "updateContentHeadline": {
+   "examples": 5,
+   "statuses": {
+    "200": 2,
+    "400": 1,
+    "409": 2
+   }
+  },
+  "scheduleContentHeadline": {
+   "examples": 2,
+   "statuses": {
+    "404": 1,
+    "409": 1
+   }
+  },
+  "declineContentHeadline": {
+   "examples": 6,
+   "statuses": {
+    "200": 6
+   }
+  },
+  "suggestContentHeadlines": {
+   "examples": 6,
+   "statuses": {
+    "200": 3,
+    "400": 1,
+    "404": 1,
+    "409": 1
+   }
+  },
+  "getArticleBrief": {
+   "examples": 7,
+   "statuses": {
+    "200": 6,
+    "404": 1
+   }
+  },
+  "submitArticleDraft": {
+   "examples": 70,
+   "statuses": {
+    "201": 64,
+    "400": 3,
+    "404": 1,
+    "409": 2
+   }
+  },
+  "writeContentArticle": {
+   "examples": 15,
+   "statuses": {
+    "202": 8,
+    "400": 1,
+    "403": 1,
+    "404": 2,
+    "409": 3
+   }
+  },
+  "getContentWriting": {
+   "examples": 10,
+   "statuses": {
+    "200": 9,
+    "404": 1
+   }
+  },
+  "listContentWriters": {
+   "examples": 2,
+   "statuses": {
+    "200": 2
+   }
+  },
+  "listContentArticles": {
+   "examples": 5,
+   "statuses": {
+    "200": 4,
+    "400": 1
+   }
+  },
+  "getContentArticle": {
+   "examples": 21,
+   "statuses": {
+    "200": 20,
+    "404": 1
+   }
+  },
+  "updateContentArticle": {
+   "examples": 28,
+   "statuses": {
+    "200": 27,
+    "409": 1
+   }
+  },
+  "listContentArticleVersions": {
+   "examples": 5,
+   "statuses": {
+    "200": 5
+   }
+  },
+  "getContentArticleVersion": {
+   "examples": 3,
+   "statuses": {
+    "200": 2,
+    "404": 1
+   }
+  },
+  "listContentVideoOptions": {
+   "examples": 4,
+   "statuses": {
+    "200": 1,
+    "400": 2,
+    "404": 1
+   }
+  },
+  "readContentVideo": {
+   "examples": 8,
+   "statuses": {
+    "200": 2,
+    "400": 4,
+    "403": 1,
+    "404": 1
+   }
+  },
+  "listContentNewsOptions": {
+   "examples": 5,
+   "statuses": {
+    "200": 2,
+    "400": 2,
+    "404": 1
+   }
+  },
+  "getContentTranscriptOption": {
+   "examples": 3,
+   "statuses": {
+    "200": 3
+   }
+  },
+  "addSourcedContentHeadline": {
+   "examples": 21,
+   "statuses": {
+    "201": 10,
+    "400": 3,
+    "404": 3,
+    "409": 5
+   }
+  },
+  "exportContent": {
+   "examples": 4,
+   "statuses": {
+    "200": 3,
+    "404": 1
+   }
+  },
+  "listContentPageSets": {
+   "examples": 0,
+   "statuses": {}
+  },
+  "createContentPageSet": {
+   "examples": 5,
+   "statuses": {
+    "201": 2,
+    "400": 2,
+    "409": 1
+   }
+  },
+  "getContentPageSet": {
+   "examples": 2,
+   "statuses": {
+    "200": 1,
+    "404": 1
+   }
+  },
+  "updateContentPageSet": {
+   "examples": 2,
+   "statuses": {
+    "200": 1,
+    "400": 1
+   }
+  },
+  "deleteContentPageSet": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "listContentPageRows": {
+   "examples": 2,
+   "statuses": {
+    "200": 2
+   }
+  },
+  "addContentPageRows": {
+   "examples": 2,
+   "statuses": {
+    "201": 2
+   }
+  },
+  "deleteContentPageRow": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "previewContentPage": {
+   "examples": 3,
+   "statuses": {
+    "200": 2,
+    "400": 1
+   }
+  },
+  "makeContentPages": {
+   "examples": 3,
+   "statuses": {
+    "200": 3
+   }
+  },
+  "listContentCoverOptions": {
+   "examples": 6,
+   "statuses": {
+    "200": 2,
+    "400": 1,
+    "403": 1,
+    "404": 1,
+    "503": 1
+   }
+  },
+  "setContentArticleCover": {
+   "examples": 15,
+   "statuses": {
+    "200": 5,
+    "400": 6,
+    "403": 1,
+    "404": 1,
+    "409": 1,
+    "503": 1
+   }
+  },
+  "removeContentArticleCover": {
+   "examples": 5,
+   "statuses": {
+    "200": 3,
+    "400": 1,
+    "409": 1
+   }
+  },
+  "setContentArticleTool": {
+   "examples": 13,
+   "statuses": {
+    "200": 9,
+    "400": 2,
+    "404": 1,
+    "409": 1
+   }
+  },
+  "removeContentArticleTool": {
+   "examples": 3,
+   "statuses": {
+    "200": 3
+   }
+  },
+  "writeContentArticleTool": {
+   "examples": 20,
+   "statuses": {
+    "202": 10,
+    "400": 4,
+    "403": 1,
+    "404": 3,
+    "409": 2
+   }
+  },
+  "approveContentArticle": {
+   "examples": 64,
+   "statuses": {
+    "200": 60,
+    "409": 4
+   }
+  },
+  "publishContentArticle": {
+   "examples": 63,
+   "statuses": {
+    "200": 59,
+    "404": 1,
+    "409": 3
+   }
+  },
+  "unpublishContentArticle": {
+   "examples": 12,
+   "statuses": {
+    "200": 12
+   }
+  },
+  "listPublishedContent": {
+   "examples": 15,
+   "statuses": {
+    "200": 13,
+    "400": 1,
+    "404": 1
+   }
+  },
+  "getPublishedContent": {
+   "examples": 14,
+   "statuses": {
+    "200": 12,
+    "404": 2
+   }
+  },
+  "listContentWebhooks": {
+   "examples": 2,
+   "statuses": {
+    "200": 2
+   }
+  },
+  "createContentWebhook": {
+   "examples": 23,
+   "statuses": {
+    "201": 15,
+    "400": 4,
+    "403": 2,
+    "404": 1,
+    "409": 1
+   }
+  },
+  "updateContentWebhook": {
+   "examples": 2,
+   "statuses": {
+    "200": 1,
+    "403": 1
+   }
+  },
+  "removeContentWebhook": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "listContentDeliveries": {
+   "examples": 21,
+   "statuses": {
+    "200": 20,
+    "404": 1
+   }
+  },
+  "retryContentDelivery": {
+   "examples": 5,
+   "statuses": {
+    "200": 2,
+    "403": 1,
+    "404": 1,
+    "409": 1
+   }
+  },
+  "getContentSite": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "updateContentSite": {
+   "examples": 42,
+   "statuses": {
+    "200": 29,
+    "400": 11,
+    "403": 1,
+    "404": 1
+   }
+  },
+  "checkContentIndexKey": {
+   "examples": 4,
+   "statuses": {
+    "200": 1,
+    "403": 1,
+    "404": 1,
+    "409": 1
+   }
+  },
+  "listContentIndexPings": {
+   "examples": 17,
+   "statuses": {
+    "200": 16,
+    "404": 1
+   }
+  },
+  "retryContentIndexPing": {
+   "examples": 4,
+   "statuses": {
+    "200": 1,
+    "403": 1,
+    "404": 1,
+    "409": 1
+   }
+  },
+  "getContentRepository": {
+   "examples": 1,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "updateContentRepository": {
+   "examples": 22,
+   "statuses": {
+    "200": 15,
+    "400": 5,
+    "403": 1,
+    "404": 1
+   }
+  },
+  "checkContentRepository": {
+   "examples": 6,
+   "statuses": {
+    "200": 4,
+    "403": 1,
+    "409": 1
+   }
+  },
+  "listContentRepositorySyncs": {
+   "examples": 10,
+   "statuses": {
+    "200": 10
+   }
+  },
+  "retryContentRepositorySync": {
+   "examples": 8,
+   "statuses": {
+    "200": 5,
+    "403": 1,
+    "404": 1,
+    "409": 1
+   }
+  },
+  "listContentCmsConnections": {
+   "examples": 2,
+   "statuses": {
+    "200": 2
+   }
+  },
+  "createContentCmsConnection": {
+   "examples": 17,
+   "statuses": {
+    "201": 9,
+    "400": 5,
+    "403": 2,
+    "404": 1
+   }
+  },
+  "updateContentCmsConnection": {
+   "examples": 4,
+   "statuses": {
+    "200": 3,
+    "403": 1
+   }
+  },
+  "removeContentCmsConnection": {
+   "examples": 2,
+   "statuses": {
+    "200": 2
+   }
+  },
+  "checkContentCmsConnection": {
+   "examples": 7,
+   "statuses": {
+    "200": 4,
+    "403": 1,
+    "404": 2
+   }
+  },
+  "listContentCmsSyncs": {
+   "examples": 26,
+   "statuses": {
+    "200": 25,
+    "404": 1
+   }
+  },
+  "retryContentCmsSync": {
+   "examples": 3,
+   "statuses": {
+    "200": 1,
+    "403": 1,
+    "404": 1
+   }
+  },
+  "listContentIndexChecks": {
+   "examples": 13,
+   "statuses": {
+    "200": 12,
+    "404": 1
+   }
+  },
+  "checkContentArticleIndex": {
+   "examples": 10,
+   "statuses": {
+    "200": 5,
+    "403": 1,
+    "404": 1,
+    "409": 3
+   }
+  },
+  "listContentLinkPages": {
+   "examples": 7,
+   "statuses": {
+    "200": 6,
+    "404": 1
+   }
+  },
+  "addContentLinkPage": {
+   "examples": 11,
+   "statuses": {
+    "201": 5,
+    "400": 5,
+    "409": 1
+   }
+  },
+  "refreshContentLinkPages": {
+   "examples": 18,
+   "statuses": {
+    "200": 16,
+    "403": 1,
+    "404": 1
+   }
+  },
+  "listContentLinkRefreshes": {
+   "examples": 5,
+   "statuses": {
+    "200": 4,
+    "404": 1
+   }
+  },
+  "listContentUpdates": {
+   "examples": 6,
+   "statuses": {
+    "200": 5,
+    "404": 1
+   }
+  },
+  "updateContentLinkPage": {
+   "examples": 5,
+   "statuses": {
+    "200": 3,
+    "404": 2
+   }
+  },
+  "getContentLinkSuggestions": {
+   "examples": 5,
+   "statuses": {
+    "200": 4,
+    "404": 1
+   }
+  }
+ }
+}

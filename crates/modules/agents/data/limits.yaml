@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: Apache-2.0
+# How much assistants may do. Every number of the module stands here and nowhere else.
+#
+# All of them are our own choice and were not measured. They are read again after three months of use.
+#
+# An operator can put a file of their own in the place of this one. A wrong number stops the start and is named.
+dated: 2026-12-24
+
+# How many assistants a project has.
+assistants: 20
+
+# One run.
+run:
+  # How many work at the same time: of one assistant, in one project, on this installation.
+  at_once: { assistant: 1, project: 2, installation: 20 }
+  # Whichever of these comes first ends it.
+  questions: 40
+  calls: 100
+  units: 200000
+  minutes: 30
+  # So long it waits for a person.
+  waits_days: 14
+  findings: 10
+
+# How many runs of a project begin on one day without a click: by another module such as an automation, by a key.
+starts_a_day: { by_modules: 200, by_keys: 20 }
+
+# One question to a model. Text is counted in units: so many UTF-16 units of text are one, rounded up. That is more than
+# most services count, so what is set aside is enough.
+question:
+  text_of_a_unit: 3
+  # The longest question and the longest answer, in units. What does not fit is cut and marked as cut.
+  units: 12000
+  answer_units: 3000
+  # So many uses of an ability one answer can ask for.
+  calls_at_once: 5
+  # So much of one answer of a tool a model sees, in characters.
+  tool_answer: 24000
+
+# What Pinler knows about a project.
+facts: { in_a_project: 500, length: 500, in_a_question: 40 }
+
+# The log. The answers of tools are cut to so many characters, and raw texts go earlier than the lines.
+log: { tool_answer: 6000, raw_days: 30, line_months: 24 }
+
+# Money in US dollars, to begin with. An owner changes the four limits for a project or an assistant. A single paid call
+# over `asks_above` asks each time, also inside a plan somebody said yes to.
+money: { run: 1.00, day: 2.00, month: 5.00, project_month: 20.00, asks_above: 1.00 }
+
+# So many results in a row that nobody opened pause an assistant, and so many runs in a row that failed.
+pauses_after: { unread: 4, failed: 3 }

@@ -1,0 +1,243 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  /* The page is what is measured, so an open side panel counts as well as a narrow screen. */
+  .page {
+    container-type: inline-size;
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+  }
+  .page :global(.panel) {
+    display: grid;
+    gap: 16px;
+  }
+  .page :global(.panel-title),
+  .page :global(.panel > .notice),
+  .page p {
+    margin: 0;
+  }
+  .intro {
+    max-width: 72ch;
+  }
+  .facts,
+  .skipped {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .facts dd {
+    font-size: 14px;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 0;
+  }
+
+  /* How far the plan got: one band of counts with hairlines between, as on the overview. */
+  .form {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+  .choices {
+    display: grid;
+    gap: 8px;
+  }
+  .choices label {
+    font-weight: 400;
+  }
+  /* Sentences read in the face of the page. */
+  .prose {
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* A headline: its place in the order of writing, what it is, and what can be done about it, each in its column. */
+  .entries {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    min-width: 0;
+  }
+  .entry:last-child {
+    padding-bottom: 0;
+  }
+  .queued {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+  .entry > :is(form, :global(.notice), :global(.muted), .opened, .ask) {
+    grid-column: 1 / -1;
+  }
+  /* What a person opened: an article, the form for one, or the list below a summary. */
+  .opened,
+  .part,
+  .ask {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+  .opened :global(.metadata) {
+    margin: 0;
+  }
+  .about {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  .about h3 {
+    overflow-wrap: anywhere;
+  }
+  .position {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--secondary);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    line-height: 22px;
+    text-align: center;
+  }
+  /* The one mark of this page: the headline that is written before its turn. */
+  .first {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .about h3:focus-visible {
+    outline-offset: 4px;
+  }
+  /* Something keeps the article from being approved. */
+  .held {
+    color: var(--error);
+  }
+  /* An article, read or written: as wide as a text reads well, so its form stands where its text stood. */
+  .sheet {
+    max-width: 752px;
+  }
+  .text {
+    max-height: 560px;
+    padding: 16px;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .points {
+    display: grid;
+    gap: 4px;
+    max-width: 88ch;
+    margin: 0;
+    padding-inline-start: 20px;
+    list-style: disc;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .version {
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 16px;
+  }
+  /* A part of an article with a title of its own, such as its mini-tool. */
+  .part {
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .part h3 {
+    justify-self: start;
+    margin: 0;
+  }
+  /* What a person does with the whole article, so it does not read as part of the mini-tool above it. */
+  .decide {
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .ask {
+    gap: 12px;
+  }
+  /* The offer of a model and the form to paste into are two ways: more room between them than inside each. */
+  .entry > .ask {
+    margin-bottom: 12px;
+  }
+  /* The one figure a person decides on, so it reads before the sentences around it. */
+  .price {
+    max-width: 72ch;
+    margin: 0;
+    color: var(--text);
+  }
+  /* The mini-tool as the published page shows it, on the white of a site that says nothing else. */
+  .frame {
+    display: block;
+    width: 100%;
+    max-width: 752px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: Canvas;
+    color-scheme: light;
+  }
+  .code {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .brief {
+    max-width: 72ch;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .draft {
+    display: grid;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    min-width: 0;
+  }
+  .draft > * {
+    max-width: 720px;
+  }
+
+  .more {
+    margin: 0;
+  }
+  .more > summary + * {
+    margin-top: 16px;
+  }
+  .skipped {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding-inline-start: 20px;
+    color: var(--secondary);
+    list-style: disc;
+  }
+
+  @container (width < 640px) {
+    .entry {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .queued {
+      grid-template-columns: 32px minmax(0, 1fr);
+    }
+    .queued > .actions {
+      grid-column: 2;
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+# The sentences that Pinler adds below a mail, in English. They are part of what a person approves.
+#
+# `read_by` names the person who speaks the language and has read them. Until then a text in this language cannot be
+# approved, the same as in a language without a file.
+language: en
+read_by: null
+read_on: null
+
+# Who stands behind the mail, in every mail.
+who: "{legal_name}, {postal_address}"
+who_with_name: "{name} is a product of {legal_name}, {postal_address}"
+
+# A confirmation, or another mail that somebody caused.
+service:
+  why: You get this mail because {address} was entered at {name}.
+
+# News, a series, a welcome.
+marketing:
+  why: You get this mail because you signed up for {audience}.
+  way_out: Leave this list
+
+# A letter to somebody who did not sign up.
+outreach:
+  origin: Your address stood on {place} on {day}.
+  origin_told: "{who} gave us your address on {day}."
+  write_back: Write back if you want to hear no more.
+  way_out: Or press here

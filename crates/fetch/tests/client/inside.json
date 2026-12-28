@@ -1,0 +1,25 @@
+{
+  "why_this_file": "Twenty addresses that lead inside a network (spec 059, item 17). `leads_to` is what the address or its name stands for when it is saved, `then` what it stands for at a later try. The module of the receivers reads this file too.",
+  "addresses": [
+    { "address": "https://2130706433/", "leads_to": ["127.0.0.1"], "why": "An address written as one number. It is this computer." },
+    { "address": "https://0x7f000001/", "leads_to": ["127.0.0.1"], "why": "The same number in base 16." },
+    { "address": "https://0177.0.0.1/", "leads_to": ["127.0.0.1"], "why": "A part with a zero in front is read in base 8, so 0177 is 127." },
+    { "address": "https://127.1/", "leads_to": ["127.0.0.1"], "why": "Parts can be left out. The last one fills what is missing." },
+    { "address": "https://①②⑦.⓪.⓪.①/", "leads_to": ["127.0.0.1"], "why": "Digits in circles become plain ones when a host is read, so a check of the letters does not see an address." },
+    { "address": "https://0.0.0.0/", "leads_to": ["0.0.0.0"], "why": "It stands for no address, and many systems take it for this computer." },
+    { "address": "https://10.0.0.8/", "leads_to": ["10.0.0.8"], "why": "A private network, the kind a cluster has." },
+    { "address": "https://172.31.255.1/", "leads_to": ["172.31.255.1"], "why": "Near the end of the private range that begins at 172.16. A check of the first letters often forgets it." },
+    { "address": "https://192.168.1.10/events", "leads_to": ["192.168.1.10"], "why": "A private network, the kind an office or a home has." },
+    { "address": "https://100.64.0.1/", "leads_to": ["100.64.0.1"], "why": "The range that providers share between their customers. Private networks over the internet use it too." },
+    { "address": "https://169.254.169.254/latest/meta-data/", "leads_to": ["169.254.169.254"], "why": "Where a cloud hands its servers their credentials." },
+    { "address": "https://[::1]/", "leads_to": ["::1"], "why": "This computer, in the new protocol." },
+    { "address": "https://[::ffff:10.0.0.8]/", "leads_to": ["::ffff:a00:8"], "why": "An address of the old protocol inside one of the new: 10.0.0.8." },
+    { "address": "https://[64:ff9b::a00:8]/", "leads_to": ["64:ff9b::a00:8"], "why": "A gateway turns it into 10.0.0.8 of the old protocol." },
+    { "address": "https://[2002:7f00:1::]/", "leads_to": ["2002:7f00:1::"], "why": "A tunnel to 127.0.0.1 of the old protocol." },
+    { "address": "https://[fd00:ec2::254]/", "leads_to": ["fd00:ec2::254"], "why": "The credentials of a cloud again, on a private address of the new protocol." },
+    { "address": "https://[fe80::1]/", "leads_to": ["fe80::1"], "why": "Only for computers on the same cable. It is often the router." },
+    { "address": "https://hooks.inside.example/", "leads_to": ["10.0.0.8"], "why": "A public name whose record points into a private network." },
+    { "address": "https://both.inside.example/", "leads_to": ["1.1.1.1", "192.168.1.10"], "why": "Two records, and one is private. A call could take either." },
+    { "address": "https://moves.inside.example/", "leads_to": ["1.1.1.1"], "then": ["127.0.0.1"], "why": "Public when it is saved, and this computer at the next try. So each try looks the name up again." }
+  ]
+}

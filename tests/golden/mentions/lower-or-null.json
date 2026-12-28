@@ -1,0 +1,9 @@
+{
+"from": ["apps/api/src/pitches.service.ts"],
+"cases": [
+{"input":[null],"output":null},
+{"input":["Editor@Example.ORG"],"output":"editor@example.org"},
+{"input":[""],"output":""},
+{"input":["ÉDITEUR@EXEMPLE.TEST"],"output":"éditeur@exemple.test"}
+]
+}

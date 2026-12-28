@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "In which country a letter may go to somebody who did not ask for it",
+  "type": "object",
+  "required": ["countries"],
+  "additionalProperties": false,
+  "properties": {
+    "countries": {
+      "type": "object",
+      "required": ["*"],
+      "propertyNames": { "pattern": "^(\\*|[A-Z]{2})$" },
+      "properties": { "*": { "$ref": "#/$defs/others" } },
+      "additionalProperties": { "$ref": "#/$defs/country" }
+    }
+  },
+  "$defs": {
+    "newsletter": { "description": "A newsletter needs a yes everywhere.", "type": "string", "const": "consent" },
+    "note": { "description": "One sentence for the page.", "type": "string", "minLength": 10, "maxLength": 200 },
+    "others": {
+      "description": "Every country without a row of its own.",
+      "type": "object",
+      "required": ["newsletter", "letter", "note"],
+      "additionalProperties": false,
+      "properties": {
+        "newsletter": { "$ref": "#/$defs/newsletter" },
+        "letter": { "type": "string", "const": "consent" },
+        "note": { "$ref": "#/$defs/note" }
+      }
+    },
+    "country": {
+      "oneOf": [{ "$ref": "#/$defs/closed" }, { "$ref": "#/$defs/open" }]
+    },
+    "closed": {
+      "description": "A country in which everybody has to say yes first.",
+      "type": "object",
+      "required": ["newsletter", "letter", "source", "read_on", "read_by", "note"],
+      "additionalProperties": false,
+      "properties": {
+        "newsletter": { "$ref": "#/$defs/newsletter" },
+        "letter": { "type": "string", "const": "consent" },
+        "source": { "$ref": "#/$defs/source" },
+        "read_on": { "anyOf": [{ "$ref": "#/$defs/day" }, { "type": "null" }] },
+        "read_by": { "$ref": "#/$defs/person" },
+        "note": { "$ref": "#/$defs/note" }
+      }
+    },
+    "open": {
+      "description": "A country in which some letters may go to people who did not say yes.",
+      "type": "object",
+      "required": ["newsletter", "letter", "must_say", "source", "read_on", "read_by", "note"],
+      "additionalProperties": false,
+      "properties": {
+        "newsletter": { "$ref": "#/$defs/newsletter" },
+        "letter": { "type": "string", "enum": ["allowed", "companies"] },
+        "must_say": {
+          "description": "What each letter holds.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["postal-address", "way-out", "source-of-address"] }
+        },
+        "source": { "$ref": "#/$defs/source" },
+        "read_on": { "$ref": "#/$defs/day" },
+        "read_by": { "$ref": "#/$defs/person" },
+        "note": { "$ref": "#/$defs/note" }
+      }
+    },
+    "source": { "description": "Where the rule can be read.", "type": "string", "pattern": "^https://[^\\s]+$" },
+    "day": { "description": "The day on which the source was read.", "type": "string", "format": "date" },
+    "person": {
+      "description": "The person who read the source and stands for the row. Without a name the row counts as consent.",
+      "anyOf": [{ "type": "string", "minLength": 3, "maxLength": 100 }, { "type": "null" }]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "about": "The answers the old API tests set for the fixture writer, in the order the tests below set them, with made-up text.",
+  "answers": [
+    {
+      "reply": { "text": "Here is your article about salons.", "model": "test-model", "input_tokens": 900, "output_tokens": 1400 }
+    },
+    {
+      "reply": { "text": "{\"summary\":\"Tracks research evidence for small teams.\"}", "model": "test-model", "input_tokens": 210, "output_tokens": 30 }
+    },
+    {
+      "reply": { "text": "Here is a summary." }
+    },
+    {
+      "reply": { "text": "Not a pitch", "model": "test-model" }
+    },
+    {
+      "reply": { "text": "{\"subject\":\"A tenth app\",\"body\":\"Hi Dana, Slotwise books salon chairs.\"}", "model": "test-model", "input_tokens": 700, "output_tokens": 120 }
+    },
+    {
+      "reply": { "text": "{\"subject\":\"Checking in\",\"body\":\"Hi Dana, did my note about Slotwise reach you?\"}", "model": "test-model" }
+    },
+    {
+      "reply": { "text": "{}" },
+      "gate": "held"
+    },
+    {
+      "error": { "code": "limit_reached", "person": "Test writer is over its rate limit.", "wait": 60 }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "about": "An offline video reading for the browser suite. Every video address reads as the same sample video.",
+  "id": "video-sample",
+  "name": "Sample videos",
+  "operations": {
+    "transcript": {
+      "metered": false,
+      "description": "Read a sample video",
+      "fields": [
+        {
+          "name": "video",
+          "label": "YouTube video address",
+          "type": "text",
+          "required": true
+        }
+      ]
+    }
+  },
+  "answers": [
+    {
+      "operation": "transcript",
+      "result": {
+        "observations": [
+          {
+            "kind": "video-transcript",
+            "label": "How salons stopped no-shows",
+            "value": 27,
+            "url": "https://www.youtube.com/watch?v={video-id:video}",
+            "details": {
+              "videoId": "{video-id:video}",
+              "channel": "Salon Owners Club",
+              "language": "en",
+              "text": "Welcome back. Today we talk about no-shows. We ask for ten pounds at booking, and our empty chairs went from one in eight to one in forty.",
+              "truncated": false
+            }
+          }
+        ],
+        "recommendations": []
+      }
+    },
+    {
+      "operation": "transcript",
+      "error": {
+        "kind": "permanent",
+        "code": "run_failed",
+        "log": "Paste the address of a YouTube video, such as https://www.youtube.com/watch?v=..."
+      }
+    }
+  ]
+}

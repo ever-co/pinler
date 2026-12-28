@@ -1,0 +1,458 @@
+# SPDX-License-Identifier: Apache-2.0
+# 60 plans of a made-up assistant whose list is in `abilities.rs` beside this file. 30 can run. `questions` is how often a
+# model is asked at most, `most` what that costs in millionths of a dollar, at 3 and 15 dollars for a million units.
+# 30 are broken in one way each: `at` and `says` are the one place and the one sentence.
+
+- name: drafts for open questions
+  questions: 13
+  most: 1053000
+  steps:
+    - { id: "questions", do: "inbox.conversations", words: "Read the questions that wait", with: { state: "unanswered" }, at-most: 20 }
+    - { id: "pages", do: "site.pages", words: "Read the pages that answer them", from: ["questions"], keep: "topics", at-most: 10 }
+    - { id: "drafts", do: "inbox.drafts", words: "Write a draft for each", from: ["questions", "pages"], at-most: 12 }
+    - { id: "gaps", think: true, words: "Say what is missing", from: ["questions", "pages"] }
+    - { id: "read", waits-for: "person", words: "You read and send the drafts", opens: "inbox.drafts" }
+- name: one look
+  questions: 2
+  most: 162000
+  steps:
+    - { id: "answers", do: "visibility.answers", words: "Read the answers of this week", at-most: 1 }
+- name: a look without a number
+  questions: 2
+  most: 162000
+  steps:
+    - { id: "answers", do: "visibility.answers", words: "Read the last answer" }
+- name: only a thought
+  questions: 1
+  most: 81000
+  steps:
+    - { id: "ideas", think: true, words: "Think of three questions" }
+- name: only a person
+  questions: 0
+  most: 0
+  steps:
+    - { id: "read", waits-for: "person", words: "You read the drafts", opens: "inbox.drafts" }
+- name: answers with a summary
+  questions: 3
+  most: 243000
+  steps:
+    - { id: "answers", do: "visibility.answers", words: "Read the answers of this week", at-most: 5 }
+    - { id: "summary", think: true, words: "Say what changed", from: ["answers"] }
+- name: exactly five at once
+  questions: 2
+  most: 162000
+  steps:
+    - { id: "answers", do: "visibility.answers", words: "Read the answers of this week", at-most: 5 }
+- name: one more than five
+  questions: 3
+  most: 243000
+  steps:
+    - { id: "answers", do: "visibility.answers", words: "Read the answers of this week", at-most: 6 }
+- name: the most of one step
+  questions: 21
+  most: 1701000
+  steps:
+    - { id: "answers", do: "visibility.answers", words: "Read the answers of this week", at-most: 100 }
+- name: a hundred uses in two steps
+  questions: 22
+  most: 1782000
+  steps:
+    - { id: "answers", do: "visibility.answers", words: "Read the answers of this week", at-most: 60 }
+    - { id: "pages", do: "site.pages", words: "Read our own pages", at-most: 40 }
+- name: twenty steps with forty questions
+  questions: 40
+  most: 3240000
+  steps:
+    - { id: "look-1", do: "visibility.answers", words: "Read the answers of week 1" }
+    - { id: "look-2", do: "visibility.answers", words: "Read the answers of week 2" }
+    - { id: "look-3", do: "visibility.answers", words: "Read the answers of week 3" }
+    - { id: "look-4", do: "visibility.answers", words: "Read the answers of week 4" }
+    - { id: "look-5", do: "visibility.answers", words: "Read the answers of week 5" }
+    - { id: "look-6", do: "visibility.answers", words: "Read the answers of week 6" }
+    - { id: "look-7", do: "visibility.answers", words: "Read the answers of week 7" }
+    - { id: "look-8", do: "visibility.answers", words: "Read the answers of week 8" }
+    - { id: "look-9", do: "visibility.answers", words: "Read the answers of week 9" }
+    - { id: "look-10", do: "visibility.answers", words: "Read the answers of week 10" }
+    - { id: "look-11", do: "visibility.answers", words: "Read the answers of week 11" }
+    - { id: "look-12", do: "visibility.answers", words: "Read the answers of week 12" }
+    - { id: "look-13", do: "visibility.answers", words: "Read the answers of week 13" }
+    - { id: "look-14", do: "visibility.answers", words: "Read the answers of week 14" }
+    - { id: "look-15", do: "visibility.answers", words: "Read the answers of week 15" }
+    - { id: "look-16", do: "visibility.answers", words: "Read the answers of week 16" }
+    - { id: "look-17", do: "visibility.answers", words: "Read the answers of week 17" }
+    - { id: "look-18", do: "visibility.answers", words: "Read the answers of week 18" }
+    - { id: "look-19", do: "visibility.answers", words: "Read the answers of week 19" }
+    - { id: "look-20", do: "visibility.answers", words: "Read the answers of week 20" }
+- name: twenty thoughts
+  questions: 20
+  most: 1620000
+  steps:
+    - { id: "thought-1", think: true, words: "Think about week 1" }
+    - { id: "thought-2", think: true, words: "Think about week 2" }
+    - { id: "thought-3", think: true, words: "Think about week 3" }
+    - { id: "thought-4", think: true, words: "Think about week 4" }
+    - { id: "thought-5", think: true, words: "Think about week 5" }
+    - { id: "thought-6", think: true, words: "Think about week 6" }
+    - { id: "thought-7", think: true, words: "Think about week 7" }
+    - { id: "thought-8", think: true, words: "Think about week 8" }
+    - { id: "thought-9", think: true, words: "Think about week 9" }
+    - { id: "thought-10", think: true, words: "Think about week 10" }
+    - { id: "thought-11", think: true, words: "Think about week 11" }
+    - { id: "thought-12", think: true, words: "Think about week 12" }
+    - { id: "thought-13", think: true, words: "Think about week 13" }
+    - { id: "thought-14", think: true, words: "Think about week 14" }
+    - { id: "thought-15", think: true, words: "Think about week 15" }
+    - { id: "thought-16", think: true, words: "Think about week 16" }
+    - { id: "thought-17", think: true, words: "Think about week 17" }
+    - { id: "thought-18", think: true, words: "Think about week 18" }
+    - { id: "thought-19", think: true, words: "Think about week 19" }
+    - { id: "thought-20", think: true, words: "Think about week 20" }
+- name: headlines from answers and pages
+  questions: 8
+  most: 648000
+  steps:
+    - { id: "answers", do: "visibility.answers", words: "Read the answers of this week", at-most: 10 }
+    - { id: "pages", do: "site.pages", words: "Read our own pages", at-most: 10 }
+    - { id: "headlines", do: "content.headlines", words: "Propose headlines", from: ["answers", "pages"], at-most: 5 }
+- name: a search without anything before
+  questions: 2
+  most: 162000
+  steps:
+    - { id: "search", do: "places.search", words: "Search for places that list boats", at-most: 3 }
+- name: a search after our own pages
+  questions: 4
+  most: 324000
+  steps:
+    - { id: "pages", do: "site.pages", words: "Read our own pages", at-most: 5 }
+    - { id: "search", do: "places.search", words: "Search for places that list boats", from: ["pages"], at-most: 3 }
+- name: a search before people are read
+  questions: 6
+  most: 486000
+  steps:
+    - { id: "search", do: "places.search", words: "Search for places that list boats", at-most: 1 }
+    - { id: "people", do: "people.list", words: "Read who came back", at-most: 1 }
+    - { id: "drafts", do: "inbox.drafts", words: "Write a draft for each", from: ["search", "people"], at-most: 2 }
+    - { id: "read", waits-for: "person", words: "You read and send the drafts", opens: "inbox.drafts" }
+- name: people beside a search that does not get them
+  questions: 5
+  most: 405000
+  steps:
+    - { id: "people", do: "people.list", words: "Read who came back", at-most: 1 }
+    - { id: "search", do: "places.search", words: "Search for places that list boats", at-most: 1 }
+    - { id: "both", think: true, words: "Say what fits", from: ["people", "search"] }
+- name: a paid question
+  questions: 2
+  most: 462000
+  steps:
+    - { id: "ask", do: "research.paid", words: "Ask the research service", at-most: 1, most-usd: 0.3 }
+- name: a paid question for next to nothing
+  questions: 2
+  most: 162001
+  steps:
+    - { id: "ask", do: "research.paid", words: "Ask the research service", at-most: 1, most-usd: 0.000001 }
+- name: two paid questions
+  questions: 4
+  most: 874000
+  steps:
+    - { id: "ask", do: "research.paid", words: "Ask the research service", at-most: 1, most-usd: 0.3 }
+    - { id: "again", do: "research.paid", words: "Ask the research service", from: ["ask"], at-most: 2, most-usd: 0.25 }
+- name: a paid question after answers
+  questions: 5
+  most: 905000
+  steps:
+    - { id: "answers", do: "visibility.answers", words: "Read the answers of this week", at-most: 5 }
+    - { id: "gaps", think: true, words: "Say what is missing", from: ["answers"] }
+    - { id: "ask", do: "research.paid", words: "Ask the research service", from: ["gaps"], at-most: 3, most-usd: 0.5 }
+- name: people that only think gets
+  questions: 3
+  most: 243000
+  steps:
+    - { id: "people", do: "people.list", words: "Read who came back", at-most: 5 }
+    - { id: "groups", think: true, words: "Say which groups there are", from: ["people"] }
+- name: topics for our own pages
+  questions: 4
+  most: 324000
+  steps:
+    - { id: "questions", do: "inbox.conversations", words: "Read the questions that wait", with: { state: "unanswered" }, at-most: 5 }
+    - { id: "pages", do: "site.pages", words: "Read the pages that answer them", from: ["questions"], keep: "topics", at-most: 5 }
+- name: topics that pass a thought first
+  questions: 5
+  most: 405000
+  steps:
+    - { id: "questions", do: "inbox.conversations", words: "Read the questions that wait", with: { state: "unanswered" }, at-most: 5 }
+    - { id: "themes", think: true, words: "Say what they ask about", from: ["questions"] }
+    - { id: "pages", do: "site.pages", words: "Read the pages that answer them", from: ["themes"], keep: "topics", at-most: 5 }
+- name: pages behind pages that got topics
+  questions: 6
+  most: 486000
+  steps:
+    - { id: "questions", do: "inbox.conversations", words: "Read the questions that wait", with: { state: "unanswered" }, at-most: 5 }
+    - { id: "pages", do: "site.pages", words: "Read the pages that answer them", from: ["questions"], keep: "topics", at-most: 5 }
+    - { id: "more", do: "site.pages", words: "Read the pages they lead to", from: ["pages"], at-most: 5 }
+- name: a check of links after people
+  questions: 4
+  most: 324000
+  steps:
+    - { id: "people", do: "people.list", words: "Read who came back", at-most: 1 }
+    - { id: "links", do: "site.links", words: "See which links are broken", from: ["people"], at-most: 3 }
+- name: settings of each kind
+  questions: 2
+  most: 162000
+  steps:
+    - { id: "answers", do: "visibility.answers", words: "Read the answers", with: { days: 28, tone: "negative", named: false, engines: ["one", "two"] }, at-most: 4 }
+- name: two people steps and a draft
+  questions: 8
+  most: 648000
+  steps:
+    - { id: "questions", do: "inbox.conversations", words: "Read the questions that wait", with: { state: "unanswered" }, at-most: 10 }
+    - { id: "people", do: "people.list", words: "Read who came back", at-most: 2 }
+    - { id: "drafts", do: "inbox.drafts", words: "Write a draft for each", from: ["questions", "people"], at-most: 10 }
+    - { id: "read", waits-for: "person", words: "You read and send the drafts", opens: "inbox.drafts" }
+- name: headlines a person reads
+  questions: 4
+  most: 324000
+  steps:
+    - { id: "answers", do: "visibility.answers", words: "Read the answers of this week", at-most: 5 }
+    - { id: "headlines", do: "content.headlines", words: "Propose headlines", from: ["answers"], at-most: 1 }
+    - { id: "read", waits-for: "person", words: "You choose the headlines", opens: "content.headlines" }
+- name: everything a plan can hold
+  questions: 15
+  most: 2215000
+  steps:
+    - { id: "answers", do: "visibility.answers", words: "Read the answers of this week", at-most: 10 }
+    - { id: "pages", do: "site.pages", words: "Read our own pages", at-most: 10 }
+    - { id: "search", do: "places.search", words: "Search for places that list boats", from: ["answers"], at-most: 2 }
+    - { id: "ask", do: "research.paid", words: "Ask the research service", from: ["search"], at-most: 2, most-usd: 1 }
+    - { id: "questions", do: "inbox.conversations", words: "Read the questions that wait", with: { state: "unanswered" }, at-most: 5 }
+    - { id: "drafts", do: "inbox.drafts", words: "Write a draft for each", from: ["questions", "pages"], at-most: 5 }
+    - { id: "summary", think: true, words: "Say what was done", from: ["drafts", "ask"] }
+    - { id: "read", waits-for: "person", words: "You read and send the drafts", opens: "inbox.drafts" }
+- name: an ability that is not on the list
+  at: steps.2
+  says: "Step 3 needs “Prepare entries for lists”, which is not on the list of the assistant."
+  steps:
+    - { id: "questions", do: "inbox.conversations", words: "Read the questions that wait", with: { state: "unanswered" }, at-most: 5 }
+    - { id: "pages", do: "site.pages", words: "Read the pages that answer them", from: ["questions"], keep: "topics", at-most: 5 }
+    - { id: "drafts", do: "submissions.entries", words: "Write a draft for each", from: ["questions", "pages"], at-most: 5 }
+    - { id: "read", waits-for: "person", words: "You read and send the drafts", opens: "inbox.drafts" }
+- name: an ability nobody has
+  at: steps.2
+  says: "Step 3 needs inbox.answers, which this Pinler does not have."
+  steps:
+    - { id: "questions", do: "inbox.conversations", words: "Read the questions that wait", with: { state: "unanswered" }, at-most: 5 }
+    - { id: "pages", do: "site.pages", words: "Read the pages that answer them", from: ["questions"], keep: "topics", at-most: 5 }
+    - { id: "drafts", do: "inbox.answers", words: "Write a draft for each", from: ["questions", "pages"], at-most: 5 }
+    - { id: "read", waits-for: "person", words: "You read and send the drafts", opens: "inbox.drafts" }
+- name: a choice of a person in the plan
+  at: steps.0
+  says: "Step 1 sets mailboxIds. What it may look at is chosen on the list of the assistant and not in the plan."
+  steps:
+    - { id: "questions", do: "inbox.conversations", words: "Read the questions that wait", with: { mailboxIds: ["sales"] }, at-most: 5 }
+    - { id: "pages", do: "site.pages", words: "Read the pages that answer them", from: ["questions"], keep: "topics", at-most: 5 }
+    - { id: "drafts", do: "inbox.drafts", words: "Write a draft for each", from: ["questions", "pages"], at-most: 5 }
+    - { id: "read", waits-for: "person", words: "You read and send the drafts", opens: "inbox.drafts" }
+- name: a paid step without an amount
+  at: steps.0
+  says: "Step 1 asks a service that costs money, so it has to say how much at most."
+  steps:
+    - { id: "ask", do: "research.paid", words: "Ask the research service", at-most: 1 }
+- name: a paid step for nothing
+  at: steps.0
+  says: "Step 1 asks a service that costs money, so it has to say how much at most."
+  steps:
+    - { id: "ask", do: "research.paid", words: "Ask the research service", at-most: 1, most-usd: 0 }
+- name: an amount for a free step
+  at: steps.2
+  says: "Step 3 asks no service that costs money, so it has no most-usd."
+  steps:
+    - { id: "questions", do: "inbox.conversations", words: "Read the questions that wait", with: { state: "unanswered" }, at-most: 5 }
+    - { id: "pages", do: "site.pages", words: "Read the pages that answer them", from: ["questions"], keep: "topics", at-most: 5 }
+    - { id: "drafts", do: "inbox.drafts", words: "Write a draft for each", from: ["questions", "pages"], at-most: 5, most-usd: 0.1 }
+    - { id: "read", waits-for: "person", words: "You read and send the drafts", opens: "inbox.drafts" }
+- name: a search with what was read about people
+  at: steps.1
+  says: "Step 2 would take what step 1 read about people out of Pinler. Take it out, or do step 2 yourself."
+  steps:
+    - { id: "people", do: "people.list", words: "Read who came back", at-most: 1 }
+    - { id: "search", do: "places.search", words: "Search for places that list boats", from: ["people"], at-most: 1 }
+- name: a search behind a thought about people
+  at: steps.3
+  says: "Step 4 would take what step 1 read about people out of Pinler. Take it out, or do step 4 yourself."
+  steps:
+    - { id: "people", do: "people.list", words: "Read who came back", at-most: 1 }
+    - { id: "answers", do: "visibility.answers", words: "Read the answers of this week", at-most: 1 }
+    - { id: "groups", think: true, words: "Say which groups there are", from: ["answers", "people"] }
+    - { id: "search", do: "places.search", words: "Search for places that list boats", from: ["groups"], at-most: 1 }
+- name: a search with drafts
+  at: steps.1
+  says: "Step 2 would take what step 1 read about people out of Pinler. Take it out, or do step 2 yourself."
+  steps:
+    - { id: "drafts", do: "inbox.drafts", words: "Write a draft for each", at-most: 1 }
+    - { id: "search", do: "places.search", words: "Search for places that list boats", from: ["drafts"], at-most: 1 }
+- name: a paid question three steps behind people
+  at: steps.3
+  says: "Step 4 would take what step 1 read about people out of Pinler. Take it out, or do step 4 yourself."
+  steps:
+    - { id: "questions", do: "inbox.conversations", words: "Read the questions that wait", with: { state: "unanswered" }, at-most: 1 }
+    - { id: "one", think: true, words: "Think", from: ["questions"] }
+    - { id: "two", think: true, words: "Think again", from: ["one"] }
+    - { id: "ask", do: "research.paid", words: "Ask the research service", from: ["two"], at-most: 1, most-usd: 0.2 }
+- name: a search with topics of people
+  at: steps.1
+  says: "Step 2 would take what step 1 read about people out of Pinler. Take it out, or do step 2 yourself."
+  steps:
+    - { id: "questions", do: "inbox.conversations", words: "Read the questions that wait", with: { state: "unanswered" }, at-most: 1 }
+    - { id: "search", do: "places.search", words: "Search for places that list boats", from: ["questions"], at-most: 1, keep: "topics" }
+- name: a search behind pages that got topics of people
+  at: steps.2
+  says: "Step 3 would take what step 1 read about people out of Pinler. Take it out, or do step 3 yourself."
+  steps:
+    - { id: "questions", do: "inbox.conversations", words: "Read the questions that wait", with: { state: "unanswered" }, at-most: 1 }
+    - { id: "pages", do: "site.pages", words: "Read the pages that answer them", from: ["questions"], keep: "topics", at-most: 1 }
+    - { id: "search", do: "places.search", words: "Search for places that list boats", from: ["pages"], at-most: 1 }
+- name: pages with whole questions
+  at: steps.1
+  says: "Step 2 would open pages with what step 1 read about people. Let it keep topics only."
+  steps:
+    - { id: "questions", do: "inbox.conversations", words: "Read the questions that wait", with: { state: "unanswered" }, at-most: 5 }
+    - { id: "pages", do: "site.pages", words: "Read the pages that answer them", from: ["questions"], at-most: 5 }
+    - { id: "drafts", do: "inbox.drafts", words: "Write a draft for each", from: ["questions", "pages"], at-most: 5 }
+    - { id: "read", waits-for: "person", words: "You read and send the drafts", opens: "inbox.drafts" }
+- name: pages behind a thought about people
+  at: steps.2
+  says: "Step 3 would open pages with what step 1 read about people. Let it keep topics only."
+  steps:
+    - { id: "people", do: "people.list", words: "Read who came back", at-most: 1 }
+    - { id: "groups", think: true, words: "Say which groups there are", from: ["people"] }
+    - { id: "pages", do: "site.pages", words: "Read the pages", from: ["groups"] }
+- name: a person at a page that is not on the list
+  at: steps.3
+  says: "Step 4 needs “Prepare entries for lists”, which is not on the list of the assistant."
+  steps:
+    - { id: "questions", do: "inbox.conversations", words: "Read the questions that wait", with: { state: "unanswered" }, at-most: 5 }
+    - { id: "pages", do: "site.pages", words: "Read the pages that answer them", from: ["questions"], keep: "topics", at-most: 5 }
+    - { id: "drafts", do: "inbox.drafts", words: "Write a draft for each", from: ["questions", "pages"], at-most: 5 }
+    - { id: "read", waits-for: "person", words: "You read and send the drafts", opens: "submissions.entries" }
+- name: a person at a page nobody has
+  at: steps.3
+  says: "Step 4 needs inbox.answers, which this Pinler does not have."
+  steps:
+    - { id: "questions", do: "inbox.conversations", words: "Read the questions that wait", with: { state: "unanswered" }, at-most: 5 }
+    - { id: "pages", do: "site.pages", words: "Read the pages that answer them", from: ["questions"], keep: "topics", at-most: 5 }
+    - { id: "drafts", do: "inbox.drafts", words: "Write a draft for each", from: ["questions", "pages"], at-most: 5 }
+    - { id: "read", waits-for: "person", words: "You read and send the drafts", opens: "inbox.answers" }
+- name: a person at an ability without a page
+  at: steps.3
+  says: "Step 4 is for a person, and “Read the answers of answer engines” has no page where they could do it."
+  steps:
+    - { id: "questions", do: "inbox.conversations", words: "Read the questions that wait", with: { state: "unanswered" }, at-most: 5 }
+    - { id: "pages", do: "site.pages", words: "Read the pages that answer them", from: ["questions"], keep: "topics", at-most: 5 }
+    - { id: "drafts", do: "inbox.drafts", words: "Write a draft for each", from: ["questions", "pages"], at-most: 5 }
+    - { id: "read", waits-for: "person", words: "You read and send the drafts", opens: "visibility.answers" }
+- name: more questions than a run has
+  at: steps
+  says: "This plan asks a model up to 41 times, and a run may do that 40 times. Take a step out, or lower how much the steps do."
+  steps:
+    - { id: "look-1", do: "visibility.answers", words: "Read the answers of week 1", at-most: 6 }
+    - { id: "look-2", do: "visibility.answers", words: "Read the answers of week 2", at-most: 1 }
+    - { id: "look-3", do: "visibility.answers", words: "Read the answers of week 3", at-most: 1 }
+    - { id: "look-4", do: "visibility.answers", words: "Read the answers of week 4", at-most: 1 }
+    - { id: "look-5", do: "visibility.answers", words: "Read the answers of week 5", at-most: 1 }
+    - { id: "look-6", do: "visibility.answers", words: "Read the answers of week 6", at-most: 1 }
+    - { id: "look-7", do: "visibility.answers", words: "Read the answers of week 7", at-most: 1 }
+    - { id: "look-8", do: "visibility.answers", words: "Read the answers of week 8", at-most: 1 }
+    - { id: "look-9", do: "visibility.answers", words: "Read the answers of week 9", at-most: 1 }
+    - { id: "look-10", do: "visibility.answers", words: "Read the answers of week 10", at-most: 1 }
+    - { id: "look-11", do: "visibility.answers", words: "Read the answers of week 11", at-most: 1 }
+    - { id: "look-12", do: "visibility.answers", words: "Read the answers of week 12", at-most: 1 }
+    - { id: "look-13", do: "visibility.answers", words: "Read the answers of week 13", at-most: 1 }
+    - { id: "look-14", do: "visibility.answers", words: "Read the answers of week 14", at-most: 1 }
+    - { id: "look-15", do: "visibility.answers", words: "Read the answers of week 15", at-most: 1 }
+    - { id: "look-16", do: "visibility.answers", words: "Read the answers of week 16", at-most: 1 }
+    - { id: "look-17", do: "visibility.answers", words: "Read the answers of week 17", at-most: 1 }
+    - { id: "look-18", do: "visibility.answers", words: "Read the answers of week 18", at-most: 1 }
+    - { id: "look-19", do: "visibility.answers", words: "Read the answers of week 19", at-most: 1 }
+    - { id: "look-20", do: "visibility.answers", words: "Read the answers of week 20", at-most: 1 }
+- name: more uses than a run has
+  at: steps
+  says: "This plan uses its abilities up to 101 times, and a run may do that 100 times. Take a step out, or lower how much the steps do."
+  steps:
+    - { id: "answers", do: "visibility.answers", words: "Read the answers of this week", at-most: 60 }
+    - { id: "pages", do: "site.pages", words: "Read our own pages", at-most: 41 }
+- name: twenty-one steps
+  at: steps
+  says: "A plan has up to 20 steps. This one has 21."
+  steps:
+    - { id: "thought-1", think: true, words: "Think about week 1" }
+    - { id: "thought-2", think: true, words: "Think about week 2" }
+    - { id: "thought-3", think: true, words: "Think about week 3" }
+    - { id: "thought-4", think: true, words: "Think about week 4" }
+    - { id: "thought-5", think: true, words: "Think about week 5" }
+    - { id: "thought-6", think: true, words: "Think about week 6" }
+    - { id: "thought-7", think: true, words: "Think about week 7" }
+    - { id: "thought-8", think: true, words: "Think about week 8" }
+    - { id: "thought-9", think: true, words: "Think about week 9" }
+    - { id: "thought-10", think: true, words: "Think about week 10" }
+    - { id: "thought-11", think: true, words: "Think about week 11" }
+    - { id: "thought-12", think: true, words: "Think about week 12" }
+    - { id: "thought-13", think: true, words: "Think about week 13" }
+    - { id: "thought-14", think: true, words: "Think about week 14" }
+    - { id: "thought-15", think: true, words: "Think about week 15" }
+    - { id: "thought-16", think: true, words: "Think about week 16" }
+    - { id: "thought-17", think: true, words: "Think about week 17" }
+    - { id: "thought-18", think: true, words: "Think about week 18" }
+    - { id: "thought-19", think: true, words: "Think about week 19" }
+    - { id: "thought-20", think: true, words: "Think about week 20" }
+    - { id: "thought-21", think: true, words: "Think about week 21" }
+- name: no step
+  at: steps
+  says: "A plan needs at least one step."
+  steps: []
+- name: two steps of one name
+  at: steps.1
+  says: "Step 2 has the same short name as step 1: answers."
+  steps:
+    - { id: "answers", do: "visibility.answers", words: "Read the answers of this week", at-most: 1 }
+    - { id: "answers", do: "visibility.answers", words: "Read the answers of this week", at-most: 1 }
+- name: a step that needs a later one
+  at: steps.0
+  says: "Step 1 needs what step 2 finds, and that comes no earlier."
+  steps:
+    - { id: "first", think: true, words: "Think", from: ["second"] }
+    - { id: "second", think: true, words: "Think again" }
+- name: a step that needs one that is not there
+  at: steps.0
+  says: "Step 1 needs what prices finds, and there is no such step."
+  steps:
+    - { id: "first", think: true, words: "Think", from: ["prices"] }
+- name: a step that needs what a person does
+  at: steps.1
+  says: "Step 2 needs what step 1 finds, and step 1 is for a person."
+  steps:
+    - { id: "read", waits-for: "person", words: "You read the drafts", opens: "inbox.drafts" }
+    - { id: "after", think: true, words: "Think", from: ["read"] }
+- name: a step that is nothing
+  at: steps.0
+  says: "Step 1 has to use one ability, or think, or wait for a person."
+  steps:
+    - { id: "empty", words: "Do it" }
+- name: a person without a page
+  at: steps.0
+  says: "Step 1 is for a person, so it has to name the ability whose page opens."
+  steps:
+    - { id: "read", waits-for: "person", words: "You read it" }
+- name: topics of nothing
+  at: steps.0
+  says: "Step 1 keeps topics, so it has to name the steps they come from."
+  steps:
+    - { id: "pages", do: "site.pages", words: "Read our own pages", keep: "topics" }
+- name: a step that does nothing
+  at: steps.0
+  says: "Step 1 can use its ability 1 to 100 times."
+  steps:
+    - { id: "answers", do: "visibility.answers", words: "Read the answers of this week", at-most: 0 }
+- name: settings of a thought
+  at: steps.0
+  says: "Step 1 uses no ability, so it has no with."
+  steps:
+    - { id: "ideas", think: true, words: "Think", with: { days: 7 } }

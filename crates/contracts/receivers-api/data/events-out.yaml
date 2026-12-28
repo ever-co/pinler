@@ -1,0 +1,473 @@
+# SPDX-License-Identifier: Apache-2.0
+# The events that may leave Pinler, with what they are called outside and one example each (spec 059, "Which events
+# leave").
+#
+# Each module declares its own events as an `OutsideEventDecl`, and the page of a receiver is made from those
+# declarations. This file is what they are compared with, by `differences_from_table` in the test of each module. An
+# outside name never changes its meaning: something different gets `v2`, and `v1` stays for 12 months.
+#
+# Two kinds stand in no list, because nobody can subscribe to them: `pinler.test.v1`, which a person sends to try a
+# receiver, and `automation.step.v1`, which a step of an automation sends to the one receiver it names.
+#
+#   inside     the name inside Pinler, where it is another one
+#   owner      the spec that owns the event
+#   says       the sentence on the page of a receiver
+#   record     what kind of record the event is about
+#   read_at    where the newest state of the record can be read. null: nothing is left to read, or, for an import,
+#              spec 019 has not named an address yet
+#   on_its_own true: ticked by itself and not part of "All events", because there can be a hundred thousand in an hour
+#   of_workspace true: it can be of the whole workspace and then has no project. Every receiver that ticked it gets it
+#   data       an example, as the type of the event writes it, without its `projectId`: every event has that in the same
+#              place. No name, no address, no text and no link that is a key ever stands in it. `contactId` is left out
+#              when nobody is known
+events:
+  # A list people join
+  subscriber.signup.v1:
+    inside: subscribers.signup.received.v1
+    owner: "018"
+    says: Somebody signed up for an audience.
+    record: contact
+    read_at: /v1/subscribers/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      audienceId: 0193a000-0000-7000-8000-000000000003
+      membershipId: 0193a000-0000-7000-8000-000000000024
+      outcome: created-pending
+
+  subscriber.confirmed.v1:
+    inside: subscribers.membership.confirmed.v1
+    owner: "018"
+    says: Somebody confirmed that they want the mail of an audience.
+    record: contact
+    read_at: /v1/subscribers/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      audienceId: 0193a000-0000-7000-8000-000000000003
+      membershipId: 0193a000-0000-7000-8000-000000000024
+
+  subscriber.unsubscribed.v1:
+    inside: subscribers.membership.unsubscribed.v1
+    owner: "018"
+    says: Somebody left an audience.
+    record: contact
+    read_at: /v1/subscribers/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      audienceId: 0193a000-0000-7000-8000-000000000003
+      membershipId: 0193a000-0000-7000-8000-000000000024
+      how: link
+
+  subscriber.updated.v1:
+    inside: subscribers.profile.updated.v1
+    owner: "018"
+    says: Somebody changed their details.
+    record: contact
+    read_at: /v1/subscribers/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+
+  subscriber.suppressed.v1:
+    inside: subscribers.person.suppressed.v1
+    owner: "018"
+    says: A subscriber may not be written to any more.
+    record: contact
+    read_at: /v1/subscribers/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      reason: complaint
+
+  subscriber.erased.v1:
+    inside: subscribers.person.erased.v1
+    owner: "018"
+    says: A subscriber was erased. Delete what you keep about them.
+    record: contact
+    read_at: null
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+
+  subscriber.imported.v1:
+    inside: subscribers.person.imported.v1
+    owner: "018"
+    says: Somebody came into an audience with an import.
+    record: contact
+    read_at: /v1/subscribers/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      audienceId: 0193a000-0000-7000-8000-000000000003
+      status: subscribed
+
+  # People
+  people.contact.created.v1:
+    owner: "045"
+    says: A person was added.
+    record: contact
+    read_at: /v1/projects/{project}/people/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      source: signed-up
+
+  people.contact.updated.v1:
+    owner: "045"
+    says: Details of a person changed.
+    record: contact
+    read_at: /v1/projects/{project}/people/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      parts: [name, company]
+
+  people.contact.merged.v1:
+    owner: "045"
+    says: Two entries were the same person and are one now. Move what you keep to the one that stayed.
+    record: contact
+    read_at: /v1/projects/{project}/people/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      mergedId: 0193a000-0000-7000-8000-000000000025
+
+  people.contact.parted.v1:
+    owner: "045"
+    says: Two people who were joined by mistake are apart again.
+    record: contact
+    read_at: /v1/projects/{project}/people/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      partedId: 0193a000-0000-7000-8000-000000000025
+
+  people.contact.erased.v1:
+    owner: "045"
+    says: A person was erased. Delete what you keep about them.
+    record: contact
+    read_at: null
+    of_workspace: true
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+
+  people.tag.added.v1:
+    owner: "045"
+    says: A person got a tag.
+    record: contact
+    read_at: /v1/projects/{project}/people/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      tagId: 0193a000-0000-7000-8000-000000000004
+
+  people.segment.entered.v1:
+    owner: "045"
+    says: A person came into a segment.
+    record: segment
+    read_at: /v1/projects/{project}/segments/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      segmentId: 0193a000-0000-7000-8000-000000000005
+
+  people.segment.left.v1:
+    owner: "045"
+    says: A person left a segment.
+    record: segment
+    read_at: /v1/projects/{project}/segments/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      segmentId: 0193a000-0000-7000-8000-000000000005
+
+  # Mail
+  delivery.address.suppressed.v1:
+    owner: "046"
+    says: Somebody may not be written to any more.
+    record: entry
+    read_at: /v1/projects/{project}/do-not-write
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      entryId: 0193a000-0000-7000-8000-000000000006
+      level: workspace
+      reason: hard-bounce
+
+  delivery.address.lifted.v1:
+    owner: "046"
+    says: Somebody may be written to again.
+    record: entry
+    read_at: /v1/projects/{project}/do-not-write
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      entryId: 0193a000-0000-7000-8000-000000000006
+      level: workspace
+      reason: hard-bounce
+
+  delivery.message.sent.v1:
+    owner: "046"
+    says: A letter or an e-mail went out to one person.
+    record: message
+    read_at: /v1/projects/{project}/delivery/messages/{record}
+    on_its_own: true
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      messageId: 0193a000-0000-7000-8000-000000000007
+      purpose: marketing
+      record: {module: emails, kind: email, id: 0193a000-0000-7000-8000-000000000026}
+      groupId: 0193a000-0000-7000-8000-000000000014
+
+  delivery.message.bounced.v1:
+    owner: "046"
+    says: A message came back.
+    record: message
+    read_at: /v1/projects/{project}/delivery/messages/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      messageId: 0193a000-0000-7000-8000-000000000007
+      purpose: marketing
+      record: {module: emails, kind: email, id: 0193a000-0000-7000-8000-000000000026}
+      groupId: 0193a000-0000-7000-8000-000000000014
+      forGood: true
+
+  delivery.message.complained.v1:
+    owner: "046"
+    says: Somebody marked a message as spam.
+    record: message
+    read_at: /v1/projects/{project}/delivery/messages/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      messageId: 0193a000-0000-7000-8000-000000000007
+      purpose: marketing
+      record: {module: emails, kind: email, id: 0193a000-0000-7000-8000-000000000026}
+      groupId: 0193a000-0000-7000-8000-000000000014
+
+  delivery.message.clicked.v1:
+    owner: "046"
+    says: Somebody followed a link in a message.
+    record: message
+    read_at: /v1/projects/{project}/delivery/messages/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      messageId: 0193a000-0000-7000-8000-000000000007
+      purpose: marketing
+      record: {module: emails, kind: email, id: 0193a000-0000-7000-8000-000000000026}
+      groupId: 0193a000-0000-7000-8000-000000000014
+      link: 2
+
+  inbox.message.received.v1:
+    owner: "049"
+    says: Somebody answered.
+    record: conversation
+    read_at: /v1/projects/{project}/inbox/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      conversationId: 0193a000-0000-7000-8000-000000000009
+      messageId: 0193a000-0000-7000-8000-000000000007
+      record: {module: mentions, kind: pitch, id: 0193a000-0000-7000-8000-000000000027}
+      automatic: false
+
+  inbox.message.classified.v1:
+    owner: "049"
+    says: "An answer was sorted: interested, a question, never again and so on."
+    record: conversation
+    read_at: /v1/projects/{project}/inbox/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      conversationId: 0193a000-0000-7000-8000-000000000009
+      messageId: 0193a000-0000-7000-8000-000000000007
+      record: {module: mentions, kind: pitch, id: 0193a000-0000-7000-8000-000000000027}
+      automatic: false
+      class: interested
+      sure: true
+
+  emails.email.started.v1:
+    owner: "048"
+    says: An e-mail to many people is going out.
+    record: email
+    read_at: /v1/projects/{project}/emails/{record}
+    data:
+      sendId: 0193a000-0000-7000-8000-000000000014
+      people: 1200
+
+  emails.email.finished.v1:
+    owner: "048"
+    says: An e-mail to many people has gone out.
+    record: email
+    read_at: /v1/projects/{project}/emails/{record}
+    data:
+      sendId: 0193a000-0000-7000-8000-000000000014
+      people: 1200
+      sent: 1187
+      leftOut: 13
+
+  # Forms, results, campaigns and automations
+  forms.form.answered.v1:
+    owner: "054"
+    says: Somebody filled in a form.
+    record: answer
+    read_at: /v1/projects/{project}/forms/{form}/answers/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      formId: 0193a000-0000-7000-8000-000000000010
+      version: 3
+      answerId: 0193a000-0000-7000-8000-000000000011
+
+  attribution.conversion.recorded.v1:
+    owner: "055"
+    says: "Somebody reached a goal: signed up, bought, or what else you count."
+    record: result
+    read_at: /v1/projects/{project}/results/list/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      goalId: 0193a000-0000-7000-8000-000000000012
+      resultId: 0193a000-0000-7000-8000-000000000013
+      via: payment
+
+  attribution.conversion.taken-back.v1:
+    owner: "055"
+    says: A result does not count any more, for example after a refund.
+    record: result
+    read_at: /v1/projects/{project}/results/list/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      goalId: 0193a000-0000-7000-8000-000000000012
+      resultId: 0193a000-0000-7000-8000-000000000013
+      via: payment
+
+  campaigns.campaign.started.v1:
+    owner: "051"
+    says: A campaign started.
+    record: campaign
+    read_at: /v1/projects/{project}/campaigns/{record}
+    data:
+      campaignId: 0193a000-0000-7000-8000-000000000015
+      from: 2027-03-01
+      to: 2027-03-28
+
+  campaigns.campaign.finished.v1:
+    owner: "051"
+    says: A campaign ended.
+    record: campaign
+    read_at: /v1/projects/{project}/campaigns/{record}
+    data:
+      campaignId: 0193a000-0000-7000-8000-000000000015
+      from: 2027-03-01
+      to: 2027-03-28
+
+  campaigns.campaign.stopped.v1:
+    owner: "051"
+    says: A campaign was stopped before its end.
+    record: campaign
+    read_at: /v1/projects/{project}/campaigns/{record}
+    data:
+      campaignId: 0193a000-0000-7000-8000-000000000015
+      from: 2027-03-01
+      to: 2027-03-28
+      stoppedOn: 2027-03-14
+
+  automation.enrolment.finished.v1:
+    owner: "050"
+    says: Somebody reached the end of an automation.
+    record: automation
+    read_at: /v1/projects/{project}/automations/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      automationId: 0193a000-0000-7000-8000-000000000016
+      stayId: 0193a000-0000-7000-8000-000000000017
+      version: 4
+
+  # What was found
+  signals.change.found.v1:
+    owner: "053"
+    says: Something new was found about a company or a topic you watch.
+    record: signal
+    read_at: /v1/projects/{project}/signals/{record}
+    data:
+      signalId: 0193a000-0000-7000-8000-000000000018
+      watchId: 0193a000-0000-7000-8000-000000000019
+      kind: job-ads
+      companyId: 0193a000-0000-7000-8000-000000000020
+      happenedOn: 2027-03-04
+
+  signals.change.withdrawn.v1:
+    owner: "053"
+    says: Something that was found turned out to be wrong.
+    record: signal
+    read_at: /v1/projects/{project}/signals/{record}
+    data:
+      signalId: 0193a000-0000-7000-8000-000000000018
+      watchId: 0193a000-0000-7000-8000-000000000019
+      kind: job-ads
+      companyId: 0193a000-0000-7000-8000-000000000020
+      happenedOn: 2027-03-04
+      why: another-company
+
+  scoring.score.changed.v1:
+    owner: "053"
+    says: The score of a person or a company passed a line you set.
+    record: score
+    read_at: /v1/projects/{project}/scores/{record}
+    data:
+      contactId: 0193a000-0000-7000-8000-000000000001
+      scoreId: 0193a000-0000-7000-8000-000000000021
+      line: 60
+      above: true
+
+  # Files, services and receivers
+  imports.run.finished.v1:
+    owner: "019"
+    says: A file with people was read.
+    record: run
+    read_at: null
+    data:
+      runId: 0193a000-0000-7000-8000-000000000008
+      added: 412
+      changed: 38
+      notWritten: 5
+
+  crm.run.finished.v1:
+    owner: "059"
+    says: Pinler and your CRM were brought up to date.
+    record: run
+    read_at: /v1/crm/links/{link}/runs/{record}
+    of_workspace: true
+    data:
+      linkId: 0193a000-0000-7000-8000-000000000022
+      runId: 0193a000-0000-7000-8000-000000000008
+      why: time
+      inAdded: 3
+      inChanged: 12
+      outAdded: 1
+      outChanged: 7
+
+  receivers.receiver.stopped.v1:
+    owner: "059"
+    says: A receiver was switched off, because it did not take events for days.
+    record: receiver
+    read_at: /v1/event-receivers/{record}
+    of_workspace: true
+    data:
+      receiverId: 0193a000-0000-7000-8000-000000000023
+      why: not-taken
+
+# Events that stay inside, with the reason. A module that declares one of them for receivers is asked why.
+stays_inside:
+  - why: A receiver cannot do anything with a part of a delivery that worked.
+    events:
+      - delivery.message.delivered.v1
+      - delivery.message.failed.v1
+      - delivery.group.held.v1
+  - why: "The mailboxes and domains of a workspace are nobody else's business."
+    events:
+      - delivery.sender.paused.v1
+      - delivery.sender.ready.v1
+  - why: Work of the people inside.
+    events:
+      - templates.version.approved.v1
+      - templates.brand.changed.v1
+      - turns.turn.closed.v1
+      - emails.email.approved.v1
+      - emails.email.paused.v1
+      - automation.workflow.published.v1
+      - automation.automation.paused.v1
+      - campaigns.campaign.paused.v1
+      - campaigns.campaign.budget-raised.v1
+      - agents.run.started.v1
+      - agents.run.waiting.v1
+      - agents.run.finished.v1
+  - why: A step between two parts of Pinler.
+    events:
+      - toolbox.run.finished.v1
+      - automation.enrolment.started.v1
+      - automation.enrolment.left.v1
+      - automation.series.waits.v1
+      - imports.link.changed.v1

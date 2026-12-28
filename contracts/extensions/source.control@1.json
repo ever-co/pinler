@@ -1,0 +1,1822 @@
+{
+  "contract": "source.control@1",
+  "envelope": {
+    "$defs": {
+      "Call": {
+        "additionalProperties": false,
+        "description": "What travels with every call beside its input. A member it does not know is refused, so a credential can never ride\nalong: credentials reach a plugin through its host handle, or beside the envelope in a transport of its own.",
+        "properties": {
+          "connection": {
+            "description": "The connected account the call uses, when there is one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "deadline": {
+            "description": "When the caller stops waiting.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/$defs/CallId",
+            "description": "The id of this call. A repeat carries the same one."
+          },
+          "workspace": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CallWorkspace"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The workspace. Absent when the contract keeps it from its plugins, or when the call is for the installation."
+          }
+        },
+        "required": [
+          "id",
+          "deadline"
+        ],
+        "type": "object"
+      },
+      "CallId": {
+        "description": "One call of a contract. A repeated call carries the same id, so the other side can notice it.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "CallWorkspace": {
+        "additionalProperties": false,
+        "description": "The workspace a call is made for, as much as the other side may know.",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/WorkspaceId",
+            "description": "Its id."
+          },
+          "kind": {
+            "$ref": "#/$defs/WorkspaceKind",
+            "description": "What kind it is."
+          }
+        },
+        "required": [
+          "id",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "ContractRef": {
+        "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*@[1-9][0-9]*$",
+        "type": "string"
+      },
+      "OperationName": {
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "WorkspaceId": {
+        "description": "A workspace: the row of the host's list every other table points at.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "WorkspaceKind": {
+        "description": "What kind of workspace it is.",
+        "oneOf": [
+          {
+            "const": "operator",
+            "description": "Named by the operator in the settings of the installation.",
+            "type": "string"
+          },
+          {
+            "const": "personal",
+            "description": "Belongs to one person with an account.",
+            "type": "string"
+          },
+          {
+            "const": "team",
+            "description": "Shared by people.",
+            "type": "string"
+          },
+          {
+            "const": "visitor",
+            "description": "Belongs to a visitor who has no account yet.",
+            "type": "string"
+          },
+          {
+            "const": "demo",
+            "description": "Belongs to the public demo.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "description": "A call in its JSON form. A member it does not know, such as credentials, is refused.",
+    "properties": {
+      "call": {
+        "$ref": "#/$defs/Call",
+        "description": "Who calls, for whom and until when."
+      },
+      "contract": {
+        "$ref": "#/$defs/ContractRef",
+        "description": "The contract and its major version."
+      },
+      "input": {
+        "description": "The input of the operation."
+      },
+      "operation": {
+        "$ref": "#/$defs/OperationName",
+        "description": "The operation."
+      }
+    },
+    "required": [
+      "contract",
+      "operation",
+      "call",
+      "input"
+    ],
+    "title": "Envelope",
+    "type": "object"
+  },
+  "error": {
+    "$defs": {
+      "Failure": {
+        "description": "What the caller does after a failure.",
+        "oneOf": [
+          {
+            "const": "retry",
+            "description": "Try again later. Never for an operation marked [`Resend::Never`].",
+            "type": "string"
+          },
+          {
+            "const": "permanent",
+            "description": "This call will never work.",
+            "type": "string"
+          },
+          {
+            "const": "halt",
+            "description": "Nothing with this account or this plugin will work until a person changes something.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Why a call failed.",
+    "properties": {
+      "code": {
+        "description": "A stable word for programs.",
+        "type": "string"
+      },
+      "kind": {
+        "$ref": "#/$defs/Failure",
+        "description": "What the caller does now."
+      },
+      "log": {
+        "description": "What happened, for the log. Never a secret, never shown to a person.",
+        "type": "string"
+      },
+      "person": {
+        "description": "The sentence a person may read, when the contract allows one.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "wait_seconds": {
+        "description": "How many seconds to wait before the next try, when the other side said so.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "kind",
+      "code",
+      "log"
+    ],
+    "title": "CallError",
+    "type": "object"
+  },
+  "operations": [
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A repository by its full name, `owner/name`.",
+        "properties": {
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository"
+        ],
+        "title": "Repository",
+        "type": "object"
+      },
+      "name": "facts",
+      "output": {
+        "$defs": {
+          "RepositoryFacts": {
+            "description": "What the host says of a repository, each where it says it.",
+            "properties": {
+              "archived": {
+                "description": "Whether it is archived.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "createdAt": {
+                "description": "When it was made.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "firstReleaseAt": {
+                "description": "When its first release came out.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "forks": {
+                "description": "How many forks it has.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "license": {
+                "description": "Its licence, by its short id where it has one, else by its name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "pushedAt": {
+                "description": "When it last changed.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "releaseCount": {
+                "description": "How many releases it has.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "stars": {
+                "description": "How many people starred it.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "anyOf": [
+          {
+            "$ref": "#/$defs/RepositoryFacts"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Nullable_RepositoryFacts"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A file of a repository, on its default branch.",
+        "properties": {
+          "path": {
+            "description": "Its path, segments joined by `/`.",
+            "type": "string"
+          },
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "path"
+        ],
+        "title": "PathIn",
+        "type": "object"
+      },
+      "name": "file",
+      "output": {
+        "$defs": {
+          "TargetFile": {
+            "description": "A file with the commit of the branch it was read from.",
+            "properties": {
+              "branch": {
+                "description": "The default branch.",
+                "type": "string"
+              },
+              "content": {
+                "description": "Its text.",
+                "type": "string"
+              },
+              "sha": {
+                "description": "The id of the file's version.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "branch",
+              "sha",
+              "content"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TargetFile"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Nullable_TargetFile"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A repository by its full name, `owner/name`.",
+        "properties": {
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository"
+        ],
+        "title": "Repository",
+        "type": "object"
+      },
+      "name": "head",
+      "output": {
+        "$defs": {
+          "Head": {
+            "description": "The commit at the end of a branch.",
+            "properties": {
+              "branch": {
+                "description": "The branch.",
+                "type": "string"
+              },
+              "sha": {
+                "description": "The commit.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "branch",
+              "sha"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Head"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Nullable_Head"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A file of a repository, on its default branch.",
+        "properties": {
+          "path": {
+            "description": "Its path, segments joined by `/`.",
+            "type": "string"
+          },
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "path"
+        ],
+        "title": "PathIn",
+        "type": "object"
+      },
+      "name": "exists",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "boolean",
+        "type": "boolean"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "ThreadKind": {
+            "description": "A pull request or an issue.",
+            "oneOf": [
+              {
+                "const": "pull-request",
+                "description": "A pull request.",
+                "type": "string"
+              },
+              {
+                "const": "issue",
+                "description": "An issue.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A thread by its number.",
+        "properties": {
+          "kind": {
+            "$ref": "#/$defs/ThreadKind",
+            "description": "A pull request or an issue."
+          },
+          "number": {
+            "description": "Its number.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "kind",
+          "number"
+        ],
+        "title": "ThreadIn",
+        "type": "object"
+      },
+      "name": "thread",
+      "output": {
+        "$defs": {
+          "Thread": {
+            "description": "A pull request or an issue as the host shows it, reduced to what decides where a submission stands.",
+            "properties": {
+              "author": {
+                "description": "Who opened it.",
+                "type": "string"
+              },
+              "comments": {
+                "description": "The latest comments, oldest first.",
+                "items": {
+                  "$ref": "#/$defs/ThreadComment"
+                },
+                "type": "array"
+              },
+              "merged": {
+                "description": "Whether it was merged.",
+                "type": "boolean"
+              },
+              "open": {
+                "description": "Whether it is open.",
+                "type": "boolean"
+              },
+              "reviews": {
+                "description": "The reviews of a pull request, empty for an issue.",
+                "items": {
+                  "$ref": "#/$defs/ThreadReview"
+                },
+                "type": "array"
+              },
+              "stateReason": {
+                "description": "Why it was closed, as the host words it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url": {
+                "description": "Its address.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url",
+              "open",
+              "merged",
+              "author",
+              "reviews",
+              "comments"
+            ],
+            "type": "object"
+          },
+          "ThreadComment": {
+            "description": "A comment on a thread.",
+            "properties": {
+              "bot": {
+                "description": "Whether a program wrote it.",
+                "type": "boolean"
+              },
+              "createdAt": {
+                "description": "When.",
+                "type": "string"
+              },
+              "login": {
+                "description": "Who wrote it.",
+                "type": "string"
+              },
+              "url": {
+                "description": "Its address.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "login",
+              "bot",
+              "createdAt",
+              "url"
+            ],
+            "type": "object"
+          },
+          "ThreadReview": {
+            "description": "A review of a pull request.",
+            "properties": {
+              "login": {
+                "description": "Who reviewed.",
+                "type": "string"
+              },
+              "state": {
+                "description": "Such as `APPROVED` or `CHANGES_REQUESTED`.",
+                "type": "string"
+              },
+              "submittedAt": {
+                "description": "When.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "login",
+              "state",
+              "submittedAt"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Thread"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Nullable_Thread"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Earlier pull requests of a repository that name a term.",
+        "properties": {
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          },
+          "term": {
+            "description": "The term, such as the name of a product.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "term"
+        ],
+        "title": "MentionsOf",
+        "type": "object"
+      },
+      "name": "mentions",
+      "output": {
+        "$defs": {
+          "MentionState": {
+            "description": "Whether a pull request is open or closed.",
+            "oneOf": [
+              {
+                "const": "open",
+                "description": "Still open.",
+                "type": "string"
+              },
+              {
+                "const": "closed",
+                "description": "Closed, merged or not.",
+                "type": "string"
+              }
+            ]
+          },
+          "PullRequestMention": {
+            "description": "An earlier pull request that names the term.",
+            "properties": {
+              "merged": {
+                "description": "Whether it was merged.",
+                "type": "boolean"
+              },
+              "state": {
+                "$ref": "#/$defs/MentionState",
+                "description": "Open or closed."
+              },
+              "title": {
+                "description": "Its title.",
+                "type": "string"
+              },
+              "url": {
+                "description": "Its address.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url",
+              "state",
+              "merged",
+              "title"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "items": {
+          "$ref": "#/$defs/PullRequestMention"
+        },
+        "title": "Nullable_Array_of_PullRequestMention",
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A repository by its full name, `owner/name`.",
+        "properties": {
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository"
+        ],
+        "title": "Repository",
+        "type": "object"
+      },
+      "name": "counts",
+      "output": {
+        "$defs": {
+          "RepositoryCounts": {
+            "description": "What a host counts of a repository, each where it says it. These are numbers only: nobody who is counted has a place\nhere, so no host can pass one on.",
+            "properties": {
+              "contributors": {
+                "description": "How many people have sent a change that was taken in.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "forks": {
+                "description": "How many forks it has.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "openIssues": {
+                "description": "How many issues are open. A host that counts open pull requests among them does so here as well.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "stars": {
+                "description": "How many people starred it.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "anyOf": [
+          {
+            "$ref": "#/$defs/RepositoryCounts"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Nullable_RepositoryCounts"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The newest releases of a repository.",
+        "properties": {
+          "limit": {
+            "description": "At most so many. No answer has more than [`MOST_RELEASES`].",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "limit"
+        ],
+        "title": "ReleasesOf",
+        "type": "object"
+      },
+      "name": "releases",
+      "output": {
+        "$defs": {
+          "Release": {
+            "description": "A release that is out. It has no place for whoever made it, and none for its text.",
+            "properties": {
+              "at": {
+                "description": "When it came out.",
+                "format": "date-time",
+                "type": "string"
+              },
+              "title": {
+                "description": "Its title, where it has one of its own.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url": {
+                "description": "Its page on the host.",
+                "type": "string"
+              },
+              "version": {
+                "description": "The version, as its tag names it.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "version",
+              "url",
+              "at"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "items": {
+          "$ref": "#/$defs/Release"
+        },
+        "title": "Nullable_Array_of_Release",
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "name": "identify",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The account of the connected token.",
+        "properties": {
+          "login": {
+            "description": "Its login.",
+            "type": "string"
+          },
+          "scopes": {
+            "description": "What the token may do, as the host names it.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "login",
+          "scopes"
+        ],
+        "title": "Identity",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A repository by its full name, `owner/name`.",
+        "properties": {
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository"
+        ],
+        "title": "Repository",
+        "type": "object"
+      },
+      "name": "repository",
+      "output": {
+        "$defs": {
+          "Permissions": {
+            "description": "What the connected account may do with a repository.",
+            "properties": {
+              "canPush": {
+                "description": "Whether the account may push to it.",
+                "type": "boolean"
+              },
+              "defaultBranch": {
+                "description": "Its default branch.",
+                "type": "string"
+              },
+              "private": {
+                "description": "Whether it is private.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "defaultBranch",
+              "canPush",
+              "private"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Permissions"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Nullable_Permissions"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A repository by its full name, `owner/name`.",
+        "properties": {
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository"
+        ],
+        "title": "Repository",
+        "type": "object"
+      },
+      "name": "fork",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A repository by its full name, `owner/name`.",
+        "properties": {
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository"
+        ],
+        "title": "Repository",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A branch of a repository.",
+        "properties": {
+          "branch": {
+            "description": "The branch.",
+            "type": "string"
+          },
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "branch"
+        ],
+        "title": "BranchIn",
+        "type": "object"
+      },
+      "name": "branch-head",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The commit at the end of a branch.",
+        "properties": {
+          "branch": {
+            "description": "The branch.",
+            "type": "string"
+          },
+          "sha": {
+            "description": "The commit.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "branch",
+          "sha"
+        ],
+        "title": "Head",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A branch to make at a commit, kept as it is when it is there.",
+        "properties": {
+          "branch": {
+            "description": "The branch.",
+            "type": "string"
+          },
+          "default_branch": {
+            "description": "The branch of the original a fork made long ago is brought up to date from, when it lacks the commit.",
+            "type": "string"
+          },
+          "repository": {
+            "description": "The fork, `owner/name`.",
+            "type": "string"
+          },
+          "sha": {
+            "description": "The commit it starts at.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "branch",
+          "sha",
+          "default_branch"
+        ],
+        "title": "EnsureBranch",
+        "type": "object"
+      },
+      "name": "ensure-branch",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A file at a branch or a commit.",
+        "properties": {
+          "path": {
+            "description": "Its path.",
+            "type": "string"
+          },
+          "reference": {
+            "description": "The branch or the commit.",
+            "type": "string"
+          },
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "path",
+          "reference"
+        ],
+        "title": "FileAt",
+        "type": "object"
+      },
+      "name": "read-file",
+      "output": {
+        "$defs": {
+          "StoredFile": {
+            "description": "A file as the connected account reads it.",
+            "properties": {
+              "content": {
+                "description": "Its text, when the host sent it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sha": {
+                "description": "The id of the file's version, which a write or a removal names.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "sha"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "anyOf": [
+          {
+            "$ref": "#/$defs/StoredFile"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Nullable_StoredFile"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A file to write on a branch.",
+        "properties": {
+          "branch": {
+            "description": "The branch.",
+            "type": "string"
+          },
+          "content": {
+            "description": "The text.",
+            "type": "string"
+          },
+          "message": {
+            "description": "The message of the commit.",
+            "type": "string"
+          },
+          "path": {
+            "description": "Its path.",
+            "type": "string"
+          },
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          },
+          "sha": {
+            "description": "The version it replaces. Without one the file is new.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "repository",
+          "path",
+          "branch",
+          "content",
+          "message"
+        ],
+        "title": "WriteFile",
+        "type": "object"
+      },
+      "name": "write-file",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "never"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A file to remove from a branch.",
+        "properties": {
+          "branch": {
+            "description": "The branch.",
+            "type": "string"
+          },
+          "message": {
+            "description": "The message of the commit.",
+            "type": "string"
+          },
+          "path": {
+            "description": "Its path.",
+            "type": "string"
+          },
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          },
+          "sha": {
+            "description": "The version it removes.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "path",
+          "branch",
+          "message",
+          "sha"
+        ],
+        "title": "DeleteFile",
+        "type": "object"
+      },
+      "name": "delete-file",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "never"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The pull request of a branch, open or closed.",
+        "properties": {
+          "head": {
+            "description": "Its head, `owner:branch`.",
+            "type": "string"
+          },
+          "repository": {
+            "description": "The repository it was opened on.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "head"
+        ],
+        "title": "FindPull",
+        "type": "object"
+      },
+      "name": "find-pull",
+      "output": {
+        "$defs": {
+          "ThreadRef": {
+            "description": "A pull request or an issue the account opened.",
+            "properties": {
+              "number": {
+                "description": "Its number.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "title": {
+                "description": "Its title, where the host sent it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url": {
+                "description": "Its address.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url",
+              "number"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ThreadRef"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Nullable_ThreadRef"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A pull request to open.",
+        "properties": {
+          "base": {
+            "description": "The branch it goes into.",
+            "type": "string"
+          },
+          "body": {
+            "description": "Its text.",
+            "type": "string"
+          },
+          "from_fork": {
+            "description": "Whether the head is on a fork, which lets the maintainers of the original fix it up.",
+            "type": "boolean"
+          },
+          "head": {
+            "description": "The branch with the change, `owner:branch`.",
+            "type": "string"
+          },
+          "repository": {
+            "description": "The repository to open it on.",
+            "type": "string"
+          },
+          "title": {
+            "description": "Its title.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "title",
+          "body",
+          "head",
+          "base",
+          "from_fork"
+        ],
+        "title": "OpenPull",
+        "type": "object"
+      },
+      "name": "open-pull",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A pull request or an issue the account opened.",
+        "properties": {
+          "number": {
+            "description": "Its number.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": {
+            "description": "Its title, where the host sent it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "description": "Its address.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "number"
+        ],
+        "title": "ThreadRef",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "never"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A pull request by its number.",
+        "properties": {
+          "number": {
+            "description": "Its number.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "number"
+        ],
+        "title": "PullIn",
+        "type": "object"
+      },
+      "name": "pull-state",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Where a pull request stands.",
+        "properties": {
+          "base": {
+            "description": "The branch it goes into.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "branch": {
+            "description": "Its branch.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "open": {
+            "description": "Whether it is open.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "open"
+        ],
+        "title": "PullState",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A new title for a pull request.",
+        "properties": {
+          "number": {
+            "description": "Its number.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          },
+          "title": {
+            "description": "The title.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "number",
+          "title"
+        ],
+        "title": "RenamePull",
+        "type": "object"
+      },
+      "name": "rename-pull",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The issue an account opened since a moment, by its title.",
+        "properties": {
+          "login": {
+            "description": "The account that opened it.",
+            "type": "string"
+          },
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          },
+          "since": {
+            "description": "The moment, in RFC 3339, from which it counts.",
+            "type": "string"
+          },
+          "title": {
+            "description": "Its title.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "login",
+          "title",
+          "since"
+        ],
+        "title": "FindIssue",
+        "type": "object"
+      },
+      "name": "find-issue",
+      "output": {
+        "$defs": {
+          "ThreadRef": {
+            "description": "A pull request or an issue the account opened.",
+            "properties": {
+              "number": {
+                "description": "Its number.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "title": {
+                "description": "Its title, where the host sent it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url": {
+                "description": "Its address.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url",
+              "number"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ThreadRef"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Nullable_ThreadRef"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "An issue to open.",
+        "properties": {
+          "body": {
+            "description": "Its text.",
+            "type": "string"
+          },
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          },
+          "title": {
+            "description": "Its title.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "title",
+          "body"
+        ],
+        "title": "OpenIssue",
+        "type": "object"
+      },
+      "name": "open-issue",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A pull request or an issue the account opened.",
+        "properties": {
+          "number": {
+            "description": "Its number.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": {
+            "description": "Its title, where the host sent it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "description": "Its address.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "number"
+        ],
+        "title": "ThreadRef",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "never"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "Part": {
+            "description": "What somebody did with a repository. Whoever only starred or watches one took no part, so there is no word for it.",
+            "oneOf": [
+              {
+                "const": "change",
+                "description": "Sent a change, such as a pull request.",
+                "type": "string"
+              },
+              {
+                "const": "review",
+                "description": "Reviewed a change.",
+                "type": "string"
+              },
+              {
+                "const": "issue",
+                "description": "Opened an issue.",
+                "type": "string"
+              },
+              {
+                "const": "discussion",
+                "description": "Opened a discussion.",
+                "type": "string"
+              },
+              {
+                "const": "fork",
+                "description": "Made a fork.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The people around a repository to look for, a page at a time.",
+        "properties": {
+          "cursor": {
+            "description": "Where the page starts: the `cursor` of the page before, or nothing for the first.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parts": {
+            "description": "What they did. Nothing asked is nobody found.",
+            "items": {
+              "$ref": "#/$defs/Part"
+            },
+            "type": "array"
+          },
+          "repository": {
+            "description": "`owner/name`.",
+            "type": "string"
+          },
+          "since": {
+            "description": "Only what they did at this moment or later.",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "parts",
+          "since"
+        ],
+        "title": "Around",
+        "type": "object"
+      },
+      "name": "people-around",
+      "output": {
+        "$defs": {
+          "Limit": {
+            "description": "How many requests the host still takes from the connected account.",
+            "properties": {
+              "left": {
+                "description": "How many are left.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "of": {
+                "description": "How many there are.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "until": {
+                "description": "When the count starts again.",
+                "format": "date-time",
+                "type": "string"
+              }
+            },
+            "required": [
+              "left",
+              "of",
+              "until"
+            ],
+            "type": "object"
+          },
+          "Part": {
+            "description": "What somebody did with a repository. Whoever only starred or watches one took no part, so there is no word for it.",
+            "oneOf": [
+              {
+                "const": "change",
+                "description": "Sent a change, such as a pull request.",
+                "type": "string"
+              },
+              {
+                "const": "review",
+                "description": "Reviewed a change.",
+                "type": "string"
+              },
+              {
+                "const": "issue",
+                "description": "Opened an issue.",
+                "type": "string"
+              },
+              {
+                "const": "discussion",
+                "description": "Opened a discussion.",
+                "type": "string"
+              },
+              {
+                "const": "fork",
+                "description": "Made a fork.",
+                "type": "string"
+              }
+            ]
+          },
+          "TookPart": {
+            "description": "One thing a person did with a repository. It has no place for an address, a photo, a place or a text they wrote, so\nno host can pass one on.",
+            "properties": {
+              "at": {
+                "description": "When they did it.",
+                "format": "date-time",
+                "type": "string"
+              },
+              "link": {
+                "description": "Their page on the host.",
+                "type": "string"
+              },
+              "login": {
+                "description": "Their login.",
+                "type": "string"
+              },
+              "name": {
+                "description": "Their name, where the host sent it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "part": {
+                "$ref": "#/$defs/Part",
+                "description": "What they did."
+              },
+              "record": {
+                "description": "The page of what they did, such as the issue. Whoever answers them answers there.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "login",
+              "link",
+              "part",
+              "record",
+              "at"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A page of the people around a repository, in an order of the host.",
+        "properties": {
+          "cursor": {
+            "description": "Where the next page starts, or nothing after the last. A page may be empty and still have a next one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Limit"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The limit of the host after this page, where it says so."
+          },
+          "people": {
+            "description": "What they did, one entry for each thing.",
+            "items": {
+              "$ref": "#/$defs/TookPart"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "people"
+        ],
+        "title": "AroundPage",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    }
+  ],
+  "seam": "connection"
+}

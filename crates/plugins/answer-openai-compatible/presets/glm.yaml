@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+# Z.ai, international service. Its search tool returns the pages it found beside the answer.
+id: glm
+title: GLM
+docs: https://docs.z.ai/guides/overview/pricing
+checked: 2026-12-21
+address: https://api.z.ai/api/paas/v4
+key_field: glm_api_key
+routes:
+  - id: flash
+    title: GLM-5.3 Flash
+    model: glm-5.3-flash
+    prices: { input: 0.15, output: 0.50 }
+  - id: flash-search
+    title: GLM-5.3 Flash with web search
+    model: glm-5.3-flash
+    search: web_search_results
+    prices: { input: 0.15, output: 0.50, search: 0.01 }
+  - id: standard
+    title: GLM-5.4
+    model: glm-5.4
+    prices: { input: 1.40, output: 4.40 }

@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: Apache-2.0
+# HubSpot: which of its fields hold what, and what its stages mean. `crm.schema.json` says what each word is for.
+service: HubSpot
+read_on: 2026-12-23
+words:
+  person: contact
+  people: contacts
+  company: company
+  companies: companies
+  deal: deal
+  deals: deals
+
+people:
+  fields:
+    first-name:
+      theirs: firstname
+      called: First name
+      source: https://developers.hubspot.com/docs/api-reference/latest/crm/objects/contacts/guide
+      read_on: 2026-12-23
+    last-name:
+      theirs: lastname
+      called: Last name
+      source: https://developers.hubspot.com/docs/api-reference/latest/crm/objects/contacts/guide
+      read_on: 2026-12-23
+    email:
+      theirs: email
+      called: Email
+      source: https://developers.hubspot.com/docs/api-reference/latest/crm/objects/contacts/guide
+      read_on: 2026-12-23
+    role:
+      theirs: jobtitle
+      called: Job title
+      source: https://developers.hubspot.com/docs/api-reference/latest/crm/objects/contacts/guide
+      read_on: 2026-12-23
+    phone:
+      theirs: phone
+      called: Phone number
+      source: https://developers.hubspot.com/docs/api-reference/latest/crm/objects/contacts/guide
+      read_on: 2026-12-23
+    country:
+      theirs: country
+      called: Country/Region
+      source: https://developers.hubspot.com/docs/api-reference/latest/crm/objects/contacts/guide
+      read_on: 2026-12-23
+    language:
+      theirs: hs_language
+      called: Preferred language
+      source: https://knowledge.hubspot.com/properties/hubspots-default-contact-properties
+      # The page has the label and not the name.
+      read_on: null
+  no_email:
+    how: call
+    theirs: unsubscribe-all
+    called: Unsubscribed from all email
+    source: https://developers.hubspot.com/docs/api-reference/latest/communication-preferences/guide
+    read_on: 2026-12-23
+    note: One call for each person. Many at once is a call of the largest plan only.
+
+companies:
+  fields:
+    name:
+      theirs: name
+      called: Company name
+      source: https://developers.hubspot.com/docs/api-reference/latest/crm/objects/companies/guide
+      read_on: 2026-12-23
+    site:
+      theirs: domain
+      called: Company domain name
+      source: https://developers.hubspot.com/docs/api-reference/latest/crm/objects/companies/guide
+      read_on: 2026-12-23
+      note: It can have more than one. The others stand in `hs_additional_domains`, with a semicolon between them.
+    country:
+      theirs: country
+      called: Country/Region
+      source: https://knowledge.hubspot.com/properties/hubspot-crm-default-company-properties
+      read_on: null
+    size:
+      theirs: numberofemployees
+      called: Number of employees
+      source: https://knowledge.hubspot.com/properties/hubspot-crm-default-company-properties
+      read_on: null
+    industry:
+      theirs: industry
+      called: Industry
+      choice: true
+      source: https://developers.hubspot.com/docs/api-reference/latest/crm/objects/companies/guide
+      read_on: 2026-12-23
+
+# Won, lost or open. A deal says more than the stage of a person.
+outcome:
+  deals:
+    # Each pipeline has stages of its own, so the number of the stage counts and not its name.
+    theirs: probability
+    won: ["1.0"]
+    lost: ["0.0"]
+    source: https://developers.hubspot.com/docs/api-reference/latest/crm/pipelines/guide
+    read_on: 2026-12-23
+    day:
+      theirs: closedate
+      source: https://developers.hubspot.com/docs/api-reference/latest/crm/objects/deals/guide
+      read_on: 2026-12-23
+    amount:
+      theirs: amount
+      source: https://developers.hubspot.com/docs/api-reference/latest/crm/objects/deals/guide
+      read_on: 2026-12-23
+  people:
+    theirs: lifecyclestage
+    called: Lifecycle stage
+    source: https://developers.hubspot.com/docs/api-reference/latest/crm/objects/contacts/guide
+    read_on: 2026-12-23
+    note: A stage only moves forward there. One of their own is a number and means nothing until a person says so.
+    stages:
+      - { theirs: subscriber, called: Subscriber, means: none }
+      - { theirs: lead, called: Lead, means: none }
+      - { theirs: marketingqualifiedlead, called: Marketing Qualified Lead, means: none }
+      - { theirs: salesqualifiedlead, called: Sales Qualified Lead, means: none }
+      - { theirs: opportunity, called: Opportunity, means: open }
+      - { theirs: customer, called: Customer, means: won }
+      # It comes after "Customer", so whoever is there bought something.
+      - { theirs: evangelist, called: Evangelist, means: won }

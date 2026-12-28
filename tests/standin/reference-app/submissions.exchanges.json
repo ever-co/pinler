@@ -1,0 +1,160 @@
+{
+  "about": "The lists and directories the example product is sent to. Each answers with one of the results an entry can have.",
+  "codeHost": {
+    "origin": "https://api.github.com",
+    "login": "slotwise-example",
+    "repositories": {
+      "slotwise-example/slotwise": {
+        "files": {
+          "README.md": "# Slotwise\n\nOnline booking for small salons.\n"
+        },
+        "facts": {
+          "created_at": "2025-03-10T00:00:00Z",
+          "stargazers_count": 412,
+          "forks_count": 31,
+          "license": {
+            "spdx_id": "MIT",
+            "name": "MIT License"
+          },
+          "archived": false,
+          "pushed_at": "2026-12-10T00:00:00Z"
+        },
+        "releases": [
+          {
+            "published_at": "2026-11-01T00:00:00Z"
+          },
+          {
+            "published_at": "2025-06-01T00:00:00Z"
+          }
+        ]
+      },
+      "example-org/awesome-booking": {
+        "canPush": false,
+        "files": {
+          "README.md": "# Awesome Booking\n\n## Business\n\n- [Alpha Desk](https://github.com/example-org/alpha-desk) - A desk for small teams.\n- [Quartz Books](https://github.com/example-org/quartz-books) - Books for shops.\n\n## Teams\n\n- [Beacon](https://github.com/example-org/beacon) - Find free hours.\n"
+        },
+        "pulls": [
+          {
+            "number": 7,
+            "title": "Add Slotwise",
+            "state": "closed",
+            "merged": true,
+            "author": "slotwise-example"
+          }
+        ]
+      },
+      "example-org/awesome-small-business": {
+        "canPush": false,
+        "files": {
+          "README.md": "# Awesome Small Business\n\n## Business\n\n- [Alpha Desk](https://github.com/example-org/alpha-desk) - A desk for small teams.\n- [Quartz Books](https://github.com/example-org/quartz-books) - Books for shops.\n\n## Teams\n\n- [Beacon](https://github.com/example-org/beacon) - Find free hours.\n"
+        },
+        "pulls": [
+          {
+            "number": 12,
+            "title": "Add Slotwise",
+            "author": "slotwise-example",
+            "comments": [
+              {
+                "user": {
+                  "login": "list-keeper",
+                  "type": "User"
+                },
+                "created_at": "2026-12-09T10:00:00Z",
+                "html_url": "https://github.com/example-org/awesome-small-business/pull/12#issuecomment-1",
+                "body": "Can you shorten the description?"
+              }
+            ]
+          }
+        ]
+      },
+      "example-org/awesome-local-shops": {
+        "canPush": false,
+        "files": {
+          "README.md": "# Awesome Local Shops\n\n## Business\n\n- [Alpha Desk](https://github.com/example-org/alpha-desk) - A desk for small teams.\n- [Quartz Books](https://github.com/example-org/quartz-books) - Books for shops.\n\n## Teams\n\n- [Beacon](https://github.com/example-org/beacon) - Find free hours.\n"
+        },
+        "pulls": [
+          {
+            "number": 3,
+            "title": "Add Slotwise",
+            "state": "closed",
+            "author": "slotwise-example"
+          }
+        ]
+      },
+      "example-org/awesome-salon-software": {
+        "canPush": false,
+        "files": {
+          "README.md": "# Awesome Salon Software\n\n## Business\n\n- [Alpha Desk](https://github.com/example-org/alpha-desk) - A desk for small teams.\n- [Quartz Books](https://github.com/example-org/quartz-books) - Books for shops.\n\n## Teams\n\n- [Beacon](https://github.com/example-org/beacon) - Find free hours.\n"
+        }
+      },
+      "example-org/awesome-closed-forks": {
+        "canPush": false,
+        "files": {
+          "README.md": "# Awesome Desk Tools\n\n## Business\n\n- [Alpha Desk](https://github.com/example-org/alpha-desk) - A desk for small teams.\n- [Quartz Books](https://github.com/example-org/quartz-books) - Books for shops.\n\n## Teams\n\n- [Beacon](https://github.com/example-org/beacon) - Find free hours.\n"
+        },
+        "refusesForks": true
+      },
+      "example-org/awesome-scheduling": {
+        "canPush": false,
+        "files": {
+          "README.md": "# Awesome Scheduling\n\n## Business\n\n- [Alpha Desk](https://github.com/example-org/alpha-desk) - A desk for small teams.\n- [Quartz Books](https://github.com/example-org/quartz-books) - Books for shops.\n\n## Teams\n\n- [Beacon](https://github.com/example-org/beacon) - Find free hours.\n"
+        }
+      },
+      "example-org/awesome-self-employed": {
+        "canPush": false,
+        "files": {
+          "README.md": "# Awesome Self-employed\n\n## Business\n\n- [Alpha Desk](https://github.com/example-org/alpha-desk) - A desk for small teams.\n- [Quartz Books](https://github.com/example-org/quartz-books) - Books for shops.\n\n## Teams\n\n- [Beacon](https://github.com/example-org/beacon) - Find free hours.\n"
+        }
+      }
+    }
+  },
+  "exchanges": [
+    {
+      "name": "a listing that shows the product",
+      "request": {
+        "url": "https://salon-directory.example.org/listing/slotwise"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Slotwise on Salon Directory</title></head><body><h1>Slotwise</h1><p>Online booking for small salons. <a href=\"https://slotwise.example.com/\">Visit the site</a></p></body></html>"
+      }
+    },
+    {
+      "name": "a listing that is there once",
+      "request": {
+        "url": "https://shop-apps.example.org/apps/slotwise"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Slotwise on Shop Apps</title></head><body><h1>Slotwise</h1><p>Online booking for small salons. <a href=\"https://slotwise.example.com/\">Visit the site</a></p></body></html>"
+      },
+      "times": 1
+    },
+    {
+      "name": "the same listing, taken down",
+      "request": {
+        "url": "https://shop-apps.example.org/apps/slotwise"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    },
+    {
+      "name": "a page that thanks for the entry",
+      "request": {
+        "url": "https://local-tools.example.org/submit/thanks"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Thank you</title></head><body><h1>Thank you</h1><p>We read every entry by hand. Yours is on the list for next week.</p></body></html>"
+      }
+    }
+  ]
+}

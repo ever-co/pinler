@@ -1,0 +1,9 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: the printable report names who sent each entry","input":["agent",0,["agent","manual","connection",null]],"output":"Your agent"},
+{"test":"apps/web/tests/submissions.test.mjs: the printable report names who sent each entry","input":["manual",1,["agent","manual","connection",null]],"output":"You"},
+{"test":"apps/web/tests/submissions.test.mjs: the printable report names who sent each entry","input":["connection",2,["agent","manual","connection",null]],"output":"Pinler"},
+{"test":"apps/web/tests/submissions.test.mjs: the printable report names who sent each entry","input":[null,3,["agent","manual","connection",null]],"output":"Not sent"}
+]
+}

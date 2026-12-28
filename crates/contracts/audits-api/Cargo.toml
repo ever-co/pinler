@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-audits-api"
+description = "What others learn from the site audit: the end of a crawl, with its health and its issues, and the ended audits of a project."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of every crate that reads the history: a fake in memory, and the suite that the fake and the module both pass.
+testing = ["dep:ever-pinler-test-utils"]
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-events-api.workspace = true
+ever-pinler-projects-api.workspace = true
+ever-pinler-test-utils = { workspace = true, optional = true }
+
+async-trait.workspace = true
+schemars.workspace = true
+serde.workspace = true
+time.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+ever-pinler-audits-api = { path = ".", features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+serde_json.workspace = true
+tokio.workspace = true

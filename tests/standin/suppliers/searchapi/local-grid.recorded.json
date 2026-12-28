@@ -1,0 +1,444 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/local-grid.test.mjs, with the answers it gave (from-old-tests). 1 requests failed before an answer and have no exchange.",
+  "exchanges": [
+    {
+      "name": "grid center, map zoom, credentials and listing identity stay distinct / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "es",
+          "page": "1",
+          "ll": "@39.46,-0.37,17z",
+          "gl": "es"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-map",
+            "status": "Success"
+          },
+          "local_results": [
+            {
+              "place_id": "different",
+              "position": 1,
+              "title": "Repairs",
+              "data_id": "data-target",
+              "website": "https://example.org/repairs",
+              "gps_coordinates": {
+                "latitude": 39.4,
+                "longitude": -0.31
+              }
+            },
+            {
+              "place_id": "place-target",
+              "position": 7,
+              "title": "Repairs",
+              "data_id": "data-target",
+              "website": "https://example.org/repairs",
+              "gps_coordinates": {
+                "latitude": 39.4,
+                "longitude": -0.31
+              }
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "all nine points are unique across the antimeridian and preserve gaps in first-page evidence / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "es",
+          "page": "1",
+          "ll": "@39.464496,179.993176,15z"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-map",
+            "status": "Success"
+          },
+          "local_results": [
+            {
+              "place_id": "place-target",
+              "position": 7,
+              "title": "Repairs",
+              "data_id": "data-target",
+              "website": "https://example.org/repairs",
+              "gps_coordinates": {
+                "latitude": 39.4,
+                "longitude": -0.31
+              }
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "all nine points are unique across the antimeridian and preserve gaps in first-page evidence / call 1 / request 2",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "es",
+          "page": "1",
+          "ll": "@39.464497,179.999,15z"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-map",
+            "status": "Success"
+          },
+          "local_results": []
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "all nine points are unique across the antimeridian and preserve gaps in first-page evidence / call 1 / request 3",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "es",
+          "page": "1",
+          "ll": "@39.464496,-179.995176,15z"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-map",
+            "status": "Success"
+          },
+          "local_results": [
+            {
+              "place_id": "namesake",
+              "position": 7,
+              "title": "Repairs",
+              "data_id": "data-target",
+              "website": "https://example.org/repairs",
+              "gps_coordinates": {
+                "latitude": 39.4,
+                "longitude": -0.31
+              }
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "all nine points are unique across the antimeridian and preserve gaps in first-page evidence / call 1 / request 4",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "es",
+          "page": "1",
+          "ll": "@39.46,179.993176,15z"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-map",
+            "status": "Success"
+          }
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "all nine points are unique across the antimeridian and preserve gaps in first-page evidence / call 1 / request 5",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "es",
+          "page": "1",
+          "ll": "@39.46,179.999,15z"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-map",
+            "status": "Success"
+          },
+          "local_results": [
+            {
+              "title": "Unidentified"
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "all nine points are unique across the antimeridian and preserve gaps in first-page evidence / call 1 / request 6",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "es",
+          "page": "1",
+          "ll": "@39.46,-179.995176,15z"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-map",
+            "status": "Success"
+          },
+          "local_results": [
+            {
+              "place_id": "place-target",
+              "title": "Repairs",
+              "data_id": "data-target",
+              "website": "https://example.org/repairs",
+              "gps_coordinates": {
+                "latitude": 39.4,
+                "longitude": -0.31
+              }
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "all nine points are unique across the antimeridian and preserve gaps in first-page evidence / call 1 / request 7",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "es",
+          "page": "1",
+          "ll": "@39.455503,179.993176,15z"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-map",
+            "status": "Success"
+          },
+          "local_results": [
+            null
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "all nine points are unique across the antimeridian and preserve gaps in first-page evidence / call 1 / request 8",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "es",
+          "page": "1",
+          "ll": "@39.455503,179.999,15z"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-map",
+            "status": "Success"
+          },
+          "local_results": [
+            {
+              "place_id": "place-target",
+              "position": 0,
+              "title": "Repairs",
+              "data_id": "data-target",
+              "website": "https://example.org/repairs",
+              "gps_coordinates": {
+                "latitude": 39.4,
+                "longitude": -0.31
+              }
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "all nine points are unique across the antimeridian and preserve gaps in first-page evidence / call 1 / request 9",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "es",
+          "page": "1",
+          "ll": "@39.455503,-179.995176,15z"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-map",
+            "status": "Success"
+          },
+          "local_results": [
+            {
+              "place_id": "place-target",
+              "position": 7,
+              "title": "Repairs",
+              "data_id": "data-target",
+              "website": "https://example.org/repairs",
+              "gps_coordinates": {
+                "latitude": 39.4,
+                "longitude": -0.31
+              }
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "a failed call preserves earlier observations, distinguishes remaining points and never retries / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "es",
+          "page": "1",
+          "ll": "@39.464496,-0.375824,15z",
+          "gl": "es"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-map",
+            "status": "Success"
+          },
+          "local_results": []
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "supplier failure with a result-shaped payload cannot establish a rank or charge / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://www.searchapi.io/api/v1/search",
+        "query": {
+          "engine": "google_maps",
+          "q": "bike repairs",
+          "hl": "es",
+          "page": "1",
+          "ll": "@39.46,-0.37,15z",
+          "gl": "es"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "sample-map",
+            "status": "Success"
+          },
+          "local_results": [
+            {
+              "place_id": "place-target",
+              "position": 7,
+              "title": "Repairs",
+              "data_id": "data-target",
+              "website": "https://example.org/repairs",
+              "gps_coordinates": {
+                "latitude": 39.4,
+                "longitude": -0.31
+              }
+            }
+          ],
+          "error": "supplier fixture failure"
+        }
+      },
+      "times": 1
+    }
+  ]
+}

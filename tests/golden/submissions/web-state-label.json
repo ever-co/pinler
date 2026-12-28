@@ -1,0 +1,18 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"input":["draft"],"output":"draft"},
+{"input":["approved"],"output":"approved"},
+{"input":["sending"],"output":"sending"},
+{"input":["uncertain"],"output":"uncertain"},
+{"input":["needs_you"],"output":"needs you"},
+{"input":["sent"],"output":"sent"},
+{"input":["accepted"],"output":"accepted"},
+{"input":["listed"],"output":"listed"},
+{"input":["declined"],"output":"declined"},
+{"input":["failed"],"output":"failed"},
+{"input":["skipped"],"output":"skipped"},
+{"input":["withdrawn"],"output":"withdrawn"},
+{"input":["removed"],"output":"removed"}
+]
+}

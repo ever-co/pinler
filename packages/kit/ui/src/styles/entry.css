@@ -1,0 +1,92 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* On demand: a feature that uses these names imports this file. */
+@reference "@ever-pinler/kit-tokens/tokens.css";
+@layer entry {
+  .login-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    font-size: 23px;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+  }
+  .login-form .source-download {
+    display: inline-block;
+    margin-block-start: 20px;
+  }
+  .login-form > h2 {
+    margin-bottom: 16px;
+  }
+  .join-offer {
+    display: grid;
+    gap: 12px;
+  }
+  .join-offer .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  .login-shell {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 36px clamp(24px, 7vw, 128px);
+    background: var(--surface);
+  }
+  .login-brand {
+    align-self: flex-start;
+  }
+  .login-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 100px);
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding-block: 60px;
+  }
+  .login-intro .rule {
+    display: block;
+    height: 3px;
+    width: 48px;
+    background: var(--text);
+    margin-bottom: 24px;
+  }
+  .login-intro p:first-of-type {
+    font-weight: 500;
+    color: var(--secondary);
+  }
+  .login-intro h1 {
+    font-size: clamp(38px, 5.4vw, 72px);
+    line-height: 1.05;
+    margin: 12px 0 20px;
+    max-width: 13ch;
+  }
+  .login-intro p:last-child {
+    font-size: clamp(17px, 1.7vw, 21px);
+    max-width: 44ch;
+  }
+  .login-form {
+    padding: clamp(20px, 3vw, 36px);
+  }
+  .login-form form {
+    margin-top: 24px;
+  }
+  @media (max-width: theme(--breakpoint-frame)) {
+    .login-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      max-width: 560px;
+    }
+    .login-intro h1 {
+      max-width: none;
+    }
+    /* In the old single file the narrow panel came last and won here. This layer comes after it. */
+    .login-form {
+      padding: 16px;
+    }
+  }
+}

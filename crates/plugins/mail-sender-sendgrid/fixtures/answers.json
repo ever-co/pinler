@@ -1,0 +1,99 @@
+{
+  "about": "Answers in the form of the public documentation of SendGrid (https://www.twilio.com/docs/sendgrid/api-reference), written by us with made-up values. Answers of a real account take their place later, without addresses and keys.",
+  "answers": {
+    "taken": {
+      "status": 202,
+      "headers": { "x-message-id": "{id}" },
+      "text": ""
+    },
+    "too-many": {
+      "status": 429,
+      "headers": { "x-ratelimit-limit": "500", "x-ratelimit-remaining": "0", "x-ratelimit-reset": "1392815263" },
+      "json": { "errors": [{ "field": null, "message": "too many requests" }] }
+    },
+    "not-valid": {
+      "status": 400,
+      "json": { "errors": [{ "message": "The subject is required.", "field": "subject", "help": null }] }
+    },
+    "wrong-address": {
+      "status": 400,
+      "json": { "errors": [{ "message": "Does not contain a valid address: somebody.", "field": "personalizations.0.to.0.email", "help": null }] }
+    },
+    "wrong-key": {
+      "status": 401,
+      "json": { "errors": [{ "field": null, "message": "The provided authorization grant is invalid, expired, or revoked" }] }
+    },
+    "plan-used": {
+      "status": 401,
+      "json": { "errors": [{ "field": null, "message": "Maximum credits exceeded" }] }
+    },
+    "disabled": {
+      "status": 401,
+      "json": { "errors": [{ "field": null, "message": "Account Disabled" }] }
+    },
+    "not-proven": {
+      "status": 403,
+      "json": { "errors": [{ "message": "The from address does not match a verified Sender Identity. Mail cannot be sent for somebody.", "field": "from", "help": null }] }
+    },
+    "no-right": {
+      "status": 403,
+      "json": { "errors": [{ "field": "null", "message": "access forbidden" }] }
+    },
+    "server-error": {
+      "status": 500,
+      "json": { "errors": [{ "field": null, "message": "Something went wrong here." }] }
+    },
+    "rights": {
+      "json": { "scopes": ["mail.send", "whitelabel.read"] }
+    },
+    "rights-without-mail": {
+      "json": { "scopes": ["stats.read"] }
+    },
+    "domains": {
+      "json": [
+        {
+          "id": 1,
+          "user_id": 7,
+          "subdomain": "em1",
+          "domain": "news.example.com",
+          "username": "somebody",
+          "automatic_security": true,
+          "valid": false,
+          "dns": {
+            "mail_cname": { "valid": false, "type": "cname", "host": "em1.news.example.com", "data": "u7.wl.example.net" }
+          }
+        },
+        {
+          "id": 2,
+          "user_id": 7,
+          "subdomain": "em2",
+          "domain": "news.example.com",
+          "username": "somebody",
+          "automatic_security": true,
+          "valid": true,
+          "dns": {
+            "mail_cname": { "valid": true, "type": "cname", "host": "em2.news.example.com", "data": "u7.wl.example.net" },
+            "dkim1": { "valid": true, "type": "cname", "host": "s1._domainkey.news.example.com", "data": "s1.domainkey.u7.wl.example.net" },
+            "dkim2": { "valid": false, "type": "cname", "host": "s2._domainkey.news.example.com", "data": "s2.domainkey.u7.wl.example.net" }
+          }
+        },
+        {
+          "id": 3,
+          "user_id": 7,
+          "subdomain": "em3",
+          "domain": "old.news.example.com",
+          "username": "somebody",
+          "automatic_security": false,
+          "valid": false,
+          "dns": {
+            "mail_server": { "valid": false, "type": "mx", "host": "em3.old.news.example.com", "data": "mx.example.net." },
+            "subdomain_spf": { "valid": false, "type": "txt", "host": "em3.old.news.example.com", "data": "v=spf1 include:example.net ~all" },
+            "dkim": { "valid": true, "type": "txt", "host": "m1._domainkey.old.news.example.com", "data": "k=rsa; t=s; p=TUFERVVQ" },
+            "other": null
+          }
+        }
+      ]
+    },
+    "no-domains": { "json": [] }
+  }
+}

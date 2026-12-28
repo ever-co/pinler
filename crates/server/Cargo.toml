@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-server"
+description = "The program: roles, listeners, start and stop."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = ["full"]
+# Which modules and plugins are in the program.
+full = ["ever-pinler-api/full"]
+desktop = ["ever-pinler-api/desktop"]
+# For tests of a running server: sets its time and runs what is due. A release is built without it.
+test-controls = ["dep:ever-pinler-test-controls", "ever-pinler-jobs/testing"]
+
+[dependencies]
+ever-pinler-api.workspace = true
+ever-pinler-auth.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-db.workspace = true
+ever-pinler-events.workspace = true
+ever-pinler-fetch.workspace = true
+ever-pinler-http.workspace = true
+ever-pinler-identity-api.workspace = true
+ever-pinler-public-links-api.workspace = true
+ever-pinler-jobs.workspace = true
+ever-pinler-mcp.workspace = true
+ever-pinler-metrics.workspace = true
+ever-pinler-module-api.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-life-cycle.workspace = true
+ever-pinler-plugin-host.workspace = true
+ever-pinler-test-controls = { workspace = true, optional = true }
+ever-pinler-vault.workspace = true
+ever-pinler-web.workspace = true
+ever-pinler-worker.workspace = true
+ever-pinler-workspaces-api.workspace = true
+
+axum.workspace = true
+base64.workspace = true
+clap.workspace = true
+futures-util.workspace = true
+hmac.workspace = true
+hyper = { workspace = true, features = ["server"] }
+hyper-util = { workspace = true, features = ["service"] }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio = { workspace = true, features = ["net", "signal"] }
+tokio-util.workspace = true
+tower.workspace = true
+tracing.workspace = true
+url.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+ever-pinler-db = { workspace = true, features = ["testing"] }
+ever-pinler-identity-api = { workspace = true, features = ["testing"] }
+ever-pinler-module-api = { workspace = true, features = ["testing"] }
+ever-pinler-public-links-api = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+ever-pinler-turns-api.workspace = true
+ever-pinler-workspaces-api = { workspace = true, features = ["testing"] }
+
+async-trait.workspace = true
+schemars.workspace = true
+sea-orm.workspace = true
+sea-orm-migration.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+tracing-subscriber.workspace = true

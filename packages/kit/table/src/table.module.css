@@ -1,0 +1,494 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .frame {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+  .count {
+    color: var(--text);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .controls:first-child {
+    flex-grow: 1;
+  }
+  /* At phone width the order stands beside the buttons and gives way to them, before it takes a line of its own. */
+  .sortField {
+    display: inline-flex;
+    flex: 1 1 160px;
+    flex-wrap: nowrap;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .sortField select {
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: 160px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+  }
+  .chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .chips li:not(:last-child) {
+    padding-inline-start: 10px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  .chips li:not(:last-child) button {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    min-height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 13px;
+    background: transparent;
+    color: var(--secondary);
+  }
+  .chips svg {
+    --icon-size: 14px;
+  }
+
+  .bulk {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--tint);
+    font-size: 14px;
+  }
+  .bulk strong {
+    margin-inline-end: 4px;
+    font-weight: 500;
+  }
+
+  /* Cards have no head, so the box for the whole page stands above them, in line with the boxes of the cards. */
+  .pickPage {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-inline: 16px 13px;
+    font-size: 14px;
+  }
+
+  /* The table scrolls in its own box, with its head and the names of the rows in sight. */
+  .scroll {
+    position: relative;
+    max-height: 640px;
+    overflow: auto;
+    /* The rows above change while a person scrolls, and the browser must not scroll again to make up for them. */
+    overflow-anchor: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    transition: opacity 150ms ease-out;
+  }
+  /* A panel is the frame of the table in it: the table draws no second box, and its text starts under the heading of
+     the panel. Its rows reach into the padding, so the row under the pointer has room around its words. */
+  :global(.panel) .frame:not(.cards) .scroll {
+    margin-inline: -12px;
+    border-width: 0 0 1px;
+    border-radius: 0;
+  }
+  :global(.panel) .scroll thead th {
+    background: var(--bg);
+  }
+  .scroll:focus-visible {
+    outline: var(--focus-width) solid var(--ring);
+    outline-offset: var(--focus-offset);
+  }
+  .reading {
+    opacity: 0.55;
+  }
+  .scroll table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+  }
+  .scroll th,
+  .scroll td {
+    height: 40px;
+    max-width: 360px;
+    padding: 0 12px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .scroll thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--surface);
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  /* The name of a row is a header for screen readers, not bold text: the medium weight is enough to find it. */
+  .scroll tbody th {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .scroll tbody tr:hover > * {
+    background: var(--surface);
+  }
+  /* While the first rows are read: grey bars in the shape of the rows, breathing slowly unless motion is reduced. */
+  .bone {
+    display: block;
+    width: 64%;
+    max-width: 160px;
+    height: 10px;
+    border-radius: 4px;
+    background: var(--subtle);
+  }
+  .boneRow:nth-child(even) .bone {
+    width: 44%;
+  }
+  .boneRow:hover > * {
+    background: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bone {
+      animation: breathe 1.6s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes breathe {
+    to {
+      opacity: 0.45;
+    }
+  }
+  /* The box draws the last line, so the last row draws none of its own. */
+  .scroll tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .scroll tbody tr[aria-selected='true'] > * {
+    background: var(--tint);
+  }
+  .name {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background: var(--bg);
+    font-weight: 500;
+  }
+  .withSelection .name {
+    inset-inline-start: 40px;
+  }
+  .select {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    width: 40px;
+    padding: 0;
+    background: var(--bg);
+    text-align: center;
+  }
+  .scroll thead .select {
+    z-index: 3;
+  }
+  .scroll .number {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+  .sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+  .number .sort {
+    flex-direction: row-reverse;
+  }
+  /* The arrows of an unsorted column show when a person points at its head or reaches it by keyboard; the sorted one stays, in ink. */
+  .arrow {
+    width: 10px;
+    height: 10px;
+    fill: var(--muted);
+    opacity: 0;
+    transition: opacity var(--motion-fast) var(--ease-out);
+  }
+  .sort:hover .arrow,
+  .sort:focus-visible .arrow {
+    opacity: 1;
+  }
+  /* A touch screen has no pointer to show them with. */
+  @media (hover: none) {
+    .arrow {
+      opacity: 1;
+    }
+  }
+  .arrow.sorted {
+    fill: var(--text);
+    opacity: 1;
+  }
+  .empty {
+    color: var(--muted);
+  }
+  .spacer td {
+    height: auto;
+    padding: 0;
+    border: 0;
+  }
+  .spacer svg {
+    display: block;
+    width: 1px;
+    height: auto;
+  }
+  .hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .nothing {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+    padding: 24px 16px;
+    color: var(--secondary);
+  }
+  .nothing p {
+    margin: 0;
+  }
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    color: var(--secondary);
+    font-size: 14px;
+  }
+  .footer:empty {
+    display: none;
+  }
+  .pages {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The settings inside their layers. */
+  .filter {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .filter legend {
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .range {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .range label,
+  .contains,
+  .saveView label {
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--secondary);
+  }
+  .choices {
+    display: grid;
+    gap: 2px;
+    font-size: 14px;
+  }
+  .choices label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+  }
+  .presets {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .presets li {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .presets li > button:first-child {
+    flex: 1;
+    justify-content: flex-start;
+    min-height: 32px;
+    border: 0;
+    background: transparent;
+    font-weight: 400;
+    text-align: start;
+  }
+  .presets button[aria-pressed='true'] {
+    background: var(--subtle);
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .remove {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    min-height: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--secondary);
+  }
+  .remove svg {
+    --icon-size: 14px;
+  }
+  .saveView {
+    display: grid;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* At phone width every row is a card that names each value. */
+  .cards .scroll {
+    max-height: none;
+    overflow: visible;
+    border: 0;
+  }
+  .cards table,
+  .cards tbody,
+  .cards tr,
+  .cards th,
+  .cards td {
+    display: block;
+  }
+  .cards thead {
+    display: none;
+  }
+  .cards tbody {
+    display: grid;
+    gap: 8px;
+  }
+  .cards tbody tr {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .cards tbody tr > * {
+    position: static;
+    height: auto;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    white-space: normal;
+  }
+  /* A chosen card is marked as a whole, and not behind each of its values. */
+  .cards tbody tr[aria-selected='true'] {
+    background: var(--tint);
+  }
+  .cards tbody tr[aria-selected='true'] > * {
+    background: transparent;
+  }
+  .cards .name {
+    padding-inline-end: 32px;
+    font-weight: 500;
+  }
+  .cards td {
+    display: grid;
+    grid-template-columns: minmax(96px, 40%) 1fr;
+    justify-items: start;
+    gap: 8px;
+    text-align: start;
+  }
+  /* The box of a card stands in its corner, beside the name: it has no label of its own. */
+  .cards .select {
+    position: absolute;
+    top: 12px;
+    inset-inline: auto 12px;
+    display: block;
+    width: auto;
+  }
+  .cards .select::before {
+    content: none;
+  }
+  /* A cell with nothing in it says nothing: its label alone would read as a missing value. */
+  .cards td:empty {
+    display: none;
+  }
+  .cards .scroll td.number {
+    text-align: start;
+  }
+  .cards td::before {
+    content: attr(data-label);
+    color: var(--secondary);
+    font-size: 13px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll {
+      transition: none;
+    }
+  }
+  @media print {
+    .toolbar,
+    .bulk,
+    .chips button,
+    .select,
+    .footer button {
+      display: none;
+    }
+    .scroll {
+      max-height: none;
+      overflow: visible;
+    }
+  }
+}

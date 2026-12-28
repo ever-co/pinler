@@ -1,0 +1,28 @@
+{
+"from": ["apps/api/src/buyer-questions.ts"],
+"cases": [
+{"test":"apps/api/test/buyer-questions.test.mjs: reads a competitor as its site host","input":["https://www.Acme.com/pricing"],"output":"acme.com"},
+{"test":"apps/api/test/buyer-questions.test.mjs: reads a competitor as its site host","input":["book.example.co.uk"],"output":"book.example.co.uk"},
+{"test":"apps/api/test/buyer-questions.test.mjs: reads a competitor as its site host","input":["not a site"],"output":null},
+{"test":"apps/api/test/buyer-questions.test.mjs: reads a competitor as its site host","input":["localhost"],"output":null},
+{"input":["https://www.Rival.example/pricing"],"output":"rival.example"},
+{"input":["rival.example"],"output":"rival.example"},
+{"input":["book.example.co.uk"],"output":"book.example.co.uk"},
+{"input":["not a site"],"output":null},
+{"input":["localhost"],"output":null},
+{"input":["ftp://rival.example/x"],"output":"rival.example"},
+{"input":["mailto:sales@rival.example"],"output":"rival.example"},
+{"input":["http://user:pw@rival.example:8080/x"],"output":"rival.example"},
+{"input":["RIVAL.EXAMPLE."],"output":"rival.example"},
+{"input":["www.rival.example"],"output":"rival.example"},
+{"input":["  rival.example  "],"output":"rival.example"},
+{"input":[""],"output":null},
+{"input":["192.0.2.4"],"output":"192.0.2.4"},
+{"input":["bücher.example"],"output":"xn--bcher-kva.example"},
+{"input":["rival.example/path?x#y"],"output":"rival.example"},
+{"input":["https://"],"output":null},
+{"input":["rival_example.com"],"output":null},
+{"input":["-rival.example"],"output":null},
+{"input":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example"],"output":null}
+]
+}

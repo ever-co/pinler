@@ -1,0 +1,28 @@
+{
+  "operationId": "enableListingBadge",
+  "name": "enable_listing_badge",
+  "description": "Turn on a public badge for a README or a website that says on how many sites the product is listed. Anyone can then read the product's name, kind and summary and, for each listed entry, its destination, address and dates; drafts and closed entries stay private. Calling it again gives the badge a new address and the previous image stops working at once. Ask the person first. A program with a key is always refused: the person then turns the badge on in Pinler.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      }
+    },
+    "required": [
+      "projectId"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

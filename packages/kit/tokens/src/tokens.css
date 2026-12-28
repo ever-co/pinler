@@ -1,0 +1,135 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Every value of the Pinler look: the look of the Ever apps (Ever Platform, Ever Works, Ever Teams), black and white.
+   The surfaces are neutral greys; colour is spent on the Ever mark, links and focus (`--accent`), the status colours and
+   the charts (`charts.css`). Taken from Ever Platform's web app (`ever-co/platform`, `apps/app/src/app.css` and
+   `packages/kit/tokens/src/tokens.css` at bc61cf97), under Pinler's names, so the pages keep the words they use.
+
+   Theme: `data-theme="light" | "dark"` on <html> picks one; without it the system's choice holds (`theme.ts`). The dark
+   set is written twice, for the system's choice and for the person's, and `tokens.test.ts` holds the two equal. */
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  /* The widths at which the frame changes. A query reads them with theme(), because a variable does not work there. */
+  --breakpoint-*: initial;
+  --breakpoint-phone: 480px;
+  --breakpoint-narrow: 600px;
+  --breakpoint-frame: 800px;
+  --breakpoint-conversation: 1050px;
+}
+
+/* The utilities read the same variables, so a utility and a token never disagree. */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-text: var(--text);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
+  --color-accent: var(--accent);
+  --color-tint: var(--tint);
+  --color-error: var(--error);
+  --color-good: var(--good);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+}
+
+@layer tokens {
+  :root {
+    color-scheme: light;
+    /* The page, and the panel the page sits in. */
+    --bg: #ffffff;
+    /* A card or a panel raised from the page. */
+    --surface: #fafafa;
+    /* A row under the pointer, the head of a table, a quiet field. */
+    --subtle: #f4f4f5;
+    /* What is chosen: the open section, a selected row. */
+    --tint: #e9e9ec;
+    /* The window behind the page: the sidebar, the rail. */
+    --sidebar: #f6f6f7;
+    --text: #18181b;
+    --secondary: #52525b;
+    --muted: #63636b;
+    --border: #e4e4e7;
+    /* The primary button: near black on light, near white on dark. */
+    --ink: #0a0a0a;
+    --on-ink: #ffffff;
+    /* Links and the one mark of a choice inside a part. */
+    --accent: #2453c7;
+    --ring: #18181b;
+    --error: #b91c1c;
+    --good: #166534;
+
+    --text-size: 14px;
+    --text-line: 1.5;
+    --control-height: 36px;
+    --field-height: 36px;
+    --control-radius: 6px;
+    --panel-radius: 12px;
+    --focus-width: 2px;
+    --focus-offset: 2px;
+    --icon-size: 16px;
+    --icon-stroke: 1.75;
+    --sidebar-width: 240px;
+    --panel-width: 384px;
+
+    --motion-fast: 120ms;
+    --motion-base: 200ms;
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      color-scheme: dark;
+      --bg: #111113;
+      --surface: #161618;
+      --subtle: #1c1c1f;
+      --tint: #27272a;
+      --sidebar: #0a0a0b;
+      --text: #e4e4e7;
+      --secondary: #a1a1aa;
+      --muted: #909099;
+      --border: #2a2a2d;
+      --ink: #ededed;
+      --on-ink: #0a0a0a;
+      --accent: #8ab4f8;
+      --ring: #b8b8b8;
+      --error: #f87171;
+      --good: #4ade80;
+    }
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #111113;
+    --surface: #161618;
+    --subtle: #1c1c1f;
+    --tint: #27272a;
+    --sidebar: #0a0a0b;
+    --text: #e4e4e7;
+    --secondary: #a1a1aa;
+    --muted: #909099;
+    --border: #2a2a2d;
+    --ink: #ededed;
+    --on-ink: #0a0a0a;
+    --accent: #8ab4f8;
+    --ring: #b8b8b8;
+    --error: #f87171;
+    --good: #4ade80;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --motion-fast: 0ms;
+      --motion-base: 0ms;
+    }
+  }
+}

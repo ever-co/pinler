@@ -1,0 +1,41 @@
+{
+  "about": "What the writing model answers: one article, and a refusal of the key for another.",
+  "exchanges": [
+    {
+      "name": "the model refuses the key",
+      "request": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "bodyIncludes": [
+          "Opening hours clients can plan around"
+        ]
+      },
+      "answer": {
+        "status": 401,
+        "json": {
+          "type": "error",
+          "error": {
+            "type": "authentication_error",
+            "message": "invalid x-api-key"
+          }
+        }
+      }
+    },
+    {
+      "name": "the model writes the waiting list article",
+      "request": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "bodyIncludes": [
+          "A waiting list that fills empty chairs"
+        ]
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "text": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_example\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 912, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"{\\\"title\\\": \\\"A waiting list that fills empty chairs\\\", \\\"metaDescription\\\": \\\"How a salon waiting list fills the chair that a late cancellation left empty: who belongs on it and what to send them.\\\", \\\"markdown\\\": \\\"A salon waiting list turns a late cancellation into a visit. It needs a name, a phone number and the hours that suit.\\\\n\\\\n## Who belongs on it\\\\n\\\\nAsk people who wanted an earlier day, and regulars who like a short trip. Two lists are enough: mornings and evenings. Put the list where the front desk sees it, and take a name off once the person has been offered three visits.\\\\n\\\\nAsk people who wanted an earlier day, and regulars who like a short trip, and tell the team why it is done this way so that everybody at the desk handles the next free chair the same.\\\\n\\\\n## What to send\\\\n\\\\nWrite to three people at once, not to everybody. Give the day, the time and the service, and say that the first answer gets the chair. Nobody likes to answer within a minute and hear that the chair is gone.\\\\n\\\\nWrite to three people at once, not to everybody, and tell the team why it is done this way so that everybody at the desk handles the next free chair the same.\\\\n\\\\n## When to stop\\\\n\\\\nTwo hours before the visit is the limit for most services. After that, use the free hour for colour tests, stock or a break. A chair that is free once a week is a rhythm you can plan with.\\\\n\\\\nTwo hours before the visit is the limit for most services, and tell the team why it is done this way so that everybody at the desk handles the next free chair the same.\\\\n\\\\n## What to write down\\\\n\\\\nKeep the day, the service and whether somebody came. After six weeks you know which hours come free again and again, and those hours are worth opening to people who book late.\\\\n\\\\nKeep the day, the service and whether somebody came, and tell the team why it is done this way so that everybody at the desk handles the next free chair the same.\\\"}\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 1388}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n"
+      }
+    }
+  ]
+}

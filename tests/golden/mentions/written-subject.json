@@ -1,0 +1,9 @@
+{
+"from": ["apps/api/src/pitches.service.ts"],
+"cases": [
+{"input":[{"state":"draft","purpose":"pitch","subject":"Old"},"New"],"output":"New"},
+{"input":[{"state":"draft","purpose":"follow-up","subject":"Re: Old"},"New"],"output":"Re: Old"},
+{"input":[{"state":"draft","purpose":"answer","subject":"  "},"New"],"output":"New"},
+{"input":[{"state":"draft","purpose":"answer","subject":"Re: Old"},""],"output":"Re: Old"}
+]
+}

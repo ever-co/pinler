@@ -1,0 +1,8 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"input":["0f1e2d3c-aaaa-bbbb-cccc-000000000000"],"output":"/listed/0f1e2d3c-aaaa-bbbb-cccc-000000000000/badge.svg"},
+{"input":[""],"output":"/listed//badge.svg"},
+{"input":["../x"],"output":"/listed/../x/badge.svg"}
+]
+}

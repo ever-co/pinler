@@ -1,0 +1,49 @@
+{
+  "about": "Records usage units from supplied data without network access, as the old fixture of the browser tests did.",
+  "id": "metered-sample",
+  "name": "Local measurement fixture",
+  "operations": {
+    "measure": {
+      "metered": true,
+      "metering": "per-call",
+      "description": "Measure supplied samples.",
+      "fields": [
+        {
+          "name": "samples",
+          "label": "Number of samples",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "term",
+          "label": "Research term",
+          "type": "text",
+          "required": true
+        }
+      ]
+    }
+  },
+  "plans": {
+    "measure": {
+      "calls": "samples",
+      "from": 1,
+      "to": 5,
+      "refusal": "Enter one to five samples."
+    }
+  },
+  "answers": [
+    {
+      "operation": "measure",
+      "result": {
+        "observations": [
+          {
+            "kind": "local-measurement",
+            "label": "{input:term}",
+            "value": "{input:samples}"
+          }
+        ],
+        "recommendations": []
+      }
+    }
+  ]
+}

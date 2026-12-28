@@ -1,0 +1,60 @@
+{
+  "about": "A made-up site. Every day the source keeps gives these rows, each scaled by a factor of the day.",
+  "today": "2026-03-01",
+  "description": {
+    "gives": ["search", "visits", "index"],
+    "engine": "example",
+    "search_types": ["web", "image"],
+    "keeps_days": 480,
+    "corrects_days": 4,
+    "rows_per_day": 50000,
+    "inspections_per_day": 2000,
+    "inspections_per_minute": 600,
+    "measures": ["sessions", "users", "key_events", "revenue"],
+    "source_hosts": true
+  },
+  "properties": [
+    { "id": "sc-domain:example.com", "label": "example.com", "scope": { "kind": "domain", "value": "example.com" } },
+    {
+      "id": "https://shop.example.org/en/",
+      "label": "https://shop.example.org/en/",
+      "scope": { "kind": "prefix", "value": "https://shop.example.org/en/" }
+    }
+  ],
+  "page_size": 3,
+  "search": [
+    { "query": "example shoes", "page": "https://example.com/shoes", "country": "USA", "device": "desktop", "clicks": 40, "impressions": 400, "position": 2.1 },
+    { "query": "example shoes", "page": "https://example.com/shoes", "country": "USA", "device": "mobile", "clicks": 30, "impressions": 500, "position": 2.6 },
+    { "query": "blue running shoes", "page": "https://example.com/shoes/blue", "country": "USA", "device": "mobile", "clicks": 6, "impressions": 900, "position": 7.4 },
+    { "query": "blue running shoes", "page": "https://example.com/shoes", "country": "USA", "device": "mobile", "clicks": 2, "impressions": 300, "position": 9.8 },
+    { "query": "shoe size guide", "page": "https://example.com/guide", "country": "DEU", "device": "desktop", "clicks": 1, "impressions": 250, "position": 12.3 },
+    { "query": "example", "page": "https://example.com/", "country": "DEU", "device": "mobile", "clicks": 25, "impressions": 60, "position": 1.0 },
+    { "query": "trail shoes", "page": "https://www.example.com/trail", "country": "USA", "device": "desktop", "clicks": 3, "impressions": 120, "position": 5.2 },
+    { "query": "other site page", "page": "https://elsewhere.example.net/page", "country": "USA", "device": "desktop", "clicks": 1, "impressions": 10, "position": 3.0 }
+  ],
+  "hidden": { "clicks": 2, "impressions": 30, "position": 20.0 },
+  "visits": [
+    { "page": "/shoes", "channel": "Organic Search", "source": "google.com", "sessions": 120, "users": 100, "key_events": 6, "revenue": { "micros": 240000000, "currency": "EUR" } },
+    { "page": "/shoes", "channel": "Referral", "source": "chatgpt.com", "sessions": 14, "users": 12, "key_events": 1, "revenue": { "micros": 40000000, "currency": "EUR" } },
+    { "page": "/", "channel": "Direct", "source": "(direct)", "sessions": 80, "users": 70, "key_events": 2, "revenue": { "micros": 0, "currency": "EUR" } },
+    { "page": "/guide", "channel": "Referral", "source": "www.perplexity.ai", "sessions": 9, "users": 9, "key_events": 0, "revenue": { "micros": 0, "currency": "EUR" } },
+    { "page": "/guide", "channel": "Organic Social", "source": "social.example.net", "sessions": 5, "users": 5, "key_events": 0, "revenue": { "micros": 0, "currency": "EUR" } }
+  ],
+  "inspections": [
+    {
+      "address": "https://example.com/shoes",
+      "indexed": true,
+      "verdict": "PASS",
+      "coverage": "Submitted and indexed",
+      "last_crawl_at": "2026-02-27T08:30:00Z",
+      "report_link": "https://search.example.com/inspect?page=shoes"
+    },
+    {
+      "address": "https://example.com/guide",
+      "indexed": false,
+      "verdict": "NEUTRAL",
+      "coverage": "Crawled - currently not indexed",
+      "last_crawl_at": "2026-02-20T11:00:00Z"
+    }
+  ]
+}

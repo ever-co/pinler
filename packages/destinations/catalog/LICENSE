@@ -1,0 +1,12 @@
+The destination catalog in this folder (every JSON playbook and this folder's README) is licensed under the
+Creative Commons Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0).
+
+Copyright (c) Ever Co. LTD and the catalog's contributors.
+
+You may share and adapt the catalog for any purpose, provided you give appropriate credit, link to the licence,
+indicate if changes were made, and distribute your contributions under the same licence.
+
+Full legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+The code that reads, validates and uses the catalog (everything outside this folder) is licensed under the
+Apache License, Version 2.0, as stated in the repository's LICENSE file.

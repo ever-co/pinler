@@ -1,0 +1,30 @@
+{
+  "page_rules": [
+    {
+      "id": "made-up-promise",
+      "word": "guarantee",
+      "label": "Promise on the page",
+      "action": {
+        "title": "Check the promise",
+        "reason": "The page promises something. Check that it holds.",
+        "priority": "low"
+      }
+    },
+    {
+      "id": "made-up-telephone",
+      "opt_in": true,
+      "word": "tel:",
+      "label": "Telephone link"
+    }
+  ],
+  "recommendation_rules": [
+    {
+      "kind": "made-up-rank",
+      "action": {
+        "title": "Look at the made-up rank",
+        "reason": "The run measured a made-up rank.",
+        "priority": "medium"
+      }
+    }
+  ]
+}

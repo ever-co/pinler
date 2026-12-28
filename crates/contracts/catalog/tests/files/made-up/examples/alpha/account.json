@@ -1,0 +1,6 @@
+{
+  "input": {},
+  "call": { "method": "GET", "url": "https://api.alpha.test/v2/me", "headers": { "Accept": "application/json" } },
+  "answer": { "name": "Example Ltd", "credits": 120 },
+  "job": { "name": "Example Ltd", "credits": 120 }
+}

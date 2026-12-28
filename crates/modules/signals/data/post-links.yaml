@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=post-links.schema.json
+# How a post is reached without the name of who wrote it. A network that is not here has no such address, and its posts
+# are not kept.
+networks:
+  - network: youtube
+    hosts: [youtube.com, m.youtube.com]
+    takes:
+      - '^/watch\?(?:.*&)?v=(?P<id>[A-Za-z0-9_-]{11})(?:&|$)'
+      # Without a word before it, it can be the old address of a channel, which is a handle.
+      - '^/(?:shorts|live)/(?P<id>[A-Za-z0-9_-]{11})(?:[/?]|$)'
+    gives: https://www.youtube.com/watch?v={id}
+
+  # The short address only ever leads to a video.
+  - network: youtube
+    hosts: [youtu.be]
+    takes:
+      - '^/(?P<id>[A-Za-z0-9_-]{11})(?:[/?]|$)'
+    gives: https://www.youtube.com/watch?v={id}
+
+  - network: reddit
+    hosts: [reddit.com, old.reddit.com, new.reddit.com]
+    takes:
+      - '^/(?:(?:r|u|user)/[^/?]+/)?comments/(?P<id>[a-z0-9]{4,12})(?:[/?]|$)'
+    gives: https://www.reddit.com/comments/{id}
+
+  - network: x
+    hosts: [x.com, twitter.com, mobile.twitter.com]
+    takes:
+      - '^/(?:i/web|i|[^/?]+)/status/(?P<id>[0-9]{5,20})(?:[/?]|$)'
+    gives: https://x.com/i/status/{id}
+
+  - network: instagram
+    hosts: [instagram.com]
+    takes:
+      - '^/(?:[^/?]+/)?(?:p|reel|tv)/(?P<id>[A-Za-z0-9_-]{9,40})(?:[/?]|$)'
+    gives: https://www.instagram.com/p/{id}/
+
+  - network: pinterest
+    hosts: [pinterest.com]
+    takes:
+      - '^/pin/(?P<id>[0-9]{5,25})(?:[/?]|$)'
+    gives: https://www.pinterest.com/pin/{id}/
+
+  - network: linkedin
+    hosts: [linkedin.com]
+    takes:
+      - '^/feed/update/urn:li:activity:(?P<id>[0-9]{10,25})(?:[/?]|$)'
+      - '^/posts/[^/?]*activity-(?P<id>[0-9]{10,25})(?:[-/?]|$)'
+    gives: https://www.linkedin.com/feed/update/urn:li:activity:{id}/

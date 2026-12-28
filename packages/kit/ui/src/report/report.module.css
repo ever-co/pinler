@@ -1,0 +1,98 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .report {
+    display: grid;
+    gap: 1rem;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 3rem);
+  }
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+  .counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+  }
+  .counts div {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .counts dt {
+    color: var(--secondary);
+  }
+  .counts dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .section {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .address {
+    min-width: 12rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .note {
+    display: block;
+    color: var(--secondary);
+  }
+
+  /* Paper is white whatever the theme: the light values of the tokens again, for the page around the report too. */
+  @media print {
+    :global(html):has(.report) {
+      color-scheme: light;
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --subtle: #f4f4f5;
+      --tint: #e9e9ec;
+      --sidebar: #f6f6f7;
+      --text: #18181b;
+      --secondary: #52525b;
+      --muted: #63636b;
+      --border: #e4e4e7;
+      --ink: #0a0a0a;
+      --on-ink: #ffffff;
+      --accent: #2453c7;
+      --ring: #18181b;
+      --error: #b91c1c;
+      --good: #166534;
+    }
+    .report {
+      max-width: none;
+      padding: 0;
+    }
+    /* The wordmark is a background color, which browsers leave out of print unless asked. */
+    .report :global(.brand-letters) {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .actions {
+      display: none;
+    }
+    .report :global(.table-scroll) {
+      overflow: visible;
+    }
+    .report table {
+      font-size: 10pt;
+      white-space: normal;
+    }
+    .address {
+      min-width: 0;
+    }
+  }
+}

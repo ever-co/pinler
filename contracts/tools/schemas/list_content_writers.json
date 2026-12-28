@@ -1,0 +1,16 @@
+{
+  "operationId": "listContentWriters",
+  "name": "list_content_writers",
+  "description": "List the writing models Pinler can write articles with, and whether this workspace connected each one with its own key. A person connects a model in the settings of Pinler.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {}
+  },
+  "annotations": {
+    "readOnlyHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

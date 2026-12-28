@@ -1,0 +1,12 @@
+{
+"from": ["apps/api/src/prospects.service.ts"],
+"cases": [
+{"input":[],"output":null},
+{"input":["example.org"],"output":"example.org"},
+{"input":["WWW.Example.org"],"output":"example.org"},
+{"input":["https://shop.example.org/x"],"output":"shop.example.org"},
+{"input":["example"],"error":"Give host as a site, such as example.com."},
+{"input":[""],"error":"Give host as a site, such as example.com."},
+{"input":["a b"],"error":"Give host as a site, such as example.com."}
+]
+}

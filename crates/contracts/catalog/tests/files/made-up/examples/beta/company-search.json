@@ -1,0 +1,21 @@
+{
+  "input": { "trade": "bakery", "country": "DE", "limit": 2 },
+  "call": {
+    "method": "POST",
+    "url": "https://eu.beta.test/api/companies/search",
+    "body": { "filter": { "industry": "bakery" }, "size": 2 }
+  },
+  "answer": {
+    "meta": { "total": 3, "more": true },
+    "results": [
+      { "legal_name": "Example Bakery GmbH", "website": "bakery.example.com", "staff": "12.4" },
+      { "legal_name": "Roe Bakery", "staff": 3 },
+      { "website": "nameless.example.com" }
+    ]
+  },
+  "job": [
+    { "name": "Example Bakery GmbH", "domain": "bakery.example.com", "employees": 12 },
+    { "name": "Roe Bakery", "employees": 3 }
+  ],
+  "total": 3
+}

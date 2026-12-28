@@ -1,0 +1,88 @@
+{"format":"uuid","tool":"add_content_headlines","at":"projectId","value":"3f2504e0-4f89-41d3-9a0c-0305e82c3301","accepted":true}
+{"format":"uuid","tool":"add_content_headlines","at":"projectId","value":"3F2504E0-4F89-41D3-9A0C-0305E82C3301","accepted":true}
+{"format":"uuid","tool":"add_content_headlines","at":"projectId","value":"0195f3a0-7c00-7000-8000-000000000000","accepted":true}
+{"format":"uuid","tool":"add_content_headlines","at":"projectId","value":"00000000-0000-0000-0000-000000000000","accepted":true}
+{"format":"uuid","tool":"add_content_headlines","at":"projectId","value":"ffffffff-ffff-ffff-ffff-ffffffffffff","accepted":true}
+{"format":"uuid","tool":"add_content_headlines","at":"projectId","value":"3f2504e0-4f89-01d3-9a0c-0305e82c3301","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool add_content_headlines: Invalid UUID at projectId"}
+{"format":"uuid","tool":"add_content_headlines","at":"projectId","value":"3f2504e0-4f89-41d3-7a0c-0305e82c3301","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool add_content_headlines: Invalid UUID at projectId"}
+{"format":"uuid","tool":"add_content_headlines","at":"projectId","value":"3f2504e04f8941d39a0c0305e82c3301","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool add_content_headlines: Invalid UUID at projectId"}
+{"format":"uuid","tool":"add_content_headlines","at":"projectId","value":"{3f2504e0-4f89-41d3-9a0c-0305e82c3301}","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool add_content_headlines: Invalid UUID at projectId"}
+{"format":"uuid","tool":"add_content_headlines","at":"projectId","value":"","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool add_content_headlines: Invalid UUID at projectId"}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"https://example.com","accepted":true}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"http://example.com/a b","accepted":true}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"HTTPS://EXAMPLE.COM/","accepted":true}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":" https://example.com/ ","accepted":true}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"https://example.com:443/","accepted":true}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"example.com","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool add_sourced_headline: Invalid URL at url"}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"//example.com","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool add_sourced_headline: Invalid URL at url"}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"/page","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool add_sourced_headline: Invalid URL at url"}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"https://","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool add_sourced_headline: Invalid URL at url"}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"https:example.com","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool add_sourced_headline: Invalid URL at url"}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"https:/example.com","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool add_sourced_headline: Invalid URL at url"}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"ftp://example.com/file","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool add_sourced_headline: Invalid URL at url"}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"mailto:person@example.com","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool add_sourced_headline: Invalid URL at url"}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"javascript:alert(1)","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool add_sourced_headline: Invalid URL at url"}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"https://bücher.example/straße","accepted":true}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"https://user:word@example.com/","accepted":true}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"https://127.0.0.1/","accepted":true}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"https://[::1]/","accepted":true}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"https://localhost/","accepted":true}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"https://example.com/%zz","accepted":true}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"https://exa mple.com/","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool add_sourced_headline: Invalid URL at url"}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"https://example.com\\path","accepted":true}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"https://example..com/","accepted":true}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"data:text/plain,hello","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool add_sourced_headline: Invalid URL at url"}
+{"format":"uri","tool":"add_sourced_headline","at":"url","value":"","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool add_sourced_headline: Invalid URL at url"}
+{"format":"date","tool":"compare_answer_cohorts","at":"baselineFrom","value":"2026-11-02","accepted":true}
+{"format":"date","tool":"compare_answer_cohorts","at":"baselineFrom","value":"2024-02-29","accepted":true}
+{"format":"date","tool":"compare_answer_cohorts","at":"baselineFrom","value":"2026-02-29","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool compare_answer_cohorts: Invalid ISO date at baselineFrom"}
+{"format":"date","tool":"compare_answer_cohorts","at":"baselineFrom","value":"2026-02-30","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool compare_answer_cohorts: Invalid ISO date at baselineFrom"}
+{"format":"date","tool":"compare_answer_cohorts","at":"baselineFrom","value":"2026-13-01","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool compare_answer_cohorts: Invalid ISO date at baselineFrom"}
+{"format":"date","tool":"compare_answer_cohorts","at":"baselineFrom","value":"2026-00-10","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool compare_answer_cohorts: Invalid ISO date at baselineFrom"}
+{"format":"date","tool":"compare_answer_cohorts","at":"baselineFrom","value":"2026-11-00","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool compare_answer_cohorts: Invalid ISO date at baselineFrom"}
+{"format":"date","tool":"compare_answer_cohorts","at":"baselineFrom","value":"2026-1-2","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool compare_answer_cohorts: Invalid ISO date at baselineFrom"}
+{"format":"date","tool":"compare_answer_cohorts","at":"baselineFrom","value":"0000-01-01","accepted":true}
+{"format":"date","tool":"compare_answer_cohorts","at":"baselineFrom","value":"9999-12-31","accepted":true}
+{"format":"date","tool":"compare_answer_cohorts","at":"baselineFrom","value":"1900-02-29","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool compare_answer_cohorts: Invalid ISO date at baselineFrom"}
+{"format":"date","tool":"compare_answer_cohorts","at":"baselineFrom","value":"2000-02-29","accepted":true}
+{"format":"date","tool":"compare_answer_cohorts","at":"baselineFrom","value":"02.11.2026","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool compare_answer_cohorts: Invalid ISO date at baselineFrom"}
+{"format":"date","tool":"compare_answer_cohorts","at":"baselineFrom","value":"2026-11-02T00:00:00Z","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool compare_answer_cohorts: Invalid ISO date at baselineFrom"}
+{"format":"date","tool":"compare_answer_cohorts","at":"baselineFrom","value":" 2026-11-02","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool compare_answer_cohorts: Invalid ISO date at baselineFrom"}
+{"format":"date","tool":"compare_answer_cohorts","at":"baselineFrom","value":"+002026-11-02","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool compare_answer_cohorts: Invalid ISO date at baselineFrom"}
+{"format":"date","tool":"compare_answer_cohorts","at":"baselineFrom","value":"","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool compare_answer_cohorts: Invalid ISO date at baselineFrom"}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":"person@example.com","accepted":true}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":"first.last+tag@example.co.uk","accepted":true}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":"Person@Example.COM","accepted":true}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":" person@example.com","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool prepare_pitch: Invalid email address at recipient"}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":"person@example","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool prepare_pitch: Invalid email address at recipient"}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":"person@localhost","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool prepare_pitch: Invalid email address at recipient"}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":"person@@example.com","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool prepare_pitch: Invalid email address at recipient"}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":".person@example.com","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool prepare_pitch: Invalid email address at recipient"}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":"per..son@example.com","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool prepare_pitch: Invalid email address at recipient"}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":"person.@example.com","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool prepare_pitch: Invalid email address at recipient"}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":"\"a b\"@example.com","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool prepare_pitch: Invalid email address at recipient"}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":"o'neil@example.com","accepted":true}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":"person@-example.com","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool prepare_pitch: Invalid email address at recipient"}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":"person@exam_ple.com","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool prepare_pitch: Invalid email address at recipient"}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":"jürgen@example.com","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool prepare_pitch: Invalid email address at recipient"}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":"person@bücher.example","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool prepare_pitch: Invalid email address at recipient"}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":"person@[127.0.0.1]","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool prepare_pitch: Invalid email address at recipient"}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":"person@example.c","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool prepare_pitch: Invalid email address at recipient"}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":"_a@example.com","accepted":true}
+{"format":"email","tool":"prepare_pitch","at":"recipient","value":"","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool prepare_pitch: Invalid email address at recipient"}
+{"format":"date-time","tool":"record_outreach_reply","at":"receivedAt","value":"2026-11-02T09:30:00Z","accepted":true}
+{"format":"date-time","tool":"record_outreach_reply","at":"receivedAt","value":"2026-11-02T09:30:00+01:00","accepted":true}
+{"format":"date-time","tool":"record_outreach_reply","at":"receivedAt","value":"2026-11-02T09:30Z","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool record_outreach_reply: Invalid ISO datetime at receivedAt"}
+{"format":"date-time","tool":"record_outreach_reply","at":"receivedAt","value":"2026-11-02T09:30:00.123456Z","accepted":true}
+{"format":"date-time","tool":"record_outreach_reply","at":"receivedAt","value":"2026-11-02T09:30:00","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool record_outreach_reply: Invalid ISO datetime at receivedAt"}
+{"format":"date-time","tool":"record_outreach_reply","at":"receivedAt","value":"2026-11-02 09:30:00Z","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool record_outreach_reply: Invalid ISO datetime at receivedAt"}
+{"format":"date-time","tool":"record_outreach_reply","at":"receivedAt","value":"2026-11-02t09:30:00z","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool record_outreach_reply: Invalid ISO datetime at receivedAt"}
+{"format":"date-time","tool":"record_outreach_reply","at":"receivedAt","value":"2026-11-02T24:00:00Z","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool record_outreach_reply: Invalid ISO datetime at receivedAt"}
+{"format":"date-time","tool":"record_outreach_reply","at":"receivedAt","value":"2026-11-02T09:60:00Z","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool record_outreach_reply: Invalid ISO datetime at receivedAt"}
+{"format":"date-time","tool":"record_outreach_reply","at":"receivedAt","value":"2026-11-02T09:30:60Z","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool record_outreach_reply: Invalid ISO datetime at receivedAt"}
+{"format":"date-time","tool":"record_outreach_reply","at":"receivedAt","value":"2026-02-30T09:30:00Z","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool record_outreach_reply: Invalid ISO datetime at receivedAt"}
+{"format":"date-time","tool":"record_outreach_reply","at":"receivedAt","value":"2026-11-02T09:30:00+25:00","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool record_outreach_reply: Invalid ISO datetime at receivedAt"}
+{"format":"date-time","tool":"record_outreach_reply","at":"receivedAt","value":"2026-11-02T09:30:00+0100","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool record_outreach_reply: Invalid ISO datetime at receivedAt"}
+{"format":"date-time","tool":"record_outreach_reply","at":"receivedAt","value":"2026-11-02T09:30:00-00:00","accepted":true}
+{"format":"date-time","tool":"record_outreach_reply","at":"receivedAt","value":"2026-11-02","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool record_outreach_reply: Invalid ISO datetime at receivedAt"}
+{"format":"date-time","tool":"record_outreach_reply","at":"receivedAt","value":"","refusal":"MCP error -32602: Input validation error: Invalid arguments for tool record_outreach_reply: Invalid ISO datetime at receivedAt"}

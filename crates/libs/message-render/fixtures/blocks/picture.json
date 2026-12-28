@@ -1,0 +1,95 @@
+{
+  "subject": [
+    {
+      "words": {
+        "text": "The hall"
+      }
+    }
+  ],
+  "body": {
+    "v": "1",
+    "blocks": [
+      {
+        "content": {
+          "picture": {
+            "picture": "00000000-0000-0000-0000-000000000001",
+            "words": "Four people beside a boat",
+            "to": {
+              "address": {
+                "address": "https://boats.example.com/hall"
+              }
+            }
+          }
+        }
+      },
+      {
+        "content": {
+          "list": {
+            "numbered": true,
+            "items": [
+              [
+                {
+                  "words": {
+                    "text": "The hall"
+                  }
+                }
+              ],
+              [
+                {
+                  "when": {
+                    "condition": {
+                      "is-yes": "membership.from_app"
+                    },
+                    "then": [
+                      {
+                        "words": {
+                          "text": "The app of "
+                        }
+                      },
+                      {
+                        "field": {
+                          "field": "audience.name"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "content": {
+          "text": {
+            "line": [
+              {
+                "words": {
+                  "text": "Leave",
+                  "link": {
+                    "given": "links.unsubscribe"
+                  }
+                }
+              },
+              {
+                "words": {
+                  "text": " or stay, "
+                }
+              },
+              {
+                "field": {
+                  "field": "contact.first_name"
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

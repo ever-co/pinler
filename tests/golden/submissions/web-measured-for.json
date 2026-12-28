@@ -1,0 +1,9 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a ranking goal falls back to fit and knows which figure it needs","input":["authority",{"site":"tools.example.com","referringDomains":{"value":4,"readAt":"2026-12-08","runId":"run-1"},"monthlyVisits":null}],"output":true},
+{"test":"apps/web/tests/submissions.test.mjs: a ranking goal falls back to fit and knows which figure it needs","input":["reach",{"site":"tools.example.com","referringDomains":{"value":4,"readAt":"2026-12-08","runId":"run-1"},"monthlyVisits":null}],"output":false},
+{"test":"apps/web/tests/submissions.test.mjs: a ranking goal falls back to fit and knows which figure it needs","input":["reach",null],"output":false},
+{"test":"apps/web/tests/submissions.test.mjs: a ranking goal falls back to fit and knows which figure it needs","input":["fit",null],"output":true}
+]
+}

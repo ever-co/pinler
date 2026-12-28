@@ -1,0 +1,106 @@
+# The tools a run of an assistant may use while nobody sits there. One name to a line, in the order of the alphabet.
+#
+# A tool that stands here can be named by an ability, a plan or a pack. One that does not is closed to every run, whoever
+# names it, so a new tool is closed until somebody has read it and added its line. A test of the whole server
+# (crates/api/tests/unattended.rs) keeps these rules:
+#
+# - The project stands in the address of the tool. Only there does the guard see that a run stays in its own project.
+# - It belongs to no part that holds keys, members, sign-in or models, and is not for owners or operators alone.
+# - It decides nothing for a person.
+# - It only reads, or its note says how its work is taken back.
+#
+# Left out on purpose, although they only read:
+#
+# - What shows a person: the people and companies, the contacts and letters of the mentions, the sender, journalists, and
+#   press releases with their contact. An ability that needs one says so to the person who allows it, and its task adds
+#   the line.
+# - What holds an address that opens something: destinations of alerts, shared reports, invitations, the proof of a site.
+# - What opens a page outside while it answers, such as the readiness of a submission.
+#
+# Nothing here changes anything yet. The first tool that makes a draft comes with the ability that offers it.
+
+compare_answer_cohorts
+compare_audit_findings
+compare_runs
+get_article_brief
+get_audit_campaign
+get_buyer_questions
+get_campaign_authority
+get_content_article
+get_content_article_version
+get_content_headline
+get_content_queue
+get_content_settings
+get_content_writing
+get_dashboard
+get_judge_report
+get_listing_badge
+get_outreach_report
+get_outreach_targeting
+get_press_distribution
+get_project
+get_project_overview
+get_prompt_volume
+get_report
+get_run
+get_saved_view
+get_site_data_brand_terms
+get_site_data_status
+get_site_health
+get_submission
+get_submission_campaign
+get_submission_report
+get_submission_summary
+get_visibility_brand
+get_visibility_cost
+get_visibility_overview
+get_visibility_settings
+get_visibility_setup
+get_visibility_spend
+get_visibility_status
+get_visibility_trend
+list_actions
+list_alert_rules
+list_answer_engine_visits
+list_audit_history
+list_blocked_domains
+list_briefs
+list_cited_pages
+list_content_article_versions
+list_content_articles
+list_content_headlines
+list_crawls
+list_destination_candidates
+list_estimates
+list_found_destinations
+list_index_states
+list_linked_lists
+list_markets
+list_personas
+list_press_releases
+list_reports
+list_research_alerts
+list_research_packs
+list_runs
+list_saved_views
+list_schedules
+list_search_movers
+list_search_opportunities
+list_search_performance
+list_site_data_sources
+list_submission_replacements
+list_submissions
+list_visibility_companies
+list_visibility_engines
+list_visibility_prompts
+list_visibility_slots
+list_visits
+list_watchlist
+prepare_keyword_rank_watch
+preview_research_pack
+price_content_article
+price_research
+price_visibility_run
+project_visibility_cost
+recommend_destinations
+suggest_buyer_questions

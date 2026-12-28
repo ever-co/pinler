@@ -1,0 +1,26 @@
+{
+  "operationId": "analyzeReadability",
+  "name": "analyze_readability",
+  "description": "Score English text with the Flesch-Kincaid grade and reading ease, and list long sentences and tips.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100000
+      }
+    },
+    "required": [
+      "text"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

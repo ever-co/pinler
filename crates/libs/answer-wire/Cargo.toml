@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-answer-wire"
+description = "Answer engines asked over HTTP: presets of suppliers, the chat interface many of them share, the answer read back."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of a plugin of presets: the bench of the kit over recorded exchanges.
+testing = ["dep:ever-pinler-test-utils", "ever-pinler-answer-engine-api/testing", "ever-pinler-plugin-api/testing"]
+
+[dependencies]
+ever-pinler-answer-engine-api.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-test-utils = { workspace = true, optional = true }
+
+async-trait.workspace = true
+serde.workspace = true
+serde-saphyr.workspace = true
+serde_json.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+ever-pinler-plugin-api = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+tokio.workspace = true

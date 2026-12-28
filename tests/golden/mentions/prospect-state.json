@@ -1,0 +1,12 @@
+{
+"from": ["apps/api/src/prospects.service.ts"],
+"cases": [
+{"input":[],"output":null},
+{"input":["open"],"output":"open"},
+{"input":["shortlisted"],"output":"shortlisted"},
+{"input":["skipped"],"output":"skipped"},
+{"input":["Open"],"error":"Give state as open, shortlisted or skipped."},
+{"input":[""],"error":"Give state as open, shortlisted or skipped."},
+{"input":["closed"],"error":"Give state as open, shortlisted or skipped."}
+]
+}

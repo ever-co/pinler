@@ -1,0 +1,17 @@
+{
+"from": ["apps/api/src/prospects.ts","packages/providers/src/contracts.ts"],
+"cases": [
+{"input":["example.com","example.com"],"output":true},
+{"input":["blog.example.com","example.com"],"output":true},
+{"input":["example.com","blog.example.com"],"output":false},
+{"input":["badexample.com","example.com"],"output":false},
+{"input":["example.com.evil.example","example.com"],"output":false},
+{"input":["a.b.example.com","example.com"],"output":true},
+{"input":["Example.com","example.com"],"output":false},
+{"input":["example.com","com"],"output":true},
+{"input":["","example.com"],"output":false},
+{"input":["example.com",""],"output":false},
+{"input":["example.com.",""],"output":true},
+{"input":["example.com",".example.com"],"output":false}
+]
+}

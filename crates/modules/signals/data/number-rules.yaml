@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: Apache-2.0
+# How a number is compared with its own past. Every figure of these rules stands here and nowhere else.
+#
+# One figure a day for each thing. A day that could not be read is a gap: it is left out and never counted as 0. The
+# newest day is the one that is judged. A number that only adds up, as the stars of a repository, is judged by what came
+# from one day to the next; beside a gap nobody knows on which day it came, so there the change is a gap too.
+
+# The past of a day are so many days before it. What is usual is the one in the middle of them.
+past_days: 30
+
+# Fewer than this raise nothing, apart from a line that somebody set.
+least: 5
+
+# How far a day is from the usual: 0.6745 * (day - usual) / spread. The spread is the middle one of how far the days of
+# the past lie from the usual. When more than half of them are the same it would be 0: then it is this part of the usual.
+# It is never smaller than the least.
+least_spread: 1
+flat_part: 0.1
+
+# So far out is "more than usual" and "far more than usual". Fewer known days than this in the past say nothing.
+unusual: { days: 7, more: 3.5, far_more: 5.0 }
+
+# Our own numbers, as new people, speak earlier and after fewer days.
+own_numbers: { days: 5, more: 2.0 }
+
+# What is far out is told on its first day, and again when it gets further out. It is silent while the last known day
+# before was as far out, when that day is not older than this.
+told_days: 7
+
+# Nothing on so many days in a row, and then more than so many.
+moves_again: { quiet_days: 14, more_than: 5 }
+
+# The mean of the short time is more than so many times the mean of the long time, on so many days in a row. Every day of
+# the short time is known, and at least so many of the long time.
+rises: { short_days: 7, long_days: 30, known_days: 21, times: 2.0, days_in_a_row: 3 }

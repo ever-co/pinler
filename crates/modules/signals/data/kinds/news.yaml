@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=../kinds.schema.json
+# What is written about a company, and what it writes itself. Kept are title, day and link.
+kind: news
+version: 1
+title: { en: "News", de: "Neuigkeiten" }
+about: [company]
+every: week
+words: can
+
+reads:
+  # The feed of its own site costs nothing.
+  - with: feed
+    job: site.feed
+    for: [company]
+    ask: { url: "{feed}", since: "{since}", limit: 50 }
+    gives: { title: title, day: publishedAt, link: url }
+    looks_in: [summary]
+    leave_out: [author]
+    same: [[link]]
+    tells: [news]
+
+  - job: news.company
+    for: [company]
+    ask: { domain: "{site}", company: "{company}", since: "{since}", limit: 20 }
+    gives: { title: title, what: kind, day: [happenedAt, publishedAt], link: url }
+    whose: { site: domain, name: company }
+    looks_in: [summary]
+    same: [[link], [title]]
+    tells: [news]
+
+tells:
+  news:
+    weight: 3
+    sentences:
+      en:
+        one: ["{thing} in the news: “{title}”"]
+        many: ["{thing} was in the news {n} times."]
+      de:
+        one: ["{thing} in den Nachrichten: „{title}“"]
+        many: ["{thing} war {n} Mal in den Nachrichten."]

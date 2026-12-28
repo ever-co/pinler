@@ -1,0 +1,338 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Limits of assistants",
+  "description": "Every number of the module.",
+  "type": "object",
+  "properties": {
+    "assistants": {
+      "description": "How many assistants a project has at most.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 1
+    },
+    "dated": {
+      "description": "When the numbers were chosen.",
+      "type": "string",
+      "format": "date"
+    },
+    "facts": {
+      "description": "The limits of what Pinler knows about a project.",
+      "$ref": "#/$defs/OfFacts"
+    },
+    "log": {
+      "description": "How much of a run is kept, and how long.",
+      "$ref": "#/$defs/OfTheLog"
+    },
+    "money": {
+      "description": "The limits in money, to begin with.",
+      "$ref": "#/$defs/Money"
+    },
+    "pauses_after": {
+      "description": "What pauses an assistant by itself.",
+      "$ref": "#/$defs/PausesAfter"
+    },
+    "question": {
+      "description": "The limits of one question to a model.",
+      "$ref": "#/$defs/OfAQuestion"
+    },
+    "run": {
+      "description": "The limits of one run.",
+      "$ref": "#/$defs/OfARun"
+    },
+    "starts_a_day": {
+      "description": "How many runs of a project begin on one day without a click.",
+      "$ref": "#/$defs/StartsADay"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "dated",
+    "assistants",
+    "run",
+    "starts_a_day",
+    "question",
+    "facts",
+    "log",
+    "money",
+    "pauses_after"
+  ],
+  "$defs": {
+    "AtOnce": {
+      "description": "How many runs work at the same time.",
+      "type": "object",
+      "properties": {
+        "assistant": {
+          "description": "Of one assistant.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        },
+        "installation": {
+          "description": "On this installation.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        },
+        "project": {
+          "description": "In one project.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "assistant",
+        "project",
+        "installation"
+      ]
+    },
+    "Money": {
+      "description": "The limits in money, to begin with.",
+      "type": "object",
+      "properties": {
+        "asks_above": {
+          "description": "A single paid call over this asks each time.",
+          "$ref": "#/$defs/Usd"
+        },
+        "day": {
+          "description": "For one assistant on one day.",
+          "$ref": "#/$defs/Usd"
+        },
+        "month": {
+          "description": "For one assistant in one month.",
+          "$ref": "#/$defs/Usd"
+        },
+        "project_month": {
+          "description": "For all assistants of a project in one month.",
+          "$ref": "#/$defs/Usd"
+        },
+        "run": {
+          "description": "For one run.",
+          "$ref": "#/$defs/Usd"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "run",
+        "day",
+        "month",
+        "project_month",
+        "asks_above"
+      ]
+    },
+    "OfAQuestion": {
+      "description": "The limits of one question to a model.",
+      "type": "object",
+      "properties": {
+        "answer_units": {
+          "description": "The longest answer, in units.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        },
+        "calls_at_once": {
+          "description": "How many uses of an ability one answer can ask for.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        },
+        "text_of_a_unit": {
+          "description": "How many UTF-16 units of text count as one unit.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        },
+        "tool_answer": {
+          "description": "How much of one answer of a tool a model sees, in characters.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        },
+        "units": {
+          "description": "The longest question, in units.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "text_of_a_unit",
+        "units",
+        "answer_units",
+        "calls_at_once",
+        "tool_answer"
+      ]
+    },
+    "OfARun": {
+      "description": "The limits of one run. Whichever comes first ends it.",
+      "type": "object",
+      "properties": {
+        "at_once": {
+          "description": "How many work at the same time.",
+          "$ref": "#/$defs/AtOnce"
+        },
+        "calls": {
+          "description": "Calls of tools.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        },
+        "findings": {
+          "description": "Findings it writes down.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        },
+        "minutes": {
+          "description": "Minutes of work.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        },
+        "questions": {
+          "description": "Questions to a model.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        },
+        "units": {
+          "description": "Units of text, in questions and answers together.",
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 1
+        },
+        "waits_days": {
+          "description": "Days it waits for a person.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "at_once",
+        "questions",
+        "calls",
+        "units",
+        "minutes",
+        "waits_days",
+        "findings"
+      ]
+    },
+    "OfFacts": {
+      "description": "The limits of what Pinler knows about a project.",
+      "type": "object",
+      "properties": {
+        "in_a_project": {
+          "description": "How many a project has.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        },
+        "in_a_question": {
+          "description": "How many go with one question.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        },
+        "length": {
+          "description": "How long one is, in characters.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "in_a_project",
+        "length",
+        "in_a_question"
+      ]
+    },
+    "OfTheLog": {
+      "description": "How much of a run is kept, and how long.",
+      "type": "object",
+      "properties": {
+        "line_months": {
+          "description": "How many months the lines are kept.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        },
+        "raw_days": {
+          "description": "How many days raw texts are kept.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        },
+        "tool_answer": {
+          "description": "How much of one answer of a tool is kept, in characters.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "tool_answer",
+        "raw_days",
+        "line_months"
+      ]
+    },
+    "PausesAfter": {
+      "description": "What pauses an assistant by itself.",
+      "type": "object",
+      "properties": {
+        "failed": {
+          "description": "So many runs in a row that failed.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        },
+        "unread": {
+          "description": "So many results in a row that nobody opened.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "unread",
+        "failed"
+      ]
+    },
+    "StartsADay": {
+      "description": "How many runs of a project begin on one day without a click.",
+      "type": "object",
+      "properties": {
+        "by_keys": {
+          "description": "By programs with a key.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "by_modules": {
+          "description": "By other modules, such as an automation.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "by_modules",
+        "by_keys"
+      ]
+    },
+    "Usd": {
+      "description": "An amount in US dollars as somebody writes it into a file: `0.30`. It is counted in millionths of a dollar, so that\nsums are exact.",
+      "type": "number",
+      "format": "double",
+      "maximum": 1000,
+      "minimum": 0
+    }
+  }
+}

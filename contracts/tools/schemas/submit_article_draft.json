@@ -1,0 +1,66 @@
+{
+  "operationId": "submitArticleDraft",
+  "name": "submit_article_draft",
+  "description": "Hand Pinler the article you wrote for a scheduled headline, in Markdown with the title as the page heading and ## sections. Pinler stores it as a draft, runs its checks and marks the headline written. Show the checks to the person; blocking ones must be fixed before approval.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "headlineId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "slug": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100,
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "sources": {
+        "description": "HTTP or HTTPS pages the article relies on. A figure needs its source linked in its paragraph or listed here.",
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 2048,
+          "format": "uri"
+        }
+      },
+      "metaDescription": {
+        "type": "string",
+        "maxLength": 320
+      },
+      "markdown": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200000
+      }
+    },
+    "required": [
+      "projectId",
+      "headlineId",
+      "metaDescription",
+      "markdown"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

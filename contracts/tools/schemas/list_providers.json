@@ -1,0 +1,16 @@
+{
+  "operationId": "listProviders",
+  "name": "list_providers",
+  "description": "Discover research operations, inputs and supplier availability.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {}
+  },
+  "annotations": {
+    "readOnlyHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

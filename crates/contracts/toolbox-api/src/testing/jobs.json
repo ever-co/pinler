@@ -1,0 +1,221 @@
+[
+  {
+    "job": {
+      "id": "company.find",
+      "title": "Find companies",
+      "about": "Finds companies that fit a description.",
+      "effect": "read",
+      "gives": "list",
+      "input": {
+        "type": "object",
+        "properties": { "words": { "type": "string", "minLength": 2 }, "country": { "type": "string" } },
+        "required": ["words"]
+      },
+      "output": {
+        "type": "object",
+        "properties": { "name": { "type": "string" }, "site": { "type": "string", "format": "hostname" } },
+        "required": ["name"]
+      }
+    },
+    "tool": {
+      "id": "example-data.company-find",
+      "service": "Example Data",
+      "host": "data.example.com",
+      "mostUsd": 0.02,
+      "answer": {
+        "kind": "found",
+        "costUsd": 0.02,
+        "result": [
+          { "name": "Birch Hotels", "site": "birch-hotels.example" },
+          { "name": "Harbour Inn", "site": "harbour-inn.example" }
+        ]
+      }
+    }
+  },
+  {
+    "job": {
+      "id": "company.similar",
+      "title": "Find similar companies",
+      "about": "Finds companies like this one.",
+      "effect": "read",
+      "gives": "list",
+      "input": {
+        "type": "object",
+        "properties": { "site": { "type": "string", "format": "hostname" } },
+        "required": ["site"]
+      },
+      "output": {
+        "type": "object",
+        "properties": { "name": { "type": "string" }, "site": { "type": "string", "format": "hostname" } },
+        "required": ["name"]
+      }
+    },
+    "tool": {
+      "id": "example-data.company-similar",
+      "service": "Example Data",
+      "host": "data.example.com",
+      "mostUsd": 0.02,
+      "waits": true,
+      "answer": {
+        "kind": "found",
+        "costUsd": 0.01,
+        "result": [{ "name": "Harbour Inn", "site": "harbour-inn.example" }]
+      }
+    }
+  },
+  {
+    "job": {
+      "id": "people.find",
+      "title": "Find people",
+      "about": "Finds people by their role at a company.",
+      "effect": "read",
+      "personal": true,
+      "gives": "list",
+      "input": {
+        "type": "object",
+        "properties": { "site": { "type": "string", "format": "hostname" }, "role": { "type": "string" } },
+        "required": ["site"]
+      },
+      "output": {
+        "type": "object",
+        "properties": { "name": { "type": "string" }, "role": { "type": "string" } },
+        "required": ["name"]
+      }
+    },
+    "tool": {
+      "id": "example-people.people-find",
+      "service": "Example People",
+      "host": "people.example.org",
+      "mostUsd": 0.1,
+      "answer": {
+        "kind": "found",
+        "costUsd": 0.05,
+        "result": [{ "name": "Anna Example", "role": "Head of Marketing" }]
+      }
+    }
+  },
+  {
+    "job": {
+      "id": "email.find",
+      "title": "Find a work address",
+      "about": "Finds the work address of a person at a company.",
+      "effect": "read",
+      "personal": true,
+      "gives": "one",
+      "input": {
+        "type": "object",
+        "properties": { "name": { "type": "string" }, "site": { "type": "string", "format": "hostname" } },
+        "required": ["name", "site"]
+      },
+      "output": {
+        "type": "object",
+        "properties": { "email": { "type": "string", "format": "email" } },
+        "required": ["email"]
+      }
+    },
+    "tool": {
+      "id": "example-people.email-find",
+      "service": "Example People",
+      "host": "people.example.org",
+      "mostUsd": 0.01,
+      "answer": { "kind": "nothing" }
+    }
+  },
+  {
+    "job": {
+      "id": "site.technology.users",
+      "title": "Find who uses a product",
+      "about": "Finds companies whose site uses a product.",
+      "effect": "read",
+      "gives": "list",
+      "input": {
+        "type": "object",
+        "properties": { "product": { "type": "string" } },
+        "required": ["product"]
+      },
+      "output": {
+        "type": "object",
+        "properties": { "site": { "type": "string", "format": "hostname" } },
+        "required": ["site"]
+      }
+    },
+    "tool": {
+      "id": "example-data.technology-users",
+      "service": "Example Data",
+      "host": "data.example.com",
+      "mostUsd": null,
+      "answer": { "kind": "found", "result": [{ "site": "birch-hotels.example" }] }
+    }
+  },
+  {
+    "job": {
+      "id": "site.text.read",
+      "title": "Read a page",
+      "about": "Reads the text of a page.",
+      "effect": "read",
+      "gives": "one",
+      "input": {
+        "type": "object",
+        "properties": { "url": { "type": "string", "format": "uri" } },
+        "required": ["url"]
+      },
+      "output": {
+        "type": "object",
+        "properties": { "text": { "type": "string" } },
+        "required": ["text"]
+      }
+    },
+    "tool": {
+      "id": "example-data.page-read",
+      "service": "Example Data",
+      "host": "data.example.com",
+      "mostUsd": 0.02,
+      "answer": { "kind": "lost" }
+    }
+  },
+  {
+    "job": {
+      "id": "site.shot.take",
+      "title": "Take a picture of a page",
+      "about": "Takes a picture of a page.",
+      "effect": "read",
+      "gives": "one",
+      "input": {
+        "type": "object",
+        "properties": { "url": { "type": "string", "format": "uri" } },
+        "required": ["url"]
+      },
+      "output": {
+        "type": "object",
+        "properties": { "picture": { "type": "string", "format": "uri" } },
+        "required": ["picture"]
+      }
+    },
+    "tool": {
+      "id": "example-data.shot-take",
+      "service": "Example Data",
+      "host": "data.example.com",
+      "mostUsd": 0.02,
+      "answer": { "kind": "failed", "code": "busy", "message": "The service is busy. Try again later." }
+    }
+  },
+  {
+    "job": {
+      "id": "code.find",
+      "title": "Find open projects",
+      "about": "Finds open projects by words.",
+      "effect": "read",
+      "gives": "list",
+      "input": {
+        "type": "object",
+        "properties": { "words": { "type": "string" } },
+        "required": ["words"]
+      },
+      "output": {
+        "type": "object",
+        "properties": { "url": { "type": "string", "format": "uri" } },
+        "required": ["url"]
+      }
+    }
+  }
+]

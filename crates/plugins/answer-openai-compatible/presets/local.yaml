@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+# A server the workspace runs itself, such as Ollama at http://localhost:11434/v1 or LM Studio at
+# http://localhost:1234/v1. It serves the models the account names, at no price.
+id: local
+title: Own server
+docs: https://docs.ollama.com/api/openai-compatibility
+checked: 2026-12-21
+address_field: local_address
+key_field: local_api_key
+key_optional: true
+models_field: local_models

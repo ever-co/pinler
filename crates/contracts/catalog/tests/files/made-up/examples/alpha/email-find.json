@@ -1,0 +1,10 @@
+{
+  "input": { "domain": "example.com", "fullName": "Jane Roe" },
+  "call": {
+    "method": "GET",
+    "url": "https://api.alpha.test/v2/email/example.com?full_name=Jane+Roe",
+    "headers": { "Accept": "application/json" }
+  },
+  "answer": { "data": { "email": "jane.roe@example.com", "score": 87, "checked_at": 1797757200 } },
+  "job": { "email": "jane.roe@example.com", "confidence": 0.87, "checkedAt": "2026-12-20T09:00:00Z" }
+}

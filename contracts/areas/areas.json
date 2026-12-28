@@ -1,0 +1,42 @@
+{
+  "groups": ["start", "research", "people", "reach", "setup"],
+  "areas": [
+    { "id": "home", "group": "start", "modules": ["overview", "research"] },
+    { "id": "inbox", "group": "start", "modules": [] },
+    { "id": "alerts", "group": "start", "modules": ["alerts"] },
+    { "id": "reports", "group": "start", "modules": ["reports"] },
+    { "id": "research", "group": "research", "modules": ["research", "reports"] },
+    { "id": "keywords", "group": "research", "modules": [] },
+    { "id": "answers", "group": "research", "modules": ["visibility", "research"] },
+    { "id": "visits", "group": "research", "modules": ["site-data"] },
+    { "id": "health", "group": "research", "modules": ["audits"] },
+    { "id": "competitors", "group": "research", "modules": [] },
+    { "id": "local", "group": "research", "modules": [] },
+    { "id": "people", "group": "people", "modules": [] },
+    { "id": "segments", "group": "people", "modules": [] },
+    { "id": "audiences", "group": "people", "modules": [] },
+    { "id": "signals", "group": "people", "modules": [] },
+    { "id": "campaigns", "group": "reach", "modules": [] },
+    { "id": "automation", "group": "reach", "modules": [] },
+    { "id": "content", "group": "reach", "modules": ["content"] },
+    { "id": "mentions", "group": "reach", "modules": ["mentions"] },
+    { "id": "submissions", "group": "reach", "modules": ["submissions"] },
+    { "id": "press", "group": "reach", "modules": ["submissions"] },
+    { "id": "ads", "group": "reach", "modules": [] },
+    { "id": "delivery", "group": "setup", "modules": [] },
+    { "id": "connections", "group": "setup", "modules": ["connections"] },
+    { "id": "toolbox", "group": "setup", "modules": ["toolbox"] },
+    { "id": "project-settings", "group": "setup", "modules": ["platform"] }
+  ],
+  "always": ["home", "alerts", "reports", "connections", "project-settings"],
+  "answers": [
+    { "id": "found", "areas": ["research", "answers", "visits", "health"] },
+    { "id": "listed", "areas": ["mentions", "submissions"] },
+    { "id": "content", "areas": ["content"] },
+    { "id": "people", "areas": ["inbox", "people", "segments", "audiences", "campaigns", "delivery"] }
+  ],
+  "today": [
+    "home", "alerts", "reports", "research", "answers", "visits", "health",
+    "automation", "content", "mentions", "submissions", "press", "connections", "toolbox", "project-settings"
+  ]
+}

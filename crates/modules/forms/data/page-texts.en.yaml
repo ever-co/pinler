@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=page-texts.schema.json
+# Every sentence of Pinler that a visitor of a page can read. A word in braces is replaced. Each error says how it is right.
+language: en
+name: "English"
+direction: ltr
+read_by: null
+read_on: null
+numbers:
+  decimal: "."
+  thousands: ","
+day: "{day} {month} {year}"
+day_and_time: "{day}, {time}"
+months:
+  - "January"
+  - "February"
+  - "March"
+  - "April"
+  - "May"
+  - "June"
+  - "July"
+  - "August"
+  - "September"
+  - "October"
+  - "November"
+  - "December"
+fields:
+  optional: "optional"
+  choose: "Please choose"
+  at_most:
+    one: "Choose one."
+    other: "Choose up to {count}."
+  only_if_chosen: "Only if you chose “{choice}” at “{field}”."
+  only_if_ticked: "Only if you ticked “{field}”."
+  day_help: "Write the day like 2027-03-04: year, month, day."
+  ticked: "Yes"
+  not_ticked: "No"
+form:
+  send: "Send"
+  to_change:
+    one: "1 thing to change"
+    other: "{count} things to change"
+  title_with_errors: "Error: {title}"
+  error: "Error:"
+  who_gets_it: "{company} gets what you write here."
+  privacy: "Privacy"
+  leave_empty: "Leave this field empty"
+  languages: "Language"
+  questions: "Questions and answers"
+  press_again: "This page was open for a long time. Press the button once more. Everything you wrote is still here."
+  try_again_in:
+    one: "Many answers came from your network. Try again in 1 minute. Everything you wrote is still here."
+    other: "Many answers came from your network. Try again in {count} minutes. Everything you wrote is still here."
+  try_again_tomorrow: "This form takes no more answers today. Try again tomorrow. Everything you wrote is still here."
+thanks:
+  heading: "Thank you!"
+  text: "Your answer has arrived."
+  news: "Thanks! Check your inbox to confirm your subscription."
+  what_you_sent: "What you sent"
+states:
+  not_found: "There is no page here."
+  not_found_help: "Check the address, or ask the person who gave it to you."
+  planned: "This form opens on {time}."
+  closed: "This form is closed."
+  offline: "This page is no longer here."
+  closed_meanwhile: "This form closed while you were filling it in, and your answer was not sent. What you wrote stands below, so that you can copy it."
+  failed: "Something went wrong here. Try again in a few minutes."
+report:
+  link: "Report this page"
+  who_reads_it: "The people who run this server read your report. The company behind the page does not see it."
+  reason: "What is wrong with it?"
+  fraud: "It asks for passwords, card numbers or money."
+  pretends: "It pretends to be somebody else."
+  harmful: "It is forbidden or hurts somebody."
+  other: "Something else"
+  more: "What should we know?"
+  send: "Send the report"
+  thanks: "Thank you. Your report has arrived."
+errors:
+  needed: "Fill this in."
+  needed_choice: "Choose one of these."
+  needed_tick: "Set this tick to go on."
+  email: "Write the address like name@example.com."
+  email_letters: "Use only the letters a to z before the @, like name@example.com."
+  web_address: "Write the address like https://example.com."
+  phone: "Write the number with digits, spaces and +, like +49 30 123456."
+  country: "Choose a country from the list."
+  number: "Write a number, like 12."
+  number_low: "Write {number} or more."
+  number_high: "Write {number} or less."
+  day: "Write the day like 2027-03-04: year, month, day."
+  day_early: "Choose {day} or a later day."
+  day_late: "Choose {day} or an earlier day."
+  too_long:
+    one: "Shorten this to 1 character. It has {now}."
+    other: "Shorten this to {count} characters. It has {now}."
+  choice: "Choose one of the answers on this page."
+  too_many:
+    one: "Choose only one."
+    other: "Choose at most {count}."
+  changed: "This value cannot be changed. Load the page again, then send it."
+  too_large: "Together your answers are too long. Shorten this one."
+  odd: "This cannot be read. Write it again as text."

@@ -1,0 +1,18 @@
+{
+  "about": "Recorded answers of a writing model to translations of a made-up salon prompt: German and French drafts, then a refusal.",
+  "answers": [
+    {
+      "reply": {
+        "text": "{\"translations\": [{\"language\": \"fr\", \"text\": \"Quelle application de réservation pour salons envoie des rappels par SMS ?\"}, {\"language\": \"de\", \"text\": \"Welche Buchungs-App für Salons erinnert per SMS an Termine?\"}]}",
+        "model": "fixture translator",
+        "input_tokens": 180,
+        "output_tokens": 90
+      }
+    },
+    {
+      "refusal": {
+        "person": "I can't translate this prompt."
+      }
+    }
+  ]
+}

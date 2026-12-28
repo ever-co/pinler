@@ -1,0 +1,126 @@
+{
+  "subject": [
+    {
+      "words": {
+        "text": "Two boats for "
+      }
+    },
+    {
+      "field": {
+        "field": "contact.first_name",
+        "when_empty": {
+          "say": "you"
+        }
+      }
+    }
+  ],
+  "preview": [],
+  "body": {
+    "v": "1",
+    "blocks": [
+      {
+        "content": {
+          "heading": {
+            "size": "large",
+            "line": [
+              {
+                "words": {
+                  "text": "Two boats"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "content": {
+          "columns": {
+            "columns": [
+              [
+                {
+                  "content": {
+                    "text": {
+                      "line": [
+                        {
+                          "words": {
+                            "text": "The small one, for "
+                          }
+                        },
+                        {
+                          "field": {
+                            "field": "contact.first_name",
+                            "when_empty": {
+                              "say": "you"
+                            },
+                            "bold": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "content": {
+                    "button": {
+                      "line": [
+                        {
+                          "words": {
+                            "text": "See it"
+                          }
+                        }
+                      ],
+                      "to": {
+                        "address": {
+                          "address": "https://boats.example.com/small",
+                          "values": [
+                            {
+                              "name": "for",
+                              "field": "contact.first_name"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              [
+                {
+                  "when": {
+                    "known": "membership.role"
+                  },
+                  "content": {
+                    "text": {
+                      "line": [
+                        {
+                          "words": {
+                            "text": "The large one, for a "
+                          }
+                        },
+                        {
+                          "field": {
+                            "field": "membership.role"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "content": {
+          "space": {
+            "height": 24
+          }
+        }
+      },
+      {
+        "content": "line"
+      }
+    ]
+  }
+}

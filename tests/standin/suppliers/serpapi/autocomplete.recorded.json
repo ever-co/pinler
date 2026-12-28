@@ -1,0 +1,226 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/autocomplete.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "serpapi preserves the ordered autocomplete evidence and localizes one search / call 2 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google_autocomplete",
+          "client": "chrome",
+          "q": "bicycle",
+          "gl": "ie",
+          "hl": "en"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success",
+            "id": "<key:1>-receipt",
+            "created_at": "2026-09-02 12:13:14 UTC"
+          },
+          "suggestions": [
+            {
+              "value": "bicycle repair",
+              "relevance": 850,
+              "type": "QUERY"
+            },
+            {
+              "value": ""
+            },
+            {
+              "value": "bicycle rental",
+              "type": 46
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "serpapi preserves the ordered autocomplete evidence and localizes one search / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google_autocomplete",
+          "client": "chrome",
+          "q": "bicycle",
+          "gl": "ie",
+          "hl": "en"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success",
+            "id": "<key:1>-receipt",
+            "created_at": "2026-09-02 12:13:14 UTC"
+          },
+          "suggestions": []
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "serpapi preserves the ordered autocomplete evidence and localizes one search / call 4 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google_autocomplete",
+          "client": "chrome",
+          "q": "bicycle",
+          "gl": "ie",
+          "hl": "en"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success",
+            "id": "<key:1>-receipt",
+            "created_at": "2026-09-02 12:13:14 UTC"
+          }
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "serpapi preserves the ordered autocomplete evidence and localizes one search / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google_autocomplete",
+          "client": "chrome",
+          "q": "bicycle",
+          "gl": "ie",
+          "hl": "en"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success",
+            "id": "<key:1>-receipt",
+            "created_at": "2026-09-02 12:13:14 UTC"
+          },
+          "suggestions": {}
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "serpapi preserves the ordered autocomplete evidence and localizes one search / call 6 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google_autocomplete",
+          "client": "chrome",
+          "q": "bicycle",
+          "gl": "ie",
+          "hl": "en"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success",
+            "id": "<key:1>-receipt",
+            "created_at": "2026-09-02 12:13:14 UTC"
+          },
+          "suggestions": [
+            {}
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "serpapi preserves the ordered autocomplete evidence and localizes one search / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google_autocomplete",
+          "client": "chrome",
+          "q": "bicycle",
+          "gl": "es",
+          "hl": "en"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success",
+            "id": "<key:1>-receipt",
+            "created_at": "2026-09-02 12:13:14 UTC"
+          },
+          "suggestions": [
+            {}
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "serpapi preserves the ordered autocomplete evidence and localizes one search / call 10 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google_autocomplete",
+          "client": "chrome",
+          "q": "bicycle",
+          "gl": "es",
+          "hl": "en"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Error",
+            "id": "<key:1>-receipt",
+            "created_at": "2026-09-02 12:13:14 UTC"
+          },
+          "suggestions": [
+            {}
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

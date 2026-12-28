@@ -1,0 +1,54 @@
+{
+ "pitch": {
+  "subject": 200,
+  "body": 5000,
+  "recipientName": 120,
+  "senderName": 120,
+  "company": 120,
+  "postalAddress": 300,
+  "optOut": 300,
+  "skipReason": 300,
+  "note": 300,
+  "pageText": 24000,
+  "mailto": 1800,
+  "longWords": 180
+ },
+ "outreach": {
+  "replyText": 20000,
+  "note": 300
+ },
+ "prospects": {
+  "imports": 200,
+  "note": 300,
+  "skipReason": 300,
+  "languages": 20,
+  "blockedDomains": 500
+ },
+ "buyerQuestions": {
+  "questions": 50,
+  "questionLength": 300,
+  "competitors": 10,
+  "suggestions": 50,
+  "defaultSuggestions": 15
+ },
+ "pressRelease": {
+  "headline": 200,
+  "subheading": 300,
+  "city": 120,
+  "body": 12000,
+  "quotes": 5,
+  "quoteText": 600,
+  "speaker": 120,
+  "role": 160,
+  "evidence": 10,
+  "about": 2000,
+  "contactName": 120,
+  "perProject": 200
+ },
+ "content": {
+  "headline": 160,
+  "brief": 5000,
+  "slug": 100,
+  "openHeadlines": 5000
+ }
+}

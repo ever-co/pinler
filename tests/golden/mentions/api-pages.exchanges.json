@@ -1,0 +1,221 @@
+{
+  "about": "The pages the old server read for the recorded answers of mentions. The old reader asks for each by its path and query.",
+  "exchanges": [
+    {
+      "name": "blog.example.org/best-booking",
+      "request": {
+        "url": "https://blog.example.org/best-booking"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html"
+        },
+        "text": "<html><body><h1>Best salon booking apps</h1><p>We compared <a href=\"https://chairbook.example.com/\">Chairbook</a> with <a href=\"https://rival.example/pricing\">Rival</a>.</p></body></html>"
+      }
+    },
+    {
+      "name": "news.example.net/salons",
+      "request": {
+        "url": "https://news.example.net/salons"
+      },
+      "answer": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/html"
+        },
+        "text": "Not here."
+      }
+    },
+    {
+      "name": "broken.example.net/broken-list",
+      "request": {
+        "url": "https://broken.example.net/broken-list"
+      },
+      "answer": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/html"
+        },
+        "text": "Down."
+      }
+    },
+    {
+      "name": "plain.example.org/plain-list",
+      "request": {
+        "url": "http://plain.example.org/plain-list"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html"
+        },
+        "text": "<p>Chairbook is a booking app for salons. So is bookfast.example.</p>"
+      }
+    },
+    {
+      "name": "news.example.net/retired",
+      "request": {
+        "url": "https://news.example.net/retired"
+      },
+      "answer": {
+        "status": 410,
+        "headers": {
+          "content-type": "text/html"
+        },
+        "text": "Retired."
+      }
+    },
+    {
+      "name": "hop.example.org/moved",
+      "request": {
+        "url": "https://hop.example.org/moved"
+      },
+      "answer": {
+        "status": 301,
+        "headers": {
+          "location": "/landed"
+        },
+        "text": ""
+      }
+    },
+    {
+      "name": "hop.example.org/landed",
+      "request": {
+        "url": "https://hop.example.org/landed"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html"
+        },
+        "text": "<p>Salon apps: <a href=\"https://www.bookfast.example/\">Bookfast</a> and Chairbook.</p>"
+      }
+    },
+    {
+      "name": "away.example.org/leaves",
+      "request": {
+        "url": "https://away.example.org/leaves"
+      },
+      "answer": {
+        "status": 302,
+        "headers": {
+          "location": "https://elsewhere.example.com/offsite"
+        },
+        "text": ""
+      }
+    },
+    {
+      "name": "steps.example.org/s1",
+      "request": {
+        "url": "https://steps.example.org/s1"
+      },
+      "answer": {
+        "status": 307,
+        "headers": {
+          "location": "https://steps.example.org/s2"
+        },
+        "text": ""
+      }
+    },
+    {
+      "name": "steps.example.org/s2",
+      "request": {
+        "url": "https://steps.example.org/s2"
+      },
+      "answer": {
+        "status": 307,
+        "headers": {
+          "location": "https://steps.example.org/s3"
+        },
+        "text": ""
+      }
+    },
+    {
+      "name": "steps.example.org/s3",
+      "request": {
+        "url": "https://steps.example.org/s3"
+      },
+      "answer": {
+        "status": 307,
+        "headers": {
+          "location": "https://steps.example.org/s4"
+        },
+        "text": ""
+      }
+    },
+    {
+      "name": "steps.example.org/s4",
+      "request": {
+        "url": "https://steps.example.org/s4"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html"
+        },
+        "text": "<p>Chairbook, at last.</p>"
+      }
+    },
+    {
+      "name": "far.example.org/f1",
+      "request": {
+        "url": "https://far.example.org/f1"
+      },
+      "answer": {
+        "status": 307,
+        "headers": {
+          "location": "https://far.example.org/f2"
+        },
+        "text": ""
+      }
+    },
+    {
+      "name": "far.example.org/f2",
+      "request": {
+        "url": "https://far.example.org/f2"
+      },
+      "answer": {
+        "status": 307,
+        "headers": {
+          "location": "https://far.example.org/f3"
+        },
+        "text": ""
+      }
+    },
+    {
+      "name": "far.example.org/f3",
+      "request": {
+        "url": "https://far.example.org/f3"
+      },
+      "answer": {
+        "status": 307,
+        "headers": {
+          "location": "https://far.example.org/f4"
+        },
+        "text": ""
+      }
+    },
+    {
+      "name": "far.example.org/f4",
+      "request": {
+        "url": "https://far.example.org/f4"
+      },
+      "answer": {
+        "status": 307,
+        "headers": {
+          "location": "https://far.example.org/f5"
+        },
+        "text": ""
+      }
+    },
+    {
+      "name": "far.example.org/f5",
+      "request": {
+        "url": "https://far.example.org/f5"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html"
+        },
+        "text": "<p>Chairbook, at last.</p>"
+      }
+    }
+  ]
+}

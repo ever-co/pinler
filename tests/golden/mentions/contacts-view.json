@@ -1,0 +1,8 @@
+{
+"from": ["apps/api/src/pitches.service.ts"],
+"cases": [
+{"input":[{"id":"q-1","contactsState":"found","contactsCheckedAt":"2026-06-03T00:00:00.000Z","contacts":[{"kind":"email","value":"desk@example.org","label":null,"page":"https://example.org/","role":true}]}],"output":{"prospectId":"q-1","state":"found","checkedAt":"2026-06-03T00:00:00.000Z","contacts":[{"kind":"email","value":"desk@example.org","label":null,"page":"https://example.org/","role":true}]}},
+{"input":[{"id":"q-2","contactsState":null,"contactsCheckedAt":null,"contacts":null}],"output":{"prospectId":"q-2","state":null,"checkedAt":null,"contacts":[]}},
+{"note":"a row without the contact fields","input":[{"id":"q-3"}],"output":{"prospectId":"q-3","state":null,"checkedAt":null,"contacts":[]}}
+]
+}

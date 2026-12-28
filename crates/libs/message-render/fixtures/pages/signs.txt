@@ -1,0 +1,23 @@
+Boats for Ada
+
+Three kinds
+
+- Small ones, for the lake
+- Large ones, for the sea
+- One for a role
+
+1. Choose a boat
+2. Come to the hall
+
+> It never leaked. Not once.
+
+- Your list is in the app
+
+---
+
+A star is *, and {{ this }} is no field.
+
+---
+You joined News from the harbour.
+Leave (https://go.example.com/leave/1)
+Acme Boats is by Acme Boats Example Ltd, 1 Harbour Way, Exampletown

@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+kind: jobs
+version: 1
+area: web
+title: Web pages
+about: Reading what public pages say.
+jobs:
+  - id: page.text.read
+    title: Read a page as text
+    about: Reads the title and the plain text of one public page.
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [url]
+      properties:
+        url: { type: string, format: uri }
+        language: { type: string }
+    output:
+      type: object
+      required: [text]
+      properties:
+        title: { type: string }
+        text: { type: string }

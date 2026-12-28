@@ -1,0 +1,16 @@
+{
+"from": ["apps/api/src/prospects.ts"],
+"cases": [
+{"test":"apps/api/test/prospects.test.mjs: the reason a page leaves you out never keeps a prospect the targeting leaves out","input":[[{"kind":"cited","detail":"Answers cite it for 2 buyer questions","runId":"r1","observation":3},{"kind":"leaves-you-out","detail":"Names rival.example, not your product","runId":null,"observation":null}],["cited"]],"output":true},
+{"test":"apps/api/test/prospects.test.mjs: the reason a page leaves you out never keeps a prospect the targeting leaves out","input":[[{"kind":"cited","detail":"Answers cite it for 2 buyer questions","runId":"r1","observation":3},{"kind":"imported","detail":"Imported","runId":null,"observation":null},{"kind":"leaves-you-out","detail":"Names rival.example, not your product","runId":null,"observation":null}],["cited"]],"output":false},
+{"test":"apps/api/test/prospects.test.mjs: the reason a page leaves you out never keeps a prospect the targeting leaves out","input":[[{"kind":"cited","detail":"Answers cite it for 2 buyer questions","runId":"r1","observation":3},{"kind":"leaves-you-out","detail":"Names rival.example, not your product","runId":null,"observation":null}],[]],"output":false},
+{"input":[[{"kind":"cited","detail":"c","runId":"r1","observation":0},{"kind":"imported","detail":"Added by hand","runId":null,"observation":null}],[]],"output":false},
+{"input":[[{"kind":"cited","detail":"c","runId":"r1","observation":0},{"kind":"imported","detail":"Added by hand","runId":null,"observation":null}],["cited"]],"output":false},
+{"input":[[{"kind":"cited","detail":"c","runId":"r1","observation":0},{"kind":"imported","detail":"Added by hand","runId":null,"observation":null}],["cited","imported"]],"output":true},
+{"input":[[{"kind":"cited","detail":"c","runId":"r1","observation":0},{"kind":"leaves-you-out","detail":"Names rival.example, not your product","runId":null,"observation":null}],["cited"]],"output":true},
+{"input":[[{"kind":"leaves-you-out","detail":"Names rival.example, not your product","runId":null,"observation":null}],[]],"output":true},
+{"input":[[{"kind":"leaves-you-out","detail":"Names rival.example, not your product","runId":null,"observation":null}],["leaves-you-out"]],"output":true},
+{"input":[[],[]],"output":true},
+{"input":[[{"kind":"cited","detail":"c","runId":"r1","observation":0}],["unknown"]],"output":false}
+]
+}

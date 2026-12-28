@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-publish-target-api"
+description = "The seam to the sites a workspace publishes its articles on: a post found by its slug, made, kept current and taken back to a draft."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests: a site in memory, and the suite that every plugin passes, in both forms.
+testing = ["dep:ever-pinler-test-utils", "ever-pinler-plugin-api/testing"]
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-plugin-api = { workspace = true, optional = true }
+ever-pinler-test-utils = { workspace = true, optional = true }
+
+async-trait.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+ever-pinler-publish-target-api = { path = ".", features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+tokio.workspace = true

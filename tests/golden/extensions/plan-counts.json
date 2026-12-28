@@ -1,0 +1,18 @@
+{
+"from": ["packages/providers/src/index.ts"],
+"cases": [
+{"count":0,"error":"The provider returned an invalid metered call count."},
+{"count":1,"output":{"meteredRuns":1,"plannedCalls":1,"units":1}},
+{"count":2,"output":{"meteredRuns":1,"plannedCalls":2,"units":2}},
+{"count":2147483646,"output":{"meteredRuns":1,"plannedCalls":2147483646,"units":2147483646}},
+{"count":2147483647,"error":"The provider returned an invalid metered call count."},
+{"count":9007199254740991,"error":"The provider returned an invalid metered call count."},
+{"count":9007199254740992,"error":"The provider returned an invalid metered call count."},
+{"count":1.5,"error":"The provider returned an invalid metered call count."},
+{"count":-1,"error":"The provider returned an invalid metered call count."},
+{"count":"3","error":"The provider returned an invalid metered call count."},
+{"count":null,"output":{"meteredRuns":1,"plannedCalls":null,"units":1}},
+{"count":true,"error":"The provider returned an invalid metered call count."},
+{"count":"not a number","error":"The provider returned an invalid metered call count."}
+]
+}

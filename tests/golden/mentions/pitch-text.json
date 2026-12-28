@@ -1,0 +1,8 @@
+{
+"from": ["apps/api/src/pitches.ts"],
+"cases": [
+{"input":[{"to":"editor@salon-notes.example.org","subject":"One more app for your list","body":"Hello Tomas,\n\nYou wrote \"We tried each app with a team of five stylists\" and Chairbook was built for that team: https://chairbook.example.com/features\n\nWould you add it to the list?","footer":"Ines Moreau, Chairbook\n4 Sample Lane, Exampleton\nIf you would rather not hear from me about this, reply and I will not write again.","targetUrl":"https://chairbook.example.com/features"}],"output":"Hello Tomas,\n\nYou wrote \"We tried each app with a team of five stylists\" and Chairbook was built for that team: https://chairbook.example.com/features\n\nWould you add it to the list?\n\nInes Moreau, Chairbook\n4 Sample Lane, Exampleton\nIf you would rather not hear from me about this, reply and I will not write again."},
+{"input":[{"to":"editor@salon-notes.example.org","subject":"One more app for your list","body":"Hello Tomas,\n\nYou wrote \"We tried each app with a team of five stylists\" and Chairbook was built for that team: https://chairbook.example.com/features\n\nWould you add it to the list?","footer":"","targetUrl":"https://chairbook.example.com/features"}],"output":"Hello Tomas,\n\nYou wrote \"We tried each app with a team of five stylists\" and Chairbook was built for that team: https://chairbook.example.com/features\n\nWould you add it to the list?"},
+{"input":[{"to":"editor@salon-notes.example.org","subject":"One more app for your list","body":"  text  \n","footer":"F","targetUrl":"https://chairbook.example.com/features"}],"output":"text\n\nF"}
+]
+}

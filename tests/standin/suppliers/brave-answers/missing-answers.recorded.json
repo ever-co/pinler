@@ -1,0 +1,145 @@
+{
+  "about": "Requests the old code sent in the old test or fixture tests/record/extensions/runs/missing-answers.test.mjs, with the answers it gave (from-old-tests). 1 answers that hold a text of one repeated character are in the golden file only, as {$repeat, count}.",
+  "exchanges": [
+    {
+      "name": "first answer service: g22 usage and cost / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.search.brave.com/res/v1/chat/completions",
+        "body": {
+          "model": "brave",
+          "messages": [
+            {
+              "role": "user",
+              "content": "g22 usage and cost"
+            }
+          ],
+          "stream": true,
+          "country": "US",
+          "language": "en",
+          "enable_citations": true
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "text": "data: {\"model\":\"brave-g22\",\"choices\":[{\"delta\":{\"content\":\"Ships in two days <citation>{\\\"url\\\":\\\"https://shop.example.test/shipping\\\",\\\"title\\\":\\\"Shipping\\\",\\\"snippet\\\":\\\"Two days.\\\"}</citation>. \"}}]}\n\ndata: {\"model\":\"brave-g22\",\"choices\":[{\"delta\":{\"content\":\"Returns take a week <citation>{\\\"url\\\":\\\"https://other.example.test/returns\\\",\\\"title\\\":\\\"Returns\\\",\\\"snippet\\\":\\\"A week.\\\"}</citation>.\"}}]}\n\ndata: {\"model\":\"brave-g22\",\"choices\":[{\"delta\":{\"content\":\"<usage>{\\\"X-Request-Total-Cost\\\":0.0042}</usage>\"},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+      },
+      "times": 1
+    },
+    {
+      "name": "first answer service: g22 cut stream / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.search.brave.com/res/v1/chat/completions",
+        "body": {
+          "model": "brave",
+          "messages": [
+            {
+              "role": "user",
+              "content": "g22 cut stream"
+            }
+          ],
+          "stream": true,
+          "country": "US",
+          "language": "en",
+          "enable_citations": true
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "text": "data: {\"model\":\"brave-g22\",\"choices\":[{\"delta\":{\"content\":\"Ships in two days\"}}]}\n\ndata: {\"model\":\"brave-g22\",\"choices\":[{\"delta\":{\"content\":\" and returns\"}}]}\n\n"
+      },
+      "times": 1
+    },
+    {
+      "name": "first answer service: g22 broken citation / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.search.brave.com/res/v1/chat/completions",
+        "body": {
+          "model": "brave",
+          "messages": [
+            {
+              "role": "user",
+              "content": "g22 broken citation"
+            }
+          ],
+          "stream": true,
+          "country": "US",
+          "language": "en",
+          "enable_citations": true
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "text": "data: {\"model\":\"brave-g22\",\"choices\":[{\"delta\":{\"content\":\"Ships in two days <citation>{\\\"url\\\": \\\"https://shop.example.test/</citation>.\"}}]}\n\ndata: {\"model\":\"brave-g22\",\"choices\":[{\"delta\":{\"content\":\"\"},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+      },
+      "times": 1
+    },
+    {
+      "name": "first answer service: g22 two models / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.search.brave.com/res/v1/chat/completions",
+        "body": {
+          "model": "brave",
+          "messages": [
+            {
+              "role": "user",
+              "content": "g22 two models"
+            }
+          ],
+          "stream": true,
+          "country": "US",
+          "language": "en",
+          "enable_citations": true
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "text": "data: {\"model\":\"brave-g22\",\"choices\":[{\"delta\":{\"content\":\"Ships in two days.\"}}]}\n\ndata: {\"model\":\"brave-other\",\"choices\":[{\"delta\":{\"content\":\"\"},\"finish_reason\":\"stop\"}]}\n\n"
+      },
+      "times": 1
+    },
+    {
+      "name": "first answer service: g22 stream failure / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.search.brave.com/res/v1/chat/completions",
+        "body": {
+          "model": "brave",
+          "messages": [
+            {
+              "role": "user",
+              "content": "g22 stream failure"
+            }
+          ],
+          "stream": true,
+          "country": "US",
+          "language": "en",
+          "enable_citations": true
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "text": "data: {\"model\":\"brave-g22\",\"choices\":[{\"delta\":{\"content\":\"Ships\"}}]}\n\ndata: {\"error\":{\"message\":\"made-up failure\"}}\n\n"
+      },
+      "times": 1
+    }
+  ]
+}

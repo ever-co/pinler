@@ -1,0 +1,173 @@
+# SPDX-License-Identifier: Apache-2.0
+# The numbers of an e-mail to a group of people, and the lines of "Is it ready?". Each number has its reason. They are our
+# own choice and were not measured.
+#
+# Limits of other parts stand there and not here: 100,000 people in one list, 50 texts in one yes, 100 mails in one call, how
+# many mails a sender sends in a day, and from how many reactions on a good hour is known.
+dated: 2026-12-24
+
+sending:
+  most_waiting:
+    is: 5000
+    why: So many mails of one e-mail wait at the way out. A pause acts at once and a name is taken late.
+  hours_ahead:
+    is: 24
+    why: Nothing is handed over earlier. Whoever changes their name today gets their mail with it tomorrow.
+  portions_in_a_row:
+    is: 20
+    why: Then the job gives its place to another e-mail.
+
+people:
+  list_counts_days:
+    is: 7
+    why: A yes to 214 people means these 214. After a week too many of them have changed.
+  groups_left_out:
+    is: 5
+    why: More than that nobody can read before a yes.
+  rounds:
+    is: 5
+    why: Whoever got nothing in five rounds will not get it in a sixth.
+  empty_fields_named:
+    is: 5
+    why: So many empty fields are named in one sentence. The page of the people shows all.
+
+time:
+  most_months_ahead:
+    is: 12
+    why: People and prices change.
+  pause_keeps_the_yes_days:
+    is: 14
+    why: After that somebody reads the e-mail again before it goes on.
+  waits_for_a_part_days:
+    is: 7
+    why: An e-mail waits so long for a part that somebody switched off. Then it ends and says why.
+  long_after_days:
+    is: 7
+    why: When the last mail goes later than this, the page asks whether that is wanted.
+
+comparison:
+  gives_up_after_days:
+    is: 14
+    why: The others have waited long enough by then and get the first text.
+  looks_every_hours:
+    is: 1
+    why: Whether the time for the one look has come. It never looks at the figures before.
+
+one_project:
+  drafts:
+    is: 500
+    why: Above that nobody finds one again.
+  planned_or_sending:
+    is: 20
+    why: More at once share the pace of one sender, and none of them arrives.
+
+figures:
+  percent_from:
+    is: 100
+    why: Under 100 mails one person more changes a share by more than one in a hundred.
+  by_hour_for_days:
+    is: 2
+    why: Most reactions come in these two days. After that a day is close enough.
+  left_within_days:
+    is: 7
+    why: Whoever leaves later has other reasons than this mail.
+  fixed_after_days:
+    is: 90
+    why: What comes later is too little to change a figure. An answer that somebody sorts again still counts.
+  lines_stay_months:
+    is: 24
+    why: As long as the mail in the module of the way out. Then only the counts stay, and nobody can be found behind them.
+
+# What stands in the way of an e-mail, in the order of the page. `must` holds the yes back, `think` and `know` do not. Words
+# between braces are filled in. `says_one` is said instead when the number `n` is one. `leads_to` is the page below the
+# address of the project where it can be changed.
+ready:
+  no-audience:
+    kind: must
+    says: Choose an audience. News goes to people who said yes to it.
+    leads_to: /campaigns/emails/{record}/people
+  audience-gone:
+    kind: must
+    says: The audience {name} was put away. Choose another one.
+    leads_to: /campaigns/emails/{record}/people
+  rule-is-broken:
+    kind: must
+    says: "The people cannot be chosen: {why}"
+    leads_to: /campaigns/emails/{record}/people
+  nobody:
+    kind: must
+    says: Nobody would get this e-mail. See who does not, and why.
+    leads_to: /campaigns/emails/{record}/people
+  too-many-people:
+    kind: must
+    says: These are {n} people. One e-mail goes to at most {most}.
+    leads_to: /campaigns/emails/{record}/people
+  empty-fields:
+    kind: must
+    says: "{n} people have nothing in {fields}. Give the field a text for that case, or leave them out."
+    says_one: "One person has nothing in {fields}. Give the field a text for that case, or leave them out."
+    leads_to: /campaigns/emails/{record}/people
+  no-text:
+    kind: must
+    says: Write the text.
+    leads_to: /campaigns/emails/{record}?open=text
+  text-holds:
+    kind: must
+    says: "{n} things in the text have to be put right first."
+    says_one: One thing in the text has to be put right first.
+    leads_to: /campaigns/emails/{record}?open=text
+  no-sender:
+    kind: must
+    says: Choose who it comes from.
+    leads_to: /campaigns/emails/{record}?open=sender
+  sender-not-ready:
+    kind: must
+    says: "{name} cannot send yet: {lacks}"
+    leads_to: /delivery/senders/{sender}
+  no-sender-anywhere:
+    kind: must
+    says: "E-mails cannot go out yet: no sender is ready."
+    leads_to: /delivery/senders
+  time-is-over:
+    kind: must
+    says: This time is over. Choose a later one.
+    leads_to: /campaigns/emails/{record}?open=when
+  comparison-without-answer:
+    kind: must
+    says: "Nobody could say which text is better: {why}"
+    leads_to: /campaigns/emails/{record}/compare
+  answers-not-read:
+    kind: think
+    says: Answers go to {address}. Pinler does not see them. The figures will say that they are not measured.
+    leads_to: /inbox/mailboxes
+  takes-long:
+    kind: think
+    says: The last one gets it on {day}. Send to fewer people, or set a last day.
+    leads_to: /campaigns/emails/{record}?open=when
+  some-too-late:
+    kind: think
+    says: "{n} people do not get it before your last day, {day}."
+    says_one: One person does not get it before your last day, {day}.
+    leads_to: /campaigns/emails/{record}?open=when
+  another-that-day:
+    kind: think
+    says: "{n} people get another e-mail or a step of a campaign on the same day."
+    says_one: One person gets another e-mail or a step of a campaign on the same day.
+    leads_to: /campaigns/emails
+  too-few-to-compare:
+    kind: think
+    says: You have {n} people, and each text needs about {each}. No text will be named the better one.
+    leads_to: /campaigns/emails/{record}/compare
+  no-test-yet:
+    kind: think
+    says: Nobody has seen a test yet. Send one to yourself.
+    leads_to: /campaigns/emails/{record}?open=text
+  advice-for-the-text:
+    kind: think
+    says: There are {n} proposals for the text.
+    says_one: There is one proposal for the text.
+    leads_to: /campaigns/emails/{record}?open=text
+  clicks-not-counted:
+    kind: know
+    says: Clicks are not counted for this sender.
+    leads_to: /campaigns/emails/{record}?open=sender

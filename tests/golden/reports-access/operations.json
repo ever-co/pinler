@@ -1,0 +1,307 @@
+{
+ "from": [
+  "apps/api/src/audit-history.controller.ts",
+  "apps/api/src/project-reports.controller.ts",
+  "apps/api/src/agency-reports.controller.ts"
+ ],
+ "operations": [
+  {
+   "controller": "AuditHistoryController",
+   "handler": "history",
+   "method": "GET",
+   "path": "/v1/projects/:id/audit-history",
+   "guards": [
+    "TenantGuard"
+   ],
+   "headers": [],
+   "integrationAccess": "read",
+   "accountRequired": null,
+   "openToViewers": null,
+   "ownersOnly": null,
+   "status": null
+  },
+  {
+   "controller": "AuditHistoryController",
+   "handler": "comparison",
+   "method": "GET",
+   "path": "/v1/projects/:id/audit-history/:baselineId/compare/:currentId",
+   "guards": [
+    "TenantGuard"
+   ],
+   "headers": [],
+   "integrationAccess": "read",
+   "accountRequired": null,
+   "openToViewers": null,
+   "ownersOnly": null,
+   "status": null
+  },
+  {
+   "controller": "AuditCampaignController",
+   "handler": "report",
+   "method": "GET",
+   "path": "/v1/projects/:id/audit-campaign",
+   "guards": [
+    "TenantGuard"
+   ],
+   "headers": [],
+   "integrationAccess": "read",
+   "accountRequired": null,
+   "openToViewers": null,
+   "ownersOnly": null,
+   "status": null
+  },
+  {
+   "controller": "ProjectReportsController",
+   "handler": "list",
+   "method": "GET",
+   "path": "/v1/projects/:id/reports",
+   "guards": [
+    "TenantGuard"
+   ],
+   "headers": [
+    "Cache-Control: private, no-store"
+   ],
+   "integrationAccess": "read",
+   "accountRequired": null,
+   "openToViewers": null,
+   "ownersOnly": null,
+   "status": null
+  },
+  {
+   "controller": "ProjectReportsController",
+   "handler": "read",
+   "method": "GET",
+   "path": "/v1/projects/:id/reports/:reportId",
+   "guards": [
+    "TenantGuard"
+   ],
+   "headers": [
+    "Cache-Control: private, no-store"
+   ],
+   "integrationAccess": "read",
+   "accountRequired": null,
+   "openToViewers": null,
+   "ownersOnly": null,
+   "status": null
+  },
+  {
+   "controller": "AgencyReportsController",
+   "handler": "list",
+   "method": "GET",
+   "path": "/v1/projects/:id/agency-reports",
+   "guards": [
+    "TenantGuard"
+   ],
+   "headers": [
+    "Cache-Control: private, no-store"
+   ],
+   "integrationAccess": null,
+   "accountRequired": null,
+   "openToViewers": null,
+   "ownersOnly": null,
+   "status": null
+  },
+  {
+   "controller": "AgencyReportsController",
+   "handler": "create",
+   "method": "POST",
+   "path": "/v1/projects/:id/agency-reports",
+   "guards": [
+    "TenantGuard"
+   ],
+   "headers": [
+    "Cache-Control: private, no-store"
+   ],
+   "integrationAccess": null,
+   "accountRequired": "share agency reports",
+   "openToViewers": null,
+   "ownersOnly": null,
+   "status": null
+  },
+  {
+   "controller": "AgencyReportsController",
+   "handler": "invite",
+   "method": "POST",
+   "path": "/v1/projects/:id/agency-reports/:reportId/invitation",
+   "guards": [
+    "TenantGuard"
+   ],
+   "headers": [
+    "Cache-Control: private, no-store"
+   ],
+   "integrationAccess": null,
+   "accountRequired": "share agency reports",
+   "openToViewers": null,
+   "ownersOnly": null,
+   "status": null
+  },
+  {
+   "controller": "AgencyReportsController",
+   "handler": "stopInvites",
+   "method": "DELETE",
+   "path": "/v1/projects/:id/agency-reports/:reportId/invitation",
+   "guards": [
+    "TenantGuard"
+   ],
+   "headers": [
+    "Cache-Control: private, no-store"
+   ],
+   "integrationAccess": null,
+   "accountRequired": "share agency reports",
+   "openToViewers": null,
+   "ownersOnly": null,
+   "status": null
+  },
+  {
+   "controller": "AgencyReportsController",
+   "handler": "sources",
+   "method": "GET",
+   "path": "/v1/projects/:id/agency-reports/:reportId/sources",
+   "guards": [
+    "TenantGuard"
+   ],
+   "headers": [
+    "Cache-Control: private, no-store"
+   ],
+   "integrationAccess": null,
+   "accountRequired": null,
+   "openToViewers": null,
+   "ownersOnly": null,
+   "status": null
+  },
+  {
+   "controller": "AgencyReportsController",
+   "handler": "issue",
+   "method": "POST",
+   "path": "/v1/projects/:id/agency-reports/:reportId/share",
+   "guards": [
+    "TenantGuard"
+   ],
+   "headers": [
+    "Cache-Control: private, no-store"
+   ],
+   "integrationAccess": null,
+   "accountRequired": "share agency reports",
+   "openToViewers": null,
+   "ownersOnly": null,
+   "status": null
+  },
+  {
+   "controller": "AgencyReportsController",
+   "handler": "revoke",
+   "method": "DELETE",
+   "path": "/v1/projects/:id/agency-reports/:reportId/share",
+   "guards": [
+    "TenantGuard"
+   ],
+   "headers": [
+    "Cache-Control: private, no-store"
+   ],
+   "integrationAccess": null,
+   "accountRequired": "share agency reports",
+   "openToViewers": null,
+   "ownersOnly": null,
+   "status": null
+  },
+  {
+   "controller": "AgencyReportsController",
+   "handler": "summary",
+   "method": "GET",
+   "path": "/v1/projects/:id/agency-reports/:reportId/summary",
+   "guards": [
+    "TenantGuard"
+   ],
+   "headers": [
+    "Cache-Control: private, no-store"
+   ],
+   "integrationAccess": null,
+   "accountRequired": null,
+   "openToViewers": null,
+   "ownersOnly": null,
+   "status": null
+  },
+  {
+   "controller": "AgencyReportsController",
+   "handler": "preview",
+   "method": "POST",
+   "path": "/v1/projects/:id/agency-invitations/preview",
+   "guards": [
+    "TenantGuard"
+   ],
+   "headers": [
+    "Cache-Control: private, no-store"
+   ],
+   "integrationAccess": null,
+   "accountRequired": "share agency reports",
+   "openToViewers": null,
+   "ownersOnly": null,
+   "status": 200
+  },
+  {
+   "controller": "AgencyReportsController",
+   "handler": "approve",
+   "method": "POST",
+   "path": "/v1/projects/:id/agency-approvals",
+   "guards": [
+    "TenantGuard"
+   ],
+   "headers": [
+    "Cache-Control: private, no-store"
+   ],
+   "integrationAccess": null,
+   "accountRequired": "share agency reports",
+   "openToViewers": null,
+   "ownersOnly": null,
+   "status": null
+  },
+  {
+   "controller": "AgencyReportsController",
+   "handler": "approvals",
+   "method": "GET",
+   "path": "/v1/projects/:id/agency-approvals",
+   "guards": [
+    "TenantGuard"
+   ],
+   "headers": [
+    "Cache-Control: private, no-store"
+   ],
+   "integrationAccess": null,
+   "accountRequired": null,
+   "openToViewers": null,
+   "ownersOnly": null,
+   "status": null
+  },
+  {
+   "controller": "AgencyReportsController",
+   "handler": "withdraw",
+   "method": "DELETE",
+   "path": "/v1/projects/:id/agency-approvals/:approvalId",
+   "guards": [
+    "TenantGuard"
+   ],
+   "headers": [
+    "Cache-Control: private, no-store"
+   ],
+   "integrationAccess": null,
+   "accountRequired": "share agency reports",
+   "openToViewers": null,
+   "ownersOnly": null,
+   "status": null
+  },
+  {
+   "controller": "SharedAgencyController",
+   "handler": "view",
+   "method": "GET",
+   "path": "/v1/shared/agency-reports/:reportId",
+   "guards": [],
+   "headers": [
+    "Cache-Control: private, no-store"
+   ],
+   "integrationAccess": null,
+   "accountRequired": null,
+   "openToViewers": null,
+   "ownersOnly": null,
+   "status": null
+  }
+ ]
+}

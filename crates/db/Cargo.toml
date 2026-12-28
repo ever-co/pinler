@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-db"
+description = "Database connections, transactions limited to one workspace, and the migration sets of modules."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of this crate and of every crate with tables: a migrated database per test, the isolation probe.
+testing = ["dep:ever-pinler-test-utils"]
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-test-utils = { workspace = true, optional = true }
+
+async-trait.workspace = true
+sea-orm.workspace = true
+sea-orm-migration.workspace = true
+serde.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio.workspace = true
+url.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+ever-pinler-db = { path = ".", features = ["testing"] }
+tokio = { workspace = true, features = ["test-util"] }

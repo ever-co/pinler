@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The sentences that Pinler adds below a mail, in one language",
+  "type": "object",
+  "required": [ "language", "read_by", "read_on", "who", "who_with_name", "service", "marketing", "outreach" ],
+  "additionalProperties": false,
+  "properties": {
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}$"
+    },
+    "read_by": {
+      "description": "The person who speaks the language and has read the sentences. Without one nothing in this language can be approved.",
+      "type": [ "string", "null" ],
+      "minLength": 3
+    },
+    "read_on": {
+      "type": [ "string", "null" ],
+      "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+    },
+    "forms": {
+      "description": "The two ways to speak to somebody, in a language that has them.",
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 60 },
+      "maxItems": 2
+    },
+    "who": { "$ref": "#/$defs/sentence" },
+    "who_with_name": { "$ref": "#/$defs/sentence" },
+    "service": {
+      "type": "object",
+      "required": [ "why" ],
+      "additionalProperties": false,
+      "properties": {
+        "why": {
+          "anyOf": [
+            { "$ref": "#/$defs/sentence" },
+            { "$ref": "#/$defs/both" }
+          ],
+          "description": "Why somebody gets it."
+        }
+      }
+    },
+    "marketing": {
+      "type": "object",
+      "required": [ "why", "way_out" ],
+      "additionalProperties": false,
+      "properties": {
+        "why": {
+          "anyOf": [
+            { "$ref": "#/$defs/sentence" },
+            { "$ref": "#/$defs/both" }
+          ],
+          "description": "Why somebody gets it."
+        },
+        "way_out": { "$ref": "#/$defs/label" }
+      }
+    },
+    "outreach": {
+      "type": "object",
+      "required": [ "origin", "origin_told", "write_back", "way_out" ],
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "anyOf": [
+            { "$ref": "#/$defs/sentence" },
+            { "$ref": "#/$defs/both" }
+          ],
+          "description": "Where the address was found."
+        },
+        "origin_told": {
+          "anyOf": [
+            { "$ref": "#/$defs/sentence" },
+            { "$ref": "#/$defs/both" }
+          ],
+          "description": "Who gave it."
+        },
+        "write_back": {
+          "anyOf": [
+            { "$ref": "#/$defs/sentence" },
+            { "$ref": "#/$defs/both" }
+          ]
+        },
+        "way_out": { "$ref": "#/$defs/label" }
+      }
+    }
+  },
+  "$defs": {
+    "sentence": {
+      "type": "string",
+      "pattern": "^[^ ].{10,160}[.}]$"
+    },
+    "label": {
+      "description": "The words of a link.",
+      "type": "string",
+      "pattern": "^[^ .][^.]{2,40}$"
+    },
+    "both": {
+      "description": "One sentence for each of `forms`.",
+      "type": "object",
+      "minProperties": 2,
+      "maxProperties": 2,
+      "additionalProperties": { "$ref": "#/$defs/sentence" }
+    }
+  }
+}

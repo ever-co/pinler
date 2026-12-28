@@ -1,0 +1,32 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/suppliers.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "all ten answer collection routes preserve source and method using recorded protocol shapes / call 7 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.exa.ai/answer",
+        "body": {
+          "query": "Which source explains measurement?",
+          "stream": false
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "answer": "Example is a source.",
+          "citations": [
+            {
+              "url": "https://example.org/source",
+              "title": "Source"
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

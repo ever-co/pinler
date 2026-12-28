@@ -1,0 +1,25 @@
+{
+  "name": "ever-pinler",
+  "private": true,
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=26.15.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "test": "node --test scripts/*.test.mjs scripts/cli/*.test.mjs tools/*.test.mjs tests/*/*.test.mjs tests/record/*/*.test.mjs && turbo run test",
+    "type-check": "turbo run type-check",
+    "setup-local": "node scripts/setup.mjs",
+    "start": "node scripts/start.mjs",
+    "verify": "node scripts/verify.mjs",
+    "verify:rust": "node scripts/verify-rust.mjs"
+  },
+  "devDependencies": {
+    "turbo": "2.11.14",
+    "typescript": "7.0.2",
+    "@types/node": "26.6.12"
+  }
+}

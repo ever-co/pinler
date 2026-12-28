@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "What a personal text must not say",
+  "type": "object",
+  "required": [ "languages" ],
+  "additionalProperties": false,
+  "properties": {
+    "languages": {
+      "type": "object",
+      "required": [ "en", "de" ],
+      "propertyNames": {
+        "pattern": "^[a-z]{2}$"
+      },
+      "additionalProperties": { "$ref": "#/$defs/language" }
+    }
+  },
+  "$defs": {
+    "topic": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[^A-Z*]+[*]?$",
+        "minLength": 3
+      }
+    },
+    "language": {
+      "type": "object",
+      "required": [ "watched", "topics", "left_out" ],
+      "additionalProperties": false,
+      "properties": {
+        "watched": {
+          "description": "Phrases that tell somebody they were watched.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^A-Z*]+$",
+            "minLength": 6
+          }
+        },
+        "topics": {
+          "description": "A `*` at the end also finds longer words.",
+          "type": "object",
+          "required": [ "health", "faith", "politics", "origin", "sexuality", "union" ],
+          "additionalProperties": false,
+          "properties": {
+            "health": { "$ref": "#/$defs/topic" },
+            "faith": { "$ref": "#/$defs/topic" },
+            "politics": { "$ref": "#/$defs/topic" },
+            "origin": { "$ref": "#/$defs/topic" },
+            "sexuality": { "$ref": "#/$defs/topic" },
+            "union": { "$ref": "#/$defs/topic" }
+          }
+        },
+        "left_out": {
+          "description": "Words that would find too much. They must not come back.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zäöüß]+$"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@ever-pinler/runtime-api-client",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./api": "./src/api.ts",
+    "./platform": "./src/platform/index.ts",
+    "./example": "./src/example/index.ts",
+    "./audits": "./src/audits/index.ts",
+    "./chat": "./src/chat/index.ts"
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ever-pinler/runtime-strings": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

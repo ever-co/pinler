@@ -1,0 +1,6 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a listing badge links its image to the page that proves the listings","input":["https://app.example.com","plb_bbbbbbbbbbbbbbbbbbbbbb"],"output":{"markdown":"[![Sites that list this product](https://app.example.com/listed/plb_bbbbbbbbbbbbbbbbbbbbbb/badge.svg)](https://app.example.com/listed/plb_bbbbbbbbbbbbbbbbbbbbbb)","html":"<a href=\"https://app.example.com/listed/plb_bbbbbbbbbbbbbbbbbbbbbb\"><img src=\"https://app.example.com/listed/plb_bbbbbbbbbbbbbbbbbbbbbb/badge.svg\" alt=\"Sites that list this product\" height=\"20\"></a>"}}
+]
+}

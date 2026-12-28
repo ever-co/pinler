@@ -1,0 +1,9 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"input":[{"referringDomains":null,"monthlyVisits":null}],"output":false},
+{"input":[{"referringDomains":{"value":120,"readAt":"2026-12-10","runId":"run-1"},"monthlyVisits":null}],"output":true},
+{"input":[{"referringDomains":null,"monthlyVisits":{"value":120,"readAt":"2026-12-10","runId":"run-1"}}],"output":true},
+{"input":[{"referringDomains":{"value":120,"readAt":"2026-12-10","runId":"run-1"},"monthlyVisits":{"value":120,"readAt":"2026-12-10","runId":"run-1"}}],"output":true}
+]
+}

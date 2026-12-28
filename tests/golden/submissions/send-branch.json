@@ -1,0 +1,7 @@
+{
+"from": ["apps/api/src/github-send.ts"],
+"cases": [
+{"test":"apps/api/test/github-send.test.mjs: set-up of the file","input":[{"destinationId":"github:example-org/awesome-example","destinationRevision":1,"method":"github-pull-request","automation":"automatic","repository":"example-org/awesome-example","base":{"branch":"main","sha":"blob-1"},"branch":"pinler/add-pg-bridge","file":"README.md","entry":"- [Pg Bridge](https://github.com/example-org/pg-bridge) - Query PostgreSQL.","line":6,"before":null,"after":null,"section":"Databases","content":null,"pullRequest":{"title":"Add Pg Bridge","body":"Adds Pg Bridge."},"issue":null,"form":null,"checklist":[]},"0f1e2d3c-aaaa-bbbb-cccc-000000000000"],"output":"pinler/add-pg-bridge-0f1e2d3c"},
+{"test":"apps/api/test/github-send.test.mjs: each send writes on a branch of its own","input":[{"destinationId":"github:example-org/awesome-example","destinationRevision":1,"method":"github-pull-request","automation":"automatic","repository":"example-org/awesome-example","base":{"branch":"main","sha":"blob-1"},"branch":null,"file":"README.md","entry":"- [Pg Bridge](https://github.com/example-org/pg-bridge) - Query PostgreSQL.","line":6,"before":null,"after":null,"section":"Databases","content":null,"pullRequest":{"title":"Add Pg Bridge","body":"Adds Pg Bridge."},"issue":null,"form":null,"checklist":[]},"abcdef12-0000"],"output":"pinler/add-abcdef12"}
+]
+}

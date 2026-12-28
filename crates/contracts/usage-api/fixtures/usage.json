@@ -1,0 +1,11 @@
+{
+  "about": "Made-up months. Acme has its own limit of 10 units and used 7; every other workspace may use 100.",
+  "month": "2026-03",
+  "limits": {
+    "*": 100,
+    "01955000-0000-7000-8000-000000000ace": 10
+  },
+  "used": [
+    { "workspace": "01955000-0000-7000-8000-000000000ace", "metered_runs": 3, "additional_units": 4 }
+  ]
+}

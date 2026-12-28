@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-tool-template"
+description = "Fills in the request of a described tool and reads its answer, with limits on size, depth and steps."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-catalog-api.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-tool-runner-api.workspace = true
+
+base64.workspace = true
+jmespath.workspace = true
+percent-encoding.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+url.workspace = true

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+# A maker of models. Prices in US dollars per million tokens and per search, from the supplier's own page.
+id: mistral
+title: Mistral
+docs: https://docs.mistral.ai/inference/pricing
+checked: 2026-12-21
+address: https://api.mistral.ai/v1
+key_field: mistral_api_key
+routes:
+  - id: small
+    title: Mistral Small
+    model: mistral-small-latest
+    prices: { input: 0.15, output: 0.60 }
+  - id: large
+    title: Mistral Large
+    model: mistral-large-latest
+    prices: { input: 0.70, output: 2.10 }

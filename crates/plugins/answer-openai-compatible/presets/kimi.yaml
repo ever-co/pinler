@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+# Moonshot AI, international service. Its chat interface does not search; prices without a cached prompt.
+id: kimi
+title: Kimi
+docs: https://platform.kimi.ai/docs/api/chat.md
+checked: 2026-12-21
+address: https://api.moonshot.ai/v1
+key_field: kimi_api_key
+routes:
+  - id: k3-1-pro
+    title: Kimi K3.1 Pro
+    model: kimi-k3.1-pro
+    prices: { input: 2.00, output: 10.00 }
+  - id: k3
+    title: Kimi K3
+    model: kimi-k3
+    prices: { input: 3.00, output: 15.00 }

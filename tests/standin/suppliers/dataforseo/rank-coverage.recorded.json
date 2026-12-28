@@ -1,0 +1,424 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/rank-coverage.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "dataforseo distinguishes rank outcomes and chooses the best reported project position / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/serp/google/organic/live/advanced",
+        "body": [
+          {
+            "keyword": "field guide",
+            "location_name": "United States",
+            "language_code": "en",
+            "device": "desktop",
+            "depth": 20
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "result": [
+                {}
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo distinguishes rank outcomes and chooses the best reported project position / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/serp/google/organic/live/advanced",
+        "body": [
+          {
+            "keyword": "field guide",
+            "location_name": "United States",
+            "language_code": "en",
+            "device": "desktop",
+            "depth": 20
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": []
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo distinguishes rank outcomes and chooses the best reported project position / call 3 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/serp/google/organic/live/advanced",
+        "body": [
+          {
+            "keyword": "field guide",
+            "location_name": "United States",
+            "language_code": "en",
+            "device": "desktop",
+            "depth": 20
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": [
+                    {
+                      "type": "organic",
+                      "url": "not a URL"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo distinguishes rank outcomes and chooses the best reported project position / call 4 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/serp/google/organic/live/advanced",
+        "body": [
+          {
+            "keyword": "field guide",
+            "location_name": "United States",
+            "language_code": "en",
+            "device": "desktop",
+            "depth": 20
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": [
+                    {
+                      "type": "organic",
+                      "url": "https://www.google.com/goto?id=<key:2>"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo distinguishes rank outcomes and chooses the best reported project position / call 5 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/serp/google/organic/live/advanced",
+        "body": [
+          {
+            "keyword": "field guide",
+            "location_name": "United States",
+            "language_code": "en",
+            "device": "desktop",
+            "depth": 20
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": [
+                    {
+                      "type": "organic",
+                      "url": "https://outside.example/"
+                    },
+                    {
+                      "type": "organic",
+                      "url": "https://www.google.com/url?q=<key:2>"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo distinguishes rank outcomes and chooses the best reported project position / call 6 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/serp/google/organic/live/advanced",
+        "body": [
+          {
+            "keyword": "field guide",
+            "location_name": "United States",
+            "language_code": "en",
+            "device": "desktop",
+            "depth": 20
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": [
+                    {
+                      "type": "organic",
+                      "url": "https://outside.example/"
+                    },
+                    {
+                      "type": "organic",
+                      "url": "bad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo distinguishes rank outcomes and chooses the best reported project position / call 7 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/serp/google/organic/live/advanced",
+        "body": [
+          {
+            "keyword": "field guide",
+            "location_name": "United States",
+            "language_code": "en",
+            "device": "desktop",
+            "depth": 20
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": [
+                    {
+                      "type": "organic",
+                      "url": "https://outside.example/",
+                      "rank_group": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo distinguishes rank outcomes and chooses the best reported project position / call 8 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/serp/google/organic/live/advanced",
+        "body": [
+          {
+            "keyword": "field guide",
+            "location_name": "United States",
+            "language_code": "en",
+            "device": "desktop",
+            "depth": 20
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": [
+                    {
+                      "type": "organic",
+                      "url": "https://example.org/",
+                      "rank_group": -1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo distinguishes rank outcomes and chooses the best reported project position / call 9 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/serp/google/organic/live/advanced",
+        "body": [
+          {
+            "keyword": "field guide",
+            "location_name": "United States",
+            "language_code": "en",
+            "device": "desktop",
+            "depth": 20
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": [
+                    {
+                      "type": "organic",
+                      "url": "https://example.org/",
+                      "rank_group": 1.5
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo distinguishes rank outcomes and chooses the best reported project position / call 10 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/serp/google/organic/live/advanced",
+        "body": [
+          {
+            "keyword": "field guide",
+            "location_name": "United States",
+            "language_code": "en",
+            "device": "desktop",
+            "depth": 20
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": [
+                    {
+                      "type": "organic",
+                      "url": "https://example.org/missing"
+                    },
+                    {
+                      "type": "organic",
+                      "url": "https://example.org/second",
+                      "rank_group": 8
+                    },
+                    {
+                      "type": "organic",
+                      "url": "https://example.org/third",
+                      "rank_group": 3
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

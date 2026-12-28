@@ -1,0 +1,77 @@
+.section h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.section p {
+  margin: 8px 0;
+}
+.section form {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+.section form > button {
+  justify-self: start;
+}
+.section form p {
+  margin: 0;
+}
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 0.55fr);
+  gap: 16px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.secret {
+  font-family: var(--font-mono, ui-monospace), monospace;
+}
+.entries {
+  padding: 0;
+  margin: 16px 0 0;
+  list-style: none;
+}
+.entries li {
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+.entries li:last-child {
+  padding-bottom: 0;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.row h3 {
+  overflow-wrap: anywhere;
+}
+.dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 12px 0 0;
+}
+.dates dt {
+  font-size: 13px;
+  color: var(--secondary);
+}
+.dates dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.confirm {
+  margin: 12px 0 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--border);
+}
+@media (max-width: 380px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+}

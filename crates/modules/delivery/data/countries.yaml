@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: Apache-2.0
+# In which country a letter may go to somebody who did not ask for it. A letter is a first e-mail to a person or company.
+#
+# This is a reading for the product and no legal advice. `docs/delivery-countries.md` says what to read for each country.
+#
+# A row counts only when a person has read its source and put their name into `read_by`. Without a name it counts as
+# `consent`, whatever `letter` says. Countries without a row have the one of "*".
+#
+#   letter      allowed: to everybody · companies: to a company, never to a private person · consent: only who said yes
+#   must_say    what each letter holds
+#   read_on     the day on which the source was read, by a tool or a person, or null when nobody could read it yet
+countries:
+  "*":
+    newsletter: consent
+    letter: consent
+    note: Nobody has read the rules of this country for us yet.
+
+  US:
+    newsletter: consent
+    letter: allowed
+    must_say: [postal-address, way-out, source-of-address]
+    source: https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business
+    read_on: 2026-12-23
+    read_by: null
+    note: A letter needs a postal address and a way out that works for 30 days. Letters to businesses are no exception.
+
+  GB:
+    newsletter: consent
+    letter: companies
+    must_say: [postal-address, way-out, source-of-address]
+    source: https://www.legislation.gov.uk/uksi/2003/2426/regulation/22
+    read_on: 2026-12-23
+    read_by: null
+    note: The rule on consent speaks of individual subscribers. Persons, and firms that count as persons, have to say yes first.
+
+  DE:
+    newsletter: consent
+    letter: consent
+    source: https://www.gesetze-im-internet.de/englisch_uwg/englisch_uwg.html
+    read_on: 2026-12-23
+    read_by: null
+    note: Advertising by e-mail needs an express yes first, from businesses too.
+
+  FR:
+    newsletter: consent
+    letter: consent
+    source: https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel
+    read_on: 2026-12-23
+    read_by: null
+    note: Some letters to people in their job seem to be allowed. Until a person has read the text, everybody has to say yes first.
+
+  CA:
+    newsletter: consent
+    letter: consent
+    source: https://crtc.gc.ca/eng/com500/guide.htm
+    read_on: null
+    read_by: null
+    note: Some letters to businesses seem to be allowed. Until a person has read the text, everybody has to say yes first.

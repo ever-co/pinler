@@ -1,0 +1,85 @@
+{
+  "about": "Made-up answers in the documented form of the shared chat interface, as a server on this computer gives them, for the tests of this plugin. No answer was asked of a server.",
+  "exchanges": [
+    {
+      "name": "answers",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:11434/v1/chat/completions",
+        "headers": { "authorization": "Bearer made-up-server-key" },
+        "body": {
+          "model": "made-up-model",
+          "max_tokens": 100,
+          "stream": true,
+          "stream_options": { "include_usage": true },
+          "messages": [
+            { "role": "system", "content": "Answer in one sentence." },
+            { "role": "user", "content": "When is the salon open on Sundays?" }
+          ]
+        }
+      },
+      "answer": { "status": 200, "headers": { "content-type": "text/event-stream" }, "file": "answers.sse" }
+    },
+    {
+      "name": "a hosted server",
+      "request": { "method": "POST", "url": "https://models.example.com/v1/chat/completions", "body": { "model": "made-up-model" } },
+      "answer": { "status": 200, "headers": { "content-type": "text/event-stream" }, "file": "answers.sse" }
+    },
+    {
+      "name": "calls a tool",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:11434/v1/chat/completions",
+        "body": { "tools": [{ "type": "function", "function": { "name": "opening_hours", "parameters": { "type": "object" } } }] }
+      },
+      "answer": { "status": 200, "headers": { "content-type": "text/event-stream" }, "file": "calls-a-tool.sse" }
+    },
+    {
+      "name": "offers models",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:11434/v1/models",
+        "headers": { "authorization": "Bearer made-up-server-key" }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "object": "list",
+          "data": [
+            { "id": "made-up-model", "object": "model", "created": 1767225600, "owned_by": "library", "name": "Made-up model", "context_length": 200000 },
+            { "id": "made-up-small", "object": "model", "created": 1767225600, "owned_by": "library" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "busy",
+      "request": { "method": "POST", "url": "http://localhost:11434/v1/chat/completions" },
+      "answer": { "status": 503, "json": { "error": { "message": "the server is loading the model", "type": "server_error" } } }
+    },
+    {
+      "name": "refused",
+      "request": { "method": "POST", "url": "http://localhost:11434/v1/chat/completions" },
+      "answer": { "status": 400, "json": { "error": { "message": "invalid max_tokens", "type": "invalid_request_error" } } }
+    },
+    {
+      "name": "cut off",
+      "request": { "method": "POST", "url": "http://localhost:11434/v1/chat/completions" },
+      "answer": { "status": 200, "headers": { "content-type": "text/event-stream" }, "file": "cut.sse" }
+    },
+    {
+      "name": "over the limit",
+      "request": { "method": "POST", "url": "http://localhost:11434/v1/chat/completions" },
+      "answer": {
+        "status": 429,
+        "headers": { "retry-after": "30" },
+        "json": { "error": { "message": "Rate limit reached", "type": "rate_limit_error" } }
+      }
+    },
+    {
+      "name": "a revoked key",
+      "request": { "method": "POST", "url": "http://localhost:11434/v1/chat/completions" },
+      "answer": { "status": 401, "json": { "error": { "message": "Incorrect API key provided", "type": "invalid_request_error" } } }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-smtp-talk"
+description = "The few words of SMTP a sender of mail needs, over an encrypted connection of the host, with what a line that breaks means for the mail."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of what uses it: a mail server played in memory.
+testing = []
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-plugin-api.workspace = true
+
+base64.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

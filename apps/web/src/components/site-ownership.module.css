@@ -1,0 +1,23 @@
+.body {
+  display: grid;
+  gap: 16px;
+}
+.body p,
+.body ul {
+  margin: 0;
+}
+.body ul {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  list-style: none;
+}
+.body code {
+  overflow-wrap: anywhere;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}

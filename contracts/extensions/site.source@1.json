@@ -1,0 +1,1128 @@
+{
+  "contract": "site.source@1",
+  "envelope": {
+    "$defs": {
+      "Call": {
+        "additionalProperties": false,
+        "description": "What travels with every call beside its input. A member it does not know is refused, so a credential can never ride\nalong: credentials reach a plugin through its host handle, or beside the envelope in a transport of its own.",
+        "properties": {
+          "connection": {
+            "description": "The connected account the call uses, when there is one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "deadline": {
+            "description": "When the caller stops waiting.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/$defs/CallId",
+            "description": "The id of this call. A repeat carries the same one."
+          },
+          "workspace": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CallWorkspace"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The workspace. Absent when the contract keeps it from its plugins, or when the call is for the installation."
+          }
+        },
+        "required": [
+          "id",
+          "deadline"
+        ],
+        "type": "object"
+      },
+      "CallId": {
+        "description": "One call of a contract. A repeated call carries the same id, so the other side can notice it.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "CallWorkspace": {
+        "additionalProperties": false,
+        "description": "The workspace a call is made for, as much as the other side may know.",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/WorkspaceId",
+            "description": "Its id."
+          },
+          "kind": {
+            "$ref": "#/$defs/WorkspaceKind",
+            "description": "What kind it is."
+          }
+        },
+        "required": [
+          "id",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "ContractRef": {
+        "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*@[1-9][0-9]*$",
+        "type": "string"
+      },
+      "OperationName": {
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "WorkspaceId": {
+        "description": "A workspace: the row of the host's list every other table points at.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "WorkspaceKind": {
+        "description": "What kind of workspace it is.",
+        "oneOf": [
+          {
+            "const": "operator",
+            "description": "Named by the operator in the settings of the installation.",
+            "type": "string"
+          },
+          {
+            "const": "personal",
+            "description": "Belongs to one person with an account.",
+            "type": "string"
+          },
+          {
+            "const": "team",
+            "description": "Shared by people.",
+            "type": "string"
+          },
+          {
+            "const": "visitor",
+            "description": "Belongs to a visitor who has no account yet.",
+            "type": "string"
+          },
+          {
+            "const": "demo",
+            "description": "Belongs to the public demo.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "description": "A call in its JSON form. A member it does not know, such as credentials, is refused.",
+    "properties": {
+      "call": {
+        "$ref": "#/$defs/Call",
+        "description": "Who calls, for whom and until when."
+      },
+      "contract": {
+        "$ref": "#/$defs/ContractRef",
+        "description": "The contract and its major version."
+      },
+      "input": {
+        "description": "The input of the operation."
+      },
+      "operation": {
+        "$ref": "#/$defs/OperationName",
+        "description": "The operation."
+      }
+    },
+    "required": [
+      "contract",
+      "operation",
+      "call",
+      "input"
+    ],
+    "title": "Envelope",
+    "type": "object"
+  },
+  "error": {
+    "$defs": {
+      "Failure": {
+        "description": "What the caller does after a failure.",
+        "oneOf": [
+          {
+            "const": "retry",
+            "description": "Try again later. Never for an operation marked [`Resend::Never`].",
+            "type": "string"
+          },
+          {
+            "const": "permanent",
+            "description": "This call will never work.",
+            "type": "string"
+          },
+          {
+            "const": "halt",
+            "description": "Nothing with this account or this plugin will work until a person changes something.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Why a call failed.",
+    "properties": {
+      "code": {
+        "description": "A stable word for programs.",
+        "type": "string"
+      },
+      "kind": {
+        "$ref": "#/$defs/Failure",
+        "description": "What the caller does now."
+      },
+      "log": {
+        "description": "What happened, for the log. Never a secret, never shown to a person.",
+        "type": "string"
+      },
+      "person": {
+        "description": "The sentence a person may read, when the contract allows one.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "wait_seconds": {
+        "description": "How many seconds to wait before the next try, when the other side said so.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "kind",
+      "code",
+      "log"
+    ],
+    "title": "CallError",
+    "type": "object"
+  },
+  "operations": [
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "name": "describe",
+      "output": {
+        "$defs": {
+          "DataKind": {
+            "description": "What a source gives.",
+            "oneOf": [
+              {
+                "const": "search",
+                "description": "Clicks, impressions and positions of a search engine.",
+                "type": "string"
+              },
+              {
+                "const": "visits",
+                "description": "Visits to the site.",
+                "type": "string"
+              },
+              {
+                "const": "index",
+                "description": "Whether a page is in the search engine's index.",
+                "type": "string"
+              }
+            ]
+          },
+          "Measure": {
+            "description": "A measure of visits.",
+            "oneOf": [
+              {
+                "const": "sessions",
+                "description": "Visits that started on the page.",
+                "type": "string"
+              },
+              {
+                "const": "users",
+                "description": "People, as the service counts them.",
+                "type": "string"
+              },
+              {
+                "const": "key_events",
+                "description": "Actions the customer marked as goals: sign-ups, purchases.",
+                "type": "string"
+              },
+              {
+                "const": "revenue",
+                "description": "Money from those actions.",
+                "type": "string"
+              }
+            ]
+          },
+          "SearchType": {
+            "description": "Where a search result was shown. A source gives the types it has.",
+            "oneOf": [
+              {
+                "const": "web",
+                "description": "The usual list of results.",
+                "type": "string"
+              },
+              {
+                "const": "image",
+                "description": "Image results.",
+                "type": "string"
+              },
+              {
+                "const": "video",
+                "description": "Video results.",
+                "type": "string"
+              },
+              {
+                "const": "news",
+                "description": "The news part of the results.",
+                "type": "string"
+              },
+              {
+                "const": "discover",
+                "description": "The feed of a search engine's app.",
+                "type": "string"
+              },
+              {
+                "const": "google_news",
+                "description": "A search engine's own news service.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What a source gives, and its limits.",
+        "properties": {
+          "corrects_days": {
+            "description": "How many of the last days it may still change.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "engine": {
+            "description": "The search engine its search rows and index answers come from, such as `google` or `bing`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "gives": {
+            "description": "What it gives, at least one.",
+            "items": {
+              "$ref": "#/$defs/DataKind"
+            },
+            "type": "array"
+          },
+          "inspections_per_day": {
+            "description": "How many pages it inspects per property and day, for a source that gives the index.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "inspections_per_minute": {
+            "description": "How many pages it inspects per property and minute.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "keeps_days": {
+            "description": "How many days back it gives data.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "measures": {
+            "default": [],
+            "description": "The measures of visits it gives; empty when it gives no visits.",
+            "items": {
+              "$ref": "#/$defs/Measure"
+            },
+            "type": "array"
+          },
+          "rows_per_day": {
+            "description": "The most rows it gives for one day and search type, where it has a limit.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "search_types": {
+            "default": [],
+            "description": "The search types it gives; empty when it gives no search rows.",
+            "items": {
+              "$ref": "#/$defs/SearchType"
+            },
+            "type": "array"
+          },
+          "source_hosts": {
+            "default": false,
+            "description": "Whether its visit rows name the host a visit came from.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "gives",
+          "keeps_days",
+          "corrects_days"
+        ],
+        "title": "SourceDescription",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "name": "properties",
+      "output": {
+        "$defs": {
+          "PropertyScope": {
+            "description": "What a property covers.",
+            "properties": {
+              "kind": {
+                "$ref": "#/$defs/ScopeKind",
+                "description": "How."
+              },
+              "value": {
+                "description": "A host in lower case, or for [`ScopeKind::Prefix`] a full address.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "value"
+            ],
+            "type": "object"
+          },
+          "ScopeKind": {
+            "description": "How a property covers a site.",
+            "oneOf": [
+              {
+                "const": "domain",
+                "description": "A domain and every host under it. The value is the domain.",
+                "type": "string"
+              },
+              {
+                "const": "prefix",
+                "description": "The addresses that start with the value, a full address with its scheme and path.",
+                "type": "string"
+              },
+              {
+                "const": "site",
+                "description": "One site. The value is its host.",
+                "type": "string"
+              }
+            ]
+          },
+          "SourceProperty": {
+            "description": "What the account can read for one site.",
+            "properties": {
+              "id": {
+                "description": "Its id at the service, which every other operation takes.",
+                "type": "string"
+              },
+              "label": {
+                "description": "What a person recognises it by.",
+                "type": "string"
+              },
+              "scope": {
+                "$ref": "#/$defs/PropertyScope",
+                "description": "What it covers."
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "scope"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "items": {
+          "$ref": "#/$defs/SourceProperty"
+        },
+        "title": "Array_of_SourceProperty",
+        "type": "array"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "Day": {
+            "format": "date",
+            "type": "string"
+          },
+          "SearchType": {
+            "description": "Where a search result was shown. A source gives the types it has.",
+            "oneOf": [
+              {
+                "const": "web",
+                "description": "The usual list of results.",
+                "type": "string"
+              },
+              {
+                "const": "image",
+                "description": "Image results.",
+                "type": "string"
+              },
+              {
+                "const": "video",
+                "description": "Video results.",
+                "type": "string"
+              },
+              {
+                "const": "news",
+                "description": "The news part of the results.",
+                "type": "string"
+              },
+              {
+                "const": "discover",
+                "description": "The feed of a search engine's app.",
+                "type": "string"
+              },
+              {
+                "const": "google_news",
+                "description": "A search engine's own news service.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "One day of search rows of one search type.",
+        "properties": {
+          "day": {
+            "$ref": "#/$defs/Day",
+            "description": "The day."
+          },
+          "page_token": {
+            "description": "Where the page starts: the `next` of the page before, or nothing for the first.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "property": {
+            "description": "The property.",
+            "type": "string"
+          },
+          "search_type": {
+            "$ref": "#/$defs/SearchType",
+            "description": "The search type."
+          }
+        },
+        "required": [
+          "property",
+          "day",
+          "search_type"
+        ],
+        "title": "SearchDayAsk",
+        "type": "object"
+      },
+      "name": "search-day",
+      "output": {
+        "$defs": {
+          "Device": {
+            "description": "The device a search was made on.",
+            "oneOf": [
+              {
+                "const": "desktop",
+                "description": "A computer.",
+                "type": "string"
+              },
+              {
+                "const": "mobile",
+                "description": "A phone.",
+                "type": "string"
+              },
+              {
+                "const": "tablet",
+                "description": "A tablet.",
+                "type": "string"
+              },
+              {
+                "const": "unknown",
+                "description": "The source does not split by device.",
+                "type": "string"
+              }
+            ]
+          },
+          "SearchRow": {
+            "description": "Clicks, impressions and position of one query and page on one day.",
+            "properties": {
+              "clicks": {
+                "description": "Clicks.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "country": {
+                "description": "The country code the source gives, in capitals; empty when it does not split by country.",
+                "type": "string"
+              },
+              "device": {
+                "$ref": "#/$defs/Device",
+                "description": "The device."
+              },
+              "impressions": {
+                "description": "Times the page was shown.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "page": {
+                "description": "The full address of the page that was shown.",
+                "type": "string"
+              },
+              "position": {
+                "description": "The average position, 1 for the top; 0 when there were no impressions.",
+                "format": "double",
+                "type": "number"
+              },
+              "query": {
+                "description": "The query as the source gives it; empty for a source that gives pages only.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "query",
+              "page",
+              "country",
+              "device",
+              "clicks",
+              "impressions",
+              "position"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A page of the search rows of one day.",
+        "properties": {
+          "cut": {
+            "description": "The source stopped at its row limit, so the rows of this day are not all there.",
+            "type": "boolean"
+          },
+          "next": {
+            "description": "Where the next page starts, or nothing after the last one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rows": {
+            "description": "The rows, each with a key of its own on this day.",
+            "items": {
+              "$ref": "#/$defs/SearchRow"
+            },
+            "type": "array"
+          },
+          "settled": {
+            "description": "The source will not change this day again.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "rows",
+          "cut",
+          "settled"
+        ],
+        "title": "SearchDayPage",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "Day": {
+            "format": "date",
+            "type": "string"
+          },
+          "SearchType": {
+            "description": "Where a search result was shown. A source gives the types it has.",
+            "oneOf": [
+              {
+                "const": "web",
+                "description": "The usual list of results.",
+                "type": "string"
+              },
+              {
+                "const": "image",
+                "description": "Image results.",
+                "type": "string"
+              },
+              {
+                "const": "video",
+                "description": "Video results.",
+                "type": "string"
+              },
+              {
+                "const": "news",
+                "description": "The news part of the results.",
+                "type": "string"
+              },
+              {
+                "const": "discover",
+                "description": "The feed of a search engine's app.",
+                "type": "string"
+              },
+              {
+                "const": "google_news",
+                "description": "A search engine's own news service.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The totals of some days of one search type.",
+        "properties": {
+          "first": {
+            "$ref": "#/$defs/Day",
+            "description": "The first day."
+          },
+          "last": {
+            "$ref": "#/$defs/Day",
+            "description": "The last day, at most [`LONGEST_RANGE`] days after the first."
+          },
+          "property": {
+            "description": "The property.",
+            "type": "string"
+          },
+          "search_type": {
+            "$ref": "#/$defs/SearchType",
+            "description": "The search type."
+          },
+          "site": {
+            "description": "The host of the site the figures are for. A property that holds more than this site, such as a domain with a\nproject below it, gives those of this site and the hosts below it alone; a source that cannot tell them apart\nanswers [`SITE_NOT_SUPPORTED`]. Without it the whole property is asked for.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "property",
+          "first",
+          "last",
+          "search_type"
+        ],
+        "title": "SearchTotalsAsk",
+        "type": "object"
+      },
+      "name": "search-totals",
+      "output": {
+        "$defs": {
+          "Day": {
+            "format": "date",
+            "type": "string"
+          },
+          "Device": {
+            "description": "The device a search was made on.",
+            "oneOf": [
+              {
+                "const": "desktop",
+                "description": "A computer.",
+                "type": "string"
+              },
+              {
+                "const": "mobile",
+                "description": "A phone.",
+                "type": "string"
+              },
+              {
+                "const": "tablet",
+                "description": "A tablet.",
+                "type": "string"
+              },
+              {
+                "const": "unknown",
+                "description": "The source does not split by device.",
+                "type": "string"
+              }
+            ]
+          },
+          "SearchTotal": {
+            "description": "The totals of one day, country and device, the queries the source hides included.",
+            "properties": {
+              "clicks": {
+                "description": "Clicks.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "country": {
+                "description": "The country code the source gives, in capitals; empty when it does not split by country.",
+                "type": "string"
+              },
+              "day": {
+                "$ref": "#/$defs/Day",
+                "description": "The day."
+              },
+              "device": {
+                "$ref": "#/$defs/Device",
+                "description": "The device."
+              },
+              "impressions": {
+                "description": "Times a page of the site was shown.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "position": {
+                "description": "The average position, 1 for the top; 0 when there were no impressions.",
+                "format": "double",
+                "type": "number"
+              },
+              "settled": {
+                "description": "The source will not change this day again.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "day",
+              "country",
+              "device",
+              "clicks",
+              "impressions",
+              "position",
+              "settled"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "items": {
+          "$ref": "#/$defs/SearchTotal"
+        },
+        "title": "Array_of_SearchTotal",
+        "type": "array"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "Day": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "One day of visit rows.",
+        "properties": {
+          "day": {
+            "$ref": "#/$defs/Day",
+            "description": "The day."
+          },
+          "page_token": {
+            "description": "Where the page starts: the `next` of the page before, or nothing for the first.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "property": {
+            "description": "The property.",
+            "type": "string"
+          },
+          "site": {
+            "description": "The host of the site the figures are for. A property that holds more than this site, such as a domain with a\nproject below it, gives those of this site and the hosts below it alone; a source that cannot tell them apart\nanswers [`SITE_NOT_SUPPORTED`]. Without it the whole property is asked for.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "property",
+          "day"
+        ],
+        "title": "VisitDayAsk",
+        "type": "object"
+      },
+      "name": "visit-day",
+      "output": {
+        "$defs": {
+          "Money": {
+            "description": "An amount of money.",
+            "properties": {
+              "currency": {
+                "description": "The currency code, three capitals.",
+                "type": "string"
+              },
+              "micros": {
+                "description": "Millionths of the currency.",
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "micros",
+              "currency"
+            ],
+            "type": "object"
+          },
+          "VisitRow": {
+            "description": "Visits that started on one page, from one channel and source, on one day.",
+            "properties": {
+              "channel": {
+                "description": "The channel in the source's own words, when it gives one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "key_events": {
+                "description": "Goals reached; nothing when the source does not give the measure.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "page": {
+                "description": "The landing page: a path that starts with `/`, or a full address.",
+                "type": "string"
+              },
+              "revenue": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Money"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Money from goals; nothing when the source does not give the measure."
+              },
+              "sessions": {
+                "description": "Visits; nothing when the source does not give the measure.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "source": {
+                "description": "Where the visits came from: a host in lower case, or the source's own name for it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "users": {
+                "description": "People; nothing when the source does not give the measure.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "page"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A page of the visit rows of one day.",
+        "properties": {
+          "cut": {
+            "description": "The source may not count every visit of this day: it stopped at its row limit, held rows back, or estimated the\nfigures from a part of the visits.",
+            "type": "boolean"
+          },
+          "next": {
+            "description": "Where the next page starts, or nothing after the last one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rows": {
+            "description": "The rows.",
+            "items": {
+              "$ref": "#/$defs/VisitRow"
+            },
+            "type": "array"
+          },
+          "settled": {
+            "description": "The source will not change this day again.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "rows",
+          "cut",
+          "settled"
+        ],
+        "title": "VisitDayPage",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "One page to look up in the index.",
+        "properties": {
+          "address": {
+            "description": "The full address of the page.",
+            "type": "string"
+          },
+          "property": {
+            "description": "The property.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "property",
+          "address"
+        ],
+        "title": "InspectAsk",
+        "type": "object"
+      },
+      "name": "inspect",
+      "output": {
+        "$defs": {
+          "Inspection": {
+            "description": "What the index knows of one page.",
+            "properties": {
+              "coverage": {
+                "description": "What the source says about the page's coverage, in its words.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "indexed": {
+                "description": "Whether the page is in the index.",
+                "type": "boolean"
+              },
+              "last_crawl_at": {
+                "description": "When the search engine last read the page.",
+                "format": "date-time",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "report_link": {
+                "description": "The report of the page at the source: an `https` address of the source itself.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "verdict": {
+                "description": "The verdict in the source's words, such as `PASS` or `NEUTRAL`.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "indexed",
+              "verdict"
+            ],
+            "type": "object"
+          },
+          "InspectionRefused": {
+            "description": "Why the source would not say what its index knows of a page.",
+            "properties": {
+              "retry": {
+                "description": "Whether asking again later can help.",
+                "type": "boolean"
+              },
+              "sentence": {
+                "description": "What a person reads.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "sentence",
+              "retry"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "oneOf": [
+          {
+            "properties": {
+              "Ok": {
+                "$ref": "#/$defs/Inspection"
+              }
+            },
+            "required": [
+              "Ok"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "Err": {
+                "$ref": "#/$defs/InspectionRefused"
+              }
+            },
+            "required": [
+              "Err"
+            ],
+            "type": "object"
+          }
+        ],
+        "title": "Result_of_Inspection_or_InspectionRefused"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "name": "configured",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "boolean",
+        "type": "boolean"
+      },
+      "pieces": false,
+      "resend": "safe"
+    }
+  ],
+  "seam": "connection"
+}

@@ -1,0 +1,620 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  /* A column of the frame: header, the conversation that scrolls, the question at the bottom. */
+  .panel {
+    grid-area: conversation;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100dvh;
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    color: var(--text);
+  }
+  /*
+   * The frame gives a docked chat the column `--panel-width`. The chat says its width on its own element, in steps of
+   * 16 px and never more than half the window, so the frame needs no word from it and no style is written by a script.
+   */
+  :global(.app-shell):has(.panel[data-width='320']) {
+    --panel-width: min(320px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='336']) {
+    --panel-width: min(336px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='352']) {
+    --panel-width: min(352px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='368']) {
+    --panel-width: min(368px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='384']) {
+    --panel-width: min(384px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='400']) {
+    --panel-width: min(400px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='416']) {
+    --panel-width: min(416px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='432']) {
+    --panel-width: min(432px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='448']) {
+    --panel-width: min(448px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='464']) {
+    --panel-width: min(464px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='480']) {
+    --panel-width: min(480px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='496']) {
+    --panel-width: min(496px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='512']) {
+    --panel-width: min(512px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='528']) {
+    --panel-width: min(528px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='544']) {
+    --panel-width: min(544px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='560']) {
+    --panel-width: min(560px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='576']) {
+    --panel-width: min(576px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='592']) {
+    --panel-width: min(592px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='608']) {
+    --panel-width: min(608px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='624']) {
+    --panel-width: min(624px, 50vw);
+  }
+  :global(.app-shell):has(.panel[data-width='640']) {
+    --panel-width: min(640px, 50vw);
+  }
+  .panel[hidden] {
+    display: none;
+  }
+  .panel[data-place='left'] {
+    border-inline-end: 1px solid var(--border);
+  }
+  .panel[data-place='right'] {
+    border-inline-start: 1px solid var(--border);
+  }
+  /* The whole page reads like a document: one column of comfortable length in the middle. */
+  .panel[data-place='full'] .body,
+  .panel[data-place='full'] .composer {
+    width: 100%;
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 8px 8px 8px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .iconButton {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--control-radius);
+    background: transparent;
+    color: var(--secondary);
+    cursor: pointer;
+    list-style: none;
+  }
+  .iconButton:hover {
+    color: var(--text);
+    background: var(--subtle);
+  }
+  .iconButton[aria-pressed='true'] {
+    color: var(--text);
+    background: var(--tint);
+  }
+  .iconButton svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .earlier {
+    display: flex;
+    padding-top: 8px;
+  }
+
+  .body {
+    container: conversation / size;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px;
+    overscroll-behavior: contain;
+  }
+
+  .welcome {
+    display: grid;
+    gap: 12px;
+    padding-top: 8px;
+  }
+  .welcomeTitle {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .ideas {
+    display: grid;
+    gap: 8px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .idea {
+    width: 100%;
+    min-height: 36px;
+    justify-content: flex-start;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--control-radius);
+    background: var(--bg);
+    color: var(--text);
+    font-weight: 400;
+    text-align: start;
+    white-space: normal;
+    line-height: 1.4;
+  }
+  .idea:hover:not(:disabled) {
+    border-color: var(--secondary);
+  }
+
+  /* The questions that need no model: words to pick, quieter than the ideas and as many in a row as fit. */
+  .ownGroup {
+    display: grid;
+    gap: 4px;
+    margin-block: 8px 4px;
+  }
+  .ownTitle {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .ownQuestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ownQuestion {
+    min-height: 36px;
+    padding: 4px 12px;
+    background: var(--bg);
+    font-size: 13px;
+    font-weight: 400;
+    text-align: start;
+    white-space: normal;
+  }
+  /* What stands between the conversation and the field: the questions again, and whether a model is there. */
+  .dock {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+    padding: 12px 16px 0;
+    border-top: 1px solid var(--border);
+  }
+  .dock + .composer {
+    border-top: 0;
+  }
+
+  /* What a feature answers with: paragraphs, and rows of a link, a small line and what can be done with it. */
+  .ownAnswer {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    container: own-answer / inline-size;
+  }
+  /* The newest answer reaches to the end of the panel, so its question can stand on top while it is read. */
+  .ownReply:last-child {
+    align-content: start;
+    min-height: calc(100cqh - 80px);
+  }
+  .ownAnswer p {
+    margin: 0;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .ownAnswer ul {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    border-block-end: 1px solid var(--border);
+    list-style: none;
+  }
+  .ownAnswer li {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    min-width: 0;
+    padding-block: 12px;
+    border-block-start: 1px solid var(--border);
+  }
+  /* An answer that begins with its rows has no line above the first one. */
+  .ownAnswer ul:first-child > li:first-child {
+    padding-block-start: 4px;
+    border-block-start: 0;
+  }
+  .ownAnswer li a {
+    overflow-wrap: anywhere;
+  }
+  .ownAnswer small {
+    color: var(--secondary);
+    font-size: 13px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .messages {
+    display: grid;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .message {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  .author {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--secondary);
+  }
+  .message[data-author='person'] {
+    justify-items: end;
+    scroll-margin-top: 16px;
+  }
+  .message[data-author='person'] .paragraph {
+    max-width: 88%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--tint);
+  }
+  .paragraph {
+    margin: 0;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .aboutPage {
+    justify-self: start;
+    font-size: 13px;
+  }
+  .context {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    font-size: 12px;
+    color: var(--secondary);
+  }
+
+  /* The steps are a quiet list with a line down its side, so the words around them stay the main thing. */
+  .steps {
+    display: grid;
+    gap: 4px;
+    margin: 4px 0;
+    padding: 0 0 0 12px;
+    border-inline-start: 2px solid var(--border);
+    list-style: none;
+  }
+  .step {
+    display: grid;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .stepLine {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .stepIcon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--secondary);
+  }
+  .step[data-state='running'] .stepIcon {
+    animation: spin 1s linear infinite;
+  }
+  .step[data-state='failed'] .stepIcon {
+    color: var(--error);
+  }
+  .step[data-state='waiting'] .stepIcon {
+    color: var(--text);
+  }
+  .stepTool {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .stepState {
+    margin-inline-start: auto;
+    color: var(--secondary);
+    white-space: nowrap;
+  }
+
+  .decision {
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--control-radius);
+    background: var(--surface);
+  }
+  /* The price stands on its own line, never broken. */
+  .price {
+    display: block;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  /* Every value a yes decides, whole: a person approves nothing they cannot read. */
+  .decided {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+  }
+  .decided dt {
+    color: var(--secondary);
+    font-size: 12px;
+  }
+  .decided dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+  /* Opens the rest of a long value, in the line where the value stops. */
+  .more {
+    min-height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--secondary);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+  .more:hover {
+    color: var(--text);
+  }
+  .decisionActions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .card {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--control-radius);
+    background: var(--bg);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .card:hover {
+    border-color: var(--secondary);
+  }
+  .card svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .writing {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 13px;
+    color: var(--secondary);
+  }
+  .spin {
+    width: 16px;
+    height: 16px;
+    animation: spin 1s linear infinite;
+  }
+  .note {
+    margin: 0;
+    font-size: 13px;
+    color: var(--secondary);
+  }
+  /* The shortcut as keys on a keyboard. */
+  .key {
+    display: inline-block;
+    min-width: 20px;
+    padding: 0 4px;
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--secondary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 18px;
+    text-align: center;
+  }
+  .failure {
+    margin: 0;
+    font-size: 13px;
+    color: var(--error);
+  }
+  .visitor {
+    margin: 0;
+    padding: 0 16px 12px;
+    font-size: 13px;
+    color: var(--secondary);
+  }
+  .setup {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+
+  .composer {
+    display: grid;
+    gap: 8px;
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--border);
+  }
+  .question textarea {
+    width: 100%;
+    min-height: 64px;
+    max-height: 240px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--control-radius);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    line-height: 1.45;
+    resize: vertical;
+  }
+  .composerActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .composerActions svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* The free edge: an 8 px gutter that drags, with a hairline that shows on hover and in the focus colour. */
+  .edge {
+    position: absolute;
+    inset-block: 0;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    width: 8px;
+    cursor: col-resize;
+    touch-action: none;
+    outline: none;
+  }
+  .edge[data-side='left'] {
+    inset-inline-end: -4px;
+  }
+  .edge[data-side='right'] {
+    inset-inline-start: -4px;
+  }
+  .edgeLine {
+    width: 1px;
+    height: 100%;
+    background: transparent;
+    transition: background-color 120ms ease-out;
+  }
+  /* The grip in the middle of the edge says it moves. */
+  .grip {
+    position: absolute;
+    top: 50%;
+    width: 4px;
+    height: 24px;
+    border-radius: 2px;
+    background: var(--border);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .edge:hover .grip,
+  .edge:focus-visible .grip {
+    background: var(--secondary);
+  }
+  .edge:hover .edgeLine {
+    background: var(--secondary);
+  }
+  .edge:focus-visible .edgeLine {
+    width: 2px;
+    background: var(--accent);
+  }
+
+  /*
+   * Narrower than two columns, the frame shows an open chat alone: it takes the screen, and closing it gives the page
+   * back. Where it stands does not matter there, so its place buttons and its edge go.
+   */
+  @media (max-width: 1050px) {
+    .panel:not([hidden]) {
+      border: 0;
+    }
+    .placeButton,
+    .edge {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spin,
+    .step[data-state='running'] .stepIcon {
+      animation: none;
+    }
+  }
+
+  /* Read by a screen reader, not shown. */
+  .offscreen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "pinler": {
+      "url": "https://mcp.pinler.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:PINLER_WORKSPACE_KEY}"
+      }
+    }
+  }
+}

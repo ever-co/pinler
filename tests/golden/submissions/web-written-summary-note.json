@@ -1,0 +1,6 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a connected model is offered only where the destination takes generated text","input":["Claude",{"writerId":"claude","summary":"Runs read-only SQL for agents.","entry":"Runs read-only SQL for agents.","maxLength":80,"model":"test-model","inputTokens":200,"outputTokens":20}],"output":"Claude wrote this from your product profile, 30 of 80 characters. Read it before you use it."}
+]
+}

@@ -1,0 +1,6 @@
+{
+"from": ["apps/api/src/outreach-notices.ts"],
+"cases": [
+{"note":"the operations of the records","input":[],"output":{"outreachReply":"outreach-reply","pitchDraft":"pitch-draft","placementCheck":"placement-check"}}
+]
+}

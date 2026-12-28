@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=words.schema.json
+# Die Sätze um ein Signal herum, auf Deutsch. Der Satz eines Signals selbst steht in der Datei seiner Art.
+
+# „Woher wissen wir das?“ bei einer Zahl.
+how_we_know:
+  thousands: "."
+  decimal: ","
+  usual: "Üblich: {least} bis {most} am Tag in den letzten {days} Tagen. {day}: {value}."
+  usual_one: "Üblich: {least} am Tag in den letzten {days} Tagen. {day}: {value}."
+  quiet: "{days} Tage lang nichts. {day}: {value}."
+  rises: "{short} am Tag in den letzten {short_days} Tagen, {long} am Tag in den letzten {long_days}. {day}: {value}."
+  line: "Vorher {before}, am {day} {value}. Die Grenze ist {line}."
+
+# Was neben einem Signal steht, egal welcher Art.
+beside:
+  happened: "Geschehen am {day}, gefunden am {found}."
+  seen: "Gesehen am {found}. Die Quelle nennt keinen Tag."
+  open: "Quelle öffnen"
+  has_word: "Enthält das Wort *{word}*."
+  more_that_day: { one: "Noch eines vom selben Tag.", many: "Noch {n} vom selben Tag." }
+  source_gone: "Die Quelle antwortet seit {day} mit {status}."
+  at_the_start: "{n} waren am Anfang schon da. Nur was später kommt, ist ein Signal."
+  text_gone: "Der Text wurde {days} Tage behalten. Titel, Link und Tag bleiben."

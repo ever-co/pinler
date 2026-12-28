@@ -1,0 +1,18 @@
+{
+"from": ["apps/api/src/research.service.ts"],
+"cases": [
+{"name":"an object","input":[{"b":1,"a":2}],"output":"{\"a\":2,\"b\":1}"},
+{"name":"a list keeps its order","input":[[3,1,2]],"output":"[3,1,2]"},
+{"name":"objects inside lists are sorted","input":[[{"b":1,"a":{"d":1,"c":2}}]],"output":"[{\"a\":{\"c\":2,\"d\":1},\"b\":1}]"},
+{"name":"whole-number names first in number order","input":[{"2":3,"10":2,"b":1,"a":4,"-1":5,"01":6,"1.5":7}],"output":"{\"2\":3,\"10\":2,\"-1\":5,\"01\":6,\"1.5\":7,\"a\":4,\"b\":1}"},
+{"name":"upper case before lower case","input":[{"b":1,"B":2,"a":3,"A":4}],"output":"{\"A\":4,\"B\":2,\"a\":3,\"b\":1}"},
+{"name":"names outside ASCII by code units","input":[{"é":1,"e":2,"f":3,"😀":4,"ﬀ":5,"𐀀":6}],"output":"{\"e\":2,\"f\":3,\"é\":1,\"𐀀\":6,\"😀\":4,\"ﬀ\":5}"},
+{"name":"numbers","input":[{"whole":3,"fraction":2.5,"large":1e+21,"small":1e-7,"negative":0,"exponent":1000}],"output":"{\"exponent\":1000,\"fraction\":2.5,\"large\":1e+21,\"negative\":0,\"small\":1e-7,\"whole\":3}"},
+{"name":"texts that need escapes","input":[{"text":"line\nbreak \"quoted\" \\ \u0001  "}],"output":"{\"text\":\"line\\nbreak \\\"quoted\\\" \\\\ \\u0001  \"}"},
+{"name":"null and booleans","input":[{"n":null,"t":true,"f":false}],"output":"{\"f\":false,\"n\":null,\"t\":true}"},
+{"name":"empty object and list","input":[{"o":{},"l":[]}],"output":"{\"l\":[],\"o\":{}}"},
+{"name":"a plain text","input":["text"],"output":"\"text\""},
+{"name":"a number","input":[42],"output":"42"},
+{"name":"null","input":[null],"output":"null"}
+]
+}

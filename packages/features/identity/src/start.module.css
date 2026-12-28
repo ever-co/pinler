@@ -1,0 +1,66 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* The start page. The request stands large beside a quiet card, as the question it becomes in Ever SI. */
+@layer parts {
+  .asked {
+    font-size: 28px;
+    line-height: 1.2;
+    margin: 8px 0 16px;
+  }
+  .request {
+    max-width: 48ch;
+    margin: 0;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--panel-radius);
+    background: var(--bg);
+    font-size: 18px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+  .card {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    min-width: 0;
+  }
+  .card > h2,
+  .card > p {
+    margin: 0;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+  }
+  .spinner {
+    flex: none;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    color: var(--muted);
+    animation: turn 1s linear infinite;
+  }
+  .note {
+    color: var(--secondary);
+  }
+  .message {
+    overflow-wrap: anywhere;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+  }
+  @keyframes turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spinner {
+      animation: none;
+    }
+  }
+}

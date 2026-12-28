@@ -1,0 +1,12 @@
+{
+  "name": "pinler",
+  "description": "Connects Pinler's MCP server and teaches its research, submission, content and alert loops.",
+  "author": {
+    "name": "Ever Co.",
+    "url": "https://ever.co"
+  },
+  "homepage": "https://docs.pinler.com/agent-skill/",
+  "repository": "https://github.com/ever-co/pinler",
+  "license": "Apache-2.0",
+  "keywords": ["mcp", "search-research", "ai-answers", "submissions", "content"]
+}

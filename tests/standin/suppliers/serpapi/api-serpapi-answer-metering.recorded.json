@@ -1,0 +1,224 @@
+{
+  "about": "Requests the old code sent in the old test or fixture apps/api/test/serpapi-answer-metering.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "answer estimates, reservations and supplier receipts distinguish continuations from archive reads / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google_ai_mode",
+          "q": "Who is cited?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "Success"
+          },
+          "text_blocks": [
+            {
+              "snippet": "Observed."
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "answer estimates, reservations and supplier receipts distinguish continuations from archive reads / call 10 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google",
+          "q": "Who is cited?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "Success"
+          },
+          "ai_overview": {
+            "reconstructed_markdown": "An observed answer.",
+            "page_token": "unused"
+          }
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "answer estimates, reservations and supplier receipts distinguish continuations from archive reads / call 13 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google",
+          "q": "Who is cited?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "Success"
+          }
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "answer estimates, reservations and supplier receipts distinguish continuations from archive reads / call 16 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google",
+          "q": "Who is cited?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "Success"
+          },
+          "ai_overview": {
+            "page_token": "continue",
+            "text_blocks": []
+          }
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "answer estimates, reservations and supplier receipts distinguish continuations from archive reads / call 16 / request 2",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google_ai_overview",
+          "page_token": "continue"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "Processing"
+          }
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "answer estimates, reservations and supplier receipts distinguish continuations from archive reads / call 16 / request 3",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/searches/aaaaaaaaaaaaaaaaaaaaaaaa.json"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "Success"
+          },
+          "ai_overview": {
+            "text_blocks": [
+              {
+                "snippet": "Collected from the archive."
+              }
+            ]
+          }
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "answer estimates, reservations and supplier receipts distinguish continuations from archive reads / call 19 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google",
+          "q": "Who is cited?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "Success"
+          },
+          "ai_overview": {
+            "page_token": "continue",
+            "text_blocks": []
+          }
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "answer estimates, reservations and supplier receipts distinguish continuations from archive reads / call 19 / request 2",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google_ai_overview",
+          "page_token": "continue"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "error": "fixture continuation failure"
+        }
+      },
+      "times": 1
+    }
+  ]
+}

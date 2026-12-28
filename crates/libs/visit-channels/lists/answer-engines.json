@@ -1,0 +1,17 @@
+{
+  "about": "Hosts a visit comes from when a person followed a link in an answer engine, each with the id of the engine. Read when visits are read: a change here changes the answers without an import. A host also covers the hosts under it.",
+  "engines": [
+    { "host": "chatgpt.com", "engine": "openai" },
+    { "host": "chat.openai.com", "engine": "openai" },
+    { "host": "perplexity.ai", "engine": "perplexity" },
+    { "host": "gemini.google.com", "engine": "gemini" },
+    { "host": "claude.ai", "engine": "anthropic" },
+    { "host": "grok.com", "engine": "xai" },
+    { "host": "chat.mistral.ai", "engine": "mistral" },
+    { "host": "chat.deepseek.com", "engine": "deepseek" },
+    { "host": "kimi.com", "engine": "kimi" },
+    { "host": "kimi.moonshot.cn", "engine": "kimi" },
+    { "host": "chat.qwen.ai", "engine": "qwen" },
+    { "host": "doubao.com", "engine": "doubao" }
+  ]
+}

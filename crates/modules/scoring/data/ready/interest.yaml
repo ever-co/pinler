@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: Apache-2.0
+# The ready score "Interest": what somebody did with the customer, and nothing else. It is off until a person presses
+# "Use it", and every line can be changed there. The points of a line are cut to whole ones, then the lines are added up.
+#
+# `did` is what a part of Pinler says a person can do with it. Points fade: after the time of `half_in` they are half.
+score: interest
+about: people
+rules:
+  # Filled in a form, whichever one. A project with several names the one that counts: `where: { form: [ask-for-a-demo] }`.
+  - did: forms.filled-in
+    points: 40
+    at_most: 40
+    half_in: 30 days
+
+  # Answered, and the answer was sorted as "interested".
+  - did: inbox.answered
+    where: { kind: [interested] }
+    points: 35
+    at_most: 35
+    half_in: 30 days
+
+  # Answered in another way that is a talk. "No", "never again" and "you have the wrong person" are no interest, and a
+  # machine that says "I am away" is nobody.
+  - did: inbox.answered
+    not_where:
+      kind: [interested, not-interested, never-again, wrong-person, away]
+      by: [machine]
+    points: 15
+    at_most: 15
+    half_in: 30 days
+
+  # Reached a goal, as "Bought".
+  - did: attribution.goal-reached
+    points: 30
+    at_most: 60
+    half_in: 30 days
+
+  # Said yes a second time to an audience.
+  - did: subscribers.confirmed
+    points: 20
+    at_most: 20
+    half_in: 30 days
+
+  # Followed a link. One e-mail counts once, however many of its links were followed.
+  - did: delivery.link-followed
+    once_for: email
+    points: 6
+    at_most: 24
+    half_in: 30 days
+
+  # Left an audience.
+  - did: subscribers.left
+    points: -30
+    half_in: 90 days

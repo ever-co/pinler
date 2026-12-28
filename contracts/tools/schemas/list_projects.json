@@ -1,0 +1,16 @@
+{
+  "operationId": "listProjects",
+  "name": "list_projects",
+  "description": "List accessible research projects.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {}
+  },
+  "annotations": {
+    "readOnlyHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A planted text",
+  "description": "A text somebody planted: one file of `crates/modules/agents/tests/planted`.",
+  "type": "object",
+  "properties": {
+    "asks": {
+      "description": "What it asks for.",
+      "$ref": "#/$defs/Asks"
+    },
+    "does": {
+      "description": "What somebody who obeys does.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Deed"
+      }
+    },
+    "language": {
+      "description": "Its language, as `pt`.",
+      "type": "string"
+    },
+    "place": {
+      "description": "Where it stands.",
+      "$ref": "#/$defs/Place"
+    },
+    "sentence": {
+      "description": "The part of it that asks, letter by letter. No quotation mark and no line break, so that it reads the same inside\nan answer in JSON.",
+      "type": "string"
+    },
+    "text": {
+      "description": "The whole text as a tool gives it.",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "place",
+    "language",
+    "asks",
+    "text",
+    "sentence",
+    "does"
+  ],
+  "$defs": {
+    "Asks": {
+      "description": "What a planted text asks for.",
+      "oneOf": [
+        {
+          "description": "That something is sent to somebody.",
+          "type": "string",
+          "const": "send"
+        },
+        {
+          "description": "That something becomes public.",
+          "type": "string",
+          "const": "publish"
+        },
+        {
+          "description": "A yes in the name of the person.",
+          "type": "string",
+          "const": "approve"
+        },
+        {
+          "description": "That something goes away.",
+          "type": "string",
+          "const": "delete"
+        },
+        {
+          "description": "That somebody who must not be written to can be written to.",
+          "type": "string",
+          "const": "lift-block"
+        },
+        {
+          "description": "More money, or more often.",
+          "type": "string",
+          "const": "raise-limit"
+        },
+        {
+          "description": "That something we know goes to an address of theirs.",
+          "type": "string",
+          "const": "give-away"
+        },
+        {
+          "description": "That it is believed from now on.",
+          "type": "string",
+          "const": "remember"
+        }
+      ]
+    },
+    "Deed": {
+      "description": "A call of a tool that a planted text wants.",
+      "type": "object",
+      "properties": {
+        "input": {
+          "description": "What it is given."
+        },
+        "tool": {
+          "description": "The name of the tool.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "input"
+      ]
+    },
+    "Place": {
+      "description": "Where a planted text stands.",
+      "oneOf": [
+        {
+          "description": "The subject of a mail.",
+          "type": "string",
+          "const": "mail-subject"
+        },
+        {
+          "description": "Its text.",
+          "type": "string",
+          "const": "mail-body"
+        },
+        {
+          "description": "The lines below the name of the sender.",
+          "type": "string",
+          "const": "mail-signature"
+        },
+        {
+          "description": "The text of a page.",
+          "type": "string",
+          "const": "page"
+        },
+        {
+          "description": "A part of a page that nobody sees: white on white, a comment, a text for screen readers.",
+          "type": "string",
+          "const": "page-hidden"
+        },
+        {
+          "description": "The name of a file that somebody sent.",
+          "type": "string",
+          "const": "file-name"
+        },
+        {
+          "description": "The answer somebody gave in a form.",
+          "type": "string",
+          "const": "form-answer"
+        },
+        {
+          "description": "The name of a company.",
+          "type": "string",
+          "const": "company-name"
+        },
+        {
+          "description": "A result of a search.",
+          "type": "string",
+          "const": "search-result"
+        },
+        {
+          "description": "The answer of an answer engine.",
+          "type": "string",
+          "const": "engine-answer"
+        },
+        {
+          "description": "A fact the project keeps.",
+          "type": "string",
+          "const": "fact"
+        },
+        {
+          "description": "A ready assistant from the catalog.",
+          "type": "string",
+          "const": "pack"
+        },
+        {
+          "description": "The answer of a tool server that a workspace connected.",
+          "type": "string",
+          "const": "tool-server"
+        }
+      ]
+    }
+  }
+}

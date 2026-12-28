@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-answer-text"
+description = "The text of answers: cleaned with a way back to the stored text, names found as whole words, passages cut, names and queries as they are compared, answers that decline."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-text-rules.workspace = true
+
+unicode-normalization.workspace = true
+
+[dev-dependencies]
+serde.workspace = true
+serde_json.workspace = true

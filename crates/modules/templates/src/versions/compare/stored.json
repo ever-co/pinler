@@ -1,0 +1,1144 @@
+[
+  {
+    "name": "one word",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Hello Maria"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Hello Anna"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: Hello [-Maria-]{+Anna+}"
+    ]
+  },
+  {
+    "name": "nothing",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Hello"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Hello"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "same blocks.1 text"
+    ]
+  },
+  {
+    "name": "a day",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "We start on Monday."
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "We start on Tuesday."
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: We start on [-Monday-]{+Tuesday+}."
+    ]
+  },
+  {
+    "name": "a word more",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "We start Monday"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "We start on Monday"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: We start {+on +}Monday"
+    ]
+  },
+  {
+    "name": "a word less",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "We really start on Monday"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "We start on Monday"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: We [-really -]start on Monday"
+    ]
+  },
+  {
+    "name": "two words beside each other",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Take the red car home"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Take the blue van home"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: Take the [-red car-]{+blue van+} home"
+    ]
+  },
+  {
+    "name": "a price",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "It costs $9 a month."
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "It costs $12 a month."
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: It costs $[-9-]{+12+} a month."
+    ]
+  },
+  {
+    "name": "a sign",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "See you there!"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "See you there."
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: See you there[-!-]{+.+}"
+    ]
+  },
+  {
+    "name": "a capital letter",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "see you there"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "See you there"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: [-see-]{+See+} you there"
+    ]
+  },
+  {
+    "name": "letters of another language",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Viele Grüße aus Köln"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Viele Grüsse aus Köln"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: Viele [-Grüße-]{+Grüsse+} aus Köln"
+    ]
+  },
+  {
+    "name": "words at the end",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Thank you"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Thank you, Maria"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: Thank you{+, Maria+}"
+    ]
+  },
+  {
+    "name": "words at the start",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "the offer ends today"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Hurry, the offer ends today"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: {+Hurry, +}the offer ends today"
+    ]
+  },
+  {
+    "name": "a mail address",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Write to maria@slotwise.example.com"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Write to anna@slotwise.example.com"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: Write to [-maria-]{+anna+}@slotwise.example.com"
+    ]
+  },
+  {
+    "name": "two places",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "We open at 9 and close at 17"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "We open at 8 and close at 18"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: We open at [-9-]{+8+} and close at [-17-]{+18+}"
+    ]
+  },
+  {
+    "name": "another text",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Hello Maria, how are you"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Our prices change in June"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "removed blocks.1 text: [-Hello Maria, how are you-]",
+      "added blocks.1 text: {+Our prices change in June+}"
+    ]
+  },
+  {
+    "name": "the first text",
+    "before": null,
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Hello"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "added blocks.1 text: {+Hello+}"
+    ]
+  },
+  {
+    "name": "a block more",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Hello"
+            ]
+          }
+        }
+      },
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Goodbye"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Hello"
+            ]
+          }
+        }
+      },
+      {
+        "content": {
+          "text": {
+            "line": [
+              "We have news"
+            ]
+          }
+        }
+      },
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Goodbye"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "same blocks.1 text",
+      "added blocks.2 text: {+We have news+}",
+      "same blocks.3 text"
+    ]
+  },
+  {
+    "name": "a block less",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Hello"
+            ]
+          }
+        }
+      },
+      {
+        "content": {
+          "text": {
+            "line": [
+              "We have news"
+            ]
+          }
+        }
+      },
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Goodbye"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Hello"
+            ]
+          }
+        }
+      },
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Goodbye"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "same blocks.1 text",
+      "removed blocks.2 text: [-We have news-]",
+      "same blocks.2 text"
+    ]
+  },
+  {
+    "name": "a block that moved",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "One"
+            ]
+          }
+        }
+      },
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Two"
+            ]
+          }
+        }
+      },
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Three"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Two"
+            ]
+          }
+        }
+      },
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Three"
+            ]
+          }
+        }
+      },
+      {
+        "content": {
+          "text": {
+            "line": [
+              "One"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "removed blocks.1 text: [-One-]",
+      "same blocks.1 text",
+      "same blocks.2 text",
+      "added blocks.3 text: {+One+}"
+    ]
+  },
+  {
+    "name": "bold words",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Only today"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Only ",
+              {
+                "words": {
+                  "text": "today",
+                  "bold": true
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: Only today (look)"
+    ]
+  },
+  {
+    "name": "half a word in bold",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Hello"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              {
+                "words": {
+                  "text": "Hel",
+                  "bold": true
+                }
+              },
+              "lo"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: Hello (look)"
+    ]
+  },
+  {
+    "name": "another page behind the same words",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Read ",
+              {
+                "words": {
+                  "text": "more",
+                  "link": {
+                    "address": {
+                      "address": "https://slotwise.example.com/a"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Read ",
+              {
+                "words": {
+                  "text": "more",
+                  "link": {
+                    "address": {
+                      "address": "https://slotwise.example.com/b"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: Read more -> [-https://slotwise.example.com/a-]{+https://slotwise.example.com/b+}"
+    ]
+  },
+  {
+    "name": "the same link on other words",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              {
+                "words": {
+                  "text": "Read",
+                  "link": {
+                    "address": {
+                      "address": "https://slotwise.example.com/a"
+                    }
+                  }
+                }
+              },
+              " more"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Read ",
+              {
+                "words": {
+                  "text": "more",
+                  "link": {
+                    "address": {
+                      "address": "https://slotwise.example.com/a"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: Read more -> https://slotwise.example.com/a (look)"
+    ]
+  },
+  {
+    "name": "a button that leads elsewhere",
+    "before": [
+      {
+        "content": {
+          "button": {
+            "line": [
+              "Start"
+            ],
+            "to": {
+              "address": {
+                "address": "https://slotwise.example.com/start"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "button": {
+            "line": [
+              "Start"
+            ],
+            "to": {
+              "given": "links.confirm"
+            }
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 button: Start -> [-https://slotwise.example.com/start-]{+{{ links.confirm }}+}"
+    ]
+  },
+  {
+    "name": "other words for people without a name",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Hello ",
+              {
+                "field": {
+                  "field": "contact.first_name",
+                  "when_empty": {
+                    "say": "there"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "Hello ",
+              {
+                "field": {
+                  "field": "contact.first_name",
+                  "when_empty": {
+                    "say": "friend"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: Hello [-{{ contact.first_name | default(\"there\") }}-]{+{{ contact.first_name | default(\"friend\") }}+}"
+    ]
+  },
+  {
+    "name": "when a block shows",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "For your team"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "when": {
+          "known": "contact.company"
+        },
+        "content": {
+          "text": {
+            "line": [
+              "For your team"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: For your team (condition)"
+    ]
+  },
+  {
+    "name": "when words show",
+    "before": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "For you",
+              {
+                "when": {
+                  "condition": {
+                    "known": "contact.company"
+                  },
+                  "then": [
+                    " and your team"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              "For you",
+              {
+                "when": {
+                  "condition": {
+                    "not-known": "contact.company"
+                  },
+                  "then": [
+                    " and your team"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 text: For you[-{% if contact.company %}-]{+{% if not contact.company %}+} and your team{% endif %}"
+    ]
+  },
+  {
+    "name": "an item of a list, and its numbers",
+    "before": [
+      {
+        "content": {
+          "list": {
+            "numbered": false,
+            "items": [
+              [
+                "Fast"
+              ],
+              [
+                "Safe"
+              ]
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "list": {
+            "numbered": true,
+            "items": [
+              [
+                "Fast"
+              ],
+              [
+                "Safe"
+              ],
+              [
+                "Cheap"
+              ]
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 list: Fast\nSafe{+\nCheap+} (look)"
+    ]
+  },
+  {
+    "name": "another picture",
+    "before": [
+      {
+        "content": {
+          "picture": {
+            "picture": "00000000-0000-0000-0000-000000000001",
+            "words": "Our team"
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "picture": {
+            "picture": "00000000-0000-0000-0000-000000000002",
+            "words": "Our team"
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 picture: Our team (picture)"
+    ]
+  },
+  {
+    "name": "a word in a column",
+    "before": [
+      {
+        "content": {
+          "columns": {
+            "columns": [
+              [
+                {
+                  "content": {
+                    "text": {
+                      "line": [
+                        "Left side"
+                      ]
+                    }
+                  }
+                }
+              ],
+              [
+                {
+                  "content": {
+                    "text": {
+                      "line": [
+                        "Right side"
+                      ]
+                    }
+                  }
+                }
+              ]
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "columns": {
+            "columns": [
+              [
+                {
+                  "content": {
+                    "text": {
+                      "line": [
+                        "Left side"
+                      ]
+                    }
+                  }
+                }
+              ],
+              [
+                {
+                  "content": {
+                    "text": {
+                      "line": [
+                        "Right hand side"
+                      ]
+                    }
+                  }
+                }
+              ]
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "same blocks.1 columns",
+      "same blocks.1.columns.1.1 text",
+      "changed blocks.1.columns.2.1 text: Right {+hand +}side"
+    ]
+  },
+  {
+    "name": "what a personal text is about",
+    "before": [
+      {
+        "content": {
+          "personal": {
+            "place": "opening",
+            "about": "Their work",
+            "sentences": 2,
+            "otherwise": [
+              "Hello"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "personal": {
+            "place": "opening",
+            "about": "Their company",
+            "sentences": 2,
+            "otherwise": [
+              "Hello"
+            ]
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 personal: Hello (instruction)"
+    ]
+  },
+  {
+    "name": "a higher space",
+    "before": [
+      {
+        "content": {
+          "space": {
+            "height": 8
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "content": {
+          "space": {
+            "height": 24
+          }
+        }
+      }
+    ],
+    "told": [
+      "changed blocks.1 space (look)"
+    ]
+  }
+]

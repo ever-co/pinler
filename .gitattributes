@@ -1,0 +1,23 @@
+# The same bytes on every system: the migration lock file holds hashes of sources.
+*.rs text eol=lf
+*.toml text eol=lf
+contracts/openapi/pinler-api.v1.json text eol=lf
+crates/api/tests/assistants.txt text eol=lf
+Cargo.lock text eol=lf
+justfile text eol=lf
+# A container reads these with a shell that takes a carriage return for a letter.
+*.Dockerfile text eol=lf
+deploy/docker/*.sh text eol=lf
+tests/selfhost/*.sh text eol=lf
+scripts/*.sh text eol=lf
+# A shell or Node reads these on any system: the installer, and the launcher of the npm package.
+scripts/cli/install.sh text eol=lf
+scripts/cli/pinler.js text eol=lf
+# Files that a test compares byte for byte.
+*.golden.* -text
+contracts/extensions/** text eol=lf
+contracts/tools/** text eol=lf
+tests/golden/** text eol=lf
+# The catalog copy is packed; its lock names the exact bytes.
+catalog/pinler-catalog.json.zst binary
+catalog/lock.json text eol=lf

@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+# A maker of models. Prices in US dollars per million tokens and per search, from the supplier's own page.
+id: gemini
+title: Gemini
+wire: gemini
+docs: https://ai.google.dev/gemini-api/docs/pricing
+checked: 2026-12-21
+address: https://generativelanguage.googleapis.com/v1beta
+key_field: gemini_api_key
+routes:
+  - id: flash-lite
+    title: Gemini 3.1 Flash-Lite
+    model: gemini-3.1-flash-lite
+    prices: { input: 0.25, output: 1.50 }
+    # https://aistudio.google.com/docs/billing, read on 2026-12-24: no tokens are billed for an HTTP 4xx or 5xx error.
+    # It says nothing about the price of a search, so the route with search has no such list.
+    free_failures: [500, 502]
+  - id: flash-lite-search
+    title: Gemini 3.1 Flash-Lite grounded in Google Search
+    model: gemini-3.1-flash-lite
+    search: google_search
+    prices: { input: 0.25, output: 1.50, search: 0.014 }

@@ -1,0 +1,23 @@
+{
+"from": ["apps/api/src/pitches.ts"],
+"cases": [
+{"test":"apps/api/test/pitches.test.mjs: a quote that is not on the page holds the approval, and so does a quote of a page never read","input":["He said \"yes\" and “booking apps cut no-shows by sending reminders”."],"output":["booking apps cut no-shows by sending reminders"]},
+{"test":"apps/api/test/pitches.test.mjs: single typographic quotes, a stray inch mark and a long quote are all checked, apostrophes are not quotes","input":["Our 27\" display. You wrote \"this is a completely invented quote here\"."],"output":["this is a completely invented quote here"]},
+{"test":"apps/api/test/pitches.test.mjs: single typographic quotes, a stray inch mark and a long quote are all checked, apostrophes are not quotes","input":["You wrote ‘we’re the booking app salons pick’ last week, and it’s true."],"output":["we’re the booking app salons pick"]},
+{"test":"apps/api/test/pitches.test.mjs: single typographic quotes, a stray inch mark and a long quote are all checked, apostrophes are not quotes","input":["It's the app salons pick, and we don't charge for it. Salons' teams like it."],"output":[]},
+{"test":"apps/api/test/pitches.test.mjs: single typographic quotes, a stray inch mark and a long quote are all checked, apostrophes are not quotes","input":["You wrote \"we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app\"."],"output":["we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app we tested each app"]},
+{"input":["He said \"yes\" and “booking apps cut missed visits by sending reminders”."],"output":["booking apps cut missed visits by sending reminders"]},
+{"input":["“short”"],"output":[]},
+{"input":["“eight ch”"],"output":[]},
+{"input":["„Das ist ein langes Zitat hier“ und „noch ein anderes Zitat hier”"],"output":["Das ist ein langes Zitat hier","noch ein anderes Zitat hier"]},
+{"input":["«les salons aiment cette application»"],"output":["les salons aiment cette application"]},
+{"input":["‘it’s the app stylists keep asking for’"],"output":["it’s the app stylists keep asking for"]},
+{"input":["It's ours and we don't charge."],"output":[]},
+{"input":["\"  spaced out quote with words  \""],"output":[]},
+{"input":["\"one\"two\"three four five six\""],"output":[]},
+{"input":["x\"not a quote but long\"y"],"output":[]},
+{"input":["“unclosed quote with several words in it"],"output":[]},
+{"input":["“💇 stylists 💇 love 💇 this 💇”"],"output":[]},
+{"input":["\"二つ の 言葉 です ここ\""],"output":["二つ の 言葉 です ここ"]}
+]
+}

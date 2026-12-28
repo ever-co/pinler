@@ -1,0 +1,28 @@
+{
+  "mistral.small": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (mistral.small)",
+    "format": "markdown",
+    "links": [],
+    "searches": {
+      "state": "not_offered",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "mistral-small-latest-test",
+    "default_place": false
+  },
+  "mistral.large": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (mistral.large)",
+    "format": "markdown",
+    "links": [],
+    "searches": {
+      "state": "not_offered",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "mistral-large-latest-test",
+    "default_place": false
+  }
+}

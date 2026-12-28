@@ -1,0 +1,52 @@
+{
+  "anthropic.haiku": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (anthropic.haiku)",
+    "format": "markdown",
+    "links": [],
+    "searches": {
+      "state": "not_offered",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "claude-haiku-5-5-test",
+    "default_place": false
+  },
+  "anthropic.haiku-search": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (anthropic.haiku-search)",
+    "format": "markdown",
+    "links": [
+      {
+        "url": "https://acme.example.com/salons",
+        "title": "Acme Booking"
+      },
+      {
+        "url": "https://reviews.example.com/booking-apps?utm_source=engine",
+        "title": "Booking apps compared"
+      }
+    ],
+    "searches": {
+      "state": "shown",
+      "queries": [
+        "salon booking app"
+      ]
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "claude-haiku-5-5-test",
+    "default_place": false
+  },
+  "anthropic.sonnet": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (anthropic.sonnet)",
+    "format": "markdown",
+    "links": [],
+    "searches": {
+      "state": "not_offered",
+      "queries": []
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "claude-sonnet-5-5-test",
+    "default_place": false
+  }
+}

@@ -1,0 +1,7 @@
+{
+"from": ["apps/api/src/buyer-questions.service.ts"],
+"cases": [
+{"input":[{},"Which app?","Chairbook",["rival.example","other.example"]],"output":{"prompt":"Which app?","brand":"Chairbook","comparisonDomains":"rival.example, other.example"}},
+{"input":[{"engine":"x","prompt":"old"},"Which app?","",[]],"output":{"engine":"x","prompt":"Which app?"}}
+]
+}

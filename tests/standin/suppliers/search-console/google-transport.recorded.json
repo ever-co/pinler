@@ -1,0 +1,4214 @@
+{
+  "about": "Requests the old code sent in the old test or fixture apps/api/test/fixtures/google-transport.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "search console: consent and the readable sites / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "refresh_token": "<id:5>",
+          "scope": "https://www.googleapis.com/auth/webmasters.readonly"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "search console: consent and the readable sites / call 3 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "access_token": "<id:6>"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "search console: consent and the readable sites / call 3 / request 2",
+      "request": {
+        "method": "GET",
+        "url": "https://www.googleapis.com/webmasters/v3/sites"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "siteEntry": [
+            {
+              "siteUrl": "sc-domain:example.test",
+              "permissionLevel": "siteRestrictedUser"
+            },
+            {
+              "siteUrl": "https://unverified.example.test/",
+              "permissionLevel": "siteUnverifiedUser"
+            },
+            {
+              "siteUrl": "https://unknown.example.test/"
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "search performance of the chosen site, whose grant is revoked after the second page / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "access_token": "<id:9>"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "search performance of the chosen site, whose grant is revoked after the second page / call 1 / request 2",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.test/searchAnalytics/query",
+        "body": {
+          "startDate": "2026-01-01",
+          "endDate": "2026-01-07",
+          "dimensions": [
+            "query",
+            "page"
+          ],
+          "rowLimit": 500,
+          "startRow": 0,
+          "dimensionFilterGroups": [
+            {
+              "filters": [
+                {
+                  "dimension": "page",
+                  "operator": "includingRegex",
+                  "expression": "(?i)^https?://([a-z0-9-]+\\.)*shop\\.example\\.test(:[0-9]+)?(/|$)"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "rows": [
+            {
+              "keys": [
+                "question-1",
+                "https://shop.example.test/path-1"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-2",
+                "https://shop.example.test/path-2"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-3",
+                "https://shop.example.test/path-3"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-4",
+                "https://shop.example.test/path-4"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-5",
+                "https://shop.example.test/path-5"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-6",
+                "https://shop.example.test/path-6"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-7",
+                "https://shop.example.test/path-7"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-8",
+                "https://shop.example.test/path-8"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-9",
+                "https://shop.example.test/path-9"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-10",
+                "https://shop.example.test/path-10"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-11",
+                "https://shop.example.test/path-11"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-12",
+                "https://shop.example.test/path-12"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-13",
+                "https://shop.example.test/path-13"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-14",
+                "https://shop.example.test/path-14"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-15",
+                "https://shop.example.test/path-15"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-16",
+                "https://shop.example.test/path-16"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-17",
+                "https://shop.example.test/path-17"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-18",
+                "https://shop.example.test/path-18"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-19",
+                "https://shop.example.test/path-19"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-20",
+                "https://shop.example.test/path-20"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-21",
+                "https://shop.example.test/path-21"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-22",
+                "https://shop.example.test/path-22"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-23",
+                "https://shop.example.test/path-23"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-24",
+                "https://shop.example.test/path-24"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-25",
+                "https://shop.example.test/path-25"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-26",
+                "https://shop.example.test/path-26"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-27",
+                "https://shop.example.test/path-27"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-28",
+                "https://shop.example.test/path-28"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-29",
+                "https://shop.example.test/path-29"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-30",
+                "https://shop.example.test/path-30"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-31",
+                "https://shop.example.test/path-31"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-32",
+                "https://shop.example.test/path-32"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-33",
+                "https://shop.example.test/path-33"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-34",
+                "https://shop.example.test/path-34"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-35",
+                "https://shop.example.test/path-35"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-36",
+                "https://shop.example.test/path-36"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-37",
+                "https://shop.example.test/path-37"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-38",
+                "https://shop.example.test/path-38"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-39",
+                "https://shop.example.test/path-39"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-40",
+                "https://shop.example.test/path-40"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-41",
+                "https://shop.example.test/path-41"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-42",
+                "https://shop.example.test/path-42"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-43",
+                "https://shop.example.test/path-43"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-44",
+                "https://shop.example.test/path-44"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-45",
+                "https://shop.example.test/path-45"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-46",
+                "https://shop.example.test/path-46"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-47",
+                "https://shop.example.test/path-47"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-48",
+                "https://shop.example.test/path-48"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-49",
+                "https://shop.example.test/path-49"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-50",
+                "https://shop.example.test/path-50"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-51",
+                "https://shop.example.test/path-51"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-52",
+                "https://shop.example.test/path-52"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-53",
+                "https://shop.example.test/path-53"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-54",
+                "https://shop.example.test/path-54"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-55",
+                "https://shop.example.test/path-55"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-56",
+                "https://shop.example.test/path-56"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-57",
+                "https://shop.example.test/path-57"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-58",
+                "https://shop.example.test/path-58"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-59",
+                "https://shop.example.test/path-59"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-60",
+                "https://shop.example.test/path-60"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-61",
+                "https://shop.example.test/path-61"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-62",
+                "https://shop.example.test/path-62"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-63",
+                "https://shop.example.test/path-63"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-64",
+                "https://shop.example.test/path-64"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-65",
+                "https://shop.example.test/path-65"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-66",
+                "https://shop.example.test/path-66"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-67",
+                "https://shop.example.test/path-67"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-68",
+                "https://shop.example.test/path-68"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-69",
+                "https://shop.example.test/path-69"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-70",
+                "https://shop.example.test/path-70"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-71",
+                "https://shop.example.test/path-71"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-72",
+                "https://shop.example.test/path-72"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-73",
+                "https://shop.example.test/path-73"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-74",
+                "https://shop.example.test/path-74"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-75",
+                "https://shop.example.test/path-75"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-76",
+                "https://shop.example.test/path-76"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-77",
+                "https://shop.example.test/path-77"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-78",
+                "https://shop.example.test/path-78"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-79",
+                "https://shop.example.test/path-79"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-80",
+                "https://shop.example.test/path-80"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-81",
+                "https://shop.example.test/path-81"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-82",
+                "https://shop.example.test/path-82"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-83",
+                "https://shop.example.test/path-83"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-84",
+                "https://shop.example.test/path-84"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-85",
+                "https://shop.example.test/path-85"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-86",
+                "https://shop.example.test/path-86"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-87",
+                "https://shop.example.test/path-87"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-88",
+                "https://shop.example.test/path-88"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-89",
+                "https://shop.example.test/path-89"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-90",
+                "https://shop.example.test/path-90"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-91",
+                "https://shop.example.test/path-91"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-92",
+                "https://shop.example.test/path-92"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-93",
+                "https://shop.example.test/path-93"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-94",
+                "https://shop.example.test/path-94"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-95",
+                "https://shop.example.test/path-95"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-96",
+                "https://shop.example.test/path-96"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-97",
+                "https://shop.example.test/path-97"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-98",
+                "https://shop.example.test/path-98"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-99",
+                "https://shop.example.test/path-99"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-100",
+                "https://shop.example.test/path-100"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-101",
+                "https://shop.example.test/path-101"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-102",
+                "https://shop.example.test/path-102"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-103",
+                "https://shop.example.test/path-103"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-104",
+                "https://shop.example.test/path-104"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-105",
+                "https://shop.example.test/path-105"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-106",
+                "https://shop.example.test/path-106"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-107",
+                "https://shop.example.test/path-107"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-108",
+                "https://shop.example.test/path-108"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-109",
+                "https://shop.example.test/path-109"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-110",
+                "https://shop.example.test/path-110"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-111",
+                "https://shop.example.test/path-111"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-112",
+                "https://shop.example.test/path-112"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-113",
+                "https://shop.example.test/path-113"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-114",
+                "https://shop.example.test/path-114"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-115",
+                "https://shop.example.test/path-115"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-116",
+                "https://shop.example.test/path-116"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-117",
+                "https://shop.example.test/path-117"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-118",
+                "https://shop.example.test/path-118"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-119",
+                "https://shop.example.test/path-119"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-120",
+                "https://shop.example.test/path-120"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-121",
+                "https://shop.example.test/path-121"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-122",
+                "https://shop.example.test/path-122"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-123",
+                "https://shop.example.test/path-123"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-124",
+                "https://shop.example.test/path-124"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-125",
+                "https://shop.example.test/path-125"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-126",
+                "https://shop.example.test/path-126"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-127",
+                "https://shop.example.test/path-127"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-128",
+                "https://shop.example.test/path-128"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-129",
+                "https://shop.example.test/path-129"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-130",
+                "https://shop.example.test/path-130"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-131",
+                "https://shop.example.test/path-131"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-132",
+                "https://shop.example.test/path-132"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-133",
+                "https://shop.example.test/path-133"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-134",
+                "https://shop.example.test/path-134"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-135",
+                "https://shop.example.test/path-135"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-136",
+                "https://shop.example.test/path-136"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-137",
+                "https://shop.example.test/path-137"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-138",
+                "https://shop.example.test/path-138"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-139",
+                "https://shop.example.test/path-139"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-140",
+                "https://shop.example.test/path-140"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-141",
+                "https://shop.example.test/path-141"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-142",
+                "https://shop.example.test/path-142"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-143",
+                "https://shop.example.test/path-143"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-144",
+                "https://shop.example.test/path-144"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-145",
+                "https://shop.example.test/path-145"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-146",
+                "https://shop.example.test/path-146"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-147",
+                "https://shop.example.test/path-147"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-148",
+                "https://shop.example.test/path-148"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-149",
+                "https://shop.example.test/path-149"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-150",
+                "https://shop.example.test/path-150"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-151",
+                "https://shop.example.test/path-151"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-152",
+                "https://shop.example.test/path-152"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-153",
+                "https://shop.example.test/path-153"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-154",
+                "https://shop.example.test/path-154"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-155",
+                "https://shop.example.test/path-155"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-156",
+                "https://shop.example.test/path-156"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-157",
+                "https://shop.example.test/path-157"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-158",
+                "https://shop.example.test/path-158"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-159",
+                "https://shop.example.test/path-159"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-160",
+                "https://shop.example.test/path-160"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-161",
+                "https://shop.example.test/path-161"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-162",
+                "https://shop.example.test/path-162"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-163",
+                "https://shop.example.test/path-163"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-164",
+                "https://shop.example.test/path-164"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-165",
+                "https://shop.example.test/path-165"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-166",
+                "https://shop.example.test/path-166"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-167",
+                "https://shop.example.test/path-167"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-168",
+                "https://shop.example.test/path-168"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-169",
+                "https://shop.example.test/path-169"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-170",
+                "https://shop.example.test/path-170"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-171",
+                "https://shop.example.test/path-171"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-172",
+                "https://shop.example.test/path-172"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-173",
+                "https://shop.example.test/path-173"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-174",
+                "https://shop.example.test/path-174"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-175",
+                "https://shop.example.test/path-175"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-176",
+                "https://shop.example.test/path-176"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-177",
+                "https://shop.example.test/path-177"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-178",
+                "https://shop.example.test/path-178"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-179",
+                "https://shop.example.test/path-179"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-180",
+                "https://shop.example.test/path-180"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-181",
+                "https://shop.example.test/path-181"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-182",
+                "https://shop.example.test/path-182"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-183",
+                "https://shop.example.test/path-183"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-184",
+                "https://shop.example.test/path-184"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-185",
+                "https://shop.example.test/path-185"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-186",
+                "https://shop.example.test/path-186"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-187",
+                "https://shop.example.test/path-187"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-188",
+                "https://shop.example.test/path-188"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-189",
+                "https://shop.example.test/path-189"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-190",
+                "https://shop.example.test/path-190"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-191",
+                "https://shop.example.test/path-191"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-192",
+                "https://shop.example.test/path-192"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-193",
+                "https://shop.example.test/path-193"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-194",
+                "https://shop.example.test/path-194"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-195",
+                "https://shop.example.test/path-195"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-196",
+                "https://shop.example.test/path-196"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-197",
+                "https://shop.example.test/path-197"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-198",
+                "https://shop.example.test/path-198"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-199",
+                "https://shop.example.test/path-199"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-200",
+                "https://shop.example.test/path-200"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-201",
+                "https://shop.example.test/path-201"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-202",
+                "https://shop.example.test/path-202"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-203",
+                "https://shop.example.test/path-203"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-204",
+                "https://shop.example.test/path-204"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-205",
+                "https://shop.example.test/path-205"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-206",
+                "https://shop.example.test/path-206"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-207",
+                "https://shop.example.test/path-207"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-208",
+                "https://shop.example.test/path-208"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-209",
+                "https://shop.example.test/path-209"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-210",
+                "https://shop.example.test/path-210"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-211",
+                "https://shop.example.test/path-211"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-212",
+                "https://shop.example.test/path-212"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-213",
+                "https://shop.example.test/path-213"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-214",
+                "https://shop.example.test/path-214"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-215",
+                "https://shop.example.test/path-215"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-216",
+                "https://shop.example.test/path-216"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-217",
+                "https://shop.example.test/path-217"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-218",
+                "https://shop.example.test/path-218"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-219",
+                "https://shop.example.test/path-219"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-220",
+                "https://shop.example.test/path-220"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-221",
+                "https://shop.example.test/path-221"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-222",
+                "https://shop.example.test/path-222"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-223",
+                "https://shop.example.test/path-223"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-224",
+                "https://shop.example.test/path-224"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-225",
+                "https://shop.example.test/path-225"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-226",
+                "https://shop.example.test/path-226"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-227",
+                "https://shop.example.test/path-227"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-228",
+                "https://shop.example.test/path-228"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-229",
+                "https://shop.example.test/path-229"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-230",
+                "https://shop.example.test/path-230"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-231",
+                "https://shop.example.test/path-231"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-232",
+                "https://shop.example.test/path-232"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-233",
+                "https://shop.example.test/path-233"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-234",
+                "https://shop.example.test/path-234"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-235",
+                "https://shop.example.test/path-235"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-236",
+                "https://shop.example.test/path-236"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-237",
+                "https://shop.example.test/path-237"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-238",
+                "https://shop.example.test/path-238"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-239",
+                "https://shop.example.test/path-239"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-240",
+                "https://shop.example.test/path-240"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-241",
+                "https://shop.example.test/path-241"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-242",
+                "https://shop.example.test/path-242"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-243",
+                "https://shop.example.test/path-243"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-244",
+                "https://shop.example.test/path-244"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-245",
+                "https://shop.example.test/path-245"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-246",
+                "https://shop.example.test/path-246"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-247",
+                "https://shop.example.test/path-247"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-248",
+                "https://shop.example.test/path-248"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-249",
+                "https://shop.example.test/path-249"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-250",
+                "https://shop.example.test/path-250"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-251",
+                "https://shop.example.test/path-251"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-252",
+                "https://shop.example.test/path-252"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-253",
+                "https://shop.example.test/path-253"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-254",
+                "https://shop.example.test/path-254"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-255",
+                "https://shop.example.test/path-255"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-256",
+                "https://shop.example.test/path-256"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-257",
+                "https://shop.example.test/path-257"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-258",
+                "https://shop.example.test/path-258"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-259",
+                "https://shop.example.test/path-259"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-260",
+                "https://shop.example.test/path-260"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-261",
+                "https://shop.example.test/path-261"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-262",
+                "https://shop.example.test/path-262"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-263",
+                "https://shop.example.test/path-263"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-264",
+                "https://shop.example.test/path-264"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-265",
+                "https://shop.example.test/path-265"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-266",
+                "https://shop.example.test/path-266"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-267",
+                "https://shop.example.test/path-267"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-268",
+                "https://shop.example.test/path-268"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-269",
+                "https://shop.example.test/path-269"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-270",
+                "https://shop.example.test/path-270"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-271",
+                "https://shop.example.test/path-271"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-272",
+                "https://shop.example.test/path-272"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-273",
+                "https://shop.example.test/path-273"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-274",
+                "https://shop.example.test/path-274"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-275",
+                "https://shop.example.test/path-275"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-276",
+                "https://shop.example.test/path-276"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-277",
+                "https://shop.example.test/path-277"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-278",
+                "https://shop.example.test/path-278"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-279",
+                "https://shop.example.test/path-279"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-280",
+                "https://shop.example.test/path-280"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-281",
+                "https://shop.example.test/path-281"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-282",
+                "https://shop.example.test/path-282"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-283",
+                "https://shop.example.test/path-283"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-284",
+                "https://shop.example.test/path-284"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-285",
+                "https://shop.example.test/path-285"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-286",
+                "https://shop.example.test/path-286"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-287",
+                "https://shop.example.test/path-287"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-288",
+                "https://shop.example.test/path-288"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-289",
+                "https://shop.example.test/path-289"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-290",
+                "https://shop.example.test/path-290"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-291",
+                "https://shop.example.test/path-291"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-292",
+                "https://shop.example.test/path-292"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-293",
+                "https://shop.example.test/path-293"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-294",
+                "https://shop.example.test/path-294"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-295",
+                "https://shop.example.test/path-295"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-296",
+                "https://shop.example.test/path-296"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-297",
+                "https://shop.example.test/path-297"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-298",
+                "https://shop.example.test/path-298"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-299",
+                "https://shop.example.test/path-299"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-300",
+                "https://shop.example.test/path-300"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-301",
+                "https://shop.example.test/path-301"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-302",
+                "https://shop.example.test/path-302"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-303",
+                "https://shop.example.test/path-303"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-304",
+                "https://shop.example.test/path-304"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-305",
+                "https://shop.example.test/path-305"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-306",
+                "https://shop.example.test/path-306"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-307",
+                "https://shop.example.test/path-307"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-308",
+                "https://shop.example.test/path-308"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-309",
+                "https://shop.example.test/path-309"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-310",
+                "https://shop.example.test/path-310"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-311",
+                "https://shop.example.test/path-311"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-312",
+                "https://shop.example.test/path-312"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-313",
+                "https://shop.example.test/path-313"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-314",
+                "https://shop.example.test/path-314"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-315",
+                "https://shop.example.test/path-315"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-316",
+                "https://shop.example.test/path-316"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-317",
+                "https://shop.example.test/path-317"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-318",
+                "https://shop.example.test/path-318"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-319",
+                "https://shop.example.test/path-319"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-320",
+                "https://shop.example.test/path-320"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-321",
+                "https://shop.example.test/path-321"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-322",
+                "https://shop.example.test/path-322"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-323",
+                "https://shop.example.test/path-323"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-324",
+                "https://shop.example.test/path-324"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-325",
+                "https://shop.example.test/path-325"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-326",
+                "https://shop.example.test/path-326"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-327",
+                "https://shop.example.test/path-327"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-328",
+                "https://shop.example.test/path-328"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-329",
+                "https://shop.example.test/path-329"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-330",
+                "https://shop.example.test/path-330"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-331",
+                "https://shop.example.test/path-331"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-332",
+                "https://shop.example.test/path-332"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-333",
+                "https://shop.example.test/path-333"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-334",
+                "https://shop.example.test/path-334"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-335",
+                "https://shop.example.test/path-335"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-336",
+                "https://shop.example.test/path-336"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-337",
+                "https://shop.example.test/path-337"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-338",
+                "https://shop.example.test/path-338"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-339",
+                "https://shop.example.test/path-339"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-340",
+                "https://shop.example.test/path-340"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-341",
+                "https://shop.example.test/path-341"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-342",
+                "https://shop.example.test/path-342"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-343",
+                "https://shop.example.test/path-343"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-344",
+                "https://shop.example.test/path-344"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-345",
+                "https://shop.example.test/path-345"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-346",
+                "https://shop.example.test/path-346"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-347",
+                "https://shop.example.test/path-347"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-348",
+                "https://shop.example.test/path-348"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-349",
+                "https://shop.example.test/path-349"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-350",
+                "https://shop.example.test/path-350"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-351",
+                "https://shop.example.test/path-351"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-352",
+                "https://shop.example.test/path-352"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-353",
+                "https://shop.example.test/path-353"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-354",
+                "https://shop.example.test/path-354"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-355",
+                "https://shop.example.test/path-355"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-356",
+                "https://shop.example.test/path-356"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-357",
+                "https://shop.example.test/path-357"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-358",
+                "https://shop.example.test/path-358"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-359",
+                "https://shop.example.test/path-359"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-360",
+                "https://shop.example.test/path-360"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-361",
+                "https://shop.example.test/path-361"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-362",
+                "https://shop.example.test/path-362"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-363",
+                "https://shop.example.test/path-363"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-364",
+                "https://shop.example.test/path-364"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-365",
+                "https://shop.example.test/path-365"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-366",
+                "https://shop.example.test/path-366"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-367",
+                "https://shop.example.test/path-367"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-368",
+                "https://shop.example.test/path-368"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-369",
+                "https://shop.example.test/path-369"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-370",
+                "https://shop.example.test/path-370"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-371",
+                "https://shop.example.test/path-371"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-372",
+                "https://shop.example.test/path-372"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-373",
+                "https://shop.example.test/path-373"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-374",
+                "https://shop.example.test/path-374"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-375",
+                "https://shop.example.test/path-375"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-376",
+                "https://shop.example.test/path-376"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-377",
+                "https://shop.example.test/path-377"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-378",
+                "https://shop.example.test/path-378"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-379",
+                "https://shop.example.test/path-379"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-380",
+                "https://shop.example.test/path-380"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-381",
+                "https://shop.example.test/path-381"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-382",
+                "https://shop.example.test/path-382"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-383",
+                "https://shop.example.test/path-383"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-384",
+                "https://shop.example.test/path-384"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-385",
+                "https://shop.example.test/path-385"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-386",
+                "https://shop.example.test/path-386"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-387",
+                "https://shop.example.test/path-387"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-388",
+                "https://shop.example.test/path-388"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-389",
+                "https://shop.example.test/path-389"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-390",
+                "https://shop.example.test/path-390"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-391",
+                "https://shop.example.test/path-391"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-392",
+                "https://shop.example.test/path-392"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-393",
+                "https://shop.example.test/path-393"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-394",
+                "https://shop.example.test/path-394"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-395",
+                "https://shop.example.test/path-395"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-396",
+                "https://shop.example.test/path-396"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-397",
+                "https://shop.example.test/path-397"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-398",
+                "https://shop.example.test/path-398"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-399",
+                "https://shop.example.test/path-399"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-400",
+                "https://shop.example.test/path-400"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-401",
+                "https://shop.example.test/path-401"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-402",
+                "https://shop.example.test/path-402"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-403",
+                "https://shop.example.test/path-403"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-404",
+                "https://shop.example.test/path-404"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-405",
+                "https://shop.example.test/path-405"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-406",
+                "https://shop.example.test/path-406"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-407",
+                "https://shop.example.test/path-407"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-408",
+                "https://shop.example.test/path-408"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-409",
+                "https://shop.example.test/path-409"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-410",
+                "https://shop.example.test/path-410"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-411",
+                "https://shop.example.test/path-411"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-412",
+                "https://shop.example.test/path-412"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-413",
+                "https://shop.example.test/path-413"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-414",
+                "https://shop.example.test/path-414"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-415",
+                "https://shop.example.test/path-415"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-416",
+                "https://shop.example.test/path-416"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-417",
+                "https://shop.example.test/path-417"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-418",
+                "https://shop.example.test/path-418"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-419",
+                "https://shop.example.test/path-419"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-420",
+                "https://shop.example.test/path-420"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-421",
+                "https://shop.example.test/path-421"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-422",
+                "https://shop.example.test/path-422"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-423",
+                "https://shop.example.test/path-423"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-424",
+                "https://shop.example.test/path-424"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-425",
+                "https://shop.example.test/path-425"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-426",
+                "https://shop.example.test/path-426"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-427",
+                "https://shop.example.test/path-427"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-428",
+                "https://shop.example.test/path-428"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-429",
+                "https://shop.example.test/path-429"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-430",
+                "https://shop.example.test/path-430"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-431",
+                "https://shop.example.test/path-431"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-432",
+                "https://shop.example.test/path-432"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-433",
+                "https://shop.example.test/path-433"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-434",
+                "https://shop.example.test/path-434"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-435",
+                "https://shop.example.test/path-435"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-436",
+                "https://shop.example.test/path-436"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-437",
+                "https://shop.example.test/path-437"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-438",
+                "https://shop.example.test/path-438"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-439",
+                "https://shop.example.test/path-439"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-440",
+                "https://shop.example.test/path-440"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-441",
+                "https://shop.example.test/path-441"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-442",
+                "https://shop.example.test/path-442"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-443",
+                "https://shop.example.test/path-443"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-444",
+                "https://shop.example.test/path-444"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-445",
+                "https://shop.example.test/path-445"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-446",
+                "https://shop.example.test/path-446"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-447",
+                "https://shop.example.test/path-447"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-448",
+                "https://shop.example.test/path-448"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-449",
+                "https://shop.example.test/path-449"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-450",
+                "https://shop.example.test/path-450"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-451",
+                "https://shop.example.test/path-451"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-452",
+                "https://shop.example.test/path-452"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-453",
+                "https://shop.example.test/path-453"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-454",
+                "https://shop.example.test/path-454"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-455",
+                "https://shop.example.test/path-455"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-456",
+                "https://shop.example.test/path-456"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-457",
+                "https://shop.example.test/path-457"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-458",
+                "https://shop.example.test/path-458"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-459",
+                "https://shop.example.test/path-459"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-460",
+                "https://shop.example.test/path-460"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-461",
+                "https://shop.example.test/path-461"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-462",
+                "https://shop.example.test/path-462"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-463",
+                "https://shop.example.test/path-463"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-464",
+                "https://shop.example.test/path-464"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-465",
+                "https://shop.example.test/path-465"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-466",
+                "https://shop.example.test/path-466"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-467",
+                "https://shop.example.test/path-467"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-468",
+                "https://shop.example.test/path-468"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-469",
+                "https://shop.example.test/path-469"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-470",
+                "https://shop.example.test/path-470"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-471",
+                "https://shop.example.test/path-471"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-472",
+                "https://shop.example.test/path-472"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-473",
+                "https://shop.example.test/path-473"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-474",
+                "https://shop.example.test/path-474"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-475",
+                "https://shop.example.test/path-475"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-476",
+                "https://shop.example.test/path-476"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-477",
+                "https://shop.example.test/path-477"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-478",
+                "https://shop.example.test/path-478"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-479",
+                "https://shop.example.test/path-479"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-480",
+                "https://shop.example.test/path-480"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-481",
+                "https://shop.example.test/path-481"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-482",
+                "https://shop.example.test/path-482"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-483",
+                "https://shop.example.test/path-483"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-484",
+                "https://shop.example.test/path-484"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-485",
+                "https://shop.example.test/path-485"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-486",
+                "https://shop.example.test/path-486"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-487",
+                "https://shop.example.test/path-487"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-488",
+                "https://shop.example.test/path-488"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-489",
+                "https://shop.example.test/path-489"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-490",
+                "https://shop.example.test/path-490"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-491",
+                "https://shop.example.test/path-491"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-492",
+                "https://shop.example.test/path-492"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-493",
+                "https://shop.example.test/path-493"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-494",
+                "https://shop.example.test/path-494"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-495",
+                "https://shop.example.test/path-495"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-496",
+                "https://shop.example.test/path-496"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-497",
+                "https://shop.example.test/path-497"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-498",
+                "https://shop.example.test/path-498"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-499",
+                "https://shop.example.test/path-499"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "question-500",
+                "https://shop.example.test/path-500"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "search performance of the chosen site, whose grant is revoked after the second page / call 1 / request 3",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.test/searchAnalytics/query",
+        "body": {
+          "startDate": "2026-01-01",
+          "endDate": "2026-01-07",
+          "dimensions": [
+            "query",
+            "page"
+          ],
+          "rowLimit": 500,
+          "startRow": 500,
+          "dimensionFilterGroups": [
+            {
+              "filters": [
+                {
+                  "dimension": "page",
+                  "operator": "includingRegex",
+                  "expression": "(?i)^https?://([a-z0-9-]+\\.)*shop\\.example\\.test(:[0-9]+)?(/|$)"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "rows": [
+            {
+              "keys": [
+                "question-501",
+                "https://shop.example.test/path-501"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "outside-project",
+                "https://other.example.test/private"
+              ],
+              "clicks": 1,
+              "impressions": 2
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "search performance of the chosen site, whose grant is revoked after the second page / call 2 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token"
+      },
+      "answer": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "error": "invalid_grant"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "search performance of the chosen site, whose grant is revoked after the second page / call 3 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token"
+      },
+      "answer": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "error": "invalid_grant"
+        }
+      },
+      "times": 1
+    }
+  ]
+}

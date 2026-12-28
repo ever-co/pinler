@@ -1,0 +1,2 @@
+ALTER TABLE "content_headlines" ADD COLUMN "source" jsonb;--> statement-breakpoint
+CREATE UNIQUE INDEX "content_headlines_open_source" ON "content_headlines" USING btree ("project_id",("source"->>'url')) WHERE "content_headlines"."state" <> 'declined' and "content_headlines"."source" is not null;

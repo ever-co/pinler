@@ -1,0 +1,538 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .page {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  /* A row of buttons and quiet text buttons, kept apart so each reads as its own action. */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .muted {
+    margin: 0;
+    color: var(--secondary);
+  }
+  .intro {
+    margin: 0 0 16px;
+  }
+
+  /* The profile beside the facts of its repository. */
+  /* What the product is, with the facts of its repository beside it while both have room, else under it. */
+  .profile {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .profile > :first-child {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+  .profile > .facts {
+    flex: 1 1 240px;
+    max-width: 320px;
+  }
+  .profile p:first-child {
+    margin-top: 0;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .facts {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    min-width: 0;
+  }
+  .facts dd {
+    font-variant-numeric: tabular-nums;
+  }
+  .form {
+    display: grid;
+    gap: 16px;
+  }
+
+  /* How far the entries got: one band of counts with hairlines between, as on the overview. */
+  .site {
+    display: grid;
+    gap: 4px;
+    margin-top: 12px;
+  }
+  /* The offer to measure a site, then what the two runs cost with the choice to start them. */
+  .measure {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    margin-top: 8px;
+  }
+  .measure p {
+    margin: 0;
+  }
+  .measure [role='group'] {
+    display: grid;
+    gap: 8px;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .row > div {
+    min-width: 0;
+  }
+  .row h3,
+  .row h4 {
+    margin: 0;
+    font-size: 15px;
+  }
+  .row p {
+    margin: 4px 0 0;
+  }
+  /* A row of a list, as the alerts set theirs: a tile that marks it, its name with a line under it, its actions at the end.
+     A destination's tile holds the first letters of its name; a press release's holds the icon of press. */
+  .item {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 4px 12px;
+    padding: 12px 0;
+  }
+  .mark {
+    --icon-size: 18px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .itemBody {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .itemBody h3,
+  .itemBody h4,
+  .itemBody h5 {
+    margin: 0;
+    font-size: var(--text-size);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .itemBody p {
+    margin: 0;
+  }
+  .itemBody .reasons {
+    margin-top: 4px;
+  }
+  /* The actions stand on the line of the name, in a row of their own, as quiet text. */
+  .itemControls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px 16px;
+    min-height: 24px;
+  }
+  /* A list of such rows, a hairline between two. */
+  .items {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .items > li + li {
+    border-top: 1px solid var(--border);
+  }
+  /* What opens under a row, such as the editor of a release, stands below the row and not inside its grid: a browser lays
+     out a grid within a grid more than once, and the editor holds many. */
+  .opening {
+    padding: 12px 0;
+  }
+  .opening > .item {
+    padding: 0;
+  }
+  .itemMore {
+    margin-top: 16px;
+  }
+  @media (width < 640px) {
+    .item {
+      grid-template-columns: 36px minmax(0, 1fr);
+    }
+    .itemControls {
+      grid-column: 2;
+      justify-content: flex-start;
+    }
+  }
+  /* The state, then what else is known, in one line of text. The dot between two parts ends the part before it, so a
+     narrow screen wraps between words and never starts a line with a dot. */
+  .line {
+    color: var(--secondary);
+    font-size: 14px;
+  }
+  .line > :not(:last-child)::after {
+    content: '·';
+    margin-inline: 8px;
+    color: var(--secondary);
+  }
+  /* The state is a box of its own, its dot and word 8px apart: its closing dot keeps that gap. */
+  .line > :global(.status):not(:last-child)::after {
+    margin-inline-start: 0;
+  }
+  .goal {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--secondary);
+  }
+  .goal select {
+    width: auto;
+  }
+  .reasons {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    color: var(--secondary);
+  }
+  .reasons li + li {
+    margin-top: 2px;
+  }
+  /* A site nobody described yet, and what to do about it at the end of its row. */
+  .candidates {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+  }
+  .candidates li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding: 8px 0;
+  }
+  .candidates li + li {
+    border-top: 1px solid var(--border);
+  }
+  .unmet {
+    color: var(--error);
+  }
+  .figures {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: var(--secondary);
+  }
+  .proposal {
+    margin: 12px 0 0;
+  }
+  /* The bookmark of the fill helper: a link a person drags to the bookmarks bar, drawn as a control. */
+  .fillLink {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 12px;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    cursor: grab;
+  }
+  /* The field that adds a listing page, with its button at the end of the row. */
+  .addListing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .addListing label {
+    flex: 1 1 280px;
+  }
+  /* The product site since the campaign started: its notes, then its chart. */
+  .authority {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .authority .muted {
+    margin: 0;
+  }
+  /* When the weekly look for new destinations comes next, under the list it adds to. */
+  .nextLook {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: var(--secondary);
+  }
+
+  /* The campaign: the destinations it aims at, and what is due now. */
+  .listHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0 4px;
+  }
+  .listHead :is(h2, h3) {
+    margin: 0;
+    font-size: 15px;
+  }
+  /* The pace line and its buttons sit on one centre line. */
+  .settings {
+    align-items: center;
+  }
+  .settings p {
+    margin: 0;
+  }
+  .settings .actions {
+    margin-top: 0;
+  }
+
+  /* One entry: what it says, how it goes out, and what came of it. */
+  .heading {
+    display: grid;
+    gap: 4px;
+  }
+  .heading h2 {
+    margin: 0;
+  }
+  .back {
+    font-size: 14px;
+  }
+  /* A section name is short: the select keeps the width of a field, not of the page. */
+  .section {
+    max-width: 360px;
+  }
+  .draft {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+  .draft h4 {
+    margin: 0 0 8px;
+    font-size: 14px;
+  }
+  .draft pre {
+    margin: 0;
+    padding: 12px;
+    overflow-x: auto;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  .diff ins {
+    text-decoration: none;
+    color: var(--good);
+  }
+  .body {
+    margin: 4px 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .problems {
+    margin: 0;
+    padding-inline-start: 18px;
+  }
+  .checklist {
+    margin: 0;
+    padding-inline-start: 18px;
+  }
+  .checklist li + li {
+    margin-top: 4px;
+  }
+  /* The fields of a web form: one row each, its name and length above the words to paste. */
+  .formTexts {
+    display: grid;
+    gap: 12px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .formText {
+    display: grid;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .formTextHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+  }
+  .formTextName {
+    font-weight: 500;
+  }
+  .formTextHead :global(button) {
+    margin-inline-start: auto;
+  }
+  .over {
+    margin: 0;
+    color: var(--error);
+  }
+  .met {
+    color: var(--good);
+  }
+  .readiness {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0;
+    padding: 0;
+    list-style: none;
+  }
+  .readinessRow {
+    display: grid;
+    gap: 4px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .readinessRow:last-child {
+    border-bottom: 0;
+  }
+  .readinessRow .muted {
+    margin: 0;
+  }
+  /* The page found sits at the end of its row. On a narrow screen it is a line of its own under the name. */
+  .readinessFound {
+    margin-inline-start: auto;
+    overflow-wrap: anywhere;
+  }
+  @media (width < 640px) {
+    .readinessFound {
+      flex-basis: 100%;
+      margin-inline-start: 0;
+    }
+  }
+  /* A description is prose: it reads in the face of the page, not in the face of code. */
+  .prose {
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .formText .body,
+  .formText .muted {
+    margin: 0;
+  }
+  .rewrite form {
+    display: grid;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  /* What a writing model offers below the text the person writes. */
+  .writer {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .send {
+    display: grid;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .send h3 {
+    margin: 0;
+    font-size: 16px;
+  }
+  .record {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px 12px;
+  }
+  .record label {
+    flex: 1 1 280px;
+  }
+  .followed {
+    display: grid;
+    gap: 8px;
+  }
+  .sent {
+    margin: 0;
+  }
+  .replacements {
+    display: grid;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .replacements h3 {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  /* Print, download and share sit at the end of the title of the submissions panel. */
+  .titleActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+  }
+
+  /* The share part opens under that title and ends at the hairline of the first entry, like the rows below it. */
+  .share {
+    padding-bottom: 16px;
+  }
+  .share p {
+    margin: 0;
+  }
+  /* Three short choices need no more width than that; the code of the badge takes the whole row. */
+  .lifetime label {
+    flex: 0 1 240px;
+  }
+  .record .actions,
+  .share > .actions {
+    margin-top: 0;
+  }
+
+  /* The badge as a README shows it, linked to its public page. */
+  .badge {
+    justify-self: start;
+    line-height: 0;
+  }
+
+  /* Sending with the GitHub account of the workspace, above the other ways out. */
+  .account {
+    display: grid;
+    gap: 8px;
+  }
+  .account p {
+    margin: 0;
+  }
+  .account .actions {
+    margin-top: 0;
+  }
+
+  /* The row of the providers page stands in a panel of its own, so it needs no line above it. */
+  .githubRow {
+    padding-top: 0;
+    border-top: 0;
+  }
+  /* A link to the row puts the focus on it; the ring keeps clear of its words. */
+  .githubRow:focus-visible {
+    outline: var(--focus-width) solid var(--ring);
+    outline-offset: 8px;
+    border-radius: 8px;
+  }
+  .githubRow h3,
+  .githubRow :global(.provider-heading) p {
+    margin: 0;
+  }
+}

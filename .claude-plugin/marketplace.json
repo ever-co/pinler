@@ -1,0 +1,14 @@
+{
+  "name": "pinler",
+  "description": "Pinler for coding agents.",
+  "owner": {
+    "name": "Ever Co."
+  },
+  "plugins": [
+    {
+      "name": "pinler",
+      "source": "./packages/agent-skill",
+      "description": "Connects Pinler's MCP server and teaches its research, submission, content and alert loops."
+    }
+  ]
+}

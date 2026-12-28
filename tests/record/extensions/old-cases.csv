@@ -1,0 +1,128 @@
+file,line,case,task,record
+packages/providers/test/providers.test.mjs,5,snapshot audit links actionable findings back to actual evidence,T560 T561,tests/golden/extensions/old-providers.json
+packages/providers/test/providers.test.mjs,17,"citation support, brand mention and referenced domain are distinct observations",T560 T561,tests/golden/extensions/old-providers.json
+packages/providers/test/providers.test.mjs,42,remote collection validates destination and snapshot URLs before fetching,T560 T561,tests/golden/extensions/old-providers.json
+packages/providers/test/providers.test.mjs,52,operator plugin registers without changing domain services,T560 T561,tests/golden/extensions/old-providers.json
+packages/providers/test/sitemaps.test.mjs,42,default audits follow HTML links and snapshots remain offline,T521 T562,tests/golden/extensions/old-sitemaps.json
+packages/providers/test/sitemaps.test.mjs,61,robots-declared index follows scoped XML locations and records actual HTML inspection,T521 T562,tests/golden/extensions/old-sitemaps.json
+packages/providers/test/sitemaps.test.mjs,113,"conventional empty sitemap, invalid documents and missing sitemaps have distinct coverage",T521 T562,tests/golden/extensions/old-sitemaps.json
+packages/providers/test/sitemaps.test.mjs,140,large audits read a bounded multi-megabyte sitemap and preserve its actual entry coverage,T521 T562,tests/golden/extensions/old-sitemaps.json
+packages/providers/test/sitemaps.test.mjs,165,"sitemap index depth, document, entry and page budgets bound separate discovery work",T521 T562,tests/golden/extensions/old-sitemaps.json
+packages/providers/test/sitemaps.test.mjs,201,redirect aliases are inspected once and a blocked start does not discard allowed evidence,T521 T562,tests/golden/extensions/old-sitemaps.json
+packages/providers/test/sitemaps.test.mjs,219,failed robots permissions and disallowed sitemap redirect targets stay unavailable,T521 T562,tests/golden/extensions/old-sitemaps.json
+packages/providers/test/sitemaps.test.mjs,236,the link hub lists sitemap pages on the project domain and keeps robots.txt rules,T521 T562,tests/golden/extensions/old-sitemaps.json
+packages/providers/test/audit-bounds.test.mjs,19,the numeric audit field accepts recorded integer strings and rejects invalid limits locally,T521 T562,tests/golden/extensions/old-audit-bounds.json
+packages/providers/test/audit-bounds.test.mjs,27,"whole-page evidence survives transfer, request, duration, action and data limits",T521 T562,tests/golden/extensions/old-audit-bounds.json
+packages/providers/test/structured-page.test.mjs,29,"selecting the rule preserves literal evidence, script positions and the exact missing-field action",T559,tests/golden/extensions/old-structured-page.json
+packages/providers/test/structured-page.test.mjs,47,unsupported representations and identified fragments retain uncertainty alongside usable fields,T559,tests/golden/extensions/old-structured-page.json
+packages/providers/test/structured-page.test.mjs,68,empty or unselected markup and finite scan bounds retain distinct evidence states,T559,tests/golden/extensions/old-structured-page.json
+packages/providers/test/structured-page.test.mjs,90,the provider manifest advertises operator opt-in rules and rejects unknown IDs,T559,tests/golden/extensions/old-structured-page.json
+packages/providers/test/structured-page.test.mjs,103,the scoped HTTP collection path follows robots and records the final URL of the inspected HTML,T559,tests/golden/extensions/old-structured-page.json
+packages/providers/test/served-pages.test.mjs,5,an audit of served pages reads only what the caller serves and keeps its findings,T562,tests/golden/extensions/old-served-pages.json
+packages/providers/test/suppliers.test.mjs,12,all ten answer collection routes preserve source and method using recorded protocol shapes,T563 T565 T567 T569 T547,tests/golden/extensions/old-suppliers.json
+packages/providers/test/suppliers.test.mjs,125,private Google properties stay scoped to the configured tenant and site,T563 T565 T567 T569 T547,tests/golden/extensions/old-suppliers.json
+packages/providers/test/citation-evidence.test.mjs,21,imports an observed model without inferring one from an engine name,T524,tests/golden/extensions/old-citation-evidence.json
+packages/providers/test/citation-evidence.test.mjs,31,"explains a supplied span, exact Markdown destination, and a source listed without a passage",T524,tests/golden/extensions/old-citation-evidence.json
+packages/providers/test/citation-evidence.test.mjs,67,"unavailable, explicitly empty, and partially unreadable source lists have distinct coverage",T524,tests/golden/extensions/old-citation-evidence.json
+packages/providers/test/citation-evidence.test.mjs,85,matches repeated explicit references while ignoring Markdown examples and similar destinations,T524,tests/golden/extensions/old-citation-evidence.json
+packages/providers/test/citation-evidence.test.mjs,103,rebases Unicode annotation offsets within their original supplier blocks,T524,tests/golden/extensions/old-citation-evidence.json
+packages/providers/test/citation-evidence.test.mjs,151,a bad supplier URL or cross-section span preserves the usable answer and sources,T524,tests/golden/extensions/old-citation-evidence.json
+packages/providers/test/numbered-citations.test.mjs,7,the research adapter resolves documented single and grouped markers to their original ordered sources,T524,tests/golden/extensions/old-numbered-citations.json
+packages/providers/test/observed-model.test.mjs,25,dataforseo distinguishes the configured model from the response identifier,T524,tests/golden/extensions/old-observed-model.json
+packages/providers/test/observed-model.test.mjs,25,grok-search distinguishes the configured model from the response identifier,T524,tests/golden/extensions/old-observed-model.json
+packages/providers/test/observed-model.test.mjs,25,brave-answers distinguishes the configured model from the response identifier,T524,tests/golden/extensions/old-observed-model.json
+packages/providers/test/observed-model.test.mjs,41,a stream with conflicting model identifiers preserves the answer and omits an ambiguous model,T524,tests/golden/extensions/old-observed-model.json
+packages/providers/test/search-surface-evidence.test.mjs,8,searchapi google_ai_mode explains explicit source IDs independently of array order and answer formatting,T524,tests/golden/extensions/old-search-surface-evidence.json
+packages/providers/test/search-surface-evidence.test.mjs,8,serpapi google_ai_mode explains explicit source IDs independently of array order and answer formatting,T524,tests/golden/extensions/old-search-surface-evidence.json
+packages/providers/test/search-surface-evidence.test.mjs,8,serpapi google_ai_overview explains explicit source IDs independently of array order and answer formatting,T524,tests/golden/extensions/old-search-surface-evidence.json
+packages/providers/test/search-surface-evidence.test.mjs,72,imported citations cannot assert a supplier block attachment,T524,tests/golden/extensions/old-search-surface-evidence.json
+packages/providers/test/rank-coverage.test.mjs,16,searchapi distinguishes rank outcomes and chooses the best reported project position,T523,tests/golden/extensions/old-rank-coverage.json
+packages/providers/test/rank-coverage.test.mjs,16,serpapi distinguishes rank outcomes and chooses the best reported project position,T523,tests/golden/extensions/old-rank-coverage.json
+packages/providers/test/rank-coverage.test.mjs,16,dataforseo distinguishes rank outcomes and chooses the best reported project position,T523,tests/golden/extensions/old-rank-coverage.json
+packages/providers/test/autocomplete.test.mjs,7,searchapi preserves the ordered autocomplete evidence and localizes one search,T523,tests/golden/extensions/old-autocomplete.json
+packages/providers/test/autocomplete.test.mjs,7,serpapi preserves the ordered autocomplete evidence and localizes one search,T523,tests/golden/extensions/old-autocomplete.json
+packages/providers/test/keyword-overview.test.mjs,5,"reads difficulty, volume and competition for up to ten keywords with the operator account",T536,tests/golden/extensions/old-keyword-overview.json
+packages/providers/test/commercial-research.test.mjs,15,"empty pages retain the supplied market, requested market and task cost independently",T565 T566,tests/golden/extensions/old-commercial-research.json
+packages/providers/test/commercial-research.test.mjs,49,"a backlinks summary keeps its four counts first, then reads the domain rank with its scale",T565 T566,tests/golden/extensions/old-commercial-research.json
+packages/providers/test/commercial-research.test.mjs,75,"structural failures, quota errors and contradictory intersections cannot generate false gap evidence",T565 T566,tests/golden/extensions/old-commercial-research.json
+packages/providers/test/commercial-research.test.mjs,108,equivalent canonical gap targets are rejected before contacting the supplier,T565 T566,tests/golden/extensions/old-commercial-research.json
+packages/providers/test/market-mentions.test.mjs,16,buyer-topic research records only indexed source domains and safely encodes literal search terms,T565 T566,tests/golden/extensions/old-market-mentions.json
+packages/providers/test/market-mentions.test.mjs,31,"a source domain history preserves calendar gaps, zero, missing volume and the bounded period",T565 T566,tests/golden/extensions/old-market-mentions.json
+packages/providers/test/market-mentions.test.mjs,44,"unsupported locale, malformed dates and unsupported targets fail before contacting the supplier",T565 T566,tests/golden/extensions/old-market-mentions.json
+packages/providers/test/market-mentions.test.mjs,52,"empty, unreported and contradictory market index results remain distinguishable",T565 T566,tests/golden/extensions/old-market-mentions.json
+packages/providers/test/serpapi-receipts.test.mjs,8,the local answer plan validates the selected surface and preserves rank and keyword metering,T563,tests/golden/extensions/old-serpapi-receipts.json
+packages/providers/test/serpapi-receipts.test.mjs,21,an unresolved second Overview token fails within the planned two submissions,T563,tests/golden/extensions/old-serpapi-receipts.json
+packages/providers/test/serpapi-receipts.test.mjs,32,rank checks can request a fresh observation and retain the actual supplier receipt,T563,tests/golden/extensions/old-serpapi-receipts.json
+packages/providers/test/serpapi-receipts.test.mjs,52,"a two-step overview retains both receipts, its requested locale and the supplied source list",T563,tests/golden/extensions/old-serpapi-receipts.json
+packages/providers/test/serpapi-receipts.test.mjs,68,"a search surface without an answer retains the date, market and request count",T563,tests/golden/extensions/old-serpapi-receipts.json
+packages/providers/test/serpapi-receipts.test.mjs,80,fresh searches get an extended deadline and a transport failure never resubmits the search,T563,tests/golden/extensions/old-serpapi-receipts.json
+packages/providers/test/serpapi-receipts.test.mjs,100,uses the same free archive receipt after queued,T563,tests/golden/extensions/old-serpapi-receipts.json
+packages/providers/test/serpapi-receipts.test.mjs,100,uses the same free archive receipt after unreadable body,T563,tests/golden/extensions/old-serpapi-receipts.json
+packages/providers/test/serpapi-receipts.test.mjs,100,uses the same free archive receipt after gateway error,T563,tests/golden/extensions/old-serpapi-receipts.json
+packages/providers/test/serpapi-receipts.test.mjs,126,a failed archive or mismatched receipt is never attributed to a measurement,T563,tests/golden/extensions/old-serpapi-receipts.json
+packages/providers/test/serpapi-receipts.test.mjs,139,a fresh observation arriving after the generic ninety-second deadline still completes,T563,tests/golden/extensions/old-serpapi-receipts.json
+packages/providers/test/searchapi.test.mjs,24,the two providers use independent credentials and tenant overrides,T567,tests/golden/extensions/old-searchapi.json
+packages/providers/test/searchapi.test.mjs,39,"organic rank records the supplied position, result depth and localized device",T567,tests/golden/extensions/old-searchapi.json
+packages/providers/test/searchapi.test.mjs,56,a rank miss uses the observed result page and preserves a city market,T567,tests/golden/extensions/old-searchapi.json
+packages/providers/test/searchapi.test.mjs,67,"AI Mode reports owned evidence, missing sources and unresolved links distinctly",T567,tests/golden/extensions/old-searchapi.json
+packages/providers/test/searchapi.test.mjs,76,"AI Mode reports owned evidence, missing sources and unresolved links distinctly / supplied 1",T567,tests/golden/extensions/old-searchapi.json
+packages/providers/test/searchapi.test.mjs,76,"AI Mode reports owned evidence, missing sources and unresolved links distinctly / supplied 0",T567,tests/golden/extensions/old-searchapi.json
+packages/providers/test/searchapi.test.mjs,76,"AI Mode reports owned evidence, missing sources and unresolved links distinctly / not supplied null",T567,tests/golden/extensions/old-searchapi.json
+packages/providers/test/searchapi.test.mjs,76,"AI Mode reports owned evidence, missing sources and unresolved links distinctly / partial null",T567,tests/golden/extensions/old-searchapi.json
+packages/providers/test/searchapi.test.mjs,97,structured blocks preserve an answer when markdown is absent,T567,tests/golden/extensions/old-searchapi.json
+packages/providers/test/searchapi.test.mjs,106,a completed search with no answer is an availability observation,T567,tests/golden/extensions/old-searchapi.json
+packages/providers/test/searchapi.test.mjs,115,an unsuccessful request fails without copying supplier errors into a run,T567,tests/golden/extensions/old-searchapi.json
+packages/providers/test/searchapi-consumers.test.mjs,12,the installed answer operation declares the surface selector and preflights a single submission,T567,tests/golden/extensions/old-searchapi-consumers.json
+packages/providers/test/searchapi-consumers.test.mjs,23,"chatgpt archives one consumer turn with its returned identity, citations and locale evidence",T567,tests/golden/extensions/old-searchapi-consumers.json
+packages/providers/test/searchapi-consumers.test.mjs,23,"gemini archives one consumer turn with its returned identity, citations and locale evidence",T567,tests/golden/extensions/old-searchapi-consumers.json
+packages/providers/test/searchapi-consumers.test.mjs,71,"unreturned locale, model and source fields remain unknown even with a configured project",T567,tests/golden/extensions/old-searchapi-consumers.json
+packages/providers/test/searchapi-consumers.test.mjs,94,a truncated turn and a bad claim-end marker preserve usable data and avoid false negatives,T567,tests/golden/extensions/old-searchapi-consumers.json
+packages/providers/test/searchapi-consumers.test.mjs,107,reordered and duplicate source IDs cannot attach a claim end to the wrong URL,T567,tests/golden/extensions/old-searchapi-consumers.json
+packages/providers/test/searchapi-consumers.test.mjs,125,empty successful surfaces retain the receipt while supplier errors and conflicting identities fail,T567,tests/golden/extensions/old-searchapi-consumers.json
+packages/providers/test/searchapi-consumers.test.mjs,146,unknown selectors and unsupported explicit localization make no supplier call,T567,tests/golden/extensions/old-searchapi-consumers.json
+packages/providers/test/searchapi-resolve.test.mjs,25,"rank resolves each token once, joins reordered replies and preserves rank positions",T567,tests/golden/extensions/old-searchapi-resolve.json
+packages/providers/test/searchapi-resolve.test.mjs,46,"AI Mode retries pending tokens only, preserving source indices and incomplete attribution",T567,tests/golden/extensions/old-searchapi-resolve.json
+packages/providers/test/searchapi-resolve.test.mjs,67,"ambiguous IDs, unsafe destinations, slow retries and failed requests preserve unknown ranks",T567,tests/golden/extensions/old-searchapi-resolve.json
+packages/providers/test/searchapi-resolve.test.mjs,77,"ambiguous IDs, unsafe destinations, slow retries and failed requests preserve unknown ranks / duplicate IDs",T567,tests/golden/extensions/old-searchapi-resolve.json
+packages/providers/test/searchapi-resolve.test.mjs,77,"ambiguous IDs, unsafe destinations, slow retries and failed requests preserve unknown ranks / wrong ID",T567,tests/golden/extensions/old-searchapi-resolve.json
+packages/providers/test/searchapi-resolve.test.mjs,77,"ambiguous IDs, unsafe destinations, slow retries and failed requests preserve unknown ranks / protocol",T567,tests/golden/extensions/old-searchapi-resolve.json
+packages/providers/test/searchapi-resolve.test.mjs,77,"ambiguous IDs, unsafe destinations, slow retries and failed requests preserve unknown ranks / credentials",T567,tests/golden/extensions/old-searchapi-resolve.json
+packages/providers/test/searchapi-resolve.test.mjs,77,"ambiguous IDs, unsafe destinations, slow retries and failed requests preserve unknown ranks / still a redirect",T567,tests/golden/extensions/old-searchapi-resolve.json
+packages/providers/test/searchapi-resolve.test.mjs,77,"ambiguous IDs, unsafe destinations, slow retries and failed requests preserve unknown ranks / absolute DNS redirect",T567,tests/golden/extensions/old-searchapi-resolve.json
+packages/providers/test/searchapi-resolve.test.mjs,77,"ambiguous IDs, unsafe destinations, slow retries and failed requests preserve unknown ranks / long retry",T567,tests/golden/extensions/old-searchapi-resolve.json
+packages/providers/test/searchapi-resolve.test.mjs,77,"ambiguous IDs, unsafe destinations, slow retries and failed requests preserve unknown ranks / transport failure",T567,tests/golden/extensions/old-searchapi-resolve.json
+packages/providers/test/searchapi-resolve.test.mjs,87,absolute DNS names retain their publisher identity across rank and answer lookups,T567,tests/golden/extensions/old-searchapi-resolve.json
+packages/providers/test/searchapi-resolve.test.mjs,88,absolute DNS names retain their publisher identity across rank and answer lookups / rank recognizes a dotted initial wrapper and a dotted project destination,T567,tests/golden/extensions/old-searchapi-resolve.json
+packages/providers/test/searchapi-resolve.test.mjs,95,absolute DNS names retain their publisher identity across rank and answer lookups / a lookup returning a dotted Google redirect leaves answer attribution partial,T567,tests/golden/extensions/old-searchapi-resolve.json
+packages/providers/test/searchapi-resolve.test.mjs,106,the optional lookup has a fixed token and retry budget per result page,T567,tests/golden/extensions/old-searchapi-resolve.json
+packages/providers/test/local-grid.test.mjs,23,a bounded local call plan validates before any supplier request,T568,tests/golden/extensions/old-local-grid.json
+packages/providers/test/local-grid.test.mjs,37,"grid center, map zoom, credentials and listing identity stay distinct",T568,tests/golden/extensions/old-local-grid.json
+packages/providers/test/local-grid.test.mjs,58,all nine points are unique across the antimeridian and preserve gaps in first-page evidence,T568,tests/golden/extensions/old-local-grid.json
+packages/providers/test/local-grid.test.mjs,84,"a failed call preserves earlier observations, distinguishes remaining points and never retries",T568,tests/golden/extensions/old-local-grid.json
+packages/providers/test/local-grid.test.mjs,97,supplier failure with a result-shaped payload cannot establish a rank or charge,T568,tests/golden/extensions/old-local-grid.json
+packages/providers/test/prism.test.mjs,17,each gateway validates its one-call estimate locally before a reservation,T570,tests/golden/extensions/old-prism.json
+packages/providers/test/prism.test.mjs,30,each gateway requires its own operator-assigned origin and credential,T570,tests/golden/extensions/old-prism.json
+packages/providers/test/prism.test.mjs,43,"local evidence preserves place identity, zero review counts, unknown sites and partial pages",T570,tests/golden/extensions/old-prism.json
+packages/providers/test/prism.test.mjs,73,"community research retains the returned wording and engagement, with a page distinct from missing data",T570,tests/golden/extensions/old-prism.json
+packages/providers/test/google-properties.test.mjs,13,"a URL-prefix binding respects its scheme, host, port and path",T546,tests/golden/extensions/old-google-properties.json
+packages/providers/test/google-properties.test.mjs,61,GA4 uses its filtered rowCount at exact page and collection boundaries,T546,tests/golden/extensions/old-google-properties.json
+packages/providers/test/writers.test.mjs,54,a workspace connects Claude with its own key,T532 T517,tests/golden/extensions/old-writers.json
+packages/providers/test/writers.test.mjs,61,Claude answers in the requested schema with the default model,T532 T517,tests/golden/extensions/old-writers.json
+packages/providers/test/writers.test.mjs,79,a model chosen in the settings replaces the default,T532 T517,tests/golden/extensions/old-writers.json
+packages/providers/test/writers.test.mjs,85,"a refusal, a cut answer and a refused key read as plain errors",T532 T517,tests/golden/extensions/old-writers.json
+packages/providers/test/writers.test.mjs,95,a writer without a key is never called,T532 T517,tests/golden/extensions/old-writers.json
+packages/providers/test/writers.test.mjs,99,the registry refuses an incompatible or duplicate writer,T532 T517,tests/golden/extensions/old-writers.json
+packages/providers/test/packs.test.mjs,8,"operator JSON extends the catalog with validated, versioned operations",T553,
+packages/providers/test/outbound.test.mjs,7,a pinned agent refuses private addresses unless the operator allows them,T526,
+packages/providers/test/outbound.test.mjs,25,posting to a site reports its status and never follows a redirect,T526,
+packages/providers/test/outbound.test.mjs,58,a request to a site reads its answer up to a limit and never follows a redirect,T526,
+packages/providers/test/public-checks.test.mjs,248,free check lookups run two at a time and stop waiting for a name server that never answers,T526,
+apps/api/test/github-reader.test.mjs,51,the GitHub reader finds the oldest release and stays inside the repository,T541,tests/golden/extensions/old-github-reader.json
+apps/api/test/github-reader.test.mjs,74,the GitHub reader reads a sent pull request with its reviews and latest comments,T541,tests/golden/extensions/old-github-reader.json
+apps/api/test/github-reader.test.mjs,91,the GitHub reader stops reading an answer past 10 MB,T541,tests/golden/extensions/old-github-reader.json
+apps/api/test/listing-reader.test.mjs,35,a listing page is read on the destination's own site and only there,T522,tests/golden/extensions/old-listing-reader.json
+apps/api/test/listing-reader.test.mjs,70,a page that asks search engines to leave it out is told apart,T522,tests/golden/extensions/old-listing-reader.json
+apps/api/test/listing-reader.test.mjs,83,"without a stand-in, a listing page on a private address is not read",T522,tests/golden/extensions/old-listing-reader.json
+apps/api/test/listing-reader.test.mjs,92,a search is matched only on the addresses its query does not carry,T522,tests/golden/extensions/old-listing-reader.json
+apps/api/test/listing-reader.test.mjs,102,a website on a host shared by many products counts with its path,T522,tests/golden/extensions/old-listing-reader.json
+apps/api/test/listing-reader.test.mjs,111,the link to the product is found with the rel words that decide whether search engines follow it,T522,tests/golden/extensions/old-listing-reader.json

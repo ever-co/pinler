@@ -1,0 +1,616 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The numbers of an e-mail to a group of people",
+  "description": "Every number has its reason, and every line of \"Is it ready?\" its sentence and the page where it can be changed.",
+  "type": "object",
+  "required": [
+    "dated",
+    "sending",
+    "people",
+    "time",
+    "comparison",
+    "one_project",
+    "figures",
+    "ready"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "dated": {
+      "description": "The day on which somebody last read the file as a whole.",
+      "type": "string",
+      "format": "date"
+    },
+    "sending": {
+      "description": "How the mails of one e-mail go to the way out.",
+      "type": "object",
+      "required": [
+        "most_waiting",
+        "hours_ahead",
+        "portions_in_a_row"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "most_waiting": {
+          "description": "So many of them wait there at once.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 100000
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "hours_ahead": {
+          "description": "So many hours before its time a mail is handed over at the earliest.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 72
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "portions_in_a_row": {
+          "description": "So many portions one job hands over before another e-mail has its turn.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        }
+      }
+    },
+    "people": {
+      "description": "Who gets it.",
+      "type": "object",
+      "required": [
+        "list_counts_days",
+        "groups_left_out",
+        "rounds",
+        "empty_fields_named"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "list_counts_days": {
+          "description": "A list without a yes counts for so many days.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 14
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "groups_left_out": {
+          "description": "So many groups can be left out.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "rounds": {
+          "description": "So often one e-mail goes out, each time with its own yes and to other people.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "empty_fields_named": {
+          "description": "So many empty fields are named in one sentence.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        }
+      }
+    },
+    "time": {
+      "description": "When it goes, and how long things wait.",
+      "type": "object",
+      "required": [
+        "most_months_ahead",
+        "pause_keeps_the_yes_days",
+        "waits_for_a_part_days",
+        "long_after_days"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "most_months_ahead": {
+          "description": "An e-mail is planned at most so many months ahead.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 24
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "pause_keeps_the_yes_days": {
+          "description": "After so many days of pause a person has to read it again.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "waits_for_a_part_days": {
+          "description": "An e-mail waits so many days for a part that is switched off.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "long_after_days": {
+          "description": "The page asks whether it may take so many days.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        }
+      }
+    },
+    "comparison": {
+      "description": "Two texts, and the better one for the rest.",
+      "type": "object",
+      "required": [
+        "gives_up_after_days",
+        "looks_every_hours"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "gives_up_after_days": {
+          "description": "Without enough people after so many days, the rest gets the first text.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 60
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "looks_every_hours": {
+          "description": "So often it is asked whether the time for the look has come.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 24
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        }
+      }
+    },
+    "one_project": {
+      "description": "How many e-mails a project has.",
+      "type": "object",
+      "required": [
+        "drafts",
+        "planned_or_sending"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "drafts": {
+          "description": "So many drafts.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5000
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "planned_or_sending": {
+          "description": "So many are planned or go out at once.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        }
+      }
+    },
+    "figures": {
+      "description": "How the figures are counted.",
+      "type": "object",
+      "required": [
+        "percent_from",
+        "by_hour_for_days",
+        "left_within_days",
+        "fixed_after_days",
+        "lines_stay_months"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "percent_from": {
+          "description": "From so many mails on a share is shown in percent.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 20,
+              "maximum": 1000
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "by_hour_for_days": {
+          "description": "For so many days the figures are shown by the hour.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 7
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "left_within_days": {
+          "description": "Whoever leaves within so many days counts as gone after this mail.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "fixed_after_days": {
+          "description": "The figures stand still after so many days.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 30,
+              "maximum": 365
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "lines_stay_months": {
+          "description": "So many months after its end an e-mail still knows who got it.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 24
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        }
+      }
+    },
+    "ready": {
+      "description": "The lines of \"Is it ready?\", in the order of the page.",
+      "type": "object",
+      "required": [
+        "no-audience",
+        "audience-gone",
+        "rule-is-broken",
+        "nobody",
+        "too-many-people",
+        "empty-fields",
+        "no-text",
+        "text-holds",
+        "no-sender",
+        "sender-not-ready",
+        "no-sender-anywhere",
+        "time-is-over",
+        "comparison-without-answer",
+        "answers-not-read",
+        "takes-long",
+        "some-too-late",
+        "another-that-day",
+        "too-few-to-compare",
+        "no-test-yet",
+        "advice-for-the-text",
+        "clicks-not-counted"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "no-audience": {
+          "$ref": "#/$defs/line"
+        },
+        "audience-gone": {
+          "$ref": "#/$defs/line"
+        },
+        "rule-is-broken": {
+          "$ref": "#/$defs/line"
+        },
+        "nobody": {
+          "$ref": "#/$defs/line"
+        },
+        "too-many-people": {
+          "$ref": "#/$defs/line"
+        },
+        "empty-fields": {
+          "$ref": "#/$defs/line"
+        },
+        "no-text": {
+          "$ref": "#/$defs/line"
+        },
+        "text-holds": {
+          "$ref": "#/$defs/line"
+        },
+        "no-sender": {
+          "$ref": "#/$defs/line"
+        },
+        "sender-not-ready": {
+          "$ref": "#/$defs/line"
+        },
+        "no-sender-anywhere": {
+          "$ref": "#/$defs/line"
+        },
+        "time-is-over": {
+          "$ref": "#/$defs/line"
+        },
+        "comparison-without-answer": {
+          "$ref": "#/$defs/line"
+        },
+        "answers-not-read": {
+          "$ref": "#/$defs/line"
+        },
+        "takes-long": {
+          "$ref": "#/$defs/line"
+        },
+        "some-too-late": {
+          "$ref": "#/$defs/line"
+        },
+        "another-that-day": {
+          "$ref": "#/$defs/line"
+        },
+        "too-few-to-compare": {
+          "$ref": "#/$defs/line"
+        },
+        "no-test-yet": {
+          "$ref": "#/$defs/line"
+        },
+        "advice-for-the-text": {
+          "$ref": "#/$defs/line"
+        },
+        "clicks-not-counted": {
+          "$ref": "#/$defs/line"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "why": {
+      "description": "Why it is this number, for whoever reads the file.",
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200
+    },
+    "sentence": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 200
+    },
+    "line": {
+      "type": "object",
+      "required": [
+        "kind",
+        "says",
+        "leads_to"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "`must` holds the yes back. `think` and `know` do not.",
+          "type": "string",
+          "enum": [
+            "must",
+            "think",
+            "know"
+          ]
+        },
+        "says": {
+          "$ref": "#/$defs/sentence"
+        },
+        "says_one": {
+          "description": "Said instead when the number `n` is one.",
+          "$ref": "#/$defs/sentence"
+        },
+        "leads_to": {
+          "description": "The page where it can be changed, below the address of the project.",
+          "type": "string",
+          "pattern": "^/[a-z]+(/[a-z]+|/\\{record\\}|/\\{sender\\})*(\\?open=[a-z]+)?$"
+        }
+      }
+    }
+  }
+}

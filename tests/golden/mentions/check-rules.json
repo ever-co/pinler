@@ -1,0 +1,11 @@
+{
+"from": ["apps/api/src/outreach.ts"],
+"cases": [
+{"test":"apps/api/test/outreach.test.mjs: follow-ups and answers need no link to the project, and quotes are still checked","input":["pitch"],"output":{"ownLink":true}},
+{"test":"apps/api/test/outreach.test.mjs: follow-ups and answers need no link to the project, and quotes are still checked","input":["follow-up"],"output":{"ownLink":false}},
+{"test":"apps/api/test/outreach.test.mjs: follow-ups and answers need no link to the project, and quotes are still checked","input":["answer"],"output":{"ownLink":false}},
+{"input":["pitch"],"output":{"ownLink":true}},
+{"input":["follow-up"],"output":{"ownLink":false}},
+{"input":["answer"],"output":{"ownLink":false}}
+]
+}

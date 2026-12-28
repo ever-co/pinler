@@ -1,0 +1,526 @@
+{
+  "about": "Made-up answers in the JSON form of the public reference of the Bing Webmaster Tools API, for the tests of this plugin. No answer was asked of Bing.",
+  "exchanges": [
+    {
+      "name": "a revoked key",
+      "request": {
+        "method": "GET",
+        "url": "https://ssl.bing.com/webmaster/api.svc/json/GetUserSites",
+        "query": {
+          "apikey": "revoked-key"
+        }
+      },
+      "answer": {
+        "status": 400,
+        "json": {
+          "ErrorCode": 3,
+          "Message": "ERROR!!! InvalidApiKey"
+        }
+      }
+    },
+    {
+      "name": "a key refused without a code",
+      "request": {
+        "method": "GET",
+        "url": "https://ssl.bing.com/webmaster/api.svc/json/GetUserSites",
+        "query": {
+          "apikey": "blocked-key"
+        }
+      },
+      "answer": {
+        "status": 401,
+        "text": "Unauthorized"
+      }
+    },
+    {
+      "name": "too many calls of one user",
+      "request": {
+        "method": "GET",
+        "url": "https://ssl.bing.com/webmaster/api.svc/json/GetQueryStats",
+        "query": {
+          "apikey": "busy-key"
+        }
+      },
+      "answer": {
+        "status": 400,
+        "json": {
+          "ErrorCode": 4,
+          "Message": "ERROR!!! ThrottleUser"
+        }
+      }
+    },
+    {
+      "name": "a site the key may no longer read",
+      "request": {
+        "method": "GET",
+        "url": "https://ssl.bing.com/webmaster/api.svc/json/GetQueryStats",
+        "query": {
+          "siteUrl": "https://gone.example.com/"
+        }
+      },
+      "answer": {
+        "status": 400,
+        "json": {
+          "ErrorCode": 14,
+          "Message": "ERROR!!! NotAuthorized"
+        }
+      }
+    },
+    {
+      "name": "the sites of the key",
+      "request": {
+        "method": "GET",
+        "url": "https://ssl.bing.com/webmaster/api.svc/json/GetUserSites",
+        "query": {
+          "apikey": "made-up-key"
+        }
+      },
+      "answer": {
+        "json": {
+          "d": [
+            {
+              "__type": "Site:#Microsoft.Bing.Webmaster.Api",
+              "AuthenticationCode": "A1B2C3",
+              "DnsVerificationCode": "D4E5F6",
+              "IsVerified": true,
+              "Url": "https://www.example.com/"
+            },
+            {
+              "__type": "Site:#Microsoft.Bing.Webmaster.Api",
+              "AuthenticationCode": "A1B2C3",
+              "DnsVerificationCode": "D4E5F6",
+              "IsVerified": false,
+              "Url": "https://unverified.example.org/"
+            },
+            {
+              "__type": "Site:#Microsoft.Bing.Webmaster.Api",
+              "AuthenticationCode": "A1B2C3",
+              "DnsVerificationCode": "D4E5F6",
+              "IsVerified": true,
+              "Url": "https://blog.example.net"
+            },
+            {
+              "__type": "Site:#Microsoft.Bing.Webmaster.Api",
+              "AuthenticationCode": "A1B2C3",
+              "DnsVerificationCode": "D4E5F6",
+              "IsVerified": true,
+              "Url": "https://www.example.com/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the top queries of the site",
+      "request": {
+        "method": "GET",
+        "url": "https://ssl.bing.com/webmaster/api.svc/json/GetQueryStats",
+        "query": {
+          "siteUrl": "https://www.example.com/"
+        }
+      },
+      "answer": {
+        "json": {
+          "d": [
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 3,
+              "AvgImpressionPosition": 3,
+              "Clicks": 12,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 300,
+              "Query": "city bikes"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 6,
+              "AvgImpressionPosition": 6,
+              "Clicks": 5,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 120,
+              "Query": "bike repair"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 0,
+              "AvgImpressionPosition": 11,
+              "Clicks": 0,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 80,
+              "Query": "folding bike"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 3,
+              "AvgImpressionPosition": 3,
+              "Clicks": 10,
+              "Date": "/Date(1771488000000-0800)/",
+              "Impressions": 280,
+              "Query": "city bikes"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the pages of city bikes",
+      "request": {
+        "method": "GET",
+        "url": "https://ssl.bing.com/webmaster/api.svc/json/GetQueryPageStats",
+        "query": {
+          "siteUrl": "https://www.example.com/",
+          "query": "\"city bikes\""
+        }
+      },
+      "answer": {
+        "json": {
+          "d": [
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 2,
+              "AvgImpressionPosition": 2,
+              "Clicks": 10,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 200,
+              "Query": "https://www.example.com/city"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 5,
+              "AvgImpressionPosition": 5,
+              "Clicks": 2,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "https://www.example.com/"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 3,
+              "AvgImpressionPosition": 3,
+              "Clicks": 10,
+              "Date": "/Date(1771488000000-0800)/",
+              "Impressions": 280,
+              "Query": "https://www.example.com/city"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the pages of bike repair",
+      "request": {
+        "method": "GET",
+        "url": "https://ssl.bing.com/webmaster/api.svc/json/GetQueryPageStats",
+        "query": {
+          "siteUrl": "https://www.example.com/",
+          "query": "\"bike repair\""
+        }
+      },
+      "answer": {
+        "json": {
+          "d": [
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 6,
+              "AvgImpressionPosition": 6,
+              "Clicks": 5,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 120,
+              "Query": "https://www.example.com/repair"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the pages of folding bike",
+      "request": {
+        "method": "GET",
+        "url": "https://ssl.bing.com/webmaster/api.svc/json/GetQueryPageStats",
+        "query": {
+          "siteUrl": "https://www.example.com/",
+          "query": "\"folding bike\""
+        }
+      },
+      "answer": {
+        "json": {
+          "d": [
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 0,
+              "AvgImpressionPosition": 11,
+              "Clicks": 0,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 80,
+              "Query": "https://www.example.com/folding"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the daily clicks and impressions of the site",
+      "request": {
+        "method": "GET",
+        "url": "https://ssl.bing.com/webmaster/api.svc/json/GetRankAndTrafficStats",
+        "query": {
+          "siteUrl": "https://www.example.com/"
+        }
+      },
+      "answer": {
+        "json": {
+          "d": [
+            {
+              "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+              "Clicks": 20,
+              "Date": "/Date(1771488000000-0800)/",
+              "Impressions": 700
+            },
+            {
+              "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+              "Clicks": 25,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 900
+            },
+            {
+              "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+              "Clicks": 7,
+              "Date": "/Date(1772352000000-0800)/",
+              "Impressions": 150
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the many top queries of the shop",
+      "request": {
+        "method": "GET",
+        "url": "https://ssl.bing.com/webmaster/api.svc/json/GetQueryStats",
+        "query": {
+          "siteUrl": "https://shop.example.com/"
+        }
+      },
+      "answer": {
+        "json": {
+          "d": [
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 29,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 01"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 28,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 02"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 27,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 03"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 26,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 04"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 25,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 05"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 24,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 06"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 23,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 07"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 22,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 08"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 21,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 09"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 20,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 10"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 19,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 11"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 18,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 12"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 17,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 13"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 16,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 14"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 15,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 15"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 14,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 16"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 13,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 17"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 12,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 18"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 11,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 19"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 10,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 20"
+            },
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 9,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 100,
+              "Query": "shop query 21"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the page of every query of the shop",
+      "request": {
+        "method": "GET",
+        "url": "https://ssl.bing.com/webmaster/api.svc/json/GetQueryPageStats",
+        "query": {
+          "siteUrl": "https://shop.example.com/"
+        }
+      },
+      "answer": {
+        "json": {
+          "d": [
+            {
+              "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+              "AvgClickPosition": 4,
+              "AvgImpressionPosition": 4,
+              "Clicks": 1,
+              "Date": "/Date(1771574400000-0800)/",
+              "Impressions": 10,
+              "Query": "https://shop.example.com/bikes"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

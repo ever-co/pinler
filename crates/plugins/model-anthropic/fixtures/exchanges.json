@@ -1,0 +1,109 @@
+{
+  "about": "Made-up answers in the documented form of the messages interface, for the tests of this plugin. No answer was asked of the service.",
+  "exchanges": [
+    {
+      "name": "answers",
+      "request": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "headers": { "x-api-key": "made-up-anthropic-key", "anthropic-version": "2026-10-21" },
+        "body": {
+          "model": "claude-sonnet-5-5",
+          "max_tokens": 100,
+          "stream": true,
+          "thinking": { "type": "adaptive" },
+          "system": "Answer in one sentence.",
+          "messages": [{ "role": "user", "content": [{ "type": "text", "text": "When is the salon open on Sundays?" }] }]
+        }
+      },
+      "answer": { "status": 200, "headers": { "content-type": "text/event-stream" }, "file": "answers.sse" }
+    },
+    {
+      "name": "calls a tool",
+      "request": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "body": { "tools": [{ "name": "opening_hours", "input_schema": { "type": "object" } }] }
+      },
+      "answer": { "status": 200, "headers": { "content-type": "text/event-stream" }, "file": "calls-a-tool.sse" }
+    },
+    {
+      "name": "the second page of models",
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/models",
+        "query": { "limit": "1000", "after_id": "made-up-model" },
+        "headers": { "x-api-key": "made-up-anthropic-key", "anthropic-version": "2026-10-21" }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "data": [{ "type": "model", "id": "made-up-small", "display_name": "made-up-small", "created_at": "2026-11-01T00:00:00Z" }],
+          "has_more": false,
+          "first_id": "made-up-small",
+          "last_id": "made-up-small"
+        }
+      }
+    },
+    {
+      "name": "the first page of models",
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/models",
+        "query": { "limit": "1000" },
+        "headers": { "x-api-key": "made-up-anthropic-key", "anthropic-version": "2026-10-21" }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "type": "model",
+              "id": "made-up-model",
+              "display_name": "Made-up model",
+              "created_at": "2026-11-01T00:00:00Z",
+              "max_input_tokens": 200000,
+              "max_tokens": 64000
+            }
+          ],
+          "has_more": true,
+          "first_id": "made-up-model",
+          "last_id": "made-up-model"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "busy",
+      "request": { "method": "POST", "url": "https://api.anthropic.com/v1/messages" },
+      "answer": { "status": 529, "json": { "type": "error", "error": { "type": "overloaded_error", "message": "Overloaded" } } }
+    },
+    {
+      "name": "refused",
+      "request": { "method": "POST", "url": "https://api.anthropic.com/v1/messages" },
+      "answer": {
+        "status": 400,
+        "json": { "type": "error", "error": { "type": "invalid_request_error", "message": "max_tokens: Field required" } }
+      }
+    },
+    {
+      "name": "cut off",
+      "request": { "method": "POST", "url": "https://api.anthropic.com/v1/messages" },
+      "answer": { "status": 200, "headers": { "content-type": "text/event-stream" }, "file": "cut.sse" }
+    },
+    {
+      "name": "over the limit",
+      "request": { "method": "POST", "url": "https://api.anthropic.com/v1/messages" },
+      "answer": {
+        "status": 429,
+        "headers": { "retry-after": "30" },
+        "json": { "type": "error", "error": { "type": "rate_limit_error", "message": "Number of request tokens has exceeded your rate limit" } }
+      }
+    },
+    {
+      "name": "a revoked key",
+      "request": { "method": "POST", "url": "https://api.anthropic.com/v1/messages" },
+      "answer": { "status": 401, "json": { "type": "error", "error": { "type": "authentication_error", "message": "invalid x-api-key" } } }
+    }
+  ]
+}

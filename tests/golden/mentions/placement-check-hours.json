@@ -1,0 +1,19 @@
+{
+"from": ["apps/api/src/placement-tracker.ts"],
+"cases": [
+{"note":"the setting, or null when it is not set","input":[null],"output":24},
+{"note":"the setting, or null when it is not set","input":["24"],"output":24},
+{"note":"the setting, or null when it is not set","input":["1.5"],"output":1.5},
+{"note":"the setting, or null when it is not set","input":["0.25"],"output":0.25},
+{"note":"the setting, or null when it is not set","input":["0"],"output":24},
+{"note":"the setting, or null when it is not set","input":["-1"],"output":24},
+{"note":"the setting, or null when it is not set","input":["abc"],"output":24},
+{"note":"the setting, or null when it is not set","input":[""],"output":24},
+{"note":"the setting, or null when it is not set","input":[" 2 "],"output":2},
+{"note":"the setting, or null when it is not set","input":["1e1"],"output":10},
+{"note":"the setting, or null when it is not set","input":["Infinity"],"output":24},
+{"note":"the setting, or null when it is not set","input":["0x10"],"output":16},
+{"note":"the setting, or null when it is not set","input":["48h"],"output":24},
+{"note":"the setting, or null when it is not set","input":["1,5"],"output":24}
+]
+}

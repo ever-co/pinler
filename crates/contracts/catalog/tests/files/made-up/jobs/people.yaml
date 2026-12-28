@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+kind: jobs
+version: 1
+area: people
+title: People
+about: Finding a person in a company and a way to write to them.
+jobs:
+  - id: people.email.find
+    title: Find a work email
+    about: Finds the work email of one person from a name and the domain of the company.
+    words: [email finder]
+    effect: read
+    personal: true
+    gives: one
+    input:
+      type: object
+      required: [domain]
+      anyOf:
+        - required: [fullName]
+        - required: [firstName, lastName]
+      properties:
+        domain: { type: string, format: hostname }
+        fullName: { type: string }
+        firstName: { type: string }
+        lastName: { type: string }
+    output:
+      type: object
+      required: [email]
+      properties:
+        email: { type: string, format: email }
+        confidence: { type: number, minimum: 0, maximum: 1 }
+        checkedAt: { type: string, format: date-time }

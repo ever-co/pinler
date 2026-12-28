@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-alerts-api"
+description = "What other modules ask the module alerts: the projects with an enabled rule of a kind, across workspaces."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of every crate that asks which projects want an alert: a fake read from a file, which keeps what it was
+# asked.
+testing = []
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-projects-api.workspace = true
+
+async-trait.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+ever-pinler-alerts-api = { path = ".", features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+tokio.workspace = true
+time.workspace = true
+uuid.workspace = true

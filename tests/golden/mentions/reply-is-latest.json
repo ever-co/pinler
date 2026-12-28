@@ -1,0 +1,16 @@
+{
+"from": ["apps/api/src/outreach.ts"],
+"cases": [
+{"test":"apps/api/test/outreach.test.mjs: only a reply as recent as the last message changes who wrote last","input":[{"lastOutgoingAt":"2026-12-07T09:00:00.000Z","lastIncomingAt":null},"2026-12-08T09:00:00.000Z"],"output":true},
+{"test":"apps/api/test/outreach.test.mjs: only a reply as recent as the last message changes who wrote last","input":[{"lastOutgoingAt":"2026-12-07T09:00:00.000Z","lastIncomingAt":null},"2026-12-06T09:00:00.000Z"],"output":false},
+{"test":"apps/api/test/outreach.test.mjs: only a reply as recent as the last message changes who wrote last","input":[{"lastOutgoingAt":"2026-12-07T09:00:00.000Z","lastIncomingAt":"2026-12-09T09:00:00.000Z"},"2026-12-08T09:00:00.000Z"],"output":false},
+{"test":"apps/api/test/outreach.test.mjs: only a reply as recent as the last message changes who wrote last","input":[{"lastOutgoingAt":null,"lastIncomingAt":null},"2026-12-07T09:00:00.000Z"],"output":true},
+{"note":"the times are read as dates","input":[{"lastOutgoingAt":"2026-12-07T09:00:00.000Z","lastIncomingAt":null},"2026-12-08T09:00:00.000Z"],"output":true},
+{"note":"the times are read as dates","input":[{"lastOutgoingAt":"2026-12-07T09:00:00.000Z","lastIncomingAt":null},"2026-12-06T09:00:00.000Z"],"output":false},
+{"note":"the times are read as dates","input":[{"lastOutgoingAt":"2026-12-07T09:00:00.000Z","lastIncomingAt":null},"2026-12-07T09:00:00.000Z"],"output":true},
+{"note":"the times are read as dates","input":[{"lastOutgoingAt":"2026-12-07T09:00:00.000Z","lastIncomingAt":"2026-12-09T09:00:00.000Z"},"2026-12-08T09:00:00.000Z"],"output":false},
+{"note":"the times are read as dates","input":[{"lastOutgoingAt":"2026-12-07T09:00:00.000Z","lastIncomingAt":"2026-12-09T09:00:00.000Z"},"2026-12-09T09:00:00.000Z"],"output":true},
+{"note":"the times are read as dates","input":[{"lastOutgoingAt":null,"lastIncomingAt":null},"2026-12-07T09:00:00.000Z"],"output":true},
+{"note":"the times are read as dates","input":[{"lastOutgoingAt":null,"lastIncomingAt":"2026-12-08T09:00:00.000Z"},"2026-12-07T09:00:00.000Z"],"output":false}
+]
+}

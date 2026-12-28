@@ -1,0 +1,10 @@
+{
+  "name": "@ever-pinler/alert-sink-file",
+  "version": "0.1.0",
+  "description": "Deliver Pinler research alert receipts to an operator-owned local directory",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": "./index.mjs",
+  "files": ["index.mjs", "README.md"],
+  "engines": { "node": ">=26.15.0" }
+}

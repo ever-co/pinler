@@ -1,0 +1,93 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  /* The width of its place counts and not that of the window, so the list also works beside Ever SI. */
+  .room {
+    container: turns / inline-size;
+  }
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px 0;
+  }
+  .row + .row {
+    border-top: 1px solid var(--border);
+  }
+  /* As high as the first line of the sentence, so both stand on one line. */
+  .icon {
+    --icon-size: 18px;
+    height: 21px;
+    color: var(--muted);
+  }
+  .words {
+    display: grid;
+    gap: 2px;
+    align-content: start;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .sentence {
+    max-width: 72ch;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .row[data-done] .sentence {
+    color: var(--secondary);
+    font-weight: 400;
+  }
+  .facts {
+    color: var(--muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 2;
+    align-items: center;
+    gap: 8px;
+  }
+  .more {
+    border-color: transparent;
+    background: transparent;
+    color: var(--secondary);
+  }
+  .more:hover,
+  .more[aria-expanded='true'] {
+    background: var(--subtle);
+    color: var(--text);
+  }
+  .chevron {
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+    transform: rotate(90deg);
+  }
+  @container turns (width >= 560px) {
+    .row {
+      grid-template-columns: 20px minmax(0, 1fr) auto;
+      align-items: center;
+    }
+    .row > .icon {
+      align-self: start;
+    }
+    .actions {
+      grid-column: 3;
+      flex-wrap: nowrap;
+      margin-inline-start: 12px;
+    }
+  }
+  .give {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+  .give > :first-child {
+    width: 100%;
+  }
+}

@@ -1,0 +1,7 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  /* Four short fields: at the width of the other settings forms their boxes ran far past what they hold. */
+  .form {
+    max-width: 640px;
+  }
+}

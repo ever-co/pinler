@@ -1,0 +1,63 @@
+{
+  "about": "Requests the old code sent in the old test or fixture apps/mcp/test/fixtures/commercial-fetch.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "serpapi answers through the two-step overview / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google",
+          "q": "Transport overview?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success"
+          },
+          "ai_overview": {
+            "page_token": "fixture-continuation"
+          }
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "serpapi answers through the two-step overview / call 1 / request 2",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google_ai_overview",
+          "page_token": "fixture-continuation"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Success"
+          },
+          "ai_overview": {
+            "text_blocks": [
+              {
+                "snippet": "An observed result."
+              }
+            ]
+          }
+        }
+      },
+      "times": 1
+    }
+  ]
+}

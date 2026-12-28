@@ -1,0 +1,11 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"input":[{"kind":"curated-list","method":"github-pull-request"}],"output":"Curated list · Pull request"},
+{"input":[{"kind":"curated-list","method":"github-issue"}],"output":"Curated list · GitHub issue"},
+{"input":[{"kind":"registry","method":"registry-api"}],"output":"Registry · Registry publish"},
+{"input":[{"kind":"directory","method":"web-form"}],"output":"Directory · Web form"},
+{"input":[{"kind":"launch-platform","method":"none"}],"output":"Launch platform · Indexes by itself"},
+{"input":[{"kind":"launch-platform","method":"web-form"}],"output":"Launch platform · Web form"}
+]
+}

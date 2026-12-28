@@ -1,0 +1,21 @@
+{
+"from": ["apps/api/src/pitches.controller.ts"],
+"cases": [
+{"input":[],"output":null},
+{"input":["sent"],"output":"sent"},
+{"input":["replied"],"error":"Give state as draft, approved, sent or skipped."},
+{"input":["needs-you"],"error":"Give state as draft, approved, sent or skipped."},
+{"input":["agreed"],"error":"Give state as draft, approved, sent or skipped."},
+{"input":["live"],"error":"Give state as draft, approved, sent or skipped."},
+{"input":["removed"],"error":"Give state as draft, approved, sent or skipped."},
+{"input":["declined"],"error":"Give state as draft, approved, sent or skipped."},
+{"input":["no-answer"],"error":"Give state as draft, approved, sent or skipped."},
+{"input":["redirected"],"error":"Give state as draft, approved, sent or skipped."},
+{"input":["Sent"],"error":"Give state as draft, approved, sent or skipped."},
+{"input":[""],"error":"Give state as draft, approved, sent or skipped."},
+{"input":["open"],"error":"Give state as draft, approved, sent or skipped."},
+{"input":["draft"],"output":"draft"},
+{"input":["approved"],"output":"approved"},
+{"input":["skipped"],"output":"skipped"}
+]
+}

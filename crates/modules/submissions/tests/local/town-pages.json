@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:town-pages",
+  "kind": "directory",
+  "name": "Town Pages",
+  "url": "https://town-pages.example.com",
+  "description": "A directory of local businesses.",
+  "topics": [
+    "local business"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://town-pages.example.com/add-a-business"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-02-20",
+  "staleAfterDays": 60
+}

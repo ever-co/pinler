@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Addresses of posts without a handle",
+  "description": "`data/post-links.yaml`.",
+  "type": "object",
+  "properties": {
+    "networks": {
+      "description": "The networks whose posts have an address without a handle.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Network"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "networks"
+  ],
+  "$defs": {
+    "Network": {
+      "description": "One network, or some of its hosts: a network whose hosts write their addresses in other ways stands there twice.",
+      "type": "object",
+      "properties": {
+        "gives": {
+          "description": "The address that is kept.",
+          "type": "string"
+        },
+        "hosts": {
+          "description": "Its hosts, without `www.`.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "network": {
+          "description": "Its name in the catalog.",
+          "type": "string"
+        },
+        "takes": {
+          "description": "Patterns for path and query. The group `id` is the number of the post.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "network",
+        "hosts",
+        "takes",
+        "gives"
+      ]
+    }
+  }
+}

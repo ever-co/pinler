@@ -1,0 +1,142 @@
+{
+  "judgeVersion": "names-1",
+  "setVersion": "set-1",
+  "byNameOnly": true,
+  "answers": 100,
+  "labels": 238,
+  "figures": [
+    {
+      "name": "stateAccuracy",
+      "count": 209,
+      "total": 238,
+      "value": 0.8782,
+      "target": 0.97,
+      "bound": "atLeast",
+      "met": false
+    },
+    {
+      "name": "mentionsFound",
+      "count": 159,
+      "total": 159,
+      "value": 1.0,
+      "target": 0.98,
+      "bound": "atLeast",
+      "met": true
+    },
+    {
+      "name": "falseMentions",
+      "count": 29,
+      "total": 79,
+      "value": 0.3671,
+      "target": 0.02,
+      "bound": "atMost",
+      "met": false
+    },
+    {
+      "name": "recommendedF1",
+      "count": 0,
+      "total": 34,
+      "value": 0.0,
+      "target": 0.9,
+      "bound": "atLeast",
+      "met": false
+    },
+    {
+      "name": "toneExact",
+      "count": 0,
+      "total": 159,
+      "value": 0.0,
+      "target": 0.85,
+      "bound": "atLeast",
+      "met": false
+    },
+    {
+      "name": "oppositeTones",
+      "count": 0,
+      "total": 159,
+      "value": 0.0,
+      "target": 0.02,
+      "bound": "atMost",
+      "met": true
+    },
+    {
+      "name": "passageHolds",
+      "count": 163,
+      "total": 188,
+      "value": 0.867,
+      "target": 0.95,
+      "bound": "atLeast",
+      "met": false
+    },
+    {
+      "name": "worstLanguage",
+      "count": 165,
+      "total": 190,
+      "value": 0.8684,
+      "target": 0.93,
+      "bound": "atLeast",
+      "met": false
+    }
+  ],
+  "states": {
+    "knows_nothing": {
+      "right": 0,
+      "total": 14
+    },
+    "named": {
+      "right": 159,
+      "total": 159
+    },
+    "not_named": {
+      "right": 50,
+      "total": 50
+    },
+    "other_company": {
+      "right": 0,
+      "total": 10
+    },
+    "other_meaning": {
+      "right": 0,
+      "total": 5
+    }
+  },
+  "languages": {
+    "de": {
+      "right": 4,
+      "total": 4
+    },
+    "en": {
+      "right": 165,
+      "total": 190
+    },
+    "es": {
+      "right": 4,
+      "total": 4
+    },
+    "fr": {
+      "right": 7,
+      "total": 8
+    },
+    "ja": {
+      "right": 4,
+      "total": 4
+    },
+    "ko": {
+      "right": 4,
+      "total": 4
+    },
+    "pt": {
+      "right": 7,
+      "total": 8
+    },
+    "th": {
+      "right": 7,
+      "total": 8
+    },
+    "zh": {
+      "right": 7,
+      "total": 8
+    }
+  },
+  "met": false
+}

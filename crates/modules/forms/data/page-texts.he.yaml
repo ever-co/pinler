@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=page-texts.schema.json
+# Every sentence of Pinler that a visitor of a page can read. A word in braces is replaced. Each error says how it is right.
+language: he
+name: "עברית"
+direction: rtl
+# Nobody who speaks the language has read it yet.
+read_by: null
+read_on: null
+numbers:
+  decimal: "."
+  thousands: ","
+day: "{day} ב{month} {year}"
+day_and_time: "{day}, {time}"
+months:
+  - "ינואר"
+  - "פברואר"
+  - "מרץ"
+  - "אפריל"
+  - "מאי"
+  - "יוני"
+  - "יולי"
+  - "אוגוסט"
+  - "ספטמבר"
+  - "אוקטובר"
+  - "נובמבר"
+  - "דצמבר"
+fields:
+  optional: "לא חובה"
+  choose: "נא לבחור"
+  at_most:
+    one: "נא לבחור תשובה אחת."
+    two: "נא לבחור עד שתי תשובות."
+    other: "נא לבחור עד {count} תשובות."
+  only_if_chosen: "רק אם בחרת „{choice}” ב„{field}”."
+  only_if_ticked: "רק אם סימנת „{field}”."
+  day_help: "יש לכתוב את היום כך: 2027-03-04, כלומר שנה, חודש, יום."
+  ticked: "כן"
+  not_ticked: "לא"
+form:
+  send: "שליחה"
+  to_change:
+    one: "תשובה אחת לתיקון"
+    two: "שתי תשובות לתיקון"
+    other: "{count} תשובות לתיקון"
+  title_with_errors: "שגיאה: {title}"
+  error: "שגיאה:"
+  who_gets_it: "מה שייכתב כאן יגיע אל {company}."
+  privacy: "פרטיות"
+  leave_empty: "יש להשאיר את השדה הזה ריק"
+  languages: "שפה"
+  questions: "שאלות ותשובות"
+  press_again: "הדף הזה היה פתוח זמן רב. יש ללחוץ על הכפתור פעם נוספת. כל מה שכתבת עדיין כאן."
+  try_again_in:
+    one: "הגיעו תשובות רבות מהרשת שלך. אפשר לנסות שוב בעוד דקה. כל מה שכתבת עדיין כאן."
+    two: "הגיעו תשובות רבות מהרשת שלך. אפשר לנסות שוב בעוד שתי דקות. כל מה שכתבת עדיין כאן."
+    other: "הגיעו תשובות רבות מהרשת שלך. אפשר לנסות שוב בעוד {count} דקות. כל מה שכתבת עדיין כאן."
+  try_again_tomorrow: "הטופס הזה לא מקבל עוד תשובות היום. אפשר לנסות שוב מחר. כל מה שכתבת עדיין כאן."
+thanks:
+  heading: "תודה!"
+  text: "התשובה שלך הגיעה."
+  news: "תודה! יש לפתוח את תיבת הדואר כדי לאשר את ההרשמה."
+  what_you_sent: "מה ששלחת"
+states:
+  not_found: "אין כאן דף."
+  not_found_help: "כדאי לבדוק את הכתובת, או לשאול את מי שנתן לך אותה."
+  planned: "הטופס הזה ייפתח ב־{time}."
+  closed: "הטופס הזה סגור."
+  offline: "הדף הזה כבר לא כאן."
+  closed_meanwhile: "הטופס הזה נסגר בזמן המילוי, והתשובה שלך לא נשלחה. מה שכתבת מופיע למטה, כדי שיהיה אפשר להעתיק אותו."
+  failed: "משהו השתבש כאן. אפשר לנסות שוב בעוד כמה דקות."
+report:
+  link: "דיווח על הדף הזה"
+  who_reads_it: "את הדיווח קוראים האנשים שמפעילים את השרת הזה. החברה שהדף שייך לה לא רואה אותו."
+  reason: "מה לא בסדר בו?"
+  fraud: "הוא מבקש סיסמאות, מספרי כרטיסים או כסף."
+  pretends: "הוא מתחזה למישהו אחר."
+  harmful: "הוא אסור או פוגע במישהו."
+  other: "משהו אחר"
+  more: "מה כדאי שנדע?"
+  send: "שליחת הדיווח"
+  thanks: "תודה. הדיווח שלך הגיע."
+errors:
+  needed: "יש למלא את השדה הזה."
+  needed_choice: "יש לבחור תשובה."
+  needed_tick: "יש לסמן את התיבה הזאת כדי להמשיך."
+  email: "יש לכתוב את הכתובת כך: name@example.com."
+  email_letters: "לפני ה־@ יש להשתמש רק באותיות a עד z, למשל name@example.com."
+  web_address: "יש לכתוב את הכתובת כך: https://example.com."
+  phone: "יש לכתוב את המספר בספרות, רווחים ו־+, למשל +49 30 123456."
+  country: "יש לבחור מדינה מהרשימה."
+  number: "יש לכתוב מספר, למשל 12."
+  number_low: "יש לכתוב {number} או יותר."
+  number_high: "יש לכתוב {number} או פחות."
+  day: "יש לכתוב את היום כך: 2027-03-04, כלומר שנה, חודש, יום."
+  day_early: "יש לבחור {day} או יום מאוחר יותר."
+  day_late: "יש לבחור {day} או יום מוקדם יותר."
+  too_long:
+    one: "יש לקצר את הטקסט לתו אחד. עכשיו יש בו {now}."
+    two: "יש לקצר את הטקסט לשני תווים. עכשיו יש בו {now}."
+    other: "יש לקצר את הטקסט ל־{count} תווים. עכשיו יש בו {now}."
+  choice: "יש לבחור אחת מהתשובות שבדף הזה."
+  too_many:
+    one: "יש לבחור רק אחת."
+    two: "יש לבחור שתיים לכל היותר."
+    other: "יש לבחור {count} לכל היותר."
+  changed: "אי אפשר לשנות את הערך הזה. יש לטעון את הדף מחדש ואז לשלוח."
+  too_large: "יחד התשובות שלך ארוכות מדי. יש לקצר את התשובה הזאת."
+  odd: "אי אפשר לקרוא את זה. יש לכתוב את זה שוב כטקסט."

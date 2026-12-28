@@ -1,0 +1,19 @@
+{
+"from": ["apps/api/src/answer-cohorts.service.ts"],
+"cases": [
+{"name":"no known sample before","input":[{"positive":0,"known":0,"unknown":0},{"positive":1,"known":2,"unknown":0}],"output":null},
+{"name":"no known sample after","input":[{"positive":1,"known":2,"unknown":0},{"positive":0,"known":0,"unknown":0}],"output":null},
+{"name":"from none to all","input":[{"positive":0,"known":4,"unknown":0},{"positive":4,"known":4,"unknown":0}],"output":100},
+{"name":"from all to none","input":[{"positive":4,"known":4,"unknown":0},{"positive":0,"known":4,"unknown":0}],"output":-100},
+{"name":"equal shares","input":[{"positive":1,"known":2,"unknown":0},{"positive":2,"known":4,"unknown":0}],"output":0},
+{"name":"one third to two thirds","input":[{"positive":1,"known":3,"unknown":0},{"positive":2,"known":3,"unknown":0}],"output":33.33},
+{"name":"two thirds to one third","input":[{"positive":2,"known":3,"unknown":0},{"positive":1,"known":3,"unknown":0}],"output":-33.33},
+{"name":"half up above zero","input":[{"positive":0,"known":8,"unknown":0},{"positive":1,"known":800,"unknown":0}],"output":0.13},
+{"name":"half up below zero","input":[{"positive":1,"known":800,"unknown":0},{"positive":0,"known":8,"unknown":0}],"output":-0.12},
+{"name":"exactly half a hundredth up","input":[{"positive":0,"known":1,"unknown":0},{"positive":1,"known":20000,"unknown":0}],"output":0.01},
+{"name":"exactly half a hundredth down","input":[{"positive":1,"known":20000,"unknown":0},{"positive":0,"known":1,"unknown":0}],"output":0},
+{"name":"one seventh","input":[{"positive":0,"known":7,"unknown":0},{"positive":1,"known":7,"unknown":0}],"output":14.29},
+{"name":"minus one seventh","input":[{"positive":1,"known":7,"unknown":0},{"positive":0,"known":7,"unknown":0}],"output":-14.29},
+{"name":"large counts","input":[{"positive":999999,"known":1000000,"unknown":0},{"positive":1,"known":1000000,"unknown":0}],"output":-100}
+]
+}

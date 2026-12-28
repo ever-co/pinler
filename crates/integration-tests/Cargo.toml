@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-integration-tests"
+description = "Tests of the whole program: every module and plugin of a build in a running server."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+ever-pinler-api.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-db = { workspace = true, features = ["testing"] }
+ever-pinler-fetch.workspace = true
+ever-pinler-mail-api.workspace = true
+ever-pinler-mail-sender-api = { workspace = true, features = ["testing"] }
+ever-pinler-mail-service = { workspace = true, features = ["testing"] }
+ever-pinler-metrics.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-plugin-host.workspace = true
+ever-pinler-plugin-mail-sender-smtp.workspace = true
+ever-pinler-plugin-research-fake.workspace = true
+ever-pinler-server = { workspace = true, features = ["full"] }
+ever-pinler-smtp-talk = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+axum.workspace = true
+base64.workspace = true
+hmac.workspace = true
+hyper-util.workspace = true
+mail-parser.workspace = true
+rcgen.workspace = true
+rustls.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["io-util", "net"] }
+tokio-rustls.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+url.workspace = true

@@ -1,0 +1,104 @@
+# SPDX-License-Identifier: Apache-2.0
+# The new server of Ever Pinler with its database, on a computer or a server that has Docker:
+#
+#   docker compose -f compose.server.yaml up -d
+#
+# Then open http://localhost:4311 and sign in with the key in .pinler/local-access-key. The first start writes that file
+# and .env, which holds the secrets of this installation: keep a copy of it. Every other setting goes into .env as well,
+# and the same command brings it to the server. It is also the command after an update of this folder, with --build.
+# When something is wrong with the settings, `logs setup` in the place of `up -d` says what.
+#
+# compose.yaml starts the app this server replaces. Both use the ports 4310 to 4312, so stop that one first or set other
+# ports. Their data is apart.
+name: ever-pinler-server
+
+services:
+  # Ends by itself. It never changes a .env that is there.
+  setup:
+    build:
+      context: .
+      dockerfile: deploy/docker/server.Dockerfile
+    image: ${PINLER_IMAGE:-ever-pinler-server:local}
+    entrypoint: ["ever-pinler-server", "setup", "--folder", "/installation", "--containers", "/run/pinler"]
+    # It writes into the folder of whoever started it, and gives them the files.
+    user: "0:0"
+    network_mode: none
+    healthcheck: {disable: true}
+    volumes:
+      - .:/installation
+      - settings:/run/pinler/server
+      - database-password:/run/pinler/db
+      # To look whether there is a database already. New secrets would not open it.
+      - db:/run/pinler/database:ro
+
+  db:
+    image: postgres:19.0-bookworm
+    restart: unless-stopped
+    depends_on:
+      setup: {condition: service_completed_successfully}
+    environment:
+      POSTGRES_USER: pinler
+      POSTGRES_DB: pinler
+      POSTGRES_PASSWORD_FILE: /run/pinler/db/password
+    volumes:
+      - db:/var/lib/postgresql
+      - database-password:/run/pinler/db:ro
+    healthcheck:
+      # Over the network: while the image fills a new database, it answers on its socket alone.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U pinler -d pinler"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # The app, the API, the agent tools and the work in the background.
+  server:
+    image: ${PINLER_IMAGE:-ever-pinler-server:local}
+    restart: unless-stopped
+    # Longer than the server waits for what is still running, see PINLER_STOP_SECONDS.
+    stop_grace_period: 30s
+    depends_on:
+      setup: {condition: service_completed_successfully}
+      db: {condition: service_healthy}
+    # Every setting in .env reaches the server, and a change there starts it again with `up -d`. At the first start there
+    # is no .env yet, so the server also reads the copy the setup made of it.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PINLER_SETTINGS_FILE: /run/pinler/server/settings.env
+      # What this file decides, whatever .env says.
+      PGHOST: db
+      PGPORT: "5432"
+      PGUSER: pinler
+      PGDATABASE: pinler
+      PGPASSWORD: ""
+      DATABASE_URL: ""
+      PINLER_RUNTIME_DATABASE_URL: ""
+      PINLER_PROVIDER_ENV_FILE: ""
+      PINLER_ROLES: all
+      PINLER_DATA_DIR: /data
+      PINLER_FILES_DIR: /data/files
+      PINLER_WEB_DIR: /usr/share/ever-pinler/web
+      # The address in the browser. It follows the port until .env names another one.
+      PINLER_PUBLIC_URL: ${PINLER_PUBLIC_URL:-http://localhost:${PINLER_WEB_PORT:-4311}}
+      PINLER_WEB_HOST: 0.0.0.0
+      PINLER_WEB_PORT: "4311"
+      PINLER_API_HOST: 0.0.0.0
+      PINLER_API_PORT: "4310"
+      PINLER_MCP_HOST: 0.0.0.0
+      PINLER_MCP_PORT: "4312"
+      PINLER_PRIVATE_HOST: 127.0.0.1
+      PINLER_PRIVATE_PORT: "4313"
+    volumes:
+      - settings:/run/pinler/server:ro
+      - files:/data
+    ports:
+      - "127.0.0.1:${PINLER_API_PORT:-4310}:4310"
+      - "127.0.0.1:${PINLER_WEB_PORT:-4311}:4311"
+      - "127.0.0.1:${PINLER_MCP_PORT:-4312}:4312"
+
+volumes:
+  db:
+  files:
+  settings:
+  database-password:

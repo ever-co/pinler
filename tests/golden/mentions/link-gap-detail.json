@@ -1,0 +1,12 @@
+{
+"from": ["apps/api/src/prospects.service.ts"],
+"cases": [
+{"input":[{"kind":"link-gap","value":3},"rival.example"],"output":"Links to rival.example (3 links), not to you"},
+{"input":[{"kind":"link-gap","value":1},"rival.example"],"output":"Links to rival.example (1 link), not to you"},
+{"input":[{"kind":"link-gap","value":0},"rival.example"],"output":"Links to rival.example (0 links), not to you"},
+{"input":[{"kind":"link-gap","value":2.5},null],"output":"Links to a competitor (2.5 links), not to you"},
+{"input":[{"kind":"link-gap","value":null},"rival.example"],"output":"Links to rival.example, not to you"},
+{"input":[{"kind":"link-gap","value":"7"},null],"output":"Links to a competitor, not to you"},
+{"input":[{"kind":"link-gap"},null],"output":"Links to a competitor, not to you"}
+]
+}

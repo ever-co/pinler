@@ -1,0 +1,59 @@
+{
+  "operationId": "updateContentRepository",
+  "name": "update_content_repository",
+  "description": "Set the GitHub repository that receives published articles. Publishing then opens a pull request that adds or updates folder/slug.extension, and unpublishing opens one that removes it. branch null uses the repository's default branch. enabled turns it on or off. Ask the person before changing where articles go.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "repository": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 140
+      },
+      "branch": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "folder": {
+        "type": "string",
+        "maxLength": 300
+      },
+      "extension": {
+        "type": "string",
+        "enum": [
+          "md",
+          "mdx"
+        ]
+      },
+      "enabled": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "projectId"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

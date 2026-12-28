@@ -1,0 +1,28 @@
+.citation {
+  display: grid;
+  gap: 4px;
+  margin-block: 6px;
+  overflow-wrap: anywhere;
+}
+.citation p,
+.citation blockquote {
+  margin: 0;
+}
+.citation blockquote {
+  border-inline-start: 2px solid var(--border);
+  padding: 4px 12px;
+  max-width: 76ch;
+}
+
+.rankWatch {
+  display: grid;
+  gap: 12px;
+  margin-block-start: 12px;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--border);
+}
+.rankWatch p { margin: 0; }
+.rankWatch button { justify-self: start; }
+.indexMetrics { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 8px 0; }
+.indexMetrics dt { font-size: 13px; color: var(--secondary); }
+.indexMetrics dd { margin: 0; font-weight: 550; font-variant-numeric: tabular-nums; }

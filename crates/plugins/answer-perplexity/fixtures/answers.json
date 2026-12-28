@@ -1,0 +1,52 @@
+{
+  "perplexity.sonar": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (perplexity.sonar)",
+    "format": "markdown",
+    "links": [
+      {
+        "url": "https://acme.example.com/salons",
+        "title": "Acme Booking"
+      },
+      {
+        "url": "https://reviews.example.com/booking-apps?utm_source=engine",
+        "title": "Booking apps compared"
+      }
+    ],
+    "searches": {
+      "state": "shown",
+      "queries": [
+        "salon booking app"
+      ]
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "perplexity/sonar-test",
+    "default_place": false,
+    "reported_cost_micros": 3600
+  },
+  "perplexity.hydra-flash": {
+    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (perplexity.hydra-flash)",
+    "format": "markdown",
+    "links": [
+      {
+        "url": "https://acme.example.com/salons",
+        "title": "Acme Booking"
+      },
+      {
+        "url": "https://reviews.example.com/booking-apps?utm_source=engine",
+        "title": "Booking apps compared"
+      }
+    ],
+    "searches": {
+      "state": "shown",
+      "queries": [
+        "salon booking app"
+      ]
+    },
+    "sponsored": [],
+    "products": [],
+    "model_version": "perplexity/hydra-1-flash-test",
+    "default_place": false,
+    "reported_cost_micros": 3600
+  }
+}

@@ -1,0 +1,9 @@
+{
+"from": ["apps/api/src/buyer-questions.service.ts"],
+"cases": [
+{"input":["https://www.A.example/x"],"output":"a.example"},
+{"input":["not a url"],"output":null},
+{"input":[null],"output":null},
+{"input":[""],"output":null}
+]
+}

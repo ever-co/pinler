@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+# A maker of models. Prices in US dollars per million tokens and per search, from the supplier's own page.
+id: perplexity
+title: Perplexity
+wire: responses
+docs: https://docs.perplexity.ai/docs/agent-api/models
+checked: 2026-12-21
+address: https://api.perplexity.ai/v1
+key_field: perplexity_api_key
+routes:
+  - id: sonar
+    title: Sonar
+    model: perplexity/sonar
+    search: search_results
+    prices: { input: 0.25, output: 2.50, search: 0.0025 }
+  - id: hydra-flash
+    title: Hydra 1 Flash
+    model: perplexity/hydra-1-flash
+    search: search_results
+    prices: { input: 0.15, output: 0.50, search: 0.0025 }

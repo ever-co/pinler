@@ -1,0 +1,225 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  /* The rows measure the page, not the window: with Ever SI open a wide window holds a narrow page. */
+  .page {
+    container: alerts / inline-size;
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .note {
+    margin: 0;
+    color: var(--secondary);
+  }
+
+  /* The card on the overview: its title, the way to every alert at the end, then one row for each of the newest. */
+  .cardHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 8px;
+  }
+  .cardHead h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .recent {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .recentEntry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+  .recentEntry:first-child {
+    border-top: 0;
+  }
+  .recentHeadline {
+    font-weight: 500;
+  }
+  .recentSource {
+    grid-column: 1;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .recentTime {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    color: var(--secondary);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  @media (width < 600px) {
+    .recentEntry {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .recentTime {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+
+  /* An alert or a rule on one row: the icon of its module in a tile, what it says, then where it leads and what a
+     person can do with it. */
+  .entries {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .entry {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+  .entry:first-child {
+    border-top: 0;
+  }
+  .entry:last-child {
+    padding-bottom: 0;
+  }
+  .details {
+    display: grid;
+    gap: 2px;
+    max-width: 72ch;
+    margin: 6px 0 0;
+    padding: 0;
+    color: var(--text);
+    font-size: 13px;
+    list-style: none;
+  }
+  .mark {
+    --icon-size: 18px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--secondary);
+  }
+  /* Unread: a dot in ink on the corner of the tile, the headline and the word in 500. Blue stays for links and focus. */
+  .entry[data-unread] .mark::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0 0 2px var(--bg);
+  }
+  .body {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .body h3 {
+    margin: 0;
+    font-size: var(--text-size);
+    font-weight: 500;
+    color: var(--text);
+  }
+  .inbox .entry:not([data-unread]) h3 {
+    font-weight: 400;
+  }
+  /* The inbox shares its columns between its rows, so the links stand in one column and the actions in another. */
+  .inbox {
+    grid-template-columns: 36px minmax(0, 1fr) auto auto;
+    column-gap: 12px;
+  }
+  .inbox .entry {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+  .inbox .controls {
+    display: contents;
+  }
+  .leads,
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  .inbox .actions {
+    padding-inline-start: 12px;
+  }
+  .meta {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .unread {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .pager {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    align-items: flex-end;
+    margin-bottom: 12px;
+  }
+  .form label {
+    display: grid;
+    gap: 4px;
+    min-width: 200px;
+    color: var(--secondary);
+  }
+
+  @container alerts (width < 608px) {
+    .entry {
+      grid-template-columns: 36px minmax(0, 1fr);
+    }
+    .controls,
+    .inbox .controls {
+      display: flex;
+      grid-column: 2;
+      justify-content: flex-start;
+    }
+    .inbox {
+      grid-template-columns: 36px minmax(0, 1fr);
+    }
+    .inbox .actions {
+      padding-inline-start: 0;
+    }
+    .form label {
+      min-width: 0;
+      width: 100%;
+    }
+  }
+}

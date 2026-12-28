@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-plugin-judge-names"
+description = "The judge by name alone: every place a tracked name stands counts as a mention, with no tone and no model."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-judge-model.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-visibility-judge-api.workspace = true
+
+async-trait.workspace = true
+
+[dev-dependencies]
+ever-pinler-visibility-judge-api = { workspace = true, features = ["testing"] }
+
+tokio.workspace = true

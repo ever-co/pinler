@@ -1,0 +1,25 @@
+{
+"from": ["apps/api/src/pitches.ts"],
+"cases": [
+{"test":"apps/api/test/pitches.test.mjs: a batch approval entry names a pitch and the hash of the version read","input":[{"pitchId":"0b0c6a5e-1d2f-4a3b-8c4d-5e6f7a8b9c0d","contentHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}],"output":{"pitchId":"0b0c6a5e-1d2f-4a3b-8c4d-5e6f7a8b9c0d","contentHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}},
+{"test":"apps/api/test/pitches.test.mjs: a batch approval entry names a pitch and the hash of the version read","input":[{"pitchId":"first","contentHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}],"output":{"pitchId":null,"reason":"Give the id of a pitch."}},
+{"test":"apps/api/test/pitches.test.mjs: a batch approval entry names a pitch and the hash of the version read","input":[{"pitchId":"0b0c6a5e-1d2f-4a3b-8c4d-5e6f7a8b9c0d","contentHash":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}],"output":{"pitchId":"0b0c6a5e-1d2f-4a3b-8c4d-5e6f7a8b9c0d","reason":"Give the content hash of the version you read."}},
+{"test":"apps/api/test/pitches.test.mjs: a batch approval entry names a pitch and the hash of the version read","input":[{}],"output":{"pitchId":null,"reason":"Give the id of a pitch."}},
+{"input":[{"pitchId":"3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70","contentHash":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}],"output":{"pitchId":"3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70","contentHash":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}},
+{"input":[{"pitchId":"3F2B8C1E-7A4D-4E9B-9C1A-2B3C4D5E6F70","contentHash":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}],"output":{"pitchId":"3F2B8C1E-7A4D-4E9B-9C1A-2B3C4D5E6F70","contentHash":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}},
+{"input":[{"pitchId":"not-an-id","contentHash":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}],"output":{"pitchId":null,"reason":"Give the id of a pitch."}},
+{"input":[{"pitchId":42,"contentHash":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}],"output":{"pitchId":null,"reason":"Give the id of a pitch."}},
+{"input":[{"pitchId":null,"contentHash":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}],"output":{"pitchId":null,"reason":"Give the id of a pitch."}},
+{"input":[{"contentHash":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}],"output":{"pitchId":null,"reason":"Give the id of a pitch."}},
+{"input":[{}],"output":{"pitchId":null,"reason":"Give the id of a pitch."}},
+{"input":[{"pitchId":"3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70"}],"output":{"pitchId":"3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70","reason":"Give the content hash of the version you read."}},
+{"input":[{"pitchId":"3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70","contentHash":"CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"}],"output":{"pitchId":"3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70","reason":"Give the content hash of the version you read."}},
+{"input":[{"pitchId":"3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70","contentHash":"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}],"output":{"pitchId":"3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70","reason":"Give the content hash of the version you read."}},
+{"input":[{"pitchId":"3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70","contentHash":"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}],"output":{"pitchId":"3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70","reason":"Give the content hash of the version you read."}},
+{"input":[{"pitchId":"3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70","contentHash":"gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"}],"output":{"pitchId":"3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70","reason":"Give the content hash of the version you read."}},
+{"input":[{"pitchId":"3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70","contentHash":64}],"output":{"pitchId":"3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70","reason":"Give the content hash of the version you read."}},
+{"input":[{"pitchId":"3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70 ","contentHash":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}],"output":{"pitchId":null,"reason":"Give the id of a pitch."}},
+{"input":[{"pitchId":"00000000-0000-0000-0000-000000000000","contentHash":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}],"output":{"pitchId":"00000000-0000-0000-0000-000000000000","contentHash":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}},
+{"input":[{"pitchId":"3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70","contentHash":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc","extra":true}],"output":{"pitchId":"3f2b8c1e-7a4d-4e9b-9c1a-2b3c4d5e6f70","contentHash":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}}
+]
+}

@@ -1,0 +1,84 @@
+[
+  {
+    "whom": { "address": "ines.marti@example.com" },
+    "profile": {
+      "first_name": "Ines",
+      "last_name": "Marti",
+      "company": "Birch Boats",
+      "country": "ES",
+      "locale": "es",
+      "time_zone": "Europe/Madrid"
+    },
+    "source": {
+      "kind": "signed-up",
+      "place": "https://acme.example.com/news",
+      "at": "2026-01-12T08:30:00Z",
+      "basis": "consent",
+      "allows_mail": "yes"
+    },
+    "tags": ["News"]
+  },
+  {
+    "whom": { "address": "tom.berg@example.com" },
+    "profile": { "first_name": "Tom", "last_name": "Berg", "company": "Cedar Tools", "locale": "de" },
+    "source": {
+      "kind": "imported",
+      "place": "customers.csv",
+      "at": "2026-01-20T10:00:00Z",
+      "basis": "customer",
+      "allows_mail": "unknown"
+    },
+    "tags": ["Customer", "Press"]
+  },
+  {
+    "whom": {
+      "elsewhere": { "host": "github.com", "login": "ada-test", "link": "https://github.com/ada-test" }
+    },
+    "profile": { "first_name": "Ada" },
+    "source": {
+      "kind": "page",
+      "place": "https://github.com/ada-test",
+      "host": "github.com",
+      "at": "2026-02-02T16:45:00Z",
+      "basis": "business-contact",
+      "allows_mail": "no"
+    }
+  },
+  {
+    "whom": { "address": "desk@magazine.example.com" },
+    "profile": { "company": "The Example Magazine", "country": "GB", "locale": "en" },
+    "source": {
+      "kind": "page",
+      "place": "https://magazine.example.com/contact",
+      "host": "magazine.example.com",
+      "at": "2026-02-10T09:15:00Z",
+      "basis": "business-contact",
+      "allows_mail": "yes"
+    },
+    "tags": ["Press"]
+  },
+  {
+    "whom": { "address": "info@forum.example.com" },
+    "profile": { "company": "Example Forum" },
+    "source": {
+      "kind": "page",
+      "place": "https://forum.example.com/imprint",
+      "host": "forum.example.com",
+      "at": "2026-02-11T09:15:00Z",
+      "basis": "business-contact",
+      "allows_mail": "no"
+    }
+  },
+  {
+    "whom": { "address": "sam.sample@example.com" },
+    "profile": { "first_name": "Sam", "last_name": "Sample" },
+    "source": {
+      "kind": "typed",
+      "place": "an example",
+      "at": "2026-01-01T00:00:00Z",
+      "basis": "none",
+      "allows_mail": "unknown"
+    },
+    "example": true
+  }
+]

@@ -1,0 +1,310 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .page {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .lead {
+    margin: 0;
+    max-width: 72ch;
+    color: var(--secondary);
+  }
+  .title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .heading {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .subheading {
+    margin: 20px 0 8px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .muted {
+    margin: 0;
+    max-width: 72ch;
+    color: var(--secondary);
+  }
+  /* What a sentence introduces stands apart from it. */
+  .muted + :is(form, ul, :global(.table-scroll), .runs) {
+    margin-top: 16px;
+  }
+  .meta {
+    margin: 0;
+    font-size: 13px;
+    color: var(--secondary);
+  }
+
+  /* The figures of a price or a cost: the signature of the toolbox, set like a price list. */
+  .figure {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 16px;
+  }
+  .filters label:not(:global(.check)) {
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--secondary);
+  }
+  .grow {
+    flex: 1 1 240px;
+  }
+  .narrow {
+    width: 120px;
+  }
+
+  .list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .item {
+    display: grid;
+    gap: 4px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+  }
+  .item:first-child {
+    border-top: 0;
+  }
+  .itemHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+  }
+  /* The price tag of a tool: its price, whether it needs a key, whether it is about persons. */
+  .tag {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    font-size: 13px;
+    color: var(--secondary);
+  }
+  .tag .figure {
+    color: var(--text);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+  .row:first-child {
+    border-top: 0;
+  }
+  .row > :first-child {
+    flex: 1 1 200px;
+  }
+
+  /* A service the tools reach: its icon, its name with when it was saved, and its state at the end of the row. */
+  .connectionRow {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+  .connectionRow:first-child {
+    border-top: 0;
+  }
+  .mark {
+    --icon-size: 18px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--secondary);
+  }
+  .rowText {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px 24px;
+    margin: 16px 0;
+  }
+  @media (width < 480px) {
+    .facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 16px;
+    }
+  }
+  .facts dt {
+    font-size: 13px;
+    color: var(--secondary);
+  }
+  .facts dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  /* A price among the facts takes the size of the facts beside it. */
+  .facts .figure {
+    font-size: inherit;
+  }
+  /* Counts and moments: figures that line up, in the type of the text around them. */
+  .number {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* A panel whose parts stand apart, with its heading and the lines under it kept together. */
+  .stack {
+    display: grid;
+    gap: 16px;
+  }
+  .head {
+    display: grid;
+    gap: 4px;
+  }
+
+  .form {
+    display: grid;
+    gap: 16px;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px 24px;
+  }
+  .field {
+    display: grid;
+    gap: 8px;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px 24px;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+  }
+  .buttons :global(.button-link) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* A run set as a receipt: its state, the tool, whose key, what it cost and when, on one line. */
+  .run {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .receipt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    margin: 0;
+    font-size: 13px;
+    color: var(--secondary);
+  }
+  .receipt .figure {
+    color: var(--text);
+  }
+  .run pre,
+  .example pre {
+    margin: 0;
+    padding: 12px 16px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .tried {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tried li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  .example {
+    margin: 0;
+  }
+  .example[open] {
+    display: grid;
+    gap: 12px;
+  }
+
+  .asks,
+  .steps {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0 0;
+  }
+  /* The steps run in this order, so they keep their numbers. */
+  .steps {
+    padding-inline-start: 20px;
+    list-style: decimal;
+  }
+  .steps li > span + span {
+    display: block;
+  }
+
+  /* What was spent, today and this month, with hairlines between, as on the overview. */
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(140px, 50%), 1fr));
+    margin: 16px 0;
+    border-block: 1px solid var(--border);
+  }
+  .tiles > div {
+    display: grid;
+    gap: 4px;
+    padding: 16px 20px;
+  }
+  .tiles > div + div {
+    border-inline-start: 1px solid var(--border);
+  }
+  .tiles dt {
+    font-size: 13px;
+    color: var(--secondary);
+  }
+  .tiles dd {
+    margin: 0;
+  }
+  .tiles dd.figure {
+    font-size: 20px;
+  }
+}

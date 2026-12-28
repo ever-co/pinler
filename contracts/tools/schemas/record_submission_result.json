@@ -1,0 +1,41 @@
+{
+  "operationId": "recordSubmissionResult",
+  "name": "record_submission_result",
+  "description": "Record the pull request, issue, registry or listing address after sending an approved entry. Repeating the same address changes nothing. For a form, a page on the destination's own site is its listing page, which Pinler follows; the form's own page and any page elsewhere are a confirmation. After a confirmation, record the listing page once the destination shows the product. Until that page shows the product, recording another page on the site replaces it. A program with a key is always refused: the person then records the address you give them in Pinler.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "submissionId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "url": {
+        "type": "string",
+        "maxLength": 500,
+        "format": "uri",
+        "description": "Such as https://github.com/owner/list/pull/123, or the registry address the handoff names."
+      }
+    },
+    "required": [
+      "projectId",
+      "submissionId",
+      "url"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

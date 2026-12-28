@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Never",
+  "description": "The list of what can never stand in a rule, such as a birthday.",
+  "type": "object",
+  "properties": {
+    "names": {
+      "description": "Each with small letters and hyphens. `first-name` also refuses `person.first-name` and `first-name-2`, and never\n`form-name`.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "names"
+  ]
+}

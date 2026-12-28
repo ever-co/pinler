@@ -1,0 +1,1066 @@
+{
+  "contract": "mailbox@1",
+  "envelope": {
+    "$defs": {
+      "Call": {
+        "additionalProperties": false,
+        "description": "What travels with every call beside its input. A member it does not know is refused, so a credential can never ride\nalong: credentials reach a plugin through its host handle, or beside the envelope in a transport of its own.",
+        "properties": {
+          "connection": {
+            "description": "The connected account the call uses, when there is one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "deadline": {
+            "description": "When the caller stops waiting.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/$defs/CallId",
+            "description": "The id of this call. A repeat carries the same one."
+          },
+          "workspace": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CallWorkspace"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The workspace. Absent when the contract keeps it from its plugins, or when the call is for the installation."
+          }
+        },
+        "required": [
+          "id",
+          "deadline"
+        ],
+        "type": "object"
+      },
+      "CallId": {
+        "description": "One call of a contract. A repeated call carries the same id, so the other side can notice it.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "CallWorkspace": {
+        "additionalProperties": false,
+        "description": "The workspace a call is made for, as much as the other side may know.",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/WorkspaceId",
+            "description": "Its id."
+          },
+          "kind": {
+            "$ref": "#/$defs/WorkspaceKind",
+            "description": "What kind it is."
+          }
+        },
+        "required": [
+          "id",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "ContractRef": {
+        "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*@[1-9][0-9]*$",
+        "type": "string"
+      },
+      "OperationName": {
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "WorkspaceId": {
+        "description": "A workspace: the row of the host's list every other table points at.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "WorkspaceKind": {
+        "description": "What kind of workspace it is.",
+        "oneOf": [
+          {
+            "const": "operator",
+            "description": "Named by the operator in the settings of the installation.",
+            "type": "string"
+          },
+          {
+            "const": "personal",
+            "description": "Belongs to one person with an account.",
+            "type": "string"
+          },
+          {
+            "const": "team",
+            "description": "Shared by people.",
+            "type": "string"
+          },
+          {
+            "const": "visitor",
+            "description": "Belongs to a visitor who has no account yet.",
+            "type": "string"
+          },
+          {
+            "const": "demo",
+            "description": "Belongs to the public demo.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "description": "A call in its JSON form. A member it does not know, such as credentials, is refused.",
+    "properties": {
+      "call": {
+        "$ref": "#/$defs/Call",
+        "description": "Who calls, for whom and until when."
+      },
+      "contract": {
+        "$ref": "#/$defs/ContractRef",
+        "description": "The contract and its major version."
+      },
+      "input": {
+        "description": "The input of the operation."
+      },
+      "operation": {
+        "$ref": "#/$defs/OperationName",
+        "description": "The operation."
+      }
+    },
+    "required": [
+      "contract",
+      "operation",
+      "call",
+      "input"
+    ],
+    "title": "Envelope",
+    "type": "object"
+  },
+  "error": {
+    "$defs": {
+      "Failure": {
+        "description": "What the caller does after a failure.",
+        "oneOf": [
+          {
+            "const": "retry",
+            "description": "Try again later. Never for an operation marked [`Resend::Never`].",
+            "type": "string"
+          },
+          {
+            "const": "permanent",
+            "description": "This call will never work.",
+            "type": "string"
+          },
+          {
+            "const": "halt",
+            "description": "Nothing with this account or this plugin will work until a person changes something.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Why a call failed.",
+    "properties": {
+      "code": {
+        "description": "A stable word for programs.",
+        "type": "string"
+      },
+      "kind": {
+        "$ref": "#/$defs/Failure",
+        "description": "What the caller does now."
+      },
+      "log": {
+        "description": "What happened, for the log. Never a secret, never shown to a person.",
+        "type": "string"
+      },
+      "person": {
+        "description": "The sentence a person may read, when the contract allows one.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "wait_seconds": {
+        "description": "How many seconds to wait before the next try, when the other side said so.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "kind",
+      "code",
+      "log"
+    ],
+    "title": "CallError",
+    "type": "object"
+  },
+  "operations": [
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "name": "describe",
+      "output": {
+        "$defs": {
+          "FolderRole": {
+            "description": "Which folder of a mailbox is meant. The plugin knows its name at the service.",
+            "oneOf": [
+              {
+                "const": "inbox",
+                "description": "Where new mail arrives.",
+                "type": "string"
+              },
+              {
+                "const": "spam",
+                "description": "What the service took for spam.",
+                "type": "string"
+              },
+              {
+                "const": "sent",
+                "description": "What the person sent.",
+                "type": "string"
+              }
+            ]
+          },
+          "SignedAddresses": {
+            "description": "Whether a mail to an address with a sign of ours after a plus arrives, as in `lena+r7k2@example.com`.",
+            "oneOf": [
+              {
+                "const": "arrive",
+                "description": "It does.",
+                "type": "string"
+              },
+              {
+                "const": "do-not-arrive",
+                "description": "The service refuses it.",
+                "type": "string"
+              },
+              {
+                "const": "not-known",
+                "description": "It depends on how the server is set up.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What a mailbox can do, and its limits.",
+        "properties": {
+          "folders": {
+            "description": "The folders it can read, the inbox among them.",
+            "items": {
+              "$ref": "#/$defs/FolderRole"
+            },
+            "type": "array"
+          },
+          "heads_per_page": {
+            "description": "How many heads it gives in one page: 1 to [`HEADS_PER_PAGE`].",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "keeps_place_days": {
+            "description": "How many days a place stays good. After that the answer is `cursor_lost`. Left out where the service names no time. A\nplace can be lost all the same, as when a server numbers its mails anew.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mails_at_once": {
+            "description": "How many mails it reads in one call: 1 to [`MAILS_AT_ONCE`].",
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "signed_addresses": {
+            "$ref": "#/$defs/SignedAddresses",
+            "description": "Whether signed addresses arrive."
+          }
+        },
+        "required": [
+          "folders",
+          "signed_addresses",
+          "heads_per_page",
+          "mails_at_once"
+        ],
+        "title": "MailboxDescription",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "name": "check",
+      "output": {
+        "$defs": {
+          "Address": {
+            "format": "email",
+            "pattern": "^[^\\s@<>()\\[\\]\\\\,;:\"]+@[^\\s@<>()\\[\\]\\\\,;:\"]+$",
+            "type": "string"
+          },
+          "FolderFound": {
+            "description": "A folder that is there.",
+            "properties": {
+              "name": {
+                "description": "What the person calls it.",
+                "type": "string"
+              },
+              "role": {
+                "$ref": "#/$defs/FolderRole",
+                "description": "Which one it is."
+              }
+            },
+            "required": [
+              "role",
+              "name"
+            ],
+            "type": "object"
+          },
+          "FolderRole": {
+            "description": "Which folder of a mailbox is meant. The plugin knows its name at the service.",
+            "oneOf": [
+              {
+                "const": "inbox",
+                "description": "Where new mail arrives.",
+                "type": "string"
+              },
+              {
+                "const": "spam",
+                "description": "What the service took for spam.",
+                "type": "string"
+              },
+              {
+                "const": "sent",
+                "description": "What the person sent.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What signing in showed.",
+        "properties": {
+          "address": {
+            "$ref": "#/$defs/Address",
+            "description": "The address of the mailbox."
+          },
+          "folders": {
+            "description": "The folders that are there.",
+            "items": {
+              "$ref": "#/$defs/FolderFound"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "address",
+          "folders"
+        ],
+        "title": "MailboxFound",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "FolderRole": {
+            "description": "Which folder of a mailbox is meant. The plugin knows its name at the service.",
+            "oneOf": [
+              {
+                "const": "inbox",
+                "description": "Where new mail arrives.",
+                "type": "string"
+              },
+              {
+                "const": "spam",
+                "description": "What the service took for spam.",
+                "type": "string"
+              },
+              {
+                "const": "sent",
+                "description": "What the person sent.",
+                "type": "string"
+              }
+            ]
+          },
+          "Place": {
+            "description": "Where reading goes on in one folder. Whatever happens to the mails before it, every mail behind it still comes.",
+            "type": "string"
+          },
+          "StartAt": {
+            "description": "Where a page begins.",
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "description": "With the first mail that arrived at this time or later: when the mailbox was connected, or what was read last after\na place was lost. The last mail then comes again, because its second is part of it, and its key can be a new one. So\na reader knows a mail by its number. A mail that was moved in with an older time may be missing: only a place knows\nthe order they came in.",
+                "properties": {
+                  "time": {
+                    "properties": {
+                      "at": {
+                        "description": "The time.",
+                        "format": "date-time",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "at"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "time"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "description": "Where the page before ended.",
+                "properties": {
+                  "place": {
+                    "$ref": "#/$defs/Place"
+                  }
+                },
+                "required": [
+                  "place"
+                ],
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A page of heads that is wanted.",
+        "properties": {
+          "folder": {
+            "$ref": "#/$defs/FolderRole",
+            "description": "The folder."
+          },
+          "limit": {
+            "description": "How many heads at most.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "start": {
+            "$ref": "#/$defs/StartAt",
+            "description": "Where it begins."
+          }
+        },
+        "required": [
+          "folder",
+          "start",
+          "limit"
+        ],
+        "title": "HeadsAsk",
+        "type": "object"
+      },
+      "name": "heads",
+      "output": {
+        "$defs": {
+          "Address": {
+            "format": "email",
+            "pattern": "^[^\\s@<>()\\[\\]\\\\,;:\"]+@[^\\s@<>()\\[\\]\\\\,;:\"]+$",
+            "type": "string"
+          },
+          "AutomaticKind": {
+            "description": "A mail no person wrote.",
+            "oneOf": [
+              {
+                "const": "away",
+                "description": "Somebody is away.",
+                "type": "string"
+              },
+              {
+                "const": "received",
+                "description": "\"We got your message.\"",
+                "type": "string"
+              },
+              {
+                "const": "delivery-report",
+                "description": "A report that a mail did or did not arrive.",
+                "type": "string"
+              },
+              {
+                "const": "mailing-list",
+                "description": "A mail to a list.",
+                "type": "string"
+              },
+              {
+                "const": "other",
+                "description": "Something else that no person wrote.",
+                "type": "string"
+              }
+            ]
+          },
+          "Head": {
+            "description": "What is read of every mail. It has no place for a subject: that is private until the mail belongs here.",
+            "properties": {
+              "answers": {
+                "description": "The numbers of the mails it answers, the nearest first, at most [`MAX_ANSWERED`].",
+                "items": {
+                  "$ref": "#/$defs/MessageId"
+                },
+                "type": "array"
+              },
+              "at": {
+                "description": "When it arrived, as the server says it. A mail that is moved can keep its time, so it may be older than the one before\nit.",
+                "format": "date-time",
+                "type": "string"
+              },
+              "automatic": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AutomaticKind"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "What kind of automatic mail it is, by the marks on its envelope. Left out for a mail of a person, and for one that\nonly sounds automatic."
+              },
+              "from": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Address"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Who wrote it. Left out when the mail names nobody that can be read."
+              },
+              "key": {
+                "$ref": "#/$defs/MailKey",
+                "description": "The mail at the service."
+              },
+              "number": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/MessageId"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Its number, the `Message-ID` that its sender gave it. Left out when it has none that can be read."
+              },
+              "recipients": {
+                "description": "Whom it went to, those who got a copy too, at most [`MAX_RECIPIENTS`].",
+                "items": {
+                  "$ref": "#/$defs/Address"
+                },
+                "type": "array"
+              },
+              "sender_proof": {
+                "$ref": "#/$defs/SenderProof",
+                "description": "Whether the receiving server says that the sender is who they claim to be."
+              }
+            },
+            "required": [
+              "key",
+              "at",
+              "sender_proof"
+            ],
+            "type": "object"
+          },
+          "MailKey": {
+            "description": "A mail at the service, in the folder it was found in. A key names this one mail or none: a server may number its mails\nanew, and then an old key answers [`MailGone`](crate::ReadMail::MailGone) and never another mail.",
+            "type": "string"
+          },
+          "MessageId": {
+            "pattern": "^<[!-;=?-~]+@[!-;=?-~]+>$",
+            "type": "string"
+          },
+          "Place": {
+            "description": "Where reading goes on in one folder. Whatever happens to the mails before it, every mail behind it still comes.",
+            "type": "string"
+          },
+          "SenderProof": {
+            "description": "What the receiving server says of the sender.\n\nAnybody can write such a line into a mail they send. So [`Proven`](Self::Proven) is answered only when the mailbox knows\nthe name of its receiving server and that server wrote the line, or when the service always writes it itself. The line\nhas to speak of the domain of the address in `From`. A good line for another domain, a line that came with the mail in\nthe name of the receiving server, and an address that stands in the name of the sender prove nothing. The plugin of the\nmailbox decides which case holds.\n\nA plugin sees a line and not who wrote it. So a receiving server counts as known only when it takes out every line that\ncomes with a mail in its own name, or always writes its own above them. Of any other one nothing is proven.",
+            "oneOf": [
+              {
+                "const": "proven",
+                "description": "The mail comes from the domain of its address in `From`.",
+                "type": "string"
+              },
+              {
+                "const": "forged",
+                "description": "It does not.",
+                "type": "string"
+              },
+              {
+                "const": "not-said",
+                "description": "The server says nothing. A sender's address alone proves nothing.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A page of heads.",
+        "properties": {
+          "heads": {
+            "description": "The heads, in the order the mails came into the folder, the first one first. A mail that somebody moves back in counts\nas new there.",
+            "items": {
+              "$ref": "#/$defs/Head"
+            },
+            "type": "array"
+          },
+          "more": {
+            "description": "Whether there are more right now.",
+            "type": "boolean"
+          },
+          "place": {
+            "$ref": "#/$defs/Place",
+            "description": "Where the next page goes on, also when this one is empty."
+          }
+        },
+        "required": [
+          "heads",
+          "place",
+          "more"
+        ],
+        "title": "HeadsPage",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "FolderRole": {
+            "description": "Which folder of a mailbox is meant. The plugin knows its name at the service.",
+            "oneOf": [
+              {
+                "const": "inbox",
+                "description": "Where new mail arrives.",
+                "type": "string"
+              },
+              {
+                "const": "spam",
+                "description": "What the service took for spam.",
+                "type": "string"
+              },
+              {
+                "const": "sent",
+                "description": "What the person sent.",
+                "type": "string"
+              }
+            ]
+          },
+          "MailKey": {
+            "description": "A mail at the service, in the folder it was found in. A key names this one mail or none: a server may number its mails\nanew, and then an old key answers [`MailGone`](crate::ReadMail::MailGone) and never another mail.",
+            "type": "string"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Mails of one folder that are wanted whole.",
+        "properties": {
+          "folder": {
+            "$ref": "#/$defs/FolderRole",
+            "description": "The folder they were found in."
+          },
+          "mails": {
+            "description": "The mails, at most [`MAILS_AT_ONCE`](crate::MAILS_AT_ONCE).",
+            "items": {
+              "$ref": "#/$defs/MailKey"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "folder",
+          "mails"
+        ],
+        "title": "ReadAsk",
+        "type": "object"
+      },
+      "name": "read",
+      "output": {
+        "$defs": {
+          "Address": {
+            "format": "email",
+            "pattern": "^[^\\s@<>()\\[\\]\\\\,;:\"]+@[^\\s@<>()\\[\\]\\\\,;:\"]+$",
+            "type": "string"
+          },
+          "Attachment": {
+            "description": "The name of something that hangs on a mail. Printing it leaves the name out, which is private too.",
+            "properties": {
+              "bytes": {
+                "description": "How large it is, in bytes, as far as the service says it.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "kind": {
+                "description": "Its media type as the mail names it, in small letters, such as `application/pdf`. The sender wrote it, so it proves\nnothing. Left out when the mail names none, or one over [`ATTACHMENT_KIND_LENGTH`] characters.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "description": "Its name, at most [`ATTACHMENT_NAME_LENGTH`] characters.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "bytes"
+            ],
+            "type": "object"
+          },
+          "AutomaticKind": {
+            "description": "A mail no person wrote.",
+            "oneOf": [
+              {
+                "const": "away",
+                "description": "Somebody is away.",
+                "type": "string"
+              },
+              {
+                "const": "received",
+                "description": "\"We got your message.\"",
+                "type": "string"
+              },
+              {
+                "const": "delivery-report",
+                "description": "A report that a mail did or did not arrive.",
+                "type": "string"
+              },
+              {
+                "const": "mailing-list",
+                "description": "A mail to a list.",
+                "type": "string"
+              },
+              {
+                "const": "other",
+                "description": "Something else that no person wrote.",
+                "type": "string"
+              }
+            ]
+          },
+          "Content": {
+            "description": "What a mail says.",
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "description": "Words.",
+                "properties": {
+                  "text": {
+                    "$ref": "#/$defs/MailText"
+                  }
+                },
+                "required": [
+                  "text"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "description": "A report about another mail. That one may be private, so nothing of its text comes along.",
+                "properties": {
+                  "report": {
+                    "$ref": "#/$defs/DeliveryReport"
+                  }
+                },
+                "required": [
+                  "report"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "DeliveryOutcome": {
+            "description": "What became of a mail for one address.",
+            "oneOf": [
+              {
+                "const": "failed",
+                "description": "It did not arrive and will not.",
+                "type": "string"
+              },
+              {
+                "const": "delayed",
+                "description": "The server still tries.",
+                "type": "string"
+              },
+              {
+                "const": "delivered",
+                "description": "It arrived.",
+                "type": "string"
+              }
+            ]
+          },
+          "DeliveryReport": {
+            "description": "A report of a mail server about a mail that was sent.",
+            "properties": {
+              "addresses": {
+                "description": "The addresses it is about.",
+                "items": {
+                  "$ref": "#/$defs/ReportedAddress"
+                },
+                "type": "array"
+              },
+              "returned": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/MessageId"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The number of the mail it is about, when the report says it."
+              }
+            },
+            "required": [
+              "addresses"
+            ],
+            "type": "object"
+          },
+          "Head": {
+            "description": "What is read of every mail. It has no place for a subject: that is private until the mail belongs here.",
+            "properties": {
+              "answers": {
+                "description": "The numbers of the mails it answers, the nearest first, at most [`MAX_ANSWERED`].",
+                "items": {
+                  "$ref": "#/$defs/MessageId"
+                },
+                "type": "array"
+              },
+              "at": {
+                "description": "When it arrived, as the server says it. A mail that is moved can keep its time, so it may be older than the one before\nit.",
+                "format": "date-time",
+                "type": "string"
+              },
+              "automatic": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AutomaticKind"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "What kind of automatic mail it is, by the marks on its envelope. Left out for a mail of a person, and for one that\nonly sounds automatic."
+              },
+              "from": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Address"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Who wrote it. Left out when the mail names nobody that can be read."
+              },
+              "key": {
+                "$ref": "#/$defs/MailKey",
+                "description": "The mail at the service."
+              },
+              "number": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/MessageId"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Its number, the `Message-ID` that its sender gave it. Left out when it has none that can be read."
+              },
+              "recipients": {
+                "description": "Whom it went to, those who got a copy too, at most [`MAX_RECIPIENTS`].",
+                "items": {
+                  "$ref": "#/$defs/Address"
+                },
+                "type": "array"
+              },
+              "sender_proof": {
+                "$ref": "#/$defs/SenderProof",
+                "description": "Whether the receiving server says that the sender is who they claim to be."
+              }
+            },
+            "required": [
+              "key",
+              "at",
+              "sender_proof"
+            ],
+            "type": "object"
+          },
+          "IncomingMail": {
+            "description": "A mail somebody wrote to a project.",
+            "properties": {
+              "content": {
+                "$ref": "#/$defs/Content",
+                "description": "What it says."
+              },
+              "head": {
+                "$ref": "#/$defs/Head",
+                "description": "Who, when, and what it answers."
+              }
+            },
+            "required": [
+              "head",
+              "content"
+            ],
+            "type": "object"
+          },
+          "MailKey": {
+            "description": "A mail at the service, in the folder it was found in. A key names this one mail or none: a server may number its mails\nanew, and then an old key answers [`MailGone`](crate::ReadMail::MailGone) and never another mail.",
+            "type": "string"
+          },
+          "MailText": {
+            "description": "The words of a mail. They are private, so they stand in no log: printing them shows none.",
+            "properties": {
+              "attachments": {
+                "description": "What hangs on it. Only names, sizes and kinds: the contents are never read.",
+                "items": {
+                  "$ref": "#/$defs/Attachment"
+                },
+                "type": "array"
+              },
+              "cut": {
+                "default": false,
+                "description": "Whether something was longer than its limit and is cut.",
+                "type": "boolean"
+              },
+              "html": {
+                "description": "The HTML, when the mail has one. It is as the sender wrote it, so nobody shows it before it is cleaned.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "subject": {
+                "description": "The subject. Empty when it has none.",
+                "type": "string"
+              },
+              "text": {
+                "description": "The plain text, when the mail has one. A mail of HTML alone leaves it out: the text of the HTML is made in one place\nfor every mailbox, and never by a plugin.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "subject"
+            ],
+            "type": "object"
+          },
+          "MessageId": {
+            "pattern": "^<[!-;=?-~]+@[!-;=?-~]+>$",
+            "type": "string"
+          },
+          "ReadMail": {
+            "description": "What became of one mail that was asked for.",
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "description": "The mail.",
+                "properties": {
+                  "mail": {
+                    "$ref": "#/$defs/IncomingMail"
+                  }
+                },
+                "required": [
+                  "mail"
+                ],
+                "type": "object"
+              },
+              {
+                "const": "mail-gone",
+                "description": "Somebody moved it away or removed it since its head was read, or the server numbered its mails anew. The others are\nread all the same.",
+                "type": "string"
+              }
+            ]
+          },
+          "ReportedAddress": {
+            "description": "What a report says of one address.",
+            "properties": {
+              "address": {
+                "$ref": "#/$defs/Address",
+                "description": "The address."
+              },
+              "code": {
+                "description": "The number of the reason, such as `5.1.1`, when there is one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "outcome": {
+                "$ref": "#/$defs/DeliveryOutcome",
+                "description": "What happened."
+              }
+            },
+            "required": [
+              "address",
+              "outcome"
+            ],
+            "type": "object"
+          },
+          "SenderProof": {
+            "description": "What the receiving server says of the sender.\n\nAnybody can write such a line into a mail they send. So [`Proven`](Self::Proven) is answered only when the mailbox knows\nthe name of its receiving server and that server wrote the line, or when the service always writes it itself. The line\nhas to speak of the domain of the address in `From`. A good line for another domain, a line that came with the mail in\nthe name of the receiving server, and an address that stands in the name of the sender prove nothing. The plugin of the\nmailbox decides which case holds.\n\nA plugin sees a line and not who wrote it. So a receiving server counts as known only when it takes out every line that\ncomes with a mail in its own name, or always writes its own above them. Of any other one nothing is proven.",
+            "oneOf": [
+              {
+                "const": "proven",
+                "description": "The mail comes from the domain of its address in `From`.",
+                "type": "string"
+              },
+              {
+                "const": "forged",
+                "description": "It does not.",
+                "type": "string"
+              },
+              {
+                "const": "not-said",
+                "description": "The server says nothing. A sender's address alone proves nothing.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "items": {
+          "$ref": "#/$defs/ReadMail"
+        },
+        "title": "Array_of_ReadMail",
+        "type": "array"
+      },
+      "pieces": false,
+      "resend": "safe"
+    }
+  ],
+  "seam": "connection"
+}

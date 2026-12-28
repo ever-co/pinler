@@ -1,0 +1,9 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"input":[{"events":[],"updatedAt":"2026-12-15T09:00:00.000Z"}],"output":"2026-12-15T09:00:00.000Z"},
+{"input":[{"events":[{"kind":"checked","createdAt":"2026-12-14T09:00:00.000Z","detail":{"reason":"comment","url":"https://github.com/a/b/pull/1#issuecomment-1"}},{"kind":"checked","createdAt":"2026-12-13T09:00:00.000Z","detail":{"reason":"merged","url":"https://github.com/a/b/pull/1"}}],"updatedAt":"2026-12-15T09:00:00.000Z"}],"output":"2026-12-15T09:00:00.000Z"},
+{"input":[{"events":[{"kind":"sent","createdAt":"2026-12-12T09:00:00.000Z","detail":{}},{"kind":"checked","createdAt":"2026-12-13T09:00:00.000Z","detail":{"reason":5,"url":null}}],"updatedAt":"2026-12-15T09:00:00.000Z"}],"output":"2026-12-12T09:00:00.000Z"},
+{"input":[{"events":[{"kind":"approved","createdAt":"2026-12-11T09:00:00.000Z","detail":{}},{"kind":"sent","createdAt":"2026-12-12T09:00:00.000Z","detail":{}},{"kind":"sent","createdAt":"2026-12-10T09:00:00.000Z","detail":{}}],"updatedAt":"2026-12-15T09:00:00.000Z"}],"output":"2026-12-12T09:00:00.000Z"}
+]
+}

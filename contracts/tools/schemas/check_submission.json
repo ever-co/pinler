@@ -1,0 +1,34 @@
+{
+  "operationId": "checkSubmission",
+  "name": "check_submission",
+  "description": "Read where a sent entry stands now. A merged pull request or completed issue moves the entry to accepted, a closed one to declined, and a request for changes or a maintainer comment to needs_you. A server published to the MCP registry moves to listed once the registry shows it, and to removed if the registry deletes it. A directory listing page moves to listed once it mentions the product, and to removed if the page goes away. For a listing page it also records the first link on the page to the website or repository of the product, with its rel words such as nofollow, ugc or sponsored, as detail.link, and detail.indexable, false when the page asks search engines not to index it, on the listed event and on a linked event whenever either changes. Pinler also checks sent entries on a schedule.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "submissionId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      }
+    },
+    "required": [
+      "projectId",
+      "submissionId"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

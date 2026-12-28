@@ -1,0 +1,6 @@
+{
+"from": ["apps/api/src/pitches.ts"],
+"cases": [
+{"note":"the constants of the module","input":[],"output":{"pitchLimits":{"subject":200,"body":5000,"recipientName":120,"senderName":120,"company":120,"postalAddress":300,"optOut":300,"skipReason":300,"note":300,"pageText":24000},"mailtoMaxLength":1800,"longPitchWords":180,"defaultOptOut":"If you would rather not hear from me about this, reply and I will not write again.","pitchKinds":["link-mention","add-to-list","update-cited-page","suggest-resource"],"pitchStates":["draft","approved","sent","skipped"],"openPitchStates":["draft","approved"],"pitchOrigins":["person","agent","pinler"],"pitchSendRoutes":["mail-app","copy","agent"],"pitchWriteStates":["queued","running","done","failed"]}}
+]
+}

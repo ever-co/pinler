@@ -1,0 +1,16 @@
+{
+  "operationId": "listWorkspaceMembers",
+  "name": "list_workspace_members",
+  "description": "List the people who work in this workspace and their roles. Viewers only read, editors change everything but the member list, owners also invite and remove people. Invitations are made by an owner in the workspace, never by an agent.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {}
+  },
+  "annotations": {
+    "readOnlyHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: Apache-2.0
+# How the pages behind the links of a text are tried. A try is one request, and one that follows a redirect is another
+# one, at the host it leads to. The numbers are our own choice, so that nobody burdens the site of somebody else from here.
+
+# For all projects of a workspace together. A link beyond these limits waits until there is room again.
+tries_of_a_workspace_in_an_hour: 2000
+# The same for a visitor without an account, who can come back as another one.
+tries_of_a_visitor_in_an_hour: 100
+# For one project: at all hosts together, and at one host.
+tries_in_an_hour: 500
+tries_of_a_host_in_an_hour: 60
+# For one server, whoever asked.
+of_a_host_at_once: 2
+
+# Opening such an address may do something: leave a list, confirm an address, use up a way to sign in. So nobody opens
+# it. No list finds every such address, and this one also leaves out pages that would do nothing.
+never:
+  # A part of an address with so many letters and digits, mixed as nobody writes them, may be a secret.
+  secret_from: 24
+  # Looked for in the host, the path and the query, also inside longer words. Capitals do not count.
+  words:
+    en:
+      - unsub
+      - optout
+      - opt-out
+      - opt_out
+      - confirm
+      - verif
+      - activat
+      - reset
+      - invit
+      - magic
+      - token
+      - signature
+      - one-time
+      - onetime
+      - cancel
+      - logout
+      - sign-out
+    de:
+      - abmeld
+      - abbestell
+      - austrag
+      - bestaetig
+      - bestätig
+      - aktivier
+      - freischalt
+      - zuruecksetz
+      - zurücksetz
+      - einlad
+      - signatur
+      - storn
+      - kuendig
+      - kündig
+
+says:
+  not_opened: "Not tried: opening this link could use it up."
+  later: "Not tried yet: Pinler tried as many links in this hour as it may. It goes on at {time}."

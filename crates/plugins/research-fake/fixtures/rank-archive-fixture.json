@@ -1,0 +1,231 @@
+{
+  "about": "An offline supplier for the browser suite. Each keyword selects a recorded answer shape.",
+  "id": "rank-archive-fixture",
+  "name": "Archived rank fixture",
+  "operations": {
+    "rank": {
+      "metered": false,
+      "description": "Read a test capture",
+      "fields": [
+        {
+          "name": "keyword",
+          "label": "Keyword",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    "keywords": {
+      "metered": false,
+      "description": "Read archived keyword observations",
+      "fields": []
+    }
+  },
+  "answers": [
+    {
+      "operation": "keywords",
+      "result": {
+        "observations": [
+          {
+            "kind": "keyword-suggestion",
+            "label": "installation guide near me",
+            "value": null,
+            "details": {
+              "country": "GB",
+              "language": "en"
+            }
+          },
+          {
+            "kind": "keyword",
+            "label": "installation guide costs",
+            "value": 0
+          }
+        ],
+        "recommendations": []
+      }
+    },
+    {
+      "operation": "rank",
+      "when": {
+        "keyword": "recorded absence"
+      },
+      "result": {
+        "observations": [
+          {
+            "kind": "source",
+            "label": "Source",
+            "value": "Recorded sample"
+          },
+          {
+            "kind": "rank",
+            "label": "{input:keyword}",
+            "value": null,
+            "details": {
+              "state": "not in returned results",
+              "returned": 8
+            }
+          }
+        ],
+        "recommendations": []
+      }
+    },
+    {
+      "operation": "rank",
+      "when": {
+        "keyword": "legacy empty"
+      },
+      "result": {
+        "observations": [
+          {
+            "kind": "source",
+            "label": "Source",
+            "value": "Recorded sample"
+          },
+          {
+            "kind": "rank",
+            "label": "{input:keyword}",
+            "value": null,
+            "details": {
+              "state": "not in returned results",
+              "returned": 0
+            }
+          }
+        ],
+        "recommendations": []
+      }
+    },
+    {
+      "operation": "rank",
+      "when": {
+        "keyword": "site listed"
+      },
+      "result": {
+        "observations": [
+          {
+            "kind": "source",
+            "label": "Source",
+            "value": "Recorded sample"
+          },
+          {
+            "kind": "rank",
+            "label": "{input:keyword}",
+            "value": null,
+            "details": {
+              "state": "found",
+              "returned": 2
+            }
+          }
+        ],
+        "recommendations": []
+      }
+    },
+    {
+      "operation": "rank",
+      "when": {
+        "keyword": "invalid historical position"
+      },
+      "result": {
+        "observations": [
+          {
+            "kind": "source",
+            "label": "Source",
+            "value": "Recorded sample"
+          },
+          {
+            "kind": "rank",
+            "label": "{input:keyword}",
+            "value": -3,
+            "details": {
+              "state": "found",
+              "returned": 2
+            }
+          }
+        ],
+        "recommendations": []
+      }
+    },
+    {
+      "operation": "rank",
+      "when": {
+        "keyword": "empty results"
+      },
+      "result": {
+        "observations": [
+          {
+            "kind": "source",
+            "label": "Source",
+            "value": "Recorded sample"
+          },
+          {
+            "kind": "rank",
+            "label": "{input:keyword}",
+            "value": null,
+            "details": {
+              "state": "empty result list",
+              "returned": 0
+            }
+          }
+        ],
+        "recommendations": []
+      }
+    },
+    {
+      "operation": "rank",
+      "when": {
+        "keyword": "partial results"
+      },
+      "result": {
+        "observations": [
+          {
+            "kind": "source",
+            "label": "Source",
+            "value": "Recorded sample"
+          },
+          {
+            "kind": "rank",
+            "label": "{input:keyword}",
+            "value": null,
+            "details": {
+              "state": "partial result list",
+              "returned": 2
+            }
+          }
+        ],
+        "recommendations": []
+      }
+    },
+    {
+      "operation": "rank",
+      "when": {
+        "keyword": "numeric rank"
+      },
+      "result": {
+        "observations": [
+          {
+            "kind": "source",
+            "label": "Source",
+            "value": "Recorded sample"
+          },
+          {
+            "kind": "rank",
+            "label": "{input:keyword}",
+            "value": 5,
+            "details": {
+              "state": "found",
+              "returned": 6
+            }
+          }
+        ],
+        "recommendations": []
+      }
+    },
+    {
+      "operation": "rank",
+      "error": {
+        "kind": "permanent",
+        "code": "run_failed",
+        "log": "Unknown archived capture"
+      }
+    }
+  ]
+}

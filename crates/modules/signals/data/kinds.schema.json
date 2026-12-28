@@ -1,0 +1,644 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A kind of signal",
+  "description": "One file of `data/kinds`.",
+  "type": "object",
+  "properties": {
+    "about": {
+      "description": "What can be watched for it.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/About"
+      }
+    },
+    "every": {
+      "description": "How often a watch looks, until somebody chooses.",
+      "$ref": "#/$defs/Every"
+    },
+    "kind": {
+      "description": "The name of the file. It is part of the mark of every finding, so it never changes.",
+      "type": "string"
+    },
+    "measures": {
+      "description": "The numbers it reads, by name.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/Measure"
+      }
+    },
+    "reads": {
+      "description": "Where it is read, in this order. Two reads that ask the same thing the same are one call.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Read"
+      }
+    },
+    "tells": {
+      "description": "What can have happened, by name, with its sentences.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/Happening"
+      }
+    },
+    "text": {
+      "description": "A piece of the text that is kept for a time. Without it no text is kept.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/KeptText"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "title": {
+      "description": "How the kind is called on a page.",
+      "$ref": "#/$defs/Words"
+    },
+    "version": {
+      "description": "Goes up when the file says something else.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "words": {
+      "description": "Whether a watch has words of its own for it.",
+      "$ref": "#/$defs/OurWords"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "version",
+    "title",
+    "about",
+    "every",
+    "reads",
+    "tells"
+  ],
+  "$defs": {
+    "About": {
+      "description": "What a watch is about.",
+      "oneOf": [
+        {
+          "description": "A company, by its site.",
+          "type": "string",
+          "const": "company"
+        },
+        {
+          "description": "One page of the web.",
+          "type": "string",
+          "const": "page"
+        },
+        {
+          "description": "A repository of source code.",
+          "type": "string",
+          "const": "repository"
+        },
+        {
+          "description": "A package in a registry.",
+          "type": "string",
+          "const": "package"
+        },
+        {
+          "description": "An app in a store.",
+          "type": "string",
+          "const": "app"
+        },
+        {
+          "description": "A product or a business on a site of reviews.",
+          "type": "string",
+          "const": "product"
+        },
+        {
+          "description": "Words.",
+          "type": "string",
+          "const": "topic"
+        },
+        {
+          "description": "The project itself.",
+          "type": "string",
+          "const": "own"
+        }
+      ]
+    },
+    "Ask": {
+      "description": "What a field of a job is asked with.",
+      "anyOf": [
+        {
+          "description": "A number.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        {
+          "description": "A text, which can have places.",
+          "type": "string"
+        },
+        {
+          "description": "Several texts.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "Every": {
+      "description": "How often.",
+      "oneOf": [
+        {
+          "description": "Once an hour.",
+          "type": "string",
+          "const": "hour"
+        },
+        {
+          "description": "Once a day.",
+          "type": "string",
+          "const": "day"
+        },
+        {
+          "description": "Once a week.",
+          "type": "string",
+          "const": "week"
+        },
+        {
+          "description": "Once a month.",
+          "type": "string",
+          "const": "month"
+        }
+      ]
+    },
+    "Figures": {
+      "description": "What a number is.",
+      "oneOf": [
+        {
+          "description": "So many on this day.",
+          "type": "string",
+          "const": "amount"
+        },
+        {
+          "description": "So many in all. The rules read what came since the day before.",
+          "type": "string",
+          "const": "level"
+        },
+        {
+          "description": "A mark or an estimate. Only a line that somebody sets is watched on it.",
+          "type": "string",
+          "const": "mark"
+        }
+      ]
+    },
+    "Happening": {
+      "description": "Something that can have happened.",
+      "type": "object",
+      "properties": {
+        "sentences": {
+          "description": "How it reads.",
+          "$ref": "#/$defs/Words2"
+        },
+        "weight": {
+          "description": "1 to 5. In a message with room for ten signals those with more stand first.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 5,
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "weight",
+        "sentences"
+      ]
+    },
+    "KeptText": {
+      "description": "How much of a text is kept, and how long.",
+      "type": "object",
+      "properties": {
+        "at_most": {
+          "description": "Characters.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 200,
+          "minimum": 1
+        },
+        "days": {
+          "description": "Then the text goes, and title, link and day stay.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 90,
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "at_most",
+        "days"
+      ]
+    },
+    "Measure": {
+      "description": "A number that is read once a day.",
+      "type": "object",
+      "properties": {
+        "figures": {
+          "description": "What the number is, which says how the rules read it.",
+          "$ref": "#/$defs/Figures"
+        },
+        "new": {
+          "description": "How new ones are called after a number, as \"new stars\".",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Words"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "description": "How it is called, as \"Stars\".",
+          "$ref": "#/$defs/Words"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "figures",
+        "title"
+      ]
+    },
+    "OneOrMore": {
+      "description": "One field, or several of which the first that has something counts.",
+      "anyOf": [
+        {
+          "description": "One field.",
+          "type": "string"
+        },
+        {
+          "description": "Several, the best first.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "OurWords": {
+      "description": "Whether a watch has words of its own.",
+      "oneOf": [
+        {
+          "description": "The kind asks for none.",
+          "type": "string",
+          "const": "none"
+        },
+        {
+          "description": "With words only what has one of them is found.",
+          "type": "string",
+          "const": "can"
+        },
+        {
+          "description": "Without words nothing is found.",
+          "type": "string",
+          "const": "must"
+        }
+      ]
+    },
+    "Read": {
+      "description": "One place where a kind is read.",
+      "type": "object",
+      "properties": {
+        "ask": {
+          "description": "What the job is asked: its fields, with places such as `{site}`.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/Ask"
+          }
+        },
+        "counts": {
+          "description": "The numbers it gives: our name, and the field of the answer. `rows` is how many rows the answer has.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {}
+        },
+        "every": {
+          "description": "Seldomer than the watch looks.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Every"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "for": {
+          "description": "What it is read for. Each is in `about` of the kind.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/About"
+          }
+        },
+        "gives": {
+          "description": "What is kept: our name, and the field of the answer. Of several fields the first that has something.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/OneOrMore"
+          }
+        },
+        "job": {
+          "description": "The job of the catalog whose fields the answer has. The feed reader and the host of a repository answer with the\nfields of a job as well. A page and our own numbers have none.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "leave_out": {
+          "description": "Fields that are dropped before anything else happens.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "looks_in": {
+          "description": "Fields that are only searched for our words, in memory, and then dropped. What is kept is searched as well.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "only_with": {
+          "description": "Names that are kept only when another field of the answer has something, such as the site of a buyer: a buyer\nwithout a site can be a person. The rest of the finding stays.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "same": {
+          "description": "What makes two findings the same. Each line is one mark of a finding, when all its fields have something. A\nfinding whose mark is known, one is enough, is no news. A finding without any mark is not kept.",
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Same"
+            }
+          }
+        },
+        "tells": {
+          "description": "What it can tell, by the names of `tells` of the kind.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tools": {
+          "description": "Which tools may do the job.",
+          "$ref": "#/$defs/Tools"
+        },
+        "when": {
+          "description": "Whether it is read at every look.",
+          "$ref": "#/$defs/When"
+        },
+        "whose": {
+          "description": "Which company a row is about. It is compared with the watched one and then dropped.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Whose"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "with": {
+          "description": "Who reads.",
+          "$ref": "#/$defs/Reader"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "for",
+        "tells"
+      ]
+    },
+    "Reader": {
+      "description": "Who reads.",
+      "oneOf": [
+        {
+          "description": "A tool of the toolbox.",
+          "type": "string",
+          "const": "toolbox"
+        },
+        {
+          "description": "Our reader of feeds.",
+          "type": "string",
+          "const": "feed"
+        },
+        {
+          "description": "The host of the source code, by its own connection.",
+          "type": "string",
+          "const": "host"
+        },
+        {
+          "description": "Our reader of pages.",
+          "type": "string",
+          "const": "page"
+        },
+        {
+          "description": "The parts of Pinler that offer a number of a day.",
+          "type": "string",
+          "const": "own-numbers"
+        }
+      ]
+    },
+    "Same": {
+      "description": "A part of a mark, and how it is made even.",
+      "oneOf": [
+        {
+          "description": "As it is.",
+          "type": "string",
+          "const": "number"
+        },
+        {
+          "description": "Small letters, no marks, single spaces.",
+          "type": "string",
+          "const": "title"
+        },
+        {
+          "description": "As a title.",
+          "type": "string",
+          "const": "place"
+        },
+        {
+          "description": "Which of our words it has. The one part that is in no field: the words are looked for in what is kept and in\n`looks-in`.",
+          "type": "string",
+          "const": "word"
+        },
+        {
+          "description": "Without a `v` before it.",
+          "type": "string",
+          "const": "version"
+        },
+        {
+          "description": "In small letters.",
+          "type": "string",
+          "const": "round"
+        },
+        {
+          "description": "Site and path, without what follows `?` and `#`.",
+          "type": "string",
+          "const": "link"
+        },
+        {
+          "description": "As it is.",
+          "type": "string",
+          "const": "count"
+        },
+        {
+          "description": "As a title.",
+          "type": "string",
+          "const": "target"
+        },
+        {
+          "description": "As a title.",
+          "type": "string",
+          "const": "buyer"
+        },
+        {
+          "description": "The hash of the lines that changed.",
+          "type": "string",
+          "const": "lines"
+        },
+        {
+          "description": "The day in UTC.",
+          "type": "string",
+          "const": "day"
+        },
+        {
+          "description": "The month of the day.",
+          "type": "string",
+          "const": "month"
+        }
+      ]
+    },
+    "Sentences": {
+      "description": "The sentences of one language. In each list the first counts whose places all have a value, so the last one has only\nplaces that always do.",
+      "type": "object",
+      "properties": {
+        "many": {
+          "description": "For several of one thing at one look: `{n}` is how many.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "one": {
+          "description": "For one finding.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "one",
+        "many"
+      ]
+    },
+    "Tools": {
+      "description": "Which tools may do a job.",
+      "oneOf": [
+        {
+          "description": "Free ones first, then paid ones inside the limit of the project.",
+          "type": "string",
+          "const": "any"
+        },
+        {
+          "description": "Only those that cost nothing.",
+          "type": "string",
+          "const": "free"
+        }
+      ]
+    },
+    "When": {
+      "description": "Whether a read is done at every look.",
+      "oneOf": [
+        {
+          "description": "At every look.",
+          "type": "string",
+          "const": "always"
+        },
+        {
+          "description": "Only when no read above it had an answer for this thing.",
+          "type": "string",
+          "const": "no-answer-before"
+        }
+      ]
+    },
+    "Whose": {
+      "description": "Which company a row is about.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The field with its name.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "site": {
+          "description": "The field with the site of the company.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        }
+      },
+      "additionalProperties": false
+    },
+    "Words": {
+      "description": "A text in the languages of Pinler.",
+      "type": "object",
+      "properties": {
+        "de": {
+          "description": "German.",
+          "type": "string"
+        },
+        "en": {
+          "description": "English.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "de"
+      ]
+    },
+    "Words2": {
+      "description": "A text in the languages of Pinler.",
+      "type": "object",
+      "properties": {
+        "de": {
+          "description": "German.",
+          "$ref": "#/$defs/Sentences"
+        },
+        "en": {
+          "description": "English.",
+          "$ref": "#/$defs/Sentences"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "de"
+      ]
+    }
+  }
+}

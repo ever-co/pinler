@@ -1,0 +1,13 @@
+{
+"from": ["apps/api/src/buyer-questions.ts"],
+"cases": [
+{"test":"apps/api/test/buyer-questions.test.mjs: keeps the first wording of each question","input":[["  Which salon  booking app is best? ","which salon booking app is best","Best in 2026?","Best in 2027?","???"]],"output":["Which salon booking app is best?","Best in 2026?"]},
+{"input":[["  Which salon  booking app is best? ","which salon booking app is best","Best in 2026?","Best in 2027?","???"]],"output":["Which salon booking app is best?","Best in 2026?"]},
+{"input":[["What is the best app?","WHAT IS THE BEST APP!!!","what is the best app (2025)","What is the best app 1999?"]],"output":["What is the best app?"]},
+{"input":[["Quelle application de réservation ?","quelle application de reservation","Welche App ist die beste?"]],"output":["Quelle application de réservation ?","quelle application de reservation","Welche App ist die beste?"]},
+{"input":[["美容院の予約アプリはどれ？","美容院の予約アプリはどれ","😀","💇 salon app?","salon app"]],"output":["美容院の予約アプリはどれ？","💇 salon app?"]},
+{"input":[["","   ","a","A."]],"output":["a"]},
+{"input":[["Line\nbreak\tand  spaces","line break and spaces"]],"output":["Line break and spaces"]},
+{"input":[["Best in 20260?","Best in 2026?"]],"output":["Best in 20260?","Best in 2026?"]}
+]
+}

@@ -1,0 +1,9 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: the report sums up what the last check read on a live listing","input":[{"link":null,"indexable":null}],"output":[]},
+{"test":"apps/web/tests/submissions.test.mjs: the report sums up what the last check read on a live listing","input":[{"link":{"found":true,"href":"https://pg-bridge.example.com","rel":[],"followed":true},"indexable":true}],"output":["Link followed"]},
+{"test":"apps/web/tests/submissions.test.mjs: the report sums up what the last check read on a live listing","input":[{"link":{"found":true,"href":"https://pg-bridge.example.com","rel":[],"followed":false},"indexable":null}],"output":["Link not followed"]},
+{"test":"apps/web/tests/submissions.test.mjs: the report sums up what the last check read on a live listing","input":[{"link":{"found":false,"href":"https://pg-bridge.example.com","rel":[],"followed":false},"indexable":false}],"output":["No link found","Page hidden from search"]}
+]
+}

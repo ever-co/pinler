@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-mod-agents"
+description = "Assistants that do the work of a plan inside limits: what a plan may hold, what it costs at most, and what may leave."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-agents-api.workspace = true
+ever-pinler-connections-api.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-host-rules.workspace = true
+ever-pinler-text-rules.workspace = true
+
+schemars.workspace = true
+serde.workspace = true
+serde-saphyr.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+url.workspace = true

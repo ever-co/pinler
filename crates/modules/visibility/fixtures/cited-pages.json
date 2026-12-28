@@ -1,0 +1,77 @@
+{
+  "about": "Made-up pages of made-up sites, for the reading of cited pages. Nothing was asked of a real site.",
+  "exchanges": [
+    {
+      "name": "a site that lets crawlers read all but its notes",
+      "request": { "method": "GET", "url": "https://guide.example.com/robots.txt" },
+      "answer": { "status": 200, "text": "User-agent: *\nDisallow: /notes/\n" }
+    },
+    {
+      "name": "a page that moved on its own site",
+      "request": { "method": "GET", "url": "https://guide.example.com/salons" },
+      "answer": { "status": 301, "headers": { "location": "https://www.guide.example.com/salon-apps" } }
+    },
+    {
+      "name": "the site it moved to, which closes a part and asks for a pause",
+      "request": { "method": "GET", "url": "https://www.guide.example.com/robots.txt" },
+      "answer": { "status": 200, "text": "User-agent: *\nDisallow: /private\nCrawl-delay: 3\n" }
+    },
+    {
+      "name": "the page it moved to",
+      "request": { "method": "GET", "url": "https://www.guide.example.com/salon-apps" },
+      "answer": {
+        "status": 200,
+        "headers": { "content-type": "text/html; charset=utf-8" },
+        "text": "<html><head><meta property=\"article:published_time\" content=\"2026-02-10T09:30:00Z\"></head><body><nav>Menu</nav><article><h1>Salon apps</h1><p>By <a rel=\"author\">Ana Wells</a></p><p>Acme Booking leads the list.</p></article></body></html>"
+      }
+    },
+    {
+      "name": "a page that moved to where its site lets no crawler read",
+      "request": { "method": "GET", "url": "https://guide.example.com/private-notes" },
+      "answer": { "status": 301, "headers": { "location": "https://www.guide.example.com/private/notes" } }
+    },
+    {
+      "name": "a list of prices in plain text",
+      "request": { "method": "GET", "url": "https://www.guide.example.com/prices.txt" },
+      "answer": {
+        "status": 200,
+        "headers": { "content-type": "text/plain; charset=utf-8" },
+        "text": "Basic: 10 euros a month.\nPlus: 20 euros a month.\n"
+      }
+    },
+    {
+      "name": "a report as a file",
+      "request": { "method": "GET", "url": "https://www.guide.example.com/report" },
+      "answer": {
+        "status": 200,
+        "headers": { "content-type": "application/pdf" },
+        "text": "%PDF-1.7 Acme Booking"
+      }
+    },
+    {
+      "name": "a site without a robots file, one page of which never answers",
+      "request": { "method": "GET", "url": "https://stuck.example.com/robots.txt" },
+      "answer": { "status": 404 }
+    },
+    {
+      "name": "a page that is gone",
+      "request": { "method": "GET", "url": "https://guide.example.com/old" },
+      "answer": { "status": 410 }
+    },
+    {
+      "name": "a site without a robots file",
+      "request": { "method": "GET", "url": "https://away.example.com/robots.txt" },
+      "answer": { "status": 404 }
+    },
+    {
+      "name": "a page that sends to another site",
+      "request": { "method": "GET", "url": "https://away.example.com/list" },
+      "answer": { "status": 302, "headers": { "location": "https://elsewhere.example.org/list" } }
+    },
+    {
+      "name": "a site in trouble",
+      "request": { "method": "GET", "url": "https://down.example.com/robots.txt" },
+      "answer": { "status": 503 }
+    }
+  ]
+}

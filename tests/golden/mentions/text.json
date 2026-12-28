@@ -1,0 +1,12 @@
+{
+"from": ["apps/api/src/prospects.service.ts"],
+"cases": [
+{"input":["  x  "],"output":"x"},
+{"input":[""],"output":null},
+{"input":["   "],"output":null},
+{"input":[null],"output":null},
+{"input":[7],"output":null},
+{"input":[null],"output":null},
+{"input":["salon app"],"output":"salon app"}
+]
+}

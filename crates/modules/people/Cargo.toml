@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-mod-people"
+description = "The people a workspace knows or may write to: one id for each address, what each project knows about them, and where that comes from."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-audience-rule.workspace = true
+ever-pinler-auth.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-db.workspace = true
+ever-pinler-delivery-api.workspace = true
+ever-pinler-events.workspace = true
+ever-pinler-events-api.workspace = true
+ever-pinler-http.workspace = true
+ever-pinler-identity-api.workspace = true
+ever-pinler-jobs.workspace = true
+ever-pinler-mail-api.workspace = true
+ever-pinler-module-api.workspace = true
+ever-pinler-people-api.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-projects-api.workspace = true
+ever-pinler-vault.workspace = true
+
+axum.workspace = true
+deunicode.workspace = true
+getrandom.workspace = true
+hmac.workspace = true
+sea-orm.workspace = true
+sea-orm-migration.workspace = true
+serde.workspace = true
+serde-saphyr.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tracing.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+ever-pinler-db = { workspace = true, features = ["testing"] }
+ever-pinler-delivery-api = { workspace = true, features = ["testing"] }
+ever-pinler-identity-api = { workspace = true, features = ["testing"] }
+ever-pinler-module-api = { workspace = true, features = ["testing"] }
+ever-pinler-people-api = { workspace = true, features = ["testing"] }
+ever-pinler-projects-api = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+tokio.workspace = true

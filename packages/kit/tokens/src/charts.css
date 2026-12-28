@@ -1,0 +1,96 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* The colours of charts, loaded with the charts and not with the frame. `charts.test.ts` measures them: every series
+   stands out from the page, and neighbours stay apart for people who see red and green alike. The order is part of
+   that, so a new series takes the next number and no number is skipped or used twice.
+   The dark set is for the screen only: a printed chart keeps the light one. It follows the theme of the tokens: the
+   system's, or the one the person chose (`data-theme` on <html>). */
+@layer tokens {
+  :root {
+    --chart-1: #2453c7;
+    --chart-2: #e26b1b;
+    --chart-3: #04a19b;
+    --chart-4: #ac6eef;
+    --chart-5: #465c00;
+    --chart-6: #9d4d89;
+    --chart-7: #11a22f;
+    --chart-8: #85362c;
+
+    /* A period to compare with, or everything that is not the subject. */
+    --chart-rest: #82828c;
+
+    /* One hue from little to much: the cells of a grid, and groups that have an order. */
+    --chart-step-1: #e8effc;
+    --chart-step-2: #c7daff;
+    --chart-step-3: #92b5fd;
+    --chart-step-4: #6b98f8;
+    --chart-step-5: #4070dd;
+    --chart-step-6: #2754c3;
+    --chart-step-7: #173b96;
+    --chart-on-light-step: #0f172a;
+    --chart-on-dark-step: #ffffff;
+
+    --chart-grid: #ececef;
+    --chart-axis: #b4b4bb;
+    /* The hatching of days nobody measured. */
+    --chart-gap: #d4d4d8;
+  }
+
+  @media screen and (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --chart-1: #85a3f7;
+      --chart-2: #d55c13;
+      --chart-3: #039580;
+      --chart-4: #7f4ccc;
+      --chart-5: #c8b222;
+      --chart-6: #bd50a3;
+      --chart-7: #31c35a;
+      --chart-8: #a55156;
+
+      --chart-rest: #75757e;
+
+      --chart-step-1: #1d2842;
+      --chart-step-2: #293b67;
+      --chart-step-3: #38539a;
+      --chart-step-4: #4d6fc6;
+      --chart-step-5: #6a8ee8;
+      --chart-step-6: #90aff8;
+      --chart-step-7: #c7d7fd;
+      --chart-on-light-step: #ffffff;
+      --chart-on-dark-step: #0b1016;
+
+      --chart-grid: #242427;
+      --chart-axis: #52525b;
+      --chart-gap: #3f3f46;
+    }
+  }
+
+  /* The person chose dark: the same set again. */
+  @media screen {
+    :root[data-theme='dark'] {
+      --chart-1: #85a3f7;
+      --chart-2: #d55c13;
+      --chart-3: #039580;
+      --chart-4: #7f4ccc;
+      --chart-5: #c8b222;
+      --chart-6: #bd50a3;
+      --chart-7: #31c35a;
+      --chart-8: #a55156;
+
+      --chart-rest: #75757e;
+
+      --chart-step-1: #1d2842;
+      --chart-step-2: #293b67;
+      --chart-step-3: #38539a;
+      --chart-step-4: #4d6fc6;
+      --chart-step-5: #6a8ee8;
+      --chart-step-6: #90aff8;
+      --chart-step-7: #c7d7fd;
+      --chart-on-light-step: #ffffff;
+      --chart-on-dark-step: #0b1016;
+
+      --chart-grid: #242427;
+      --chart-axis: #52525b;
+      --chart-gap: #3f3f46;
+    }
+  }
+}

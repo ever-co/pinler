@@ -1,0 +1,17 @@
+{
+"from": ["apps/api/src/buyer-questions.service.ts"],
+"cases": [
+{"note":"the old SQL on the old embedded database","input":["https://salon-notes.example.org/best"],"output":"98c0c7811aeb5cc363df0c9948bac0658c9c0d6f11af18bdebc70f95df4b6eb6"},
+{"note":"the old SQL on the old embedded database","input":["https://salon-notes.example.org/best#top"],"output":"98c0c7811aeb5cc363df0c9948bac0658c9c0d6f11af18bdebc70f95df4b6eb6"},
+{"note":"the old SQL on the old embedded database","input":["https://salon-notes.example.org/best#a#b"],"output":"98c0c7811aeb5cc363df0c9948bac0658c9c0d6f11af18bdebc70f95df4b6eb6"},
+{"note":"the old SQL on the old embedded database","input":["https://salon-notes.example.org/best/"],"output":"2c314a8bbaa1a8c32679c27a1b542e7fa6087fb74134c9b7fc22b75cff734dde"},
+{"note":"the old SQL on the old embedded database","input":["http://salon-notes.example.org/best"],"output":"92a8ef55e38f5a5b9421cb7bfe957af3895d8e1c6007307da2d423abe4b2b212"},
+{"note":"the old SQL on the old embedded database","input":["https://salon-notes.example.org/caf%C3%A9"],"output":"c6a9bc315ea1ddafe4e41eec89e53c926dcc6b169549458f47a18dbde4d153a8"},
+{"note":"the old SQL on the old embedded database","input":["https://salon-notes.example.org/café"],"output":"44e6be7772d527d9c2a1ed0a1d28a31c2a21572d091be627373d8e69a8d3e2ba"},
+{"note":"the old SQL on the old embedded database","input":["https://salon-notes.example.org/😀"],"output":"6470d67d4118deb5ebc6e8be449c41edeea4b1f4cb16398856ceb677905f6650"},
+{"note":"the old SQL on the old embedded database","input":["https://Salon-Notes.example.org/Best"],"output":"f7297f2ecfc679f797a27271bb89b48ca62efcbfaa0681d9dab005c54f288349"},
+{"note":"the old SQL on the old embedded database","input":["https://salon-notes.example.org/best?utm_source=x"],"output":"191b64967a297a05e16086fd5e328e645c2ab8722add8037f11c52b7da9947c3"},
+{"note":"the old SQL on the old embedded database","input":["https://salon-notes.example.org/#"],"output":"370e66ef37daec5bcf8a20b5687d450883a7e1fa43d579f5560136da61d954de"},
+{"note":"the old SQL on the old embedded database","input":["https://例え.テスト/ページ"],"output":"ff89189107aad4e0adee272a0e262b12e42ade60a88b76664857c4054c863b34"}
+]
+}

@@ -1,0 +1,62 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  /* The projects, one a row, a hairline between two. */
+  .projects {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .projects li {
+    padding: 12px 0;
+  }
+  .projects li + li {
+    border-top: 1px solid var(--border);
+  }
+  .projects h3 {
+    margin: 0;
+    font-size: var(--text-size);
+    font-weight: 500;
+  }
+  .projects p {
+    margin: 2px 0 0;
+    font-size: 14px;
+    color: var(--secondary);
+  }
+
+  /* Copying the campaign: the other projects to pick, then the one button. */
+  .copy {
+    display: grid;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .copy h3 {
+    margin: 0;
+    font-size: 15px;
+  }
+  .copy p {
+    margin: 0;
+  }
+  .picks {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .picks label {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .picks label > span {
+    min-width: 0;
+  }
+  .about {
+    color: var(--secondary);
+    font-weight: 400;
+  }
+}

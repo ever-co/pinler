@@ -1,0 +1,154 @@
+key,used_in,source,only_tests,owner,status,target,proof
+ANTHROPIC_API_KEY,1,packages/providers/src/anthropic-writer.ts,,022,open,,
+ANTHROPIC_MODEL,1,packages/providers/src/anthropic-writer.ts,,022,open,,
+BRAVE_API_KEY,2,packages/providers/src/answer-services.ts,,022,ported,crates/plugins/research-answer-services/src/lib.rs,crates/plugins/research-answer-services/tests/old_answers.rs::brave_answers_as_it_did
+DATABASE_URL,1,apps/api/src/database.ts,,017,open,,
+DATAFORSEO_LOGIN,2,packages/providers/src/dataforseo.ts,,022,ported,crates/plugins/research-dataforseo/src/lib.rs,crates/api/tests/whole_server/keywords.rs::keywords_are_looked_up_with_the_account_of_the_operator; crates/api/tests/whole_server/keywords.rs::without_a_whole_account_or_a_total_of_the_day_the_tool_is_off
+DATAFORSEO_PASSWORD,2,packages/providers/src/dataforseo.ts,,022,ported,crates/plugins/research-dataforseo/src/lib.rs,crates/api/tests/whole_server/keywords.rs::keywords_are_looked_up_with_the_account_of_the_operator; crates/api/tests/whole_server/keywords.rs::without_a_whole_account_or_a_total_of_the_day_the_tool_is_off
+EXA_API_KEY,2,packages/providers/src/answer-services.ts,,022,ported,crates/plugins/research-answer-services/src/lib.rs,crates/plugins/research-answer-services/tests/old_answers.rs::exa_answers_as_it_did
+NEXT_PUBLIC_PINLER_SOURCE_OFFER,1,apps/web/src/components/source-download.tsx,,017,open,,
+NODE_ENV,3,apps/api/src/browser-auth.ts,,017,open,,
+PINLER_ACCOUNT_TEST_DATABASE_URL,3,,yes,020,open,,
+PINLER_ALERT_EMAIL_FROM,6,packages/plugins/alert-email/index.mjs,,026,ported,crates/plugins/mail-smtp/src/settings.rs,crates/integration-tests/tests/letters/main.rs::an_alert_reaches_a_mailbox_and_a_site_that_checks_its_signature
+PINLER_ALERT_EMAIL_SMTP_URL,6,packages/plugins/alert-email/index.mjs,,026,ported,crates/plugins/mail-smtp/src/settings.rs,crates/integration-tests/tests/letters/main.rs::an_alert_reaches_a_mailbox_and_a_site_that_checks_its_signature
+PINLER_ALERT_EMAIL_TO,6,packages/plugins/alert-email/index.mjs,,026,ported,crates/plugins/alert-email/src/lib.rs,crates/integration-tests/tests/letters/main.rs::an_alert_reaches_a_mailbox_and_a_site_that_checks_its_signature
+PINLER_ALERT_FILE_DIR,4,packages/plugins/alert-file/index.mjs,,026,ported,crates/plugins/alert-file/src/lib.rs,crates/plugins/alert-file/tests/channel.rs::the_file_channel_keeps_the_rules_of_an_alert_channel
+PINLER_ALERT_SCREENSHOTS,1,,yes,020,open,,
+PINLER_ALERT_SINK_GRANTS,10,apps/api/src/alert-sinks.ts,,026,ported,crates/modules/alerts/src/settings.rs,crates/modules/alerts/src/settings/tests.rs::grants_are_a_map_of_lists_or_the_start_stops
+PINLER_ALERT_SINK_MODULES,10,apps/api/src/alert-sinks.ts,,034,ported,crates/modules/alerts/src/settings.rs,crates/modules/alerts/src/settings/tests.rs::every_channel_of_the_old_server_is_selected_by_either_name
+PINLER_ALERT_SLACK_WEBHOOK_URL,6,packages/plugins/alert-slack/index.mjs,,026,ported,crates/plugins/alert-slack/src/lib.rs,crates/plugins/alert-slack/tests/channel.rs::every_recorded_alert_reads_as_it_did
+PINLER_ALERT_TELEGRAM_BOT_TOKEN,6,packages/plugins/alert-telegram/index.mjs,,026,ported,crates/plugins/alert-telegram/src/lib.rs,crates/plugins/alert-telegram/tests/channel.rs::every_recorded_alert_reads_as_it_did
+PINLER_ALERT_TELEGRAM_CHAT_ID,6,packages/plugins/alert-telegram/index.mjs,,026,ported,crates/plugins/alert-telegram/src/lib.rs,crates/plugins/alert-telegram/tests/channel.rs::every_recorded_alert_reads_as_it_did
+PINLER_ALERT_TEST_DATABASE_URL,1,,yes,020,open,,
+PINLER_ALERT_TEST_SINK_MODULE,1,,yes,020,open,,
+PINLER_ANONYMOUS_DAILY_LIMIT,1,apps/api/src/anonymous-workspaces.ts,,025,ported,crates/auth/src/settings/mod.rs; crates/modules/identity/src/settings.rs,crates/modules/identity/tests/start.rs::the_day_has_a_limit_for_all_networks
+PINLER_ANONYMOUS_PROOF_BITS,2,apps/api/src/anonymous-workspaces.ts,,025,ported,crates/auth/src/settings/mod.rs; crates/modules/identity/src/settings.rs,crates/modules/identity/tests/start.rs::a_visitor_starts_with_a_calculation_once; crates/modules/identity/src/settings.rs::tests::visitors_start_where_somebody_signs_in
+PINLER_ANONYMOUS_START,2,apps/api/src/anonymous-workspaces.ts,,025,ported,crates/modules/identity/src/settings.rs,crates/modules/identity/tests/start.rs::a_start_is_refused_as_before; crates/modules/identity/src/settings.rs::tests::visitors_start_where_somebody_signs_in
+PINLER_API_HOST,7,apps/api/src/main.ts,,017,open,,
+PINLER_API_KEYS,80,apps/api/src/access.ts,,021,ported,crates/auth/src/settings/mod.rs;crates/server/src/sign_in.rs,crates/server/tests/sign_in.rs::a_key_of_the_operator_opens_its_own_workspace_and_no_other;crates/auth/tests/settings.rs::every_start_answers_as_the_old_server_did
+PINLER_API_PORT,6,apps/api/src/main.ts,,017,open,,
+PINLER_API_URL,12,apps/mcp/src/main.ts,,023,not needed,,"The agent tools and the web app are parts of the one server, which calls its operations inside itself, so nobody names the address of an API."
+PINLER_AUTH_CLIENT_IP_HEADER,2,apps/web/src/lib/browser-auth.ts,,021,ported,crates/server/src/config.rs,crates/server/src/config.rs::the_names_of_today_keep_working
+PINLER_AUTH_EMAIL_FROM,12,apps/api/src/browser-auth.ts,,025,ported,crates/plugins/mail-smtp/src/settings.rs; crates/auth/src/settings/mod.rs,crates/integration-tests/tests/letters/main.rs::the_letters_of_signing_in_reach_the_mail_server_of_the_operator
+PINLER_AUTH_EMAIL_PASSWORD,6,apps/api/src/browser-auth.ts,,025,ported,crates/auth/src/settings/variables.rs; crates/auth/src/settings/mod.rs,crates/auth/tests/settings.rs::every_start_answers_as_the_old_server_did; crates/modules/identity/tests/providers.rs::with_passwords_off_a_new_password_is_refused_as_a_sign_in_is
+PINLER_AUTH_FACEBOOK_CLIENT_ID,3,apps/api/src/browser-auth.ts,,025,ported,crates/plugins/identity-facebook/src/settings.rs,crates/plugins/identity-facebook/src/settings.rs::a_missing_half_leaves_facebook_out; crates/plugins/identity-facebook/tests/conformance.rs::facebook_keeps_the_rules_of_a_provider
+PINLER_AUTH_MAGIC_LINK,6,apps/api/src/browser-auth.ts,,025,ported,crates/auth/src/settings/variables.rs; crates/auth/src/settings/mod.rs,crates/auth/tests/settings.rs::every_start_answers_as_the_old_server_did; crates/modules/identity/src/methods/tests.rs::without_a_mail_link_the_last_working_way_stays
+PINLER_AUTH_RELAY_SECRET,10,apps/api/src/browser-auth.controller.ts,,025,replaced,crates/auth/src/settings/variables.rs; crates/auth/src/settings/mod.rs,"crates/auth/tests/settings.rs::the_operator_reads_a_line_about_settings_that_need_a_look | One server answers the app and the API. The setting is still read, and the log says that it is no longer needed."
+PINLER_AUTH_SECRET,10,apps/api/src/anonymous-workspaces.ts,,021,ported,crates/auth/src/settings/mod.rs,crates/auth/tests/settings.rs::every_start_answers_as_the_old_server_did;crates/auth/tests/settings.rs::the_settings_print_no_secret
+PINLER_AUTH_SMTP_URL,12,apps/api/src/browser-auth.ts,,025,ported,crates/plugins/mail-smtp/src/settings.rs; crates/auth/src/settings/mod.rs,crates/integration-tests/tests/letters/main.rs::the_letters_of_signing_in_reach_the_mail_server_of_the_operator
+PINLER_AUTH_URL,19,apps/api/src/browser-auth.ts,,021,ported,crates/auth/src/settings/mod.rs,crates/auth/tests/settings.rs::every_start_answers_as_the_old_server_did;crates/auth/tests/settings.rs::http_on_this_computer_is_refused_only_on_a_hosted_server
+PINLER_AUTH_WORKSPACE_BINDINGS,6,apps/api/src/browser-auth.ts,,021,open,,
+PINLER_BROWSER_AGENCY_CLIENT_KEY,2,apps/web/playwright.config.ts,,020,open,,
+PINLER_BROWSER_AGENCY_KEY,2,apps/web/playwright.config.ts,,020,open,,
+PINLER_BROWSER_FIXTURE_KEY,11,apps/web/playwright.config.ts,,020,open,,
+PINLER_BROWSER_GOOGLE_KEY,2,apps/web/playwright.config.ts,,020,open,,
+PINLER_BROWSER_KEYWORDS_KEY,2,apps/web/playwright.config.ts,,020,open,,
+PINLER_BROWSER_MARKET_KEY,2,apps/web/playwright.config.ts,,020,open,,
+PINLER_BROWSER_MENTIONS_KEY,6,apps/web/playwright.config.ts,,020,open,,
+PINLER_BROWSER_PACK_KEY,2,apps/web/playwright.config.ts,,020,open,,
+PINLER_BROWSER_REPORT_KEY,2,apps/web/playwright.config.ts,,020,open,,
+PINLER_BROWSER_SECOND_KEY,16,apps/web/playwright.config.ts,,020,open,,
+PINLER_BROWSER_SI_KEY,2,apps/web/playwright.config.ts,,020,open,,
+PINLER_CHAT_MODELS,7,apps/web/playwright.config.ts,,024,replaced,crates/modules/chat/src/operations.rs,"crates/modules/chat/src/tests.rs::the_setup_says_the_model_and_how_many_tools_it_may_use | a workspace connects its model on the providers page with its own key, so no operator lists workspaces or keys in a setting"
+PINLER_CHAT_WORKSPACES,6,apps/web/src/lib/assistant-model.ts,,024,replaced,crates/modules/chat/src/operations.rs,"crates/modules/chat/src/tests.rs::the_setup_says_the_model_and_how_many_tools_it_may_use | a workspace connects its model on the providers page with its own key, so no operator lists workspaces or keys in a setting"
+PINLER_CONTENT_WEBHOOK_PRIVATE_HOSTS,6,apps/api/src/content-webhooks.service.ts,,031,ported,crates/modules/content/src/lib.rs;crates/plugins/webhooks-http/src/lib.rs,crates/modules/content/src/http/tests/webhooks.rs::an_operator_opens_the_own_network_and_plain_http;crates/integration-tests/tests/letters/main.rs::an_alert_reaches_a_mailbox_and_a_site_that_checks_its_signature
+PINLER_CRAWLER_ADDRESSES,2,apps/api/src/public-tools.service.ts,,028,ported,crates/modules/public-tools/src/settings.rs,crates/modules/public-tools/src/settings.rs::the_addresses_of_the_crawler_are_a_list_with_commas; crates/modules/public-tools/src/http/tests.rs::the_crawler_says_who_it_is_and_where_it_calls_from
+PINLER_CREDENTIALS_SECRET,33,apps/api/src/credential-vault.ts,,017,open,,
+PINLER_DATA_DIR,75,apps/api/src/database.ts,,032,open,,
+PINLER_DB_DRIVER,75,apps/api/src/database.ts,,032,open,,
+PINLER_DEMO,7,apps/api/src/demo.ts,,025,ported,crates/auth/src/settings/variables.rs; crates/auth/src/settings/mod.rs,crates/auth/tests/settings.rs::the_demo_alone_names_its_three_workspaces
+PINLER_DEMO_RESET_HOURS,3,apps/api/src/demo.ts,,025,ported,crates/auth/src/settings/mod.rs; crates/modules/identity/src/demo.rs,crates/auth/tests/settings.rs; crates/modules/identity/src/demo.rs::tests::a_turn_asks_to_fill_each_workspace_of_the_demo_that_is_due
+PINLER_DEMO_SECRET,6,apps/api/src/demo.ts,,025,ported,crates/auth/src/settings/variables.rs; crates/auth/src/settings/mod.rs,crates/auth/src/settings/demo.rs::a_role_key_is_the_one_of_the_old_server; crates/auth/tests/settings.rs::the_demo_alone_names_its_three_workspaces
+PINLER_DEMO_SIGN_UP_URL,3,apps/web/src/lib/demo.mjs,,025,ported,crates/auth/src/settings/mod.rs; crates/modules/identity/src/settings.rs,crates/modules/identity/src/settings.rs::the_demo_offers_its_three_roles
+PINLER_DESTINATION_FILES,18,packages/destinations/src/catalog.ts,,029,ported,crates/modules/submissions/src/catalogue.rs,crates/libs/destinations/tests/golden.rs::the_catalogue_loads_in_order_with_the_old_refusals;crates/modules/submissions/src/http/tests/refusals.rs::a_directory_search_that_already_shows_the_product_holds_the_entry_back
+PINLER_EVER_ID_CLIENT_ID,6,apps/api/src/browser-auth.ts,,025,ported,crates/plugins/identity-ever-id/src/settings.rs,crates/plugins/identity-ever-id/src/settings.rs::a_missing_half_leaves_ever_id_out; crates/plugins/identity-ever-id/tests/conformance.rs::ever_id_keeps_the_rules_of_a_provider
+PINLER_EVER_ID_CLIENT_SECRET,6,apps/api/src/browser-auth.ts,,025,ported,crates/plugins/identity-ever-id/src/settings.rs,crates/plugins/identity-ever-id/src/settings.rs::a_missing_half_leaves_ever_id_out; crates/plugins/identity-ever-id/tests/conformance.rs::ever_id_keeps_the_rules_of_a_provider
+PINLER_EVER_ID_ISSUER,6,apps/api/src/browser-auth.ts,,025,ported,crates/plugins/identity-ever-id/src/settings.rs,crates/plugins/identity-ever-id/src/settings.rs::a_missing_half_leaves_ever_id_out; crates/plugins/identity-ever-id/tests/conformance.rs::ever_id_keeps_the_rules_of_a_provider
+PINLER_GITHUB_API_URL,9,apps/api/src/github-reader.ts,,022,ported,crates/plugins/source-github/src/lib.rs,crates/plugins/source-github/tests/golden.rs::every_refusal_of_github_gives_the_old_sentence_and_retry_flag;crates/plugins/source-github/tests/github.rs::reads_carry_the_read_token_and_steps_the_connected_one
+PINLER_GITHUB_READ_TOKEN,6,apps/api/src/github-reader.ts,,022,ported,crates/plugins/source-github/src/lib.rs,crates/plugins/source-github/tests/golden.rs::every_refusal_of_github_gives_the_old_sentence_and_retry_flag;crates/plugins/source-github/tests/github.rs::reads_carry_the_read_token_and_steps_the_connected_one
+PINLER_GOOGLE_CONNECTIONS,8,apps/api/src/connections.service.ts,,024,open,,
+PINLER_GOOGLE_OAUTH_CLIENT_ID,7,apps/api/src/connections.service.ts,,024,open,,
+PINLER_GOOGLE_OAUTH_CLIENT_SECRET,7,apps/api/src/connections.service.ts,,024,open,,
+PINLER_GOOGLE_REDIRECT_URI,7,apps/api/src/connections.service.ts,,024,open,,
+PINLER_INDEXNOW_ENDPOINT,3,apps/api/src/content-indexing.service.ts,,031,open,,
+PINLER_LISTING_FETCH_ORIGIN,9,apps/api/src/listing-reader.ts,,022,replaced,crates/fetch/src/settings.rs,"crates/fetch/src/settings.rs::production_invents_no_site | PINLER_TEST_HOSTS leads the names of every outside site to a stand-in, and production refuses it."
+PINLER_MCP_HOST,5,apps/mcp/src/main.ts,,033,ported,crates/server/src/config.rs,crates/server/src/config.rs::the_tool_server_listens_where_the_operator_says
+PINLER_MCP_JWKS_URL,5,apps/mcp/src/oauth.ts,,033,open,,
+PINLER_MCP_OIDC_BINDINGS,5,apps/mcp/src/oauth.ts,,033,open,,
+PINLER_MCP_OIDC_ISSUER,5,apps/mcp/src/oauth.ts,,033,open,,
+PINLER_MCP_ORIGINS,4,apps/mcp/src/main.ts,,033,ported,crates/server/src/config.rs;crates/mcp/src/door.rs,crates/server/src/config.rs::the_tool_server_trusts_the_origins_the_operator_names;crates/mcp/tests/tools/record.rs::the_door_answers_every_recorded_request_as_the_old_server_did
+PINLER_MCP_PORT,4,apps/mcp/src/main.ts,,033,ported,crates/server/src/config.rs,crates/server/src/config.rs::the_tool_server_listens_where_the_operator_says;crates/server/src/config.rs::without_a_setting_the_addresses_are_the_known_ones
+PINLER_MCP_PUBLIC_URL,6,apps/mcp/src/oauth.ts,,033,open,,
+PINLER_MCP_REGISTRY_URL,3,apps/api/src/registry-reader.ts,,029,ported,crates/modules/submissions/src/catalogue.rs; crates/libs/destinations/src/methods/registry.rs,crates/libs/destinations/src/methods/registry.rs::the_registry_says_whether_it_lists_a_server_with_the_old_sentences
+PINLER_MCP_URL,3,,,033,open,,
+PINLER_METERED_RUN_LIMITS,12,apps/api/src/usage.service.ts,,024,ported,crates/modules/usage/src/limits.rs,crates/modules/usage/src/limits.rs::a_workspace_has_its_own_limit_else_the_one_for_every_workspace
+PINLER_PLACEMENT_CHECK_HOURS,2,apps/api/src/placement-tracker.ts,,030,ported,crates/modules/mentions/src/placements.rs,crates/modules/mentions/src/domain/threads/tests/timing.rs::a_page_waits_the_hours_of_the_setting
+PINLER_POSTGRES_PASSWORD,2,scripts/setup.mjs,,032,open,,
+PINLER_PRIVACY_URL,5,apps/web/src/lib/legal-pages.ts,,023,ported,crates/server/src/config.rs,crates/server/src/config.rs::a_link_that_cannot_be_opened_is_left_out; crates/server/src/sign_in.rs::the_sign_in_page_shows_what_is_set; apps/app/tests/e2e/identity.spec.ts::the card names what a person agrees to
+PINLER_PROVIDER_ENV_FILE,2,scripts/start.mjs,,032,open,,
+PINLER_PROVIDER_MODULES,6,apps/web/playwright.config.ts,,034,open,,
+PINLER_PUBLIC_TOOLS,3,apps/api/src/public-tools.service.ts,,028,ported,crates/modules/public-tools/src/settings.rs,crates/modules/public-tools/src/settings.rs::four_words_turn_the_tools_off_and_every_other_value_leaves_them_on; crates/modules/public-tools/src/http/tests.rs::an_installation_without_the_tools_has_none_of_them
+PINLER_PUBLIC_TOOLS_CLIENT_IP_HEADER,3,apps/api/src/public-tools.controller.ts,,028,ported,crates/server/src/config.rs; crates/modules/public-tools/src/settings.rs,crates/server/src/config.rs::the_header_of_the_free_tools_names_the_visitor; crates/http/src/client.rs::only_the_named_header_counts_and_only_its_last_entry
+PINLER_PUBLIC_TOOLS_KEYWORD_DAILY_LIMIT,3,apps/api/src/public-tools-limits.ts,,028,ported,crates/modules/public-tools/src/settings.rs,crates/modules/public-tools/src/settings.rs::a_daily_limit_that_is_no_whole_number_lets_nothing_through; crates/modules/public-tools/src/http/tests/keywords.rs::the_tool_waits_for_an_account_of_the_operator_and_for_a_total_of_the_day
+PINLER_PUBLIC_TOOLS_MODEL,4,apps/api/src/public-tools-model.ts,,028,ported,crates/modules/public-tools/src/settings.rs,crates/modules/public-tools/src/model/tests.rs::a_model_is_set_up_with_a_safe_address_and_a_name
+PINLER_PUBLIC_TOOLS_MODEL_DAILY_LIMIT,2,apps/api/src/public-tools-limits.ts,,028,ported,crates/modules/public-tools/src/settings.rs,crates/modules/public-tools/src/http/tests/writing.rs::the_day_has_one_total_and_a_refused_call_counts_nowhere; crates/modules/public-tools/src/http/tests/writing.rs::a_total_of_nothing_stops_the_writing
+PINLER_PUBLIC_TOOLS_MODEL_KEY,3,apps/api/src/public-tools-model.ts,,028,ported,crates/modules/public-tools/src/settings.rs,crates/modules/public-tools/src/model/tests.rs::the_request_is_the_one_the_old_server_sent
+PINLER_PUBLIC_TOOLS_MODEL_URL,4,apps/api/src/public-tools-model.ts,,028,ported,crates/modules/public-tools/src/settings.rs,crates/modules/public-tools/src/model/tests.rs::a_model_is_set_up_with_a_safe_address_and_a_name
+PINLER_PUBLIC_TOOLS_ORIGINS,3,apps/api/src/public-tools.controller.ts,,028,ported,crates/server/src/config.rs; crates/modules/public-tools/src/settings.rs,crates/server/src/config.rs::the_free_tools_answer_the_websites_the_operator_names
+PINLER_PUBLIC_URL,25,apps/mcp/src/main.ts,,017,open,,
+PINLER_REPORT_DEFINITIONS,6,apps/api/src/report-definitions.ts,,022,ported,crates/modules/reports/src/definitions.rs;crates/modules/reports/src/lib.rs,crates/modules/reports/src/definitions.rs::settings_and_files_are_read_as_the_old_loader_read_them;crates/modules/reports/tests/reports/old_routes.rs::seven_definitions_list_and_group_as_they_did
+PINLER_RESEARCH_PACK_FILES,4,packages/providers/src/packs.ts,,022,ported,crates/modules/research/src/packs.rs,crates/modules/research/src/packs/tests.rs::the_built_in_packs_are_there_before_those_of_the_operator
+PINLER_RULE_MODULES,5,packages/providers/src/rules.ts,,034,open,,
+PINLER_RUNTIME_TREE,3,,,032,open,,
+PINLER_STORY_FETCH_ORIGIN,2,apps/api/src/content-writing.service.ts,,031,open,,
+PINLER_SUBMISSION_CHECK_HOURS,2,apps/api/src/submission-tracker.ts,,029,ported,crates/modules/submissions/src/schedule.rs,crates/modules/submissions/src/schedule.rs::the_interval_is_six_hours_unless_a_positive_number_is_set; crates/modules/submissions/src/http/tests/schedule.rs::a_followed_entry_is_checked_again_once_its_interval_passed
+PINLER_SUBMISSION_SENDS_PER_DAY,4,apps/api/src/submissions.service.ts,,029,ported,crates/modules/submissions/src/sending.rs,crates/modules/submissions/src/sending.rs::the_pace_is_one_new_entry_a_day_unless_a_whole_number_is_set; crates/modules/submissions/src/http/tests/send.rs::a_list_that_changed_a_refused_fork_and_a_lost_account_each_stop_the_send
+PINLER_TERMS_URL,5,apps/web/src/lib/legal-pages.ts,,023,ported,crates/server/src/config.rs,crates/server/src/config.rs::a_link_that_cannot_be_opened_is_left_out; crates/server/src/sign_in.rs::the_sign_in_page_shows_what_is_set; apps/app/tests/e2e/identity.spec.ts::the card names what a person agrees to
+PINLER_TEST_API_DIR,1,apps/web/playwright.config.ts,,020,open,,
+PINLER_TEST_BROWSER,1,apps/web/playwright.config.ts,,020,open,,
+PINLER_TEST_DAILY,1,,yes,020,open,,
+PINLER_TEST_DATABASE_URL,8,,yes,020,open,,
+PINLER_TEST_KEY,2,apps/web/playwright.config.ts,,020,open,,
+PINLER_TEST_KEYWORD_WATCH_POSTGRES,1,,yes,020,open,,
+PINLER_TEST_PACK_POSTGRES,1,,yes,020,open,,
+PINLER_TEST_RANK_POSTGRES,1,,yes,020,open,,
+PINLER_WEB_SESSION_SECRET,8,apps/web/playwright.config.ts,,021,ported,crates/auth/src/settings/mod.rs,crates/auth/tests/settings.rs::every_start_answers_as_the_old_server_did;crates/auth/tests/settings.rs::the_secret_of_key_sessions_is_needed_on_a_hosted_or_self_hosted_server
+PINLER_WORKSPACE_KEY,7,,,033,open,,
+PINLER_WRITER_MODULES,9,packages/providers/src/writers.ts,,034,open,,
+PORT,1,apps/api/src/main.ts,,017,open,,
+POSTGRES_DB,1,,,032,open,,
+POSTGRES_PASSWORD,1,,,032,open,,
+POSTGRES_USER,1,,,032,open,,
+PRISM_FORUMS_API_KEY,2,packages/providers/src/prism.ts,,022,ported,crates/plugins/research-prism/src/lib.rs,crates/plugins/research-prism/tests/conformance.rs::each_offers_what_the_old_provider_offered
+PRISM_FORUMS_API_ORIGIN,2,packages/providers/src/prism.ts,,022,ported,crates/plugins/research-prism/src/lib.rs; crates/plugins/research-prism/src/origin.rs,crates/plugins/research-prism/tests/old_pages.rs::forums_answer_as_they_did; crates/plugins/research-prism/tests/conformance.rs::a_gateway_without_a_sound_address_is_never_asked
+PRISM_PLACES_API_KEY,2,packages/providers/src/prism.ts,,022,ported,crates/plugins/research-prism/src/lib.rs,crates/plugins/research-prism/tests/conformance.rs::each_offers_what_the_old_provider_offered
+PRISM_PLACES_API_ORIGIN,2,packages/providers/src/prism.ts,,022,ported,crates/plugins/research-prism/src/lib.rs; crates/plugins/research-prism/src/origin.rs,crates/plugins/research-prism/tests/old_pages.rs::places_answer_as_they_did; crates/plugins/research-prism/tests/conformance.rs::a_gateway_without_a_sound_address_is_never_asked
+SEARCHAPI_API_KEY,2,packages/providers/src/searchapi.ts,,022,ported,crates/plugins/research-searchapi/src/lib.rs,crates/api/tests/whole_server/suppliers.rs::each_supplier_has_a_key_of_its_own; crates/plugins/research-searchapi/tests/old_searches.rs::every_recorded_search_ends_as_it_did
+SERPAPI_KEY,2,packages/providers/src/serpapi.ts,,022,ported,crates/plugins/research-serpapi/src/lib.rs,crates/api/tests/whole_server/suppliers.rs::the_key_of_the_operator_pays_for_a_run
+XAI_API_KEY,2,packages/providers/src/answer-services.ts,,022,ported,crates/plugins/research-answer-services/src/lib.rs,crates/plugins/research-answer-services/tests/old_answers.rs::grok_answers_as_it_did
+XAI_MODEL,2,packages/providers/src/answer-services.ts,,022,ported,crates/plugins/research-answer-services/src/services/grok.rs,crates/plugins/research-answer-services/tests/old_answers.rs::grok_answers_as_it_did
+YOU_API_KEY,2,packages/providers/src/answer-services.ts,,022,ported,crates/plugins/research-answer-services/src/lib.rs,crates/plugins/research-answer-services/tests/old_answers.rs::you_answers_as_it_did
+PINLER_AUTH_FACEBOOK_CLIENT_SECRET,3,apps/api/src/browser-auth.ts,,025,ported,crates/plugins/identity-facebook/src/settings.rs,crates/plugins/identity-facebook/src/settings.rs::a_missing_half_leaves_facebook_out; crates/plugins/identity-facebook/tests/conformance.rs::facebook_keeps_the_rules_of_a_provider
+PINLER_AUTH_GITHUB_CLIENT_ID,3,apps/api/src/browser-auth.ts,,025,ported,crates/plugins/identity-github/src/settings.rs,crates/plugins/identity-github/src/settings.rs::a_missing_half_leaves_github_out; crates/plugins/identity-github/tests/conformance.rs::github_keeps_the_rules_of_a_provider
+PINLER_AUTH_GITHUB_CLIENT_SECRET,3,apps/api/src/browser-auth.ts,,025,ported,crates/plugins/identity-github/src/settings.rs,crates/plugins/identity-github/src/settings.rs::a_missing_half_leaves_github_out; crates/plugins/identity-github/tests/conformance.rs::github_keeps_the_rules_of_a_provider
+PINLER_AUTH_GOOGLE_CLIENT_ID,3,apps/api/src/browser-auth.ts,,025,ported,crates/plugins/identity-google/src/settings.rs,crates/plugins/identity-google/src/settings.rs::a_missing_half_leaves_google_out; crates/plugins/identity-google/tests/conformance.rs::google_keeps_the_rules_of_a_provider
+PINLER_AUTH_GOOGLE_CLIENT_SECRET,3,apps/api/src/browser-auth.ts,,025,ported,crates/plugins/identity-google/src/settings.rs,crates/plugins/identity-google/src/settings.rs::a_missing_half_leaves_google_out; crates/plugins/identity-google/tests/conformance.rs::google_keeps_the_rules_of_a_provider
+PINLER_AUTH_LINKEDIN_CLIENT_ID,3,apps/api/src/browser-auth.ts,,025,ported,crates/plugins/identity-linkedin/src/settings.rs,crates/plugins/identity-linkedin/src/settings.rs::a_missing_half_leaves_linkedin_out; crates/plugins/identity-linkedin/tests/conformance.rs::linkedin_keeps_the_rules_of_a_provider
+PINLER_AUTH_LINKEDIN_CLIENT_SECRET,3,apps/api/src/browser-auth.ts,,025,ported,crates/plugins/identity-linkedin/src/settings.rs,crates/plugins/identity-linkedin/src/settings.rs::a_missing_half_leaves_linkedin_out; crates/plugins/identity-linkedin/tests/conformance.rs::linkedin_keeps_the_rules_of_a_provider
+PGHOST,2,apps/api/src/database.ts,,017,open,,
+PGPORT,1,apps/api/src/database.ts,,017,open,,
+PGUSER,2,apps/api/src/database.ts,,017,open,,
+PGDATABASE,2,apps/api/src/database.ts,,017,open,,
+PGPASSWORD,2,apps/api/src/database.ts,,017,open,,
+TZ,1,scripts/start.mjs,,032,open,,
+NODE_EXTRA_CA_CERTS,1,scripts/start.mjs,,032,ported,crates/fetch/src/settings.rs,crates/fetch/src/settings.rs::a_file_of_certificates_that_cannot_be_read_stops_the_start; crates/fetch/tests/client/certificates.rs::a_server_is_believed_with_a_certificate_from_a_trusted_authority
+NEXT_TELEMETRY_DISABLED,2,scripts/start.mjs,,032,open,,
+NPM_CONFIG_REGISTRY,1,,,032,open,,
+PGBINARY,0,apps/api/src/database.ts,,017,open,,
+PGOPTIONS,0,apps/api/src/database.ts,,017,open,,
+PGCLIENT_ENCODING,0,apps/api/src/database.ts,,017,open,,
+PGREPLICATION,0,apps/api/src/database.ts,,017,open,,
+PGSSLMODE,0,apps/api/src/database.ts,,017,open,,
+PGSSLNEGOTIATION,0,apps/api/src/database.ts,,017,open,,
+PGAPPNAME,0,apps/api/src/database.ts,,017,open,,
+PGCONNECT_TIMEOUT,0,apps/api/src/database.ts,,017,open,,

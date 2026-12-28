@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-catalog-api"
+description = "Outside services, what each can do, jobs, recipes, destinations and ready assistants as files describe them, with their checks."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-agents-api.workspace = true
+ever-pinler-core.workspace = true
+
+regex.workspace = true
+ruzstd.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde-saphyr.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
+serde_path_to_error.workspace = true
+thiserror.workspace = true
+time.workspace = true
+url.workspace = true

@@ -1,0 +1,7 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  /* As far from the page below it as the rows that features draw today. */
+  .row {
+    margin-bottom: 24px;
+  }
+}

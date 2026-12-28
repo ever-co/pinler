@@ -1,0 +1,49 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  /* The page is the container the tiles measure, so a side panel beside it narrows them as a smaller window does. */
+  .page {
+    container: overview / inline-size;
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+
+  /* One band of numbers with hairlines between, not a row of equal cards. */
+  /* Every tile on one row while each has 180 px; below that two by two, so four tiles never fall into three and one. */
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 24px;
+  }
+  .nothing,
+  .note {
+    margin: 0;
+    color: var(--secondary);
+  }
+  .note {
+    font-size: 13px;
+  }
+  /* The title of the table and the period it covers, set as the charts of the overview set theirs. */
+  .heading {
+    display: grid;
+    gap: 2px;
+    margin-bottom: 16px;
+  }
+  .change {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Below this the smaller card has no room for a name, a count and a share on one line. */
+  @container overview (width < 860px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

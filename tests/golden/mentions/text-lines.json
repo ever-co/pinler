@@ -1,0 +1,11 @@
+{
+"from": ["packages/providers/src/page-text.ts"],
+"cases": [
+{"input":["a\n  b  \n\n c\td "],"output":["a","b","c d"]},
+{"input":[""],"output":[]},
+{"input":["\n\n"],"output":[]},
+{"input":["one line"],"output":["one line"]},
+{"input":["x\r\ny"],"output":["x","y"]},
+{"input":["    spaced   out  "],"output":["spaced out"]}
+]
+}

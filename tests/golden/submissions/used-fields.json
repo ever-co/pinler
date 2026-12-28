@@ -1,0 +1,19 @@
+{
+"from": ["packages/destinations/src/render.ts"],
+"cases": [
+{"input":["[{{name}}]({{url}}) - {{summary}}"],"output":["name","url","summary"]},
+{"input":["{{ name }} {{name|json}} {{name|url}}"],"output":["name","name","name"]},
+{"input":["{\"n\": {{summary|json}}, \"l\": {{license|json}}}"],"output":["summary","license"]},
+{"input":["{{fullName}} {{owner}} {{repo}} {{slug}} {{category}} {{websiteUrl}} {{repositoryUrl}} {{description}}"],"output":["fullName","owner","repo","slug","category","websiteUrl","repositoryUrl","description"]},
+{"input":["{{homepage}}"],"output":["homepage"]},
+{"input":["{{ name | json }}"],"output":[]},
+{"input":["no fields at all"],"output":[]},
+{"input":["{{name|upper}}"],"output":[]},
+{"input":["data/{{slug}}.yml"],"output":["slug"]},
+{"input":["data/{{category}}/{{slug}}.yaml"],"output":["category","slug"]},
+{"input":["{{slug}}/agent.json"],"output":["slug"]},
+{"input":["servers/{{slug}}/server.yaml"],"output":["slug"]},
+{"input":["{{category}}.md"],"output":["category"]},
+{"input":["x/{{name}}.json"],"output":["name"]}
+]
+}

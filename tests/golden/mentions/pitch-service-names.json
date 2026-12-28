@@ -1,0 +1,6 @@
+{
+"from": ["apps/api/src/pitches.service.ts"],
+"cases": [
+{"note":"the sentences and numbers of the service","input":[],"output":{"needsYouMessage":"This reply asks for something only you can decide. Answer it yourself from your mail app.","noReplyYet":"Paste their reply in the thread first, so the answer has something to answer.","writingMaxTokens":4000,"writingTimeout":300000,"parallelJobs":2,"interrupted":"Writing was interrupted. Check the model usage on your account before asking again.","restarted":"Writing stopped when Pinler restarted. Ask again.","unexpected":"Pinler could not finish this pitch. Try again.","stale":"The pitch changed meanwhile. Read it again.","reapprove":"The pitch changed after it was approved. Read it again and approve what you read.","shortlistFirst":"Shortlist this prospect first. Pitches go only to pages you chose.","approvedBeforeWriting":"The pitch was approved before writing started, so nothing was written."}}
+]
+}

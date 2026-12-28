@@ -1,0 +1,45 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* The rows of the menu at the foot. They have the size of the rows of every other menu. */
+@layer parts {
+  .rows {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rows + .rows {
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px solid var(--border);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text);
+    font-size: var(--text-size);
+    font-weight: 400;
+    text-align: start;
+    text-decoration: none;
+  }
+  .row:hover {
+    background: var(--subtle);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .row[aria-current='page'] {
+    background: var(--tint);
+    font-weight: 500;
+  }
+  .row svg {
+    flex: none;
+    color: var(--secondary);
+  }
+}

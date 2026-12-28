@@ -1,0 +1,184 @@
+{
+  "about": "Made-up answers in the form Plausible's public documentation gives for its Sites API and Stats API, for the tests of this plugin. No answer was asked of Plausible.",
+  "exchanges": [
+    {
+      "name": "a revoked key",
+      "request": {
+        "method": "GET",
+        "url": "https://plausible.io/api/v1/sites",
+        "headers": { "authorization": "Bearer revoked-key" }
+      },
+      "answer": {
+        "status": 401,
+        "json": { "error": "Invalid API key. Please make sure you're using a valid API key." }
+      }
+    },
+    {
+      "name": "a plan without the Stats API",
+      "request": {
+        "method": "GET",
+        "url": "https://plausible.io/api/v1/sites",
+        "headers": { "authorization": "Bearer plan-key" }
+      },
+      "answer": {
+        "status": 402,
+        "json": { "error": "The account that owns this API key does not have access to the Stats API." }
+      }
+    },
+    {
+      "name": "a busy service",
+      "request": {
+        "method": "POST",
+        "url": "https://plausible.io/api/v2/query",
+        "headers": { "authorization": "Bearer busy-key" }
+      },
+      "answer": {
+        "status": 429,
+        "headers": { "retry-after": "120" },
+        "json": { "error": "Too many API requests. Your API key is limited to 600 requests per hour." }
+      }
+    },
+    {
+      "name": "the sites of an own instance",
+      "request": {
+        "method": "GET",
+        "url": "https://stats.example.com/api/v1/sites",
+        "query": { "limit": "100" }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "sites": [{ "domain": "example.com", "timezone": "Europe/London" }],
+          "meta": { "after": null, "before": null, "limit": 100 }
+        }
+      }
+    },
+    {
+      "name": "the sites, second page",
+      "request": {
+        "method": "GET",
+        "url": "https://plausible.io/api/v1/sites",
+        "query": { "limit": "100", "after": "g3QAAAABZAAEc2l0ZWEC" }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "sites": [
+            { "domain": "blog.example.org", "timezone": "America/New_York" },
+            { "domain": "example.com", "timezone": "Europe/London" }
+          ],
+          "meta": { "after": null, "before": "g3QAAAABZAAEc2l0ZWEB", "limit": 100 }
+        }
+      }
+    },
+    {
+      "name": "the sites, first page",
+      "request": {
+        "method": "GET",
+        "url": "https://plausible.io/api/v1/sites",
+        "query": { "limit": "100" }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "sites": [
+            { "domain": "example.com", "timezone": "Europe/London" },
+            { "domain": "Shop.Example.com", "timezone": "Europe/Berlin" }
+          ],
+          "meta": { "after": "g3QAAAABZAAEc2l0ZWEC", "before": null, "limit": 100 }
+        }
+      }
+    },
+    {
+      "name": "the visits of a settled day, first page",
+      "request": {
+        "method": "POST",
+        "url": "https://plausible.io/api/v2/query",
+        "body": {
+          "site_id": "example.com",
+          "metrics": ["visits", "visitors"],
+          "date_range": ["2026-02-20", "2026-02-20"],
+          "dimensions": ["visit:entry_page", "visit:channel", "visit:referrer"],
+          "pagination": { "limit": 2, "offset": 0 }
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "results": [
+            { "metrics": [40, 35], "dimensions": ["/", "Organic Search", "google.com"] },
+            { "metrics": [12, 11], "dimensions": ["/pricing", "Direct", "Direct / None"] }
+          ],
+          "meta": {},
+          "query": { "site_id": "example.com", "date_range": ["2026-02-20T00:00:00Z", "2026-02-20T23:59:59Z"] }
+        }
+      }
+    },
+    {
+      "name": "the visits of a settled day, second page",
+      "request": {
+        "method": "POST",
+        "url": "https://plausible.io/api/v2/query",
+        "body": {
+          "site_id": "example.com",
+          "date_range": ["2026-02-20", "2026-02-20"],
+          "pagination": { "limit": 2, "offset": 2 }
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "results": [
+            { "metrics": [6, 6], "dimensions": ["/pricing", "Referral", "chatgpt.com/"] },
+            { "metrics": [3, 3], "dimensions": ["/blog/shoes", "Referral", "news.example.org/item?id=4"] }
+          ],
+          "meta": {},
+          "query": { "site_id": "example.com" }
+        }
+      }
+    },
+    {
+      "name": "the visits of a settled day, last page",
+      "request": {
+        "method": "POST",
+        "url": "https://plausible.io/api/v2/query",
+        "body": {
+          "site_id": "example.com",
+          "date_range": ["2026-02-20", "2026-02-20"],
+          "pagination": { "limit": 2, "offset": 4 }
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "results": [
+            { "metrics": [2, 2], "dimensions": ["/blog/shoes", "Referral", "news.example.org/"] }
+          ],
+          "meta": {},
+          "query": { "site_id": "example.com" }
+        }
+      }
+    },
+    {
+      "name": "the visits of yesterday",
+      "request": {
+        "method": "POST",
+        "url": "https://plausible.io/api/v2/query",
+        "body": {
+          "site_id": "example.com",
+          "date_range": ["2026-03-01", "2026-03-01"]
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "results": [
+            { "metrics": [5, 4], "dimensions": ["/", "Direct", "Direct / None"] }
+          ],
+          "meta": {},
+          "query": { "site_id": "example.com" }
+        }
+      }
+    }
+  ]
+}

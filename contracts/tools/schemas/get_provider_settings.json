@@ -1,0 +1,26 @@
+{
+  "operationId": "getProviderSettings",
+  "name": "get_provider_settings",
+  "description": "Read whether a provider is enabled and configured, its credential fields and its non-secret values. Secret values are never returned.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "providerId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 96,
+        "pattern": "^[a-z0-9][a-z0-9.-]*$"
+      }
+    },
+    "required": [
+      "providerId"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

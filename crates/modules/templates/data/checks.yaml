@@ -1,0 +1,143 @@
+# SPDX-License-Identifier: Apache-2.0
+# The rules that look at a text at every save. They cost nothing, change nothing and never send. A rule that `holds`
+# keeps the text from being approved until its finding is gone. The others are advice.
+#
+# Words between braces are filled in. Numbers are our own choice and were not measured, unless a source stands beside
+# them. No rule gives a score, and none promises that a text does better.
+#
+# The program carries this file, so another number needs a new build.
+dated: 2026-12-23
+
+checks:
+  no-subject:
+    holds: true
+    says: The subject is empty.
+  no-text:
+    holds: true
+    says: The text is empty.
+  unknown-field:
+    holds: true
+    says: There is no field {field}.
+    nearest: Did you mean {nearest}?
+  field-can-be-empty:
+    holds: true
+    says: "{field} can be empty. Say what stands there then, or leave those people out."
+  no-postal-address:
+    holds: true
+    only_for: [marketing, outreach]
+    says: A mail like this needs your postal address. Add it under Brand and voice.
+  no-way-out:
+    holds: true
+    only_for: [marketing, outreach]
+    says: Readers need a way to leave.
+  no-origin:
+    holds: true
+    only_for: [outreach]
+    says: Say where you found this address. The first letter must.
+  left-over:
+    holds: true
+    says: "This looks left over: {text}"
+    # In every language. The others stand in `words.<language>.yaml`.
+    everywhere: [lorem ipsum, example.com, example.org]
+  leads-nowhere:
+    holds: true
+    says: The button {label} leads nowhere.
+    of_a_link: The link {label} leads nowhere.
+  picture-without-words:
+    holds: true
+    says: Say what this picture shows, or mark it as decoration.
+  forbidden-word:
+    holds: true
+    says: Your voice says never to use {word}.
+
+  unknown-figure:
+    holds: false
+    says: The text says {figure}. The product profile does not. Add it there or take it out.
+  link-is-gone:
+    holds: false
+    says: "{address} answered {status} at {time}."
+  link-not-reached:
+    holds: false
+    says: "{address} could not be opened at {time}."
+    because:
+      no-answer: "{address} did not answer at {time}."
+      refused: "{address} took no connection at {time}."
+      no-such-name: "There was no site at {address} at {time}. Its name may have a typing mistake."
+      certificate-expired: "The certificate of {address} had expired at {time}. A browser warns everybody who follows this link."
+      certificate-unfit: "The certificate of {address} was not valid for it at {time}. A browser warns everybody who follows this link."
+      not-public: "{address} leads into a private network, so Pinler does not open it. Readers cannot open it either."
+      not-of-the-web: "{address} leads to a port or a form of address that Pinler does not open."
+      in-circles: "{address} led from page to page at {time} and never arrived."
+    after_redirects: "{address} leads on to {site}."
+  subject-too-long:
+    holds: false
+    most: 60
+    says: The subject has {n} characters. Phones cut it at about {most}.
+  subject-too-short:
+    holds: false
+    fewest: 20
+    says: The subject has {n} characters. There is room to say what the mail is about.
+  no-preview:
+    holds: false
+    says: Without a preview text, mail programs show the first words of the mail.
+  preview-like-subject:
+    holds: false
+    says: The preview text says the same as the subject. Readers see both beside each other.
+  spam-words:
+    holds: false
+    # The words, their source and its day stand in `words.<language>.yaml`.
+    says: "Spam filters may look for these words: {words}"
+  capitals:
+    holds: false
+    # A short form such as USA is no shouting, so words of up to four letters do not count.
+    letters: 5
+    most: 1
+    says: "{n} words are in capitals."
+  exclamation-marks:
+    holds: false
+    most: 1
+    says: "{n} exclamation marks. One is enough."
+  nothing-to-do:
+    holds: false
+    says: There is no button and no question. Say what the reader can do next.
+  many-buttons:
+    holds: false
+    most: 1
+    says: "{n} buttons ask for {n} things. Keep the one that matters."
+  more-we-than-you:
+    holds: false
+    says: "{we} times we, {you} times you."
+  long-sentences:
+    holds: false
+    # In words.
+    most: 25
+    says: "{n} sentences have more than {most} words."
+    one: One sentence has more than {most} words.
+  hard-to-read:
+    holds: false
+    only_in: [en]
+    # Shorter texts are not measured.
+    words: 30
+    # Flesch reading ease from 0 to 100, as the free tool of Pinler counts it. Under 50 it calls a text difficult.
+    fewest: 50
+    says: The reading ease is {n} of 100, which is hard work for many readers. Shorter words and sentences help.
+    not_measured: Reading ease is not measured in this language.
+  letter-too-long:
+    holds: false
+    only_for: [outreach]
+    # In words.
+    most: 200
+    says: This letter has {n} words, more than {most}.
+  too-large:
+    holds: false
+    # In KB of the finished HTML, without its pictures. The provider that cuts longer mails publishes no number. 102 KB is
+    # what people who send to it measured, so this stands a little below.
+    most: 100
+    says: This mail has {n} KB. A mail program that many people use cuts a mail at 102 KB.
+  hard-to-see:
+    holds: false
+    # Light against dark, as 4.5 to 1.
+    fewest: 4.5
+    says: "{colour} is too hard to read on {background}. {shade} works."
+    source: https://www.w3.org/TR/WCAG22/#contrast-minimum
+    read_on: 2026-12-23

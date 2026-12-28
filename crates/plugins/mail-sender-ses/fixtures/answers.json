@@ -1,0 +1,141 @@
+{
+  "about": "Answers in the form of the public documentation of Amazon SES (https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_SendEmail.html) and Amazon SNS, written by us with made-up values. Answers of a real account take their place later, without addresses and keys.",
+  "answers": {
+    "taken": {
+      "status": 200,
+      "json": { "MessageId": "{id}" }
+    },
+    "too-many": {
+      "status": 429,
+      "headers": { "x-amzn-errortype": "TooManyRequestsException" },
+      "json": { "message": "Maximum sending rate exceeded." }
+    },
+    "not-valid": {
+      "status": 400,
+      "headers": { "x-amzn-errortype": "BadRequestException:http://internal.example.com/" },
+      "json": { "message": "The message has no body." }
+    },
+    "wrong-address": {
+      "status": 400,
+      "headers": { "x-amzn-errortype": "BadRequestException" },
+      "json": { "message": "There are non-ASCII characters in the email address." }
+    },
+    "wrong-key": {
+      "status": 403,
+      "headers": { "x-amzn-errortype": "UnrecognizedClientException" },
+      "json": { "message": "The security token included in the request is invalid." }
+    },
+    "paused": {
+      "status": 400,
+      "headers": { "x-amzn-errortype": "SendingPausedException" },
+      "json": { "message": "Account is paused." }
+    },
+    "not-proven": {
+      "status": 400,
+      "headers": { "x-amzn-errortype": "MessageRejected" },
+      "json": { "message": "Email address is not verified. The following identities failed the check in region EU-WEST-1: news@example.com" }
+    },
+    "sandbox": {
+      "status": 400,
+      "headers": { "x-amzn-errortype": "MessageRejected" },
+      "json": { "message": "Email address is not verified. The following identities failed the check in region EU-WEST-1: bo@example.com" }
+    },
+    "no-such-set": {
+      "status": 404,
+      "headers": { "x-amzn-errortype": "NotFoundException" },
+      "json": { "message": "Configuration set <news> does not exist." }
+    },
+    "server-error": {
+      "status": 500,
+      "headers": { "x-amzn-errortype": "InternalFailure" },
+      "json": { "message": "Something went wrong." }
+    },
+    "only-sends": {
+      "status": 403,
+      "headers": { "x-amzn-errortype": "AccessDeniedException" },
+      "json": { "Message": "User is not authorized to perform this." }
+    },
+    "account": {
+      "status": 200,
+      "json": {
+        "DedicatedIpAutoWarmupEnabled": false,
+        "EnforcementStatus": "HEALTHY",
+        "ProductionAccessEnabled": true,
+        "SendQuota": { "Max24HourSend": 50000.0, "MaxSendRate": 14.0, "SentLast24Hours": 12.0 },
+        "SendingEnabled": true
+      }
+    },
+    "account-in-the-sandbox": {
+      "status": 200,
+      "json": {
+        "EnforcementStatus": "HEALTHY",
+        "ProductionAccessEnabled": false,
+        "SendQuota": { "Max24HourSend": 200.0, "MaxSendRate": 1.0, "SentLast24Hours": 0.0 },
+        "SendingEnabled": true
+      }
+    },
+    "account-that-stands-still": {
+      "status": 200,
+      "json": {
+        "EnforcementStatus": "SHUTDOWN",
+        "ProductionAccessEnabled": true,
+        "SendQuota": { "Max24HourSend": 50000.0, "MaxSendRate": 14.0, "SentLast24Hours": 0.0 },
+        "SendingEnabled": false
+      }
+    },
+    "domain": {
+      "status": 200,
+      "json": {
+        "IdentityType": "DOMAIN",
+        "FeedbackForwardingStatus": true,
+        "VerifiedForSendingStatus": false,
+        "VerificationStatus": "PENDING",
+        "DkimAttributes": {
+          "SigningEnabled": true,
+          "Status": "PENDING",
+          "Tokens": ["made-up-one", "made-up-two", "made-up-three"],
+          "SigningHostedZone": "dkim.amazonses.com",
+          "SigningAttributesOrigin": "AWS_SES"
+        },
+        "MailFromAttributes": {
+          "MailFromDomain": "bounce.news.example.com",
+          "MailFromDomainStatus": "SUCCESS",
+          "BehaviorOnMxFailure": "USE_DEFAULT_VALUE"
+        }
+      }
+    },
+    "domain-with-its-own-key": {
+      "status": 200,
+      "json": {
+        "IdentityType": "DOMAIN",
+        "VerifiedForSendingStatus": true,
+        "DkimAttributes": {
+          "SigningEnabled": true,
+          "Status": "SUCCESS",
+          "Tokens": ["our-selector"],
+          "SigningAttributesOrigin": "EXTERNAL"
+        },
+        "MailFromAttributes": { "BehaviorOnMxFailure": "USE_DEFAULT_VALUE" }
+      }
+    },
+    "no-such-domain": {
+      "status": 404,
+      "headers": { "x-amzn-errortype": "NotFoundException" },
+      "json": { "message": "Email identity does not exist." }
+    },
+    "certificate": {
+      "status": 200,
+      "headers": { "content-type": "application/x-pem-file" },
+      "text": "{certificate}"
+    },
+    "confirmed": {
+      "status": 200,
+      "headers": { "content-type": "text/xml" },
+      "text": "<ConfirmSubscriptionResponse></ConfirmSubscriptionResponse>"
+    },
+    "nothing-here": {
+      "status": 404,
+      "text": "nothing here"
+    }
+  }
+}

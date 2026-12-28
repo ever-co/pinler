@@ -1,0 +1,10 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: the two measuring runs read as one total, with a cost only when both report one in the same currency","input":[[{"meteredRuns":1,"plannedCalls":null,"cost":{"currency":"USD","minimum":0.02,"maximum":0.05,"samples":4}},{"meteredRuns":1,"plannedCalls":null,"cost":{"currency":"USD","minimum":0.01,"maximum":0.03,"samples":2}}]],"output":{"meteredRuns":2,"plannedCalls":null,"cost":{"currency":"USD","minimum":0.03,"maximum":0.08,"samples":2}}},
+{"test":"apps/web/tests/submissions.test.mjs: the two measuring runs read as one total, with a cost only when both report one in the same currency","input":[[{"meteredRuns":1,"plannedCalls":null,"cost":{"currency":"USD","minimum":0.02,"maximum":0.05,"samples":4}},{"meteredRuns":1,"plannedCalls":null,"cost":null}]],"output":{"meteredRuns":2,"plannedCalls":null,"cost":null}},
+{"test":"apps/web/tests/submissions.test.mjs: the two measuring runs read as one total, with a cost only when both report one in the same currency","input":[[{"meteredRuns":1,"plannedCalls":null,"cost":{"currency":"USD","minimum":0.02,"maximum":0.05,"samples":4}},{"meteredRuns":1,"plannedCalls":null,"cost":{"currency":"EUR","minimum":1,"maximum":2,"samples":3}}]],"output":{"meteredRuns":2,"plannedCalls":null,"cost":null}},
+{"test":"apps/web/tests/submissions.test.mjs: the two measuring runs read as one total, with a cost only when both report one in the same currency","input":[[{"meteredRuns":1,"plannedCalls":2,"cost":null},{"meteredRuns":1,"plannedCalls":3,"cost":null}]],"output":{"meteredRuns":2,"plannedCalls":5,"cost":null}},
+{"test":"apps/web/tests/submissions.test.mjs: the two measuring runs read as one total, with a cost only when both report one in the same currency","input":[[{"meteredRuns":1,"plannedCalls":2,"cost":null},{"meteredRuns":1,"plannedCalls":null,"cost":null}]],"output":{"meteredRuns":2,"plannedCalls":null,"cost":null}}
+]
+}

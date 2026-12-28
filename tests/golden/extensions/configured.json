@@ -1,0 +1,848 @@
+{
+  "table": [
+    {
+      "id": "page-audit",
+      "rows": [
+        {
+          "label": "nothing saved, no operator setting",
+          "configured": true
+        },
+        {
+          "label": "an empty saved set",
+          "configured": true
+        },
+        {
+          "label": "every field saved",
+          "configured": true
+        },
+        {
+          "label": "operator settings, nothing saved",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, an empty saved set",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, the team workspace of the Google map",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a half entry of the Google map",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a workspace the Google map does not name",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": true
+        }
+      ]
+    },
+    {
+      "id": "answer-evidence",
+      "rows": [
+        {
+          "label": "nothing saved, no operator setting",
+          "configured": true
+        },
+        {
+          "label": "an empty saved set",
+          "configured": true
+        },
+        {
+          "label": "every field saved",
+          "configured": true
+        },
+        {
+          "label": "operator settings, nothing saved",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, an empty saved set",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, the team workspace of the Google map",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a half entry of the Google map",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a workspace the Google map does not name",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": true
+        }
+      ]
+    },
+    {
+      "id": "dataforseo",
+      "rows": [
+        {
+          "label": "nothing saved, no operator setting",
+          "configured": false
+        },
+        {
+          "label": "an empty saved set",
+          "configured": false
+        },
+        {
+          "label": "every field saved",
+          "configured": true
+        },
+        {
+          "label": "all saved but login",
+          "configured": false
+        },
+        {
+          "label": "all saved but password",
+          "configured": false
+        },
+        {
+          "label": "operator settings, nothing saved",
+          "settings": [
+            "DATAFORSEO_LOGIN",
+            "DATAFORSEO_PASSWORD"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, an empty saved set",
+          "settings": [
+            "DATAFORSEO_LOGIN",
+            "DATAFORSEO_PASSWORD"
+          ],
+          "configured": false
+        },
+        {
+          "label": "operator settings, the team workspace of the Google map",
+          "settings": [
+            "DATAFORSEO_LOGIN",
+            "DATAFORSEO_PASSWORD"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a half entry of the Google map",
+          "settings": [
+            "DATAFORSEO_LOGIN",
+            "DATAFORSEO_PASSWORD"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a workspace the Google map does not name",
+          "settings": [
+            "DATAFORSEO_LOGIN",
+            "DATAFORSEO_PASSWORD"
+          ],
+          "configured": true
+        }
+      ]
+    },
+    {
+      "id": "serpapi",
+      "rows": [
+        {
+          "label": "nothing saved, no operator setting",
+          "configured": false
+        },
+        {
+          "label": "an empty saved set",
+          "configured": false
+        },
+        {
+          "label": "every field saved",
+          "configured": true
+        },
+        {
+          "label": "all saved but apiKey",
+          "configured": false
+        },
+        {
+          "label": "operator settings, nothing saved",
+          "settings": [
+            "SERPAPI_KEY"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, an empty saved set",
+          "settings": [
+            "SERPAPI_KEY"
+          ],
+          "configured": false
+        },
+        {
+          "label": "operator settings, the team workspace of the Google map",
+          "settings": [
+            "SERPAPI_KEY"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a half entry of the Google map",
+          "settings": [
+            "SERPAPI_KEY"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a workspace the Google map does not name",
+          "settings": [
+            "SERPAPI_KEY"
+          ],
+          "configured": true
+        }
+      ]
+    },
+    {
+      "id": "searchapi",
+      "rows": [
+        {
+          "label": "nothing saved, no operator setting",
+          "configured": false
+        },
+        {
+          "label": "an empty saved set",
+          "configured": false
+        },
+        {
+          "label": "every field saved",
+          "configured": true
+        },
+        {
+          "label": "all saved but apiKey",
+          "configured": false
+        },
+        {
+          "label": "operator settings, nothing saved",
+          "settings": [
+            "SEARCHAPI_API_KEY"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, an empty saved set",
+          "settings": [
+            "SEARCHAPI_API_KEY"
+          ],
+          "configured": false
+        },
+        {
+          "label": "operator settings, the team workspace of the Google map",
+          "settings": [
+            "SEARCHAPI_API_KEY"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a half entry of the Google map",
+          "settings": [
+            "SEARCHAPI_API_KEY"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a workspace the Google map does not name",
+          "settings": [
+            "SEARCHAPI_API_KEY"
+          ],
+          "configured": true
+        }
+      ]
+    },
+    {
+      "id": "prism-places",
+      "rows": [
+        {
+          "label": "nothing saved, no operator setting",
+          "configured": false
+        },
+        {
+          "label": "an empty saved set",
+          "configured": false
+        },
+        {
+          "label": "every field saved",
+          "configured": false
+        },
+        {
+          "label": "all saved but apiKey",
+          "configured": false
+        },
+        {
+          "label": "operator settings, nothing saved",
+          "settings": [
+            "PRISM_PLACES_API_KEY",
+            "PRISM_PLACES_API_ORIGIN"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, an empty saved set",
+          "settings": [
+            "PRISM_PLACES_API_KEY",
+            "PRISM_PLACES_API_ORIGIN"
+          ],
+          "configured": false
+        },
+        {
+          "label": "operator settings, the team workspace of the Google map",
+          "settings": [
+            "PRISM_PLACES_API_KEY",
+            "PRISM_PLACES_API_ORIGIN"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a half entry of the Google map",
+          "settings": [
+            "PRISM_PLACES_API_KEY",
+            "PRISM_PLACES_API_ORIGIN"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a workspace the Google map does not name",
+          "settings": [
+            "PRISM_PLACES_API_KEY",
+            "PRISM_PLACES_API_ORIGIN"
+          ],
+          "configured": true
+        }
+      ]
+    },
+    {
+      "id": "prism-forums",
+      "rows": [
+        {
+          "label": "nothing saved, no operator setting",
+          "configured": false
+        },
+        {
+          "label": "an empty saved set",
+          "configured": false
+        },
+        {
+          "label": "every field saved",
+          "configured": false
+        },
+        {
+          "label": "all saved but apiKey",
+          "configured": false
+        },
+        {
+          "label": "operator settings, nothing saved",
+          "settings": [
+            "PRISM_FORUMS_API_KEY",
+            "PRISM_FORUMS_API_ORIGIN"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, an empty saved set",
+          "settings": [
+            "PRISM_FORUMS_API_KEY",
+            "PRISM_FORUMS_API_ORIGIN"
+          ],
+          "configured": false
+        },
+        {
+          "label": "operator settings, the team workspace of the Google map",
+          "settings": [
+            "PRISM_FORUMS_API_KEY",
+            "PRISM_FORUMS_API_ORIGIN"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a half entry of the Google map",
+          "settings": [
+            "PRISM_FORUMS_API_KEY",
+            "PRISM_FORUMS_API_ORIGIN"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a workspace the Google map does not name",
+          "settings": [
+            "PRISM_FORUMS_API_KEY",
+            "PRISM_FORUMS_API_ORIGIN"
+          ],
+          "configured": true
+        }
+      ]
+    },
+    {
+      "id": "brave-answers",
+      "rows": [
+        {
+          "label": "nothing saved, no operator setting",
+          "configured": false
+        },
+        {
+          "label": "an empty saved set",
+          "configured": false
+        },
+        {
+          "label": "every field saved",
+          "configured": true
+        },
+        {
+          "label": "all saved but apiKey",
+          "configured": false
+        },
+        {
+          "label": "operator settings, nothing saved",
+          "settings": [
+            "BRAVE_API_KEY"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, an empty saved set",
+          "settings": [
+            "BRAVE_API_KEY"
+          ],
+          "configured": false
+        },
+        {
+          "label": "operator settings, the team workspace of the Google map",
+          "settings": [
+            "BRAVE_API_KEY"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a half entry of the Google map",
+          "settings": [
+            "BRAVE_API_KEY"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a workspace the Google map does not name",
+          "settings": [
+            "BRAVE_API_KEY"
+          ],
+          "configured": true
+        }
+      ]
+    },
+    {
+      "id": "exa-answer",
+      "rows": [
+        {
+          "label": "nothing saved, no operator setting",
+          "configured": false
+        },
+        {
+          "label": "an empty saved set",
+          "configured": false
+        },
+        {
+          "label": "every field saved",
+          "configured": true
+        },
+        {
+          "label": "all saved but apiKey",
+          "configured": false
+        },
+        {
+          "label": "operator settings, nothing saved",
+          "settings": [
+            "EXA_API_KEY"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, an empty saved set",
+          "settings": [
+            "EXA_API_KEY"
+          ],
+          "configured": false
+        },
+        {
+          "label": "operator settings, the team workspace of the Google map",
+          "settings": [
+            "EXA_API_KEY"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a half entry of the Google map",
+          "settings": [
+            "EXA_API_KEY"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a workspace the Google map does not name",
+          "settings": [
+            "EXA_API_KEY"
+          ],
+          "configured": true
+        }
+      ]
+    },
+    {
+      "id": "grok-search",
+      "rows": [
+        {
+          "label": "nothing saved, no operator setting",
+          "configured": false
+        },
+        {
+          "label": "an empty saved set",
+          "configured": false
+        },
+        {
+          "label": "every field saved",
+          "configured": true
+        },
+        {
+          "label": "all saved but apiKey",
+          "configured": false
+        },
+        {
+          "label": "all saved but model",
+          "configured": false
+        },
+        {
+          "label": "operator settings, nothing saved",
+          "settings": [
+            "XAI_API_KEY",
+            "XAI_MODEL"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, an empty saved set",
+          "settings": [
+            "XAI_API_KEY",
+            "XAI_MODEL"
+          ],
+          "configured": false
+        },
+        {
+          "label": "operator settings, the team workspace of the Google map",
+          "settings": [
+            "XAI_API_KEY",
+            "XAI_MODEL"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a half entry of the Google map",
+          "settings": [
+            "XAI_API_KEY",
+            "XAI_MODEL"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a workspace the Google map does not name",
+          "settings": [
+            "XAI_API_KEY",
+            "XAI_MODEL"
+          ],
+          "configured": true
+        }
+      ]
+    },
+    {
+      "id": "you-research",
+      "rows": [
+        {
+          "label": "nothing saved, no operator setting",
+          "configured": false
+        },
+        {
+          "label": "an empty saved set",
+          "configured": false
+        },
+        {
+          "label": "every field saved",
+          "configured": true
+        },
+        {
+          "label": "all saved but apiKey",
+          "configured": false
+        },
+        {
+          "label": "operator settings, nothing saved",
+          "settings": [
+            "YOU_API_KEY"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, an empty saved set",
+          "settings": [
+            "YOU_API_KEY"
+          ],
+          "configured": false
+        },
+        {
+          "label": "operator settings, the team workspace of the Google map",
+          "settings": [
+            "YOU_API_KEY"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a half entry of the Google map",
+          "settings": [
+            "YOU_API_KEY"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a workspace the Google map does not name",
+          "settings": [
+            "YOU_API_KEY"
+          ],
+          "configured": true
+        }
+      ]
+    },
+    {
+      "id": "search-console",
+      "rows": [
+        {
+          "label": "nothing saved, no operator setting",
+          "configured": false
+        },
+        {
+          "label": "an empty saved set",
+          "configured": false
+        },
+        {
+          "label": "every field saved",
+          "configured": true
+        },
+        {
+          "label": "all saved but domain",
+          "configured": false
+        },
+        {
+          "label": "all saved but siteUrl",
+          "configured": false
+        },
+        {
+          "label": "all saved but accessToken",
+          "configured": true
+        },
+        {
+          "label": "all saved but clientId",
+          "configured": true
+        },
+        {
+          "label": "all saved but clientSecret",
+          "configured": true
+        },
+        {
+          "label": "all saved but refreshToken",
+          "configured": true
+        },
+        {
+          "label": "operator settings, nothing saved",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": false
+        },
+        {
+          "label": "operator settings, an empty saved set",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": false
+        },
+        {
+          "label": "operator settings, the team workspace of the Google map",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a half entry of the Google map",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": false
+        },
+        {
+          "label": "operator settings, a workspace the Google map does not name",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": false
+        }
+      ]
+    },
+    {
+      "id": "google-analytics",
+      "rows": [
+        {
+          "label": "nothing saved, no operator setting",
+          "configured": false
+        },
+        {
+          "label": "an empty saved set",
+          "configured": false
+        },
+        {
+          "label": "every field saved",
+          "configured": true
+        },
+        {
+          "label": "all saved but domain",
+          "configured": false
+        },
+        {
+          "label": "all saved but propertyId",
+          "configured": false
+        },
+        {
+          "label": "all saved but accessToken",
+          "configured": true
+        },
+        {
+          "label": "all saved but clientId",
+          "configured": true
+        },
+        {
+          "label": "all saved but clientSecret",
+          "configured": true
+        },
+        {
+          "label": "all saved but refreshToken",
+          "configured": true
+        },
+        {
+          "label": "operator settings, nothing saved",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": false
+        },
+        {
+          "label": "operator settings, an empty saved set",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": false
+        },
+        {
+          "label": "operator settings, the team workspace of the Google map",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": true
+        },
+        {
+          "label": "operator settings, a half entry of the Google map",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": false
+        },
+        {
+          "label": "operator settings, a workspace the Google map does not name",
+          "settings": [
+            "PINLER_GOOGLE_CONNECTIONS"
+          ],
+          "configured": false
+        }
+      ]
+    }
+  ],
+  "gatewayOrigins": [
+    {
+      "origin": "http://places.example.test/",
+      "configured": false
+    },
+    {
+      "origin": "https://places.example.test/path",
+      "configured": false
+    },
+    {
+      "origin": "https://user@places.example.test/",
+      "configured": false
+    },
+    {
+      "origin": "https://places.example.test:8443/",
+      "configured": false
+    },
+    {
+      "origin": "https://places.example.test/?q=1",
+      "configured": false
+    },
+    {
+      "origin": "https://localhost/",
+      "configured": false
+    },
+    {
+      "origin": "https://shop.localhost/",
+      "configured": false
+    },
+    {
+      "origin": "https://printer.local/",
+      "configured": false
+    },
+    {
+      "origin": "https://203.0.113.9/",
+      "configured": false
+    },
+    {
+      "origin": "https://[2001:db8::1]/",
+      "configured": false
+    },
+    {
+      "origin": "not an origin",
+      "configured": false
+    },
+    {
+      "origin": "https://places.example.test",
+      "configured": true
+    }
+  ],
+  "brokenGoogleMap": {
+    "team workspace": {
+      "error": "Invalid Google connection configuration."
+    },
+    "no workspace": false
+  }
+}

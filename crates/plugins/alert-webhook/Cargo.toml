@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-plugin-alert-webhook"
+description = "Alerts by webhook: each alert as its event to the address the operator set, signed with its secret."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-alert-sink-api.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-webhook-delivery-api.workspace = true
+
+async-trait.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+ever-pinler-alert-sink-api = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+time.workspace = true
+tokio.workspace = true

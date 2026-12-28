@@ -1,0 +1,1249 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    min-width: 0;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 24px;
+  }
+  .muted {
+    margin: 0;
+    color: var(--secondary);
+  }
+
+  /* How many prompts the plan asks: one line, a thin bar in the accent, and the plan's number below. */
+  .asked {
+    display: grid;
+    gap: 8px;
+    min-width: min(100%, 360px);
+  }
+  .asked :global(.notice) {
+    margin: 4px 0 0;
+  }
+  /* The price of a run: the list's own hairline opens it, so the section draws none. */
+  .runPrice {
+    display: grid;
+    gap: 16px;
+  }
+  .askedLine {
+    margin: 0;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  /* What the page is about, in one line above everything else on it. */
+  .figure {
+    margin: 0;
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+  /* What the figure is made of: its facts one after the other, so a narrow page wraps between words. */
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    color: var(--secondary);
+  }
+  .meter {
+    display: block;
+    width: 100%;
+    height: 4px;
+    border: 0;
+    border-radius: 2px;
+    background: var(--border);
+    appearance: none;
+  }
+  .meter::-webkit-meter-bar {
+    height: 4px;
+    border: 0;
+    border-radius: 2px;
+    background: var(--border);
+  }
+  .meter::-webkit-meter-optimum-value {
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .meter::-moz-meter-bar {
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 16px;
+  }
+  .toneHead {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr);
+    align-items: center;
+    border-block: 1px solid var(--border);
+  }
+  .split {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 16px 20px;
+  }
+  .split > div {
+    display: grid;
+    grid-template-columns: 72px 96px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+  }
+  .split dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .splitBar {
+    width: 100%;
+    height: 8px;
+    fill: var(--accent);
+  }
+  .splitBar [data-tone='neutral'],
+  .splitBar [data-tone='mixed'],
+  .splitBar [data-tone='negative'] {
+    fill: var(--secondary);
+  }
+  @media (width < 600px) {
+    .toneHead {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .split {
+      padding: 0 12px 16px;
+    }
+    .split > div {
+      grid-template-columns: 64px 80px minmax(0, 1fr);
+    }
+  }
+  .weakest {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .weakest > li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .quotes {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .wordings {
+    display: grid;
+    gap: 4px;
+    max-width: 72ch;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .quote {
+    margin: 0;
+    max-width: 72ch;
+  }
+  /* A page to ask: its address, the passage, the prompt and the step, a little apart. */
+  .toAsk {
+    display: grid;
+    gap: 4px;
+  }
+  .toAsk > button {
+    justify-self: start;
+    margin-top: 4px;
+  }
+  .quote mark {
+    background: none;
+    color: inherit;
+    font-weight: 500;
+  }
+  .twoPanels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    align-items: start;
+    gap: 24px;
+  }
+  /* A question about one domain, in the row that opened: its owner, its kind. */
+  .kindForm {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    max-width: 360px;
+    margin-top: 16px;
+  }
+  .panelHead {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .card {
+    display: grid;
+    grid-template-rows: 1fr auto auto auto;
+    gap: 8px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cardName {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .cardFigure {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .cardFigure strong {
+    font-size: 24px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .cardFigure strong[data-few] {
+    color: var(--secondary);
+  }
+  .cardFigure svg {
+    flex: 0 1 160px;
+    min-width: 0;
+  }
+  .cardMore {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .cardMore > div {
+    display: flex;
+    gap: 4px;
+  }
+  .cardMore dd {
+    margin: 0;
+    color: var(--foreground);
+    font-variant-numeric: tabular-nums;
+  }
+  .answers {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .answers > li {
+    display: grid;
+    gap: 8px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .answers > li:first-child {
+    padding-top: 0;
+  }
+  .answers p {
+    margin: 0;
+  }
+  .more {
+    margin-top: 16px;
+  }
+  .answerHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+  }
+  .answerPrompt {
+    font-weight: 500;
+  }
+  /* The tone is said in words; the dot only helps the eye down a long list. */
+  .told {
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .told::before {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-inline-end: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    content: '';
+  }
+  .told[data-tone='positive']::before {
+    background: var(--good);
+  }
+  .told[data-tone='negative']::before {
+    background: var(--error);
+  }
+  .excerpt,
+  .answerText {
+    max-width: 80ch;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .answerText {
+    margin-top: 16px;
+    white-space: pre-wrap;
+  }
+  .excerpt mark,
+  .answerText mark {
+    border-radius: 4px;
+    background: var(--subtle);
+    box-shadow: inset 0 -1px 0 var(--secondary);
+    color: inherit;
+  }
+  .behind {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+  .subheading {
+    margin: 16px 0 8px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .wordsField {
+    flex: 1 1 240px;
+  }
+  /* The headline figures: one row between two hairlines, two by two on a narrow page. */
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-block: 1px solid var(--border);
+  }
+  .headline {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    min-width: 0;
+    padding: 16px 20px;
+  }
+  .headline + .headline {
+    border-inline-start: 1px solid var(--border);
+  }
+  .figureLabel,
+  .figureLine {
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .figureValue {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+  /* A figure on few answers steps back, so nobody reads it as the others. */
+  .figureValue[data-few],
+  .slots td[data-few] {
+    color: var(--secondary);
+  }
+  .figureLine {
+    font-variant-numeric: tabular-nums;
+  }
+  .better,
+  .worse {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .better {
+    color: var(--good);
+  }
+  .worse {
+    color: var(--error);
+  }
+  .better svg,
+  .worse svg {
+    flex: none;
+  }
+  /* The measure a chart shows, on one line with the button beside it. */
+  .chartChoice {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    color: var(--secondary);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .chartChoice select {
+    width: auto;
+  }
+  .figureNote {
+    margin: -8px 0 0;
+    max-width: 88ch;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .parts {
+    display: grid;
+    max-width: 480px;
+    margin: 12px 0;
+  }
+  .parts > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .parts dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .parts > div[data-sum] {
+    border-bottom: 0;
+    font-weight: 500;
+  }
+  .slots.changeParts th[scope='row'] {
+    font-weight: 400;
+  }
+  .slots.changeParts tr[data-sum] > * {
+    font-weight: 500;
+  }
+  .slots tr[data-own] {
+    background: var(--subtle);
+  }
+  .engineAnswers {
+    display: block;
+    color: var(--secondary);
+    font-weight: 400;
+  }
+  @media (width < 900px) {
+    .figures {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .headline:nth-child(odd) {
+      border-inline-start: 0;
+    }
+    .headline:nth-child(n + 3) {
+      border-top: 1px solid var(--border);
+    }
+  }
+  @media (width < 600px) {
+    .headline {
+      padding: 12px;
+    }
+  }
+  .filters label {
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--secondary);
+  }
+  .filters label:has(input) {
+    flex: 0 1 280px;
+  }
+  /* A question is longer than its field: the field keeps its width and cuts it. */
+  .promptFilter select {
+    width: 240px;
+    max-width: 100%;
+    text-overflow: ellipsis;
+  }
+  @media (width < 640px) {
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .filters label:has(input) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* The question opens the form that changes it; it reads as the name of the row, the underline shows on hover. A row
+     of the table holds one line: a longer question ends in dots, and the title says all of it. On a card it wraps. */
+  .promptText {
+    display: block;
+    max-width: 100%;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-weight: 500;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: inherit;
+    cursor: pointer;
+  }
+  .citedPages {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0 0 0 24px;
+    list-style: none;
+  }
+  .citedPages > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+  .flowPages {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* The figures stand level with the name of a domain, also where it takes two lines. */
+  .slots.domains td,
+  .slots.domains th {
+    vertical-align: middle;
+  }
+  .domains th[scope='row'] {
+    min-width: 200px;
+  }
+  /* A domain that opens its pages under its row; the arrow turns down while they show. */
+  .openRow {
+    min-height: 0;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-weight: 500;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  .openRow svg {
+    flex: none;
+    color: var(--secondary);
+  }
+  .openRow[aria-expanded='true'] svg {
+    transform: rotate(90deg);
+  }
+  .openRow:hover,
+  .promptText:hover {
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .heading {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  /* The head of a list: its name, and the actions on it at the end of the same line. */
+  .listHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .listHead .heading {
+    margin: 0;
+  }
+  /* How the figures above are counted, under the list they belong to. */
+  .notes {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .notes p {
+    max-width: 96ch;
+    font-size: 13px;
+  }
+  .hint {
+    margin: -8px 0 0;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .hint + :is(.quotes, .answers) {
+    margin-top: 12px;
+  }
+  .byHand {
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .tags {
+    color: var(--secondary);
+    font-size: 13px;
+  }
+
+  /* The variants of a prompt open from a quiet count in its row; a prompt without any reads as muted. */
+  .variantsButton {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+  .variantsButton:hover {
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .none {
+    color: var(--secondary);
+  }
+  /* Read with the count, so the button names its prompt; not shown. */
+  .offscreen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .groupOf {
+    margin: 0;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .variants {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+  }
+  .variants li {
+    display: grid;
+    gap: 4px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .variantMeta {
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .drafts {
+    display: grid;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .draft {
+    display: grid;
+    gap: 8px;
+  }
+
+  .form {
+    display: grid;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .volume {
+    display: grid;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .volumeTitle {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .volumeValue {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .volumeHow {
+    display: grid;
+    gap: 8px;
+  }
+  .volumeHow summary {
+    font-size: 13px;
+  }
+  .lines {
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .question {
+    font-family: var(--font-sans);
+    font-size: 14px;
+  }
+  /* The market of a prompt that is changed: read, not chosen. */
+  .fixed {
+    display: flex;
+    align-items: center;
+    min-height: var(--field-height);
+  }
+
+  /* The report of a paste: the two counts, then each line left out with its number in the margin. */
+  .report {
+    display: grid;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .reportCounts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .skipped {
+    display: grid;
+    max-height: 320px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    border-top: 1px solid var(--border);
+  }
+  .skipped li {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 2px 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .lineNumber {
+    grid-row: span 2;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .lineText {
+    overflow: hidden;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .lineEmpty {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .lineWhy {
+    color: var(--secondary);
+    font-size: 13px;
+  }
+
+  .number {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Amounts in a column end on one line, so their digits line up. */
+  .amount {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+  .slots th.amount:last-child,
+  .slots td.amount:last-child {
+    padding-right: 0;
+  }
+
+  /* The engines: one row each, the choice and its kind on the left, its price and reach beside. */
+  .engines,
+  .slots {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .engines th,
+  .slots th {
+    padding: 8px 12px 8px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+  }
+  .slots th.amount {
+    text-align: end;
+  }
+  .engines td,
+  .slots td {
+    padding: 12px 12px 12px 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  /* The name of a row stands on the first line of its figures. A table with rules of its own keeps them. */
+  .slots :where(tbody) th {
+    vertical-align: top;
+  }
+  .slots td {
+    padding: 8px 12px 8px 0;
+    font-size: 13px;
+  }
+  /* The panel ends the table: its last row draws no line of its own. */
+  .engines tbody tr:last-child > td,
+  .slots tbody tr:last-child > :is(td, th) {
+    border-bottom: 0;
+  }
+  /* Words after a column of figures: the extra start keeps the last figure and the first word apart. */
+  .slots th.searches,
+  .slots td.searches {
+    padding-inline-start: 24px;
+  }
+  .engineCell {
+    display: grid;
+    gap: 4px;
+  }
+  .engineTitle {
+    font-weight: 500;
+  }
+  .samples input {
+    width: 72px;
+  }
+  .price {
+    max-width: 24ch;
+    white-space: normal;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Tables keep their cells on one line; the reach of an engine is a sentence and wraps within its column. */
+  .reach {
+    max-width: 32ch;
+    color: var(--secondary);
+    font-size: 13px;
+    white-space: normal;
+  }
+  /* How an engine's answers ended: the refusal rate on top, what it is counted from below it. */
+  .outcomes {
+    display: grid;
+    gap: 4px;
+    color: var(--secondary);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .outcomeRate {
+    color: var(--text);
+    font-size: 14px;
+  }
+  /* What the slots of the project wait for: quiet figures in one row. */
+  .queue {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    margin: 16px 0;
+  }
+  .queue dt {
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .queue dd {
+    margin: 0;
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The state of a route: a small dot and its name; red only where the route failed. */
+  .routeDot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-inline-end: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+    vertical-align: middle;
+  }
+  .routeState[data-state='ok'] .routeDot {
+    background: var(--good);
+  }
+  .routeState[data-state='late'] .routeDot {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--secondary);
+  }
+  .routeState[data-red] {
+    color: var(--error);
+  }
+  .routeState[data-red] .routeDot {
+    background: var(--error);
+  }
+  /* What needs attention, above the page: one line each, a dot, the fact, and where to act on it. */
+  .notices {
+    display: grid;
+    gap: 8px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--panel-radius);
+    background: var(--surface);
+  }
+  .notice {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin: 0;
+    padding-left: 20px;
+    color: var(--text);
+  }
+  /* Beside the first line, however many lines the fact takes. */
+  .noticeDot {
+    position: absolute;
+    top: calc((1lh - 8px) / 2);
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--error);
+  }
+  .noticeDot[data-quiet] {
+    background: var(--secondary);
+  }
+  /* Whether the project is tracked: the state, what the button does, and the button. */
+  .tracking {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .tracking > p {
+    margin: 0;
+    max-width: 72ch;
+  }
+  .tracking > button,
+  .tracking > .buttons {
+    margin-top: 8px;
+  }
+  /* The months an answer is kept: a short field, its help beside the width of the text, and the button below. */
+  .monthsForm {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .months {
+    width: 96px;
+  }
+  .exportFirst {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+  }
+  .testOutcome[data-red] {
+    color: var(--error);
+  }
+  .routeDetail {
+    display: block;
+    margin-top: 4px;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+
+  /* Without room for its columns, each row of a table is a card that names its values, as in the table of the kit. The
+     box around the table is what is measured, so an open side panel counts as well as a narrow screen. */
+  .tableBox {
+    container-type: inline-size;
+  }
+  @container (width < 840px) {
+    .stacks,
+    .stacks tbody,
+    .stacks tr,
+    .stacks :is(td, th) {
+      display: block;
+    }
+    .stacks thead {
+      display: none;
+    }
+    .stacks tbody {
+      display: grid;
+      gap: 8px;
+    }
+    .hint + .tableBox .stacks tbody {
+      padding-top: 12px;
+    }
+    .stacks tbody tr {
+      display: grid;
+      gap: 8px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .stacks tbody tr > :is(td, th[scope]) {
+      display: grid;
+      grid-template-columns: minmax(96px, min(40%, 176px)) minmax(0, 1fr);
+      align-items: baseline;
+      justify-items: start;
+      gap: 8px;
+      max-width: none;
+      padding: 0;
+      border: 0;
+      text-align: start;
+      white-space: normal;
+    }
+    .stacks tbody tr > :is(td, th[scope])::before {
+      content: attr(data-label);
+      color: var(--secondary);
+      font-size: 13px;
+    }
+    .stacks tbody tr > :is(td, th[scope]):first-child {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .stacks tbody tr > :is(td, th[scope]):first-child::before {
+      content: none;
+    }
+    .stacks tbody tr > :is(td, th[scope]).searches {
+      padding: 0;
+    }
+    .stacks .shareCell {
+      max-width: 100%;
+    }
+    .stacks .shareCell .amount {
+      text-align: start;
+    }
+    .stacks .shareCell .shareBar {
+      flex: 0 1 120px;
+      min-width: 0;
+    }
+    /* What a state adds stands under the state, and not under the name of the value. */
+    .stacks td > .routeDetail {
+      grid-column: 2;
+    }
+    .stacks .variantMeta {
+      font-weight: 400;
+    }
+  }
+  /* What a row opened stands right under it: on cards the two are one card. */
+  @container (width < 840px) {
+    .stacks tbody tr:has(+ .under) {
+      border-radius: 8px 8px 0 0;
+    }
+    .stacks tbody tr.under {
+      margin-top: -8px;
+      border-top: 0;
+      border-radius: 0 0 8px 8px;
+    }
+    .stacks tbody tr.under > td:first-child {
+      font-weight: 400;
+    }
+  }
+
+  /* The judge: who rules, then each figure as a share with a thin bar and its target as a tick across the bar. */
+  .judge {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .judge > p {
+    margin: 0;
+  }
+  /* The start of an import: the source, the project there, and the button on the line of the fields. */
+  .draftGroup {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .draftGroup > legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-weight: 500;
+  }
+  .draftDetail {
+    display: block;
+    max-width: 88ch;
+    margin-left: 24px;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .refusal {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .refusal > p {
+    margin: 0;
+  }
+  .refusal > blockquote {
+    margin: 0;
+    padding-left: 12px;
+    border-left: 2px solid var(--border);
+  }
+  .markets {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    max-width: 720px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .markets > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: var(--field-height);
+  }
+  .brandForm {
+    display: grid;
+    gap: 16px;
+    max-width: 720px;
+    margin-top: 16px;
+  }
+  .rowButtons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .importForm {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    align-items: start;
+    gap: 16px;
+    max-width: 720px;
+    margin-top: 4px;
+  }
+  .importForm > :global(.actions) {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  /* A row of an import reads from its first line: the source, the project, the count, the state and the button. */
+  .imports th,
+  .imports td {
+    vertical-align: baseline;
+  }
+  .shareCell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .shareCell .amount {
+    min-width: 48px;
+  }
+  .shareBar {
+    width: 120px;
+    height: 12px;
+    flex: none;
+    overflow: visible;
+  }
+  .shareTrack {
+    fill: var(--tint);
+  }
+  .shareFill {
+    fill: var(--secondary);
+  }
+  .shareTarget {
+    fill: var(--text);
+  }
+  .tallies {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    align-items: start;
+    gap: 24px 32px;
+    margin-top: 12px;
+  }
+  .slots th[scope='row'] {
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .comments {
+    display: grid;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .comment {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+  .comment p {
+    margin: 0;
+  }
+  .commentHead {
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .commentHead strong {
+    margin-right: 8px;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .commentBody {
+    max-width: 72ch;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  .commentButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .commentForm {
+    display: grid;
+    gap: 12px;
+    max-width: 720px;
+    margin-top: 16px;
+  }
+  .commentForm textarea {
+    font: inherit;
+    font-weight: 400;
+  }
+  .commentAsk {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .commentTell {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    max-height: 144px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow-y: auto;
+  }
+  .commentTell legend {
+    padding: 0 0 4px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .commentTell label,
+  .onlyOpen {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+  }
+}

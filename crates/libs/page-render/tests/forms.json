@@ -1,0 +1,2155 @@
+{
+ "pictures": {
+  "0198c0de-0000-7000-8000-000000000101": [
+   "/p/logo.png",
+   320,
+   96
+  ],
+  "0198c0de-0000-7000-8000-000000000102": [
+   "/p/logo-dark.png",
+   320,
+   96
+  ],
+  "0198c0de-0000-7000-8000-000000000103": [
+   "/p/team.jpg",
+   1600,
+   900
+  ]
+ },
+ "forms": [
+  {
+   "name": "ask-us",
+   "title": {
+    "en": "Ask us something",
+    "de": "Fragen Sie uns",
+    "ar": "اسألونا"
+   },
+   "parts": [
+    {
+     "text": {
+      "en": {
+       "v": "1",
+       "blocks": [
+        {
+         "content": {
+          "heading": {
+           "size": "large",
+           "line": [
+            {
+             "words": {
+              "text": "Ask us something"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "text": {
+           "line": [
+            {
+             "words": {
+              "text": "We answer within a day, from Monday to Friday."
+             }
+            }
+           ]
+          }
+         }
+        }
+       ]
+      },
+      "de": {
+       "v": "1",
+       "blocks": [
+        {
+         "content": {
+          "heading": {
+           "size": "large",
+           "line": [
+            {
+             "words": {
+              "text": "Fragen Sie uns"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "text": {
+           "line": [
+            {
+             "words": {
+              "text": "Wir antworten innerhalb eines Tages, von Montag bis Freitag."
+             }
+            }
+           ]
+          }
+         }
+        }
+       ]
+      },
+      "ar": {
+       "v": "1",
+       "blocks": [
+        {
+         "content": {
+          "heading": {
+           "size": "large",
+           "line": [
+            {
+             "words": {
+              "text": "اسألونا"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "text": {
+           "line": [
+            {
+             "words": {
+              "text": "نجيب خلال يوم واحد من الاثنين إلى الجمعة."
+             }
+            }
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    "form"
+   ],
+   "fields": [
+    {
+     "id": "name",
+     "kind": "name",
+     "label": {
+      "en": "Your name",
+      "de": "Ihr Name",
+      "ar": "اسمك"
+     }
+    },
+    {
+     "id": "email",
+     "kind": "email",
+     "label": {
+      "en": "E-mail",
+      "de": "E-Mail",
+      "ar": "البريد الإلكتروني"
+     },
+     "needed": true
+    },
+    {
+     "id": "message",
+     "kind": "long-text",
+     "label": {
+      "en": "What do you want to know?",
+      "de": "Was möchten Sie wissen?",
+      "ar": "ماذا تريد أن تعرف؟"
+     },
+     "needed": true
+    }
+   ],
+   "brand": {
+    "name": "Acme",
+    "legal_name": "Acme Tools GmbH",
+    "postal_address": "Musterweg 7\n10115 Berlin",
+    "footer_links": [
+     {
+      "word": "Imprint",
+      "address": "https://acme.example/imprint"
+     }
+    ]
+   }
+  },
+  {
+   "name": "our-news",
+   "title": {
+    "en": "Get our news",
+    "de": "Unsere Neuigkeiten",
+    "ar": "أخبارنا"
+   },
+   "parts": [
+    "form"
+   ],
+   "fields": [
+    {
+     "id": "email",
+     "kind": "email",
+     "label": {
+      "en": "E-mail",
+      "de": "E-Mail",
+      "ar": "البريد الإلكتروني"
+     },
+     "needed": true,
+     "help": {
+      "en": "One mail a month.",
+      "de": "Eine Mail im Monat.",
+      "ar": "رسالة واحدة في الشهر."
+     }
+    }
+   ],
+   "brand": {
+    "name": "Acme",
+    "legal_name": "Acme Tools GmbH",
+    "postal_address": "Musterweg 7\n10115 Berlin",
+    "footer_links": [
+     {
+      "word": "Imprint",
+      "address": "https://acme.example/imprint"
+     }
+    ],
+    "background": "soft",
+    "main_colour": "#7FB2FF",
+    "face": "georgia"
+   },
+   "button": {
+    "en": "Subscribe",
+    "de": "Abonnieren",
+    "ar": "اشترك"
+   }
+  },
+  {
+   "name": "demo",
+   "title": {
+    "en": "See Acme at work",
+    "de": "Acme in Aktion sehen",
+    "ar": "شاهد أكمي أثناء العمل"
+   },
+   "parts": [
+    {
+     "text": {
+      "en": {
+       "v": "1",
+       "blocks": [
+        {
+         "content": {
+          "heading": {
+           "size": "large",
+           "line": [
+            {
+             "words": {
+              "text": "See Acme at work"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "text": {
+           "line": [
+            {
+             "words": {
+              "text": "In 20 minutes we show you "
+             }
+            },
+            {
+             "words": {
+              "text": "your own data",
+              "bold": true
+             }
+            },
+            {
+             "words": {
+              "text": " in Acme."
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "list": {
+           "numbered": false,
+           "items": [
+            [
+             {
+              "words": {
+               "text": "No installation"
+              }
+             }
+            ],
+            [
+             {
+              "words": {
+               "text": "No sales talk"
+              }
+             }
+            ]
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "button": {
+           "line": [
+            {
+             "words": {
+              "text": "To the form"
+             }
+            }
+           ],
+           "to": {
+            "address": {
+             "address": "#form"
+            }
+           }
+          }
+         }
+        }
+       ]
+      },
+      "de": {
+       "v": "1",
+       "blocks": [
+        {
+         "content": {
+          "heading": {
+           "size": "large",
+           "line": [
+            {
+             "words": {
+              "text": "Acme in Aktion sehen"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "text": {
+           "line": [
+            {
+             "words": {
+              "text": "In 20 Minuten zeigen wir Ihnen "
+             }
+            },
+            {
+             "words": {
+              "text": "Ihre eigenen Daten",
+              "bold": true
+             }
+            },
+            {
+             "words": {
+              "text": " in Acme."
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "list": {
+           "numbered": false,
+           "items": [
+            [
+             {
+              "words": {
+               "text": "Keine Installation"
+              }
+             }
+            ],
+            [
+             {
+              "words": {
+               "text": "Kein Verkaufsgespräch"
+              }
+             }
+            ]
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "button": {
+           "line": [
+            {
+             "words": {
+              "text": "Zum Formular"
+             }
+            }
+           ],
+           "to": {
+            "address": {
+             "address": "#form"
+            }
+           }
+          }
+         }
+        }
+       ]
+      },
+      "ar": {
+       "v": "1",
+       "blocks": [
+        {
+         "content": {
+          "heading": {
+           "size": "large",
+           "line": [
+            {
+             "words": {
+              "text": "شاهد أكمي أثناء العمل"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "text": {
+           "line": [
+            {
+             "words": {
+              "text": "في 20 دقيقة نعرض لك "
+             }
+            },
+            {
+             "words": {
+              "text": "بياناتك",
+              "bold": true
+             }
+            },
+            {
+             "words": {
+              "text": " داخل أكمي."
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "list": {
+           "numbered": false,
+           "items": [
+            [
+             {
+              "words": {
+               "text": "بلا تثبيت"
+              }
+             }
+            ],
+            [
+             {
+              "words": {
+               "text": "بلا حديث مبيعات"
+              }
+             }
+            ]
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "button": {
+           "line": [
+            {
+             "words": {
+              "text": "إلى النموذج"
+             }
+            }
+           ],
+           "to": {
+            "address": {
+             "address": "#form"
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    "form",
+    {
+     "questions": [
+      {
+       "question": {
+        "en": "What does it cost?",
+        "de": "Was kostet es?",
+        "ar": "كم يكلف؟"
+       },
+       "answer": {
+        "en": {
+         "v": "1",
+         "blocks": [
+          {
+           "content": {
+            "text": {
+             "line": [
+              {
+               "words": {
+                "text": "Nothing. See "
+               }
+              },
+              {
+               "words": {
+                "text": "our prices",
+                "link": {
+                 "address": {
+                  "address": "https://acme.example/prices"
+                 }
+                }
+               }
+              },
+              {
+               "words": {
+                "text": "."
+               }
+              }
+             ]
+            }
+           }
+          }
+         ]
+        },
+        "de": {
+         "v": "1",
+         "blocks": [
+          {
+           "content": {
+            "text": {
+             "line": [
+              {
+               "words": {
+                "text": "Nichts. Siehe "
+               }
+              },
+              {
+               "words": {
+                "text": "unsere Preise",
+                "link": {
+                 "address": {
+                  "address": "https://acme.example/prices"
+                 }
+                }
+               }
+              },
+              {
+               "words": {
+                "text": "."
+               }
+              }
+             ]
+            }
+           }
+          }
+         ]
+        },
+        "ar": {
+         "v": "1",
+         "blocks": [
+          {
+           "content": {
+            "text": {
+             "line": [
+              {
+               "words": {
+                "text": "لا شيء. انظر "
+               }
+              },
+              {
+               "words": {
+                "text": "أسعارنا",
+                "link": {
+                 "address": {
+                  "address": "https://acme.example/prices"
+                 }
+                }
+               }
+              },
+              {
+               "words": {
+                "text": "."
+               }
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "id": "name",
+     "kind": "name",
+     "label": {
+      "en": "Your name",
+      "de": "Ihr Name",
+      "ar": "اسمك"
+     },
+     "needed": true
+    },
+    {
+     "id": "email",
+     "kind": "email",
+     "label": {
+      "en": "E-mail",
+      "de": "E-Mail",
+      "ar": "البريد الإلكتروني"
+     },
+     "needed": true
+    },
+    {
+     "id": "company",
+     "kind": "company",
+     "label": {
+      "en": "Company",
+      "de": "Firma",
+      "ar": "الشركة"
+     }
+    },
+    {
+     "id": "team",
+     "kind": "choose-one",
+     "label": {
+      "en": "How large is your team?",
+      "de": "Wie groß ist Ihr Team?",
+      "ar": "ما حجم فريقك؟"
+     },
+     "needed": true,
+     "choices": [
+      {
+       "id": "small",
+       "label": {
+        "en": "Up to 10",
+        "de": "Bis 10",
+        "ar": "حتى 10"
+       }
+      },
+      {
+       "id": "middle",
+       "label": {
+        "en": "11 to 100",
+        "de": "11 bis 100",
+        "ar": "من 11 إلى 100"
+       }
+      },
+      {
+       "id": "large",
+       "label": {
+        "en": "More than 100",
+        "de": "Mehr als 100",
+        "ar": "أكثر من 100"
+       }
+      }
+     ]
+    },
+    {
+     "id": "seats",
+     "kind": "number",
+     "label": {
+      "en": "How many of them would use it?",
+      "de": "Wie viele davon würden es nutzen?",
+      "ar": "كم منهم سيستخدمه؟"
+     },
+     "least": 1,
+     "most": 100000,
+     "show_when": {
+      "field": "team",
+      "choice": "large"
+     }
+    },
+    {
+     "id": "call",
+     "kind": "yes-no",
+     "label": {
+      "en": "Please call me",
+      "de": "Bitte rufen Sie mich an",
+      "ar": "اتصلوا بي من فضلكم"
+     }
+    },
+    {
+     "id": "phone",
+     "kind": "phone",
+     "label": {
+      "en": "Telephone",
+      "de": "Telefon",
+      "ar": "الهاتف"
+     },
+     "needed": true,
+     "show_when": {
+      "field": "call"
+     }
+    },
+    {
+     "id": "news",
+     "kind": "news",
+     "audience": "0198c0de-0000-7000-8000-000000000201",
+     "texts": {
+      "en": {
+       "id": "0198c0de-0000-7000-8000-000000000301",
+       "text": "Email me news about Acme. Unsubscribe any time."
+      },
+      "de": {
+       "id": "0198c0de-0000-7000-8000-000000000302",
+       "text": "Ich möchte Neuigkeiten von Acme per E-Mail. Abmelden geht jederzeit."
+      },
+      "ar": {
+       "id": "0198c0de-0000-7000-8000-000000000303",
+       "text": "أرسلوا إليّ أخبار أكمي بالبريد. يمكن إلغاء الاشتراك في أي وقت."
+      }
+     }
+    }
+   ],
+   "brand": {
+    "name": "Acme",
+    "legal_name": "Acme Tools GmbH",
+    "postal_address": "Musterweg 7\n10115 Berlin",
+    "footer_links": [
+     {
+      "word": "Imprint",
+      "address": "https://acme.example/imprint"
+     }
+    ],
+    "main_colour": "#0D6DFF",
+    "logo": "0198c0de-0000-7000-8000-000000000101",
+    "logo_dark": "0198c0de-0000-7000-8000-000000000102"
+   },
+   "look": {
+    "form": "beside"
+   },
+   "privacy": "https://acme.example/privacy"
+  },
+  {
+   "name": "event",
+   "title": {
+    "en": "Our open day",
+    "de": "Tag der offenen Tür",
+    "ar": "يومنا المفتوح"
+   },
+   "parts": [
+    "form"
+   ],
+   "fields": [
+    {
+     "id": "name",
+     "kind": "name",
+     "label": {
+      "en": "Your name",
+      "de": "Ihr Name",
+      "ar": "اسمك"
+     },
+     "needed": true
+    },
+    {
+     "id": "email",
+     "kind": "email",
+     "label": {
+      "en": "E-mail",
+      "de": "E-Mail",
+      "ar": "البريد الإلكتروني"
+     },
+     "needed": true
+    },
+    {
+     "id": "day",
+     "kind": "day",
+     "label": {
+      "en": "Which day suits you?",
+      "de": "Welcher Tag passt Ihnen?",
+      "ar": "أي يوم يناسبك؟"
+     },
+     "needed": true,
+     "from": "2027-03-04",
+     "until": "2027-03-06"
+    },
+    {
+     "id": "talks",
+     "kind": "choose-several",
+     "label": {
+      "en": "What interests you?",
+      "de": "Was interessiert Sie?",
+      "ar": "ما الذي يهمك؟"
+     },
+     "at_most": 2,
+     "help": {
+      "en": "The room is small.",
+      "de": "Der Raum ist klein.",
+      "ar": "القاعة صغيرة."
+     },
+     "choices": [
+      {
+       "id": "build",
+       "label": {
+        "en": "How we build",
+        "de": "Wie wir bauen",
+        "ar": "كيف نبني"
+       }
+      },
+      {
+       "id": "plans",
+       "label": {
+        "en": "What comes next",
+        "de": "Was als Nächstes kommt",
+        "ar": "ما التالي"
+       }
+      },
+      {
+       "id": "lunch",
+       "label": {
+        "en": "Only the lunch",
+        "de": "Nur das Mittagessen",
+        "ar": "الغداء فقط"
+       }
+      }
+     ]
+    },
+    {
+     "id": "food",
+     "kind": "short-text",
+     "label": {
+      "en": "What can you not eat?",
+      "de": "Was können Sie nicht essen?",
+      "ar": "ما الذي لا تأكله؟"
+     },
+     "show_when": {
+      "field": "talks",
+      "choice": "lunch"
+     }
+    }
+   ],
+   "brand": {
+    "name": "Acme",
+    "legal_name": "Acme Tools GmbH",
+    "postal_address": "Musterweg 7\n10115 Berlin",
+    "footer_links": [
+     {
+      "word": "Imprint",
+      "address": "https://acme.example/imprint"
+     }
+    ],
+    "logo": "0198c0de-0000-7000-8000-000000000101"
+   },
+   "look": {
+    "scheme": "dark",
+    "picture": {
+     "picture": "0198c0de-0000-7000-8000-000000000103",
+     "words": {
+      "en": "Six people around a table",
+      "de": "Sechs Menschen um einen Tisch",
+      "ar": "ستة أشخاص حول طاولة"
+     }
+    }
+   }
+  },
+  {
+   "name": "plan",
+   "title": {
+    "en": "Tell me about this plan",
+    "de": "Mehr über diesen Tarif",
+    "ar": "أخبروني عن هذه الخطة"
+   },
+   "parts": [
+    "form"
+   ],
+   "fields": [
+    {
+     "id": "email",
+     "kind": "email",
+     "label": {
+      "en": "E-mail",
+      "de": "E-Mail",
+      "ar": "البريد الإلكتروني"
+     },
+     "needed": true
+    },
+    {
+     "id": "plan",
+     "kind": "hidden",
+     "value": {
+      "from-address": "plan"
+     }
+    },
+    {
+     "id": "source",
+     "kind": "hidden",
+     "value": {
+      "fixed": "price page"
+     }
+    },
+    {
+     "id": "since",
+     "kind": "long-text",
+     "label": {
+      "en": "What do you use today?",
+      "de": "Was nutzen Sie heute?",
+      "ar": "ماذا تستخدم اليوم؟"
+     }
+    }
+   ],
+   "brand": {
+    "name": "Acme",
+    "legal_name": "Acme Tools GmbH",
+    "postal_address": "Musterweg 7\n10115 Berlin",
+    "footer_links": [
+     {
+      "word": "Imprint",
+      "address": "https://acme.example/imprint"
+     }
+    ],
+    "face": "verdana"
+   },
+   "sent": [
+    [
+     "plan",
+     "team & more"
+    ],
+    [
+     "email",
+     "ada@example.com"
+    ]
+   ],
+   "notice": "press_again",
+   "look": {
+    "scheme": "light"
+   }
+  },
+  {
+   "name": "feedback",
+   "title": {
+    "en": "How was it?",
+    "de": "Wie war es?",
+    "ar": "كيف كان؟"
+   },
+   "parts": [
+    "form"
+   ],
+   "fields": [
+    {
+     "id": "stars",
+     "kind": "number",
+     "label": {
+      "en": "From 1 to 10, how was it?",
+      "de": "Von 1 bis 10, wie war es?",
+      "ar": "من 1 إلى 10، كيف كان؟"
+     },
+     "least": 1,
+     "most": 10,
+     "needed": true
+    },
+    {
+     "id": "again",
+     "kind": "choose-one",
+     "label": {
+      "en": "Would you come again?",
+      "de": "Kämen Sie wieder?",
+      "ar": "هل تأتي مرة أخرى؟"
+     },
+     "needed": true,
+     "choices": [
+      {
+       "id": "yes",
+       "label": {
+        "en": "Yes",
+        "de": "Ja",
+        "ar": "نعم"
+       }
+      },
+      {
+       "id": "no",
+       "label": {
+        "en": "No",
+        "de": "Nein",
+        "ar": "لا"
+       }
+      }
+     ]
+    },
+    {
+     "id": "why",
+     "kind": "long-text",
+     "label": {
+      "en": "Why?",
+      "de": "Warum?",
+      "ar": "لماذا؟"
+     }
+    },
+    {
+     "id": "email",
+     "kind": "email",
+     "label": {
+      "en": "E-mail, if we may answer",
+      "de": "E-Mail, wenn wir antworten dürfen",
+      "ar": "البريد، إن سمحت لنا بالرد"
+     }
+    },
+    {
+     "id": "rules",
+     "kind": "yes-no",
+     "label": {
+      "en": "You may quote me",
+      "de": "Sie dürfen mich zitieren",
+      "ar": "يمكنكم الاقتباس مني"
+     },
+     "needed": true
+    }
+   ],
+   "brand": {
+    "name": "Acme",
+    "legal_name": "Acme Tools GmbH",
+    "postal_address": "Musterweg 7\n10115 Berlin",
+    "footer_links": [
+     {
+      "word": "Imprint",
+      "address": "https://acme.example/imprint"
+     }
+    ]
+   },
+   "sent": [
+    [
+     "stars",
+     "11"
+    ],
+    [
+     "why",
+     "Because <b>I</b> said \"so\" & more\nand a second line"
+    ],
+    [
+     "email",
+     "ada@"
+    ],
+    [
+     "again",
+     ""
+    ]
+   ],
+   "wrong": [
+    [
+     "stars",
+     {
+      "high": 10
+     }
+    ],
+    [
+     "again",
+     "needed-choice"
+    ],
+    [
+     "email",
+     "email"
+    ],
+    [
+     "rules",
+     "needed-tick"
+    ]
+   ]
+  },
+  {
+   "name": "partner",
+   "title": {
+    "en": "Become a partner",
+    "de": "Partner werden",
+    "ar": "كن شريكًا"
+   },
+   "parts": [
+    "form"
+   ],
+   "fields": [
+    {
+     "id": "first",
+     "kind": "first-name",
+     "label": {
+      "en": "First name",
+      "de": "Vorname",
+      "ar": "الاسم الأول"
+     },
+     "needed": true
+    },
+    {
+     "id": "last",
+     "kind": "last-name",
+     "label": {
+      "en": "Last name",
+      "de": "Nachname",
+      "ar": "اسم العائلة"
+     },
+     "needed": true
+    },
+    {
+     "id": "email",
+     "kind": "email",
+     "label": {
+      "en": "E-mail",
+      "de": "E-Mail",
+      "ar": "البريد الإلكتروني"
+     },
+     "needed": true
+    },
+    {
+     "id": "country",
+     "kind": "country",
+     "label": {
+      "en": "Country",
+      "de": "Land",
+      "ar": "البلد"
+     },
+     "needed": true
+    },
+    {
+     "id": "site",
+     "kind": "web-address",
+     "label": {
+      "en": "Your website",
+      "de": "Ihre Website",
+      "ar": "موقعك"
+     }
+    },
+    {
+     "id": "field-of-work",
+     "kind": "choose-one",
+     "label": {
+      "en": "What do you do?",
+      "de": "Was machen Sie?",
+      "ar": "ماذا تعمل؟"
+     },
+     "choices": [
+      {
+       "id": "n1",
+       "label": {
+        "en": "Number 1",
+        "de": "Nummer 1",
+        "ar": "رقم 1"
+       }
+      },
+      {
+       "id": "n2",
+       "label": {
+        "en": "Number 2",
+        "de": "Nummer 2",
+        "ar": "رقم 2"
+       }
+      },
+      {
+       "id": "n3",
+       "label": {
+        "en": "Number 3",
+        "de": "Nummer 3",
+        "ar": "رقم 3"
+       }
+      },
+      {
+       "id": "n4",
+       "label": {
+        "en": "Number 4",
+        "de": "Nummer 4",
+        "ar": "رقم 4"
+       }
+      },
+      {
+       "id": "n5",
+       "label": {
+        "en": "Number 5",
+        "de": "Nummer 5",
+        "ar": "رقم 5"
+       }
+      },
+      {
+       "id": "n6",
+       "label": {
+        "en": "Number 6",
+        "de": "Nummer 6",
+        "ar": "رقم 6"
+       }
+      },
+      {
+       "id": "n7",
+       "label": {
+        "en": "Number 7",
+        "de": "Nummer 7",
+        "ar": "رقم 7"
+       }
+      },
+      {
+       "id": "n8",
+       "label": {
+        "en": "Number 8",
+        "de": "Nummer 8",
+        "ar": "رقم 8"
+       }
+      },
+      {
+       "id": "n9",
+       "label": {
+        "en": "Number 9",
+        "de": "Nummer 9",
+        "ar": "رقم 9"
+       }
+      }
+     ]
+    }
+   ],
+   "brand": {
+    "name": "Acme",
+    "legal_name": "Acme Tools GmbH",
+    "postal_address": "Musterweg 7\n10115 Berlin",
+    "footer_links": [
+     {
+      "word": "Imprint",
+      "address": "https://acme.example/imprint"
+     }
+    ],
+    "logo": "0198c0de-0000-7000-8000-000000000101",
+    "footer_line": "Made by six people in Berlin.",
+    "legal_line": "HRB 12345"
+   },
+   "sent": [
+    [
+     "country",
+     "de"
+    ],
+    [
+     "field-of-work",
+     "n3"
+    ]
+   ],
+   "languages": true,
+   "report": "/f/partner-0123456789/report",
+   "search": {
+    "en": "Sell Acme in your country.",
+    "de": "Verkaufen Sie Acme in Ihrem Land.",
+    "ar": "بع أكمي في بلدك."
+   }
+  },
+  {
+   "name": "everything",
+   "title": {
+    "en": "Every block",
+    "de": "Jeder Block",
+    "ar": "كل كتلة"
+   },
+   "parts": [
+    {
+     "text": {
+      "en": {
+       "v": "1",
+       "blocks": [
+        {
+         "content": {
+          "text": {
+           "line": [
+            {
+             "words": {
+              "text": "Before the title."
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "heading": {
+           "size": "small",
+           "line": [
+            {
+             "words": {
+              "text": "Small before"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "heading": {
+           "size": "large",
+           "line": [
+            {
+             "words": {
+              "text": "Large"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "heading": {
+           "size": "small",
+           "line": [
+            {
+             "words": {
+              "text": "Small after"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "heading": {
+           "size": "large",
+           "line": [
+            {
+             "words": {
+              "text": "A second large one"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "text": {
+           "line": [
+            {
+             "words": {
+              "text": "bold",
+              "bold": true
+             }
+            },
+            {
+             "words": {
+              "text": " "
+             }
+            },
+            {
+             "words": {
+              "text": "italic",
+              "italic": true
+             }
+            },
+            {
+             "words": {
+              "text": " "
+             }
+            },
+            {
+             "words": {
+              "text": "both",
+              "bold": true,
+              "italic": true,
+              "link": {
+               "address": {
+                "address": "https://acme.example/"
+               }
+              }
+             }
+            },
+            "break",
+            {
+             "words": {
+              "text": "next line "
+             }
+            },
+            {
+             "field": {
+              "field": "contact.first_name",
+              "when_empty": {
+               "say": "there"
+              }
+             }
+            },
+            {
+             "when": {
+              "condition": {
+               "known": "contact.plan"
+              },
+              "then": [
+               {
+                "words": {
+                 "text": ", you have a plan"
+                }
+               }
+              ],
+              "otherwise": [
+               {
+                "words": {
+                 "text": ", you have no plan"
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "when": {
+          "known": "contact.plan"
+         },
+         "content": "line"
+        },
+        {
+         "content": {
+          "list": {
+           "numbered": true,
+           "items": [
+            [
+             {
+              "words": {
+               "text": "one"
+              }
+             }
+            ],
+            [
+             {
+              "words": {
+               "text": "two"
+              }
+             }
+            ]
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "quote": {
+           "line": [
+            {
+             "words": {
+              "text": "Never again without it."
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "picture": {
+           "picture": "0198c0de-0000-7000-8000-000000000103",
+           "words": "A table",
+           "to": {
+            "address": {
+             "address": "https://acme.example/table"
+            }
+           }
+          }
+         }
+        },
+        {
+         "content": {
+          "picture": {
+           "picture": "0198c0de-0000-7000-8000-000000000109",
+           "words": "A picture that is gone"
+          }
+         }
+        },
+        {
+         "content": "line"
+        },
+        {
+         "content": {
+          "space": {
+           "height": 24
+          }
+         }
+        },
+        {
+         "content": {
+          "columns": {
+           "columns": [
+            [
+             {
+              "content": {
+               "text": {
+                "line": [
+                 {
+                  "words": {
+                   "text": "left"
+                  }
+                 }
+                ]
+               }
+              }
+             },
+             {
+              "content": {
+               "space": {
+                "height": 8
+               }
+              }
+             }
+            ],
+            [
+             {
+              "content": {
+               "button": {
+                "line": [
+                 {
+                  "words": {
+                   "text": "Write to us"
+                  }
+                 }
+                ],
+                "to": {
+                 "address": {
+                  "address": "mailto:ask@acme.example"
+                 }
+                }
+               }
+              }
+             }
+            ]
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "button": {
+           "line": [
+            {
+             "words": {
+              "text": "This one leads nowhere"
+             }
+            }
+           ],
+           "to": {
+            "address": {
+             "address": "http://acme.example"
+            }
+           }
+          }
+         }
+        }
+       ]
+      },
+      "de": {
+       "v": "1",
+       "blocks": [
+        {
+         "content": {
+          "text": {
+           "line": [
+            {
+             "words": {
+              "text": "Before the title."
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "heading": {
+           "size": "small",
+           "line": [
+            {
+             "words": {
+              "text": "Klein davor"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "heading": {
+           "size": "large",
+           "line": [
+            {
+             "words": {
+              "text": "Groß"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "heading": {
+           "size": "small",
+           "line": [
+            {
+             "words": {
+              "text": "Klein danach"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "heading": {
+           "size": "large",
+           "line": [
+            {
+             "words": {
+              "text": "Ein zweiter großer"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "text": {
+           "line": [
+            {
+             "words": {
+              "text": "bold",
+              "bold": true
+             }
+            },
+            {
+             "words": {
+              "text": " "
+             }
+            },
+            {
+             "words": {
+              "text": "italic",
+              "italic": true
+             }
+            },
+            {
+             "words": {
+              "text": " "
+             }
+            },
+            {
+             "words": {
+              "text": "both",
+              "bold": true,
+              "italic": true,
+              "link": {
+               "address": {
+                "address": "https://acme.example/"
+               }
+              }
+             }
+            },
+            "break",
+            {
+             "words": {
+              "text": "next line "
+             }
+            },
+            {
+             "field": {
+              "field": "contact.first_name",
+              "when_empty": {
+               "say": "there"
+              }
+             }
+            },
+            {
+             "when": {
+              "condition": {
+               "known": "contact.plan"
+              },
+              "then": [
+               {
+                "words": {
+                 "text": ", you have a plan"
+                }
+               }
+              ],
+              "otherwise": [
+               {
+                "words": {
+                 "text": ", you have no plan"
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "when": {
+          "known": "contact.plan"
+         },
+         "content": "line"
+        },
+        {
+         "content": {
+          "list": {
+           "numbered": true,
+           "items": [
+            [
+             {
+              "words": {
+               "text": "one"
+              }
+             }
+            ],
+            [
+             {
+              "words": {
+               "text": "two"
+              }
+             }
+            ]
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "quote": {
+           "line": [
+            {
+             "words": {
+              "text": "Never again without it."
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "picture": {
+           "picture": "0198c0de-0000-7000-8000-000000000103",
+           "words": "A table",
+           "to": {
+            "address": {
+             "address": "https://acme.example/table"
+            }
+           }
+          }
+         }
+        },
+        {
+         "content": {
+          "picture": {
+           "picture": "0198c0de-0000-7000-8000-000000000109",
+           "words": "A picture that is gone"
+          }
+         }
+        },
+        {
+         "content": "line"
+        },
+        {
+         "content": {
+          "space": {
+           "height": 24
+          }
+         }
+        },
+        {
+         "content": {
+          "columns": {
+           "columns": [
+            [
+             {
+              "content": {
+               "text": {
+                "line": [
+                 {
+                  "words": {
+                   "text": "left"
+                  }
+                 }
+                ]
+               }
+              }
+             },
+             {
+              "content": {
+               "space": {
+                "height": 8
+               }
+              }
+             }
+            ],
+            [
+             {
+              "content": {
+               "button": {
+                "line": [
+                 {
+                  "words": {
+                   "text": "Write to us"
+                  }
+                 }
+                ],
+                "to": {
+                 "address": {
+                  "address": "mailto:ask@acme.example"
+                 }
+                }
+               }
+              }
+             }
+            ]
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "button": {
+           "line": [
+            {
+             "words": {
+              "text": "This one leads nowhere"
+             }
+            }
+           ],
+           "to": {
+            "address": {
+             "address": "http://acme.example"
+            }
+           }
+          }
+         }
+        }
+       ]
+      },
+      "ar": {
+       "v": "1",
+       "blocks": [
+        {
+         "content": {
+          "text": {
+           "line": [
+            {
+             "words": {
+              "text": "Before the title."
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "heading": {
+           "size": "small",
+           "line": [
+            {
+             "words": {
+              "text": "صغير قبل"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "heading": {
+           "size": "large",
+           "line": [
+            {
+             "words": {
+              "text": "كبير"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "heading": {
+           "size": "small",
+           "line": [
+            {
+             "words": {
+              "text": "صغير بعد"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "heading": {
+           "size": "large",
+           "line": [
+            {
+             "words": {
+              "text": "كبير ثان"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "text": {
+           "line": [
+            {
+             "words": {
+              "text": "bold",
+              "bold": true
+             }
+            },
+            {
+             "words": {
+              "text": " "
+             }
+            },
+            {
+             "words": {
+              "text": "italic",
+              "italic": true
+             }
+            },
+            {
+             "words": {
+              "text": " "
+             }
+            },
+            {
+             "words": {
+              "text": "both",
+              "bold": true,
+              "italic": true,
+              "link": {
+               "address": {
+                "address": "https://acme.example/"
+               }
+              }
+             }
+            },
+            "break",
+            {
+             "words": {
+              "text": "next line "
+             }
+            },
+            {
+             "field": {
+              "field": "contact.first_name",
+              "when_empty": {
+               "say": "there"
+              }
+             }
+            },
+            {
+             "when": {
+              "condition": {
+               "known": "contact.plan"
+              },
+              "then": [
+               {
+                "words": {
+                 "text": ", you have a plan"
+                }
+               }
+              ],
+              "otherwise": [
+               {
+                "words": {
+                 "text": ", you have no plan"
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "when": {
+          "known": "contact.plan"
+         },
+         "content": "line"
+        },
+        {
+         "content": {
+          "list": {
+           "numbered": true,
+           "items": [
+            [
+             {
+              "words": {
+               "text": "one"
+              }
+             }
+            ],
+            [
+             {
+              "words": {
+               "text": "two"
+              }
+             }
+            ]
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "quote": {
+           "line": [
+            {
+             "words": {
+              "text": "Never again without it."
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "picture": {
+           "picture": "0198c0de-0000-7000-8000-000000000103",
+           "words": "A table",
+           "to": {
+            "address": {
+             "address": "https://acme.example/table"
+            }
+           }
+          }
+         }
+        },
+        {
+         "content": {
+          "picture": {
+           "picture": "0198c0de-0000-7000-8000-000000000109",
+           "words": "A picture that is gone"
+          }
+         }
+        },
+        {
+         "content": "line"
+        },
+        {
+         "content": {
+          "space": {
+           "height": 24
+          }
+         }
+        },
+        {
+         "content": {
+          "columns": {
+           "columns": [
+            [
+             {
+              "content": {
+               "text": {
+                "line": [
+                 {
+                  "words": {
+                   "text": "left"
+                  }
+                 }
+                ]
+               }
+              }
+             },
+             {
+              "content": {
+               "space": {
+                "height": 8
+               }
+              }
+             }
+            ],
+            [
+             {
+              "content": {
+               "button": {
+                "line": [
+                 {
+                  "words": {
+                   "text": "Write to us"
+                  }
+                 }
+                ],
+                "to": {
+                 "address": {
+                  "address": "mailto:ask@acme.example"
+                 }
+                }
+               }
+              }
+             }
+            ]
+           ]
+          }
+         }
+        },
+        {
+         "content": {
+          "button": {
+           "line": [
+            {
+             "words": {
+              "text": "This one leads nowhere"
+             }
+            }
+           ],
+           "to": {
+            "address": {
+             "address": "http://acme.example"
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    "form"
+   ],
+   "fields": [
+    {
+     "id": "email",
+     "kind": "email",
+     "label": {
+      "en": "E-mail",
+      "de": "E-Mail",
+      "ar": "البريد الإلكتروني"
+     },
+     "needed": true
+    }
+   ],
+   "brand": {
+    "name": "Acme",
+    "legal_name": "Acme Tools GmbH",
+    "postal_address": "Musterweg 7\n10115 Berlin",
+    "footer_links": [
+     {
+      "word": "Imprint",
+      "address": "https://acme.example/imprint"
+     }
+    ]
+   }
+  }
+ ]
+}

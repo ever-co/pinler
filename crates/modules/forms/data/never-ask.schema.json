@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "What a form may not ask for",
+  "description": "What a form may not ask for: the file `never-ask.yaml`.",
+  "type": "object",
+  "properties": {
+    "never": {
+      "description": "What is refused.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/NeverWords"
+      },
+      "minItems": 1
+    },
+    "with_care": {
+      "description": "What gets a note before a form opens.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CareWords"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "never",
+    "with_care"
+  ],
+  "$defs": {
+    "Care": {
+      "description": "Why something is asked for only when it is needed.",
+      "oneOf": [
+        {
+          "description": "Health.",
+          "type": "string",
+          "const": "health"
+        },
+        {
+          "description": "What somebody believes.",
+          "type": "string",
+          "const": "belief"
+        },
+        {
+          "description": "Where somebody or their family comes from.",
+          "type": "string",
+          "const": "origin"
+        },
+        {
+          "description": "What somebody thinks about politics, or a union they are in.",
+          "type": "string",
+          "const": "opinion"
+        },
+        {
+          "description": "Whom somebody loves.",
+          "type": "string",
+          "const": "private-life"
+        },
+        {
+          "description": "Fingerprints, faces and genes.",
+          "type": "string",
+          "const": "body"
+        }
+      ]
+    },
+    "CareWords": {
+      "description": "Words that get a note, in one language and for one reason.",
+      "type": "object",
+      "properties": {
+        "language": {
+          "description": "The language of the words. They count only in a text of this language.",
+          "$ref": "#/$defs/Language"
+        },
+        "reason": {
+          "description": "Why they get a note.",
+          "$ref": "#/$defs/Care"
+        },
+        "unless": {
+          "description": "Harmless phrases with one of the words.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "words": {
+          "description": "Words, or several words that follow each other. A star at the beginning or the end of a word stands for more letters.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "language",
+        "reason",
+        "words"
+      ]
+    },
+    "Language": {
+      "description": "A language, such as `de` or `pt-BR`.",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+    },
+    "NeverWords": {
+      "description": "Words that are refused, in one language and for one reason.",
+      "type": "object",
+      "properties": {
+        "alone": {
+          "description": "Words that are refused when nothing else stands there: a field called \"Credit card\" asks for its number, and \"Do you\nhave a credit card?\" does not.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "language": {
+          "description": "The language of the words. They are looked for in every language of a form.",
+          "$ref": "#/$defs/Language"
+        },
+        "only_in_this_language": {
+          "description": "The words mean something else in other languages, so they count only in a text of their own.",
+          "type": "boolean",
+          "default": false
+        },
+        "reason": {
+          "description": "Why they are refused.",
+          "$ref": "#/$defs/Reason"
+        },
+        "unless": {
+          "description": "Harmless phrases with one of the words. They are taken out before anything is looked for.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "words": {
+          "description": "Words, or several words that follow each other. A star at the beginning or the end of a word stands for more letters.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "language",
+        "reason",
+        "words"
+      ]
+    },
+    "Reason": {
+      "description": "Why a form may not ask for something.",
+      "oneOf": [
+        {
+          "description": "A password, or what brings one back.",
+          "type": "string",
+          "const": "password"
+        },
+        {
+          "description": "The number of a payment card, or the digits that prove it.",
+          "type": "string",
+          "const": "card"
+        },
+        {
+          "description": "A code that lets somebody in or confirms a payment.",
+          "type": "string",
+          "const": "access-code"
+        },
+        {
+          "description": "The number of a paper or a register that says who somebody is.",
+          "type": "string",
+          "const": "identity-number"
+        }
+      ]
+    }
+  }
+}

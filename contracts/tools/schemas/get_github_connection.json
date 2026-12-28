@@ -1,0 +1,16 @@
+{
+  "operationId": "getGitHubConnection",
+  "name": "get_github_connection",
+  "description": "Read which GitHub account, if any, sends this workspace's approved entries. A person connects it in the workspace under Workspace providers; an agent never handles the token.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {}
+  },
+  "annotations": {
+    "readOnlyHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

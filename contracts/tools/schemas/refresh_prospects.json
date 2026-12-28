@@ -1,0 +1,28 @@
+{
+  "operationId": "refreshProspects",
+  "name": "refresh_prospects",
+  "description": "Find mention prospects in what the project already holds, at no cost: other sites' pages its answers cited, the referring sites of its link gap runs and the ranked lists of its search result runs. The project's own sites, saved competitors and blocked domains are left out, and prospects already shortlisted or skipped keep their state.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      }
+    },
+    "required": [
+      "projectId"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

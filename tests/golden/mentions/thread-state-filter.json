@@ -1,0 +1,21 @@
+{
+"from": ["apps/api/src/outreach.controller.ts"],
+"cases": [
+{"input":[],"output":null},
+{"input":["sent"],"output":"sent"},
+{"input":["replied"],"output":"replied"},
+{"input":["needs-you"],"output":"needs-you"},
+{"input":["agreed"],"output":"agreed"},
+{"input":["live"],"output":"live"},
+{"input":["removed"],"output":"removed"},
+{"input":["declined"],"output":"declined"},
+{"input":["no-answer"],"output":"no-answer"},
+{"input":["redirected"],"output":"redirected"},
+{"input":["Sent"],"error":"Give state as sent, replied, needs-you, agreed, declined, no-answer or redirected."},
+{"input":[""],"error":"Give state as sent, replied, needs-you, agreed, declined, no-answer or redirected."},
+{"input":["open"],"error":"Give state as sent, replied, needs-you, agreed, declined, no-answer or redirected."},
+{"input":["draft"],"error":"Give state as sent, replied, needs-you, agreed, declined, no-answer or redirected."},
+{"input":["approved"],"error":"Give state as sent, replied, needs-you, agreed, declined, no-answer or redirected."},
+{"input":["skipped"],"error":"Give state as sent, replied, needs-you, agreed, declined, no-answer or redirected."}
+]
+}

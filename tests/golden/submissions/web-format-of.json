@@ -1,0 +1,11 @@
+{
+"from": ["apps/web/src/lib/press-releases.ts"],
+"cases": [
+{"test":"apps/web/tests/press-releases.test.mjs: names, files and choices stay readable","input":["pdf"],"output":"text"},
+{"input":["text"],"output":"text"},
+{"input":["html"],"output":"html"},
+{"input":["markdown"],"output":"markdown"},
+{"input":["pdf"],"output":"text"},
+{"input":[""],"output":"text"}
+]
+}

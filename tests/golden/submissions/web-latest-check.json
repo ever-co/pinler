@@ -1,0 +1,9 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"input":[[]],"output":null},
+{"input":[[{"kind":"checked","createdAt":"2026-12-14T09:00:00.000Z","detail":{"reason":"comment","url":"https://github.com/a/b/pull/1#issuecomment-1"}},{"kind":"checked","createdAt":"2026-12-13T09:00:00.000Z","detail":{"reason":"merged","url":"https://github.com/a/b/pull/1"}}]],"output":{"reason":"comment","url":"https://github.com/a/b/pull/1#issuecomment-1"}},
+{"input":[[{"kind":"sent","createdAt":"2026-12-12T09:00:00.000Z","detail":{}},{"kind":"checked","createdAt":"2026-12-13T09:00:00.000Z","detail":{"reason":5,"url":null}}]],"output":{"reason":null,"url":null}},
+{"input":[[{"kind":"approved","createdAt":"2026-12-11T09:00:00.000Z","detail":{}},{"kind":"sent","createdAt":"2026-12-12T09:00:00.000Z","detail":{}},{"kind":"sent","createdAt":"2026-12-10T09:00:00.000Z","detail":{}}]],"output":null}
+]
+}

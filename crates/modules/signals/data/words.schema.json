@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The sentences around a signal, in one language",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "how_we_know",
+    "beside"
+  ],
+  "properties": {
+    "how_we_know": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "thousands",
+        "decimal",
+        "usual",
+        "usual_one",
+        "quiet",
+        "rises",
+        "line"
+      ],
+      "properties": {
+        "thousands": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What stands between the thousands of a number."
+        },
+        "decimal": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What stands before the parts of a number."
+        },
+        "usual": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A number left its usual days. Places: least, most, days, day, value."
+        },
+        "usual_one": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The same when the least and the most of the usual days are one number. Places: least, days, day, value."
+        },
+        "quiet": {
+          "type": "string",
+          "minLength": 1,
+          "description": "There was nothing, and now there is something. Places: days, day, value."
+        },
+        "rises": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A number grows. Places: short, short_days, long, long_days, day, value."
+        },
+        "line": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A number crossed the line of a person. Places: before, value, day, line."
+        }
+      }
+    },
+    "beside": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "happened",
+        "seen",
+        "open",
+        "has_word",
+        "more_that_day",
+        "source_gone",
+        "at_the_start",
+        "text_gone"
+      ],
+      "properties": {
+        "happened": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The day of the source and the day it was found. Places: day, found."
+        },
+        "seen": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The source tells no day. Place: found."
+        },
+        "open": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The link to the source."
+        },
+        "has_word": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The word of the watch that the text has. Place: word."
+        },
+        "more_that_day": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "one",
+            "many"
+          ],
+          "properties": {
+            "one": {
+              "type": "string",
+              "minLength": 1,
+              "description": "One more of the same day."
+            },
+            "many": {
+              "type": "string",
+              "minLength": 1,
+              "description": "More of the same day. Place: n."
+            }
+          }
+        },
+        "source_gone": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The source is not there any more. Places: status, day."
+        },
+        "at_the_start": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What was there when the watch began. Place: n."
+        },
+        "text_gone": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The kept text is deleted. Place: days."
+        }
+      }
+    }
+  }
+}

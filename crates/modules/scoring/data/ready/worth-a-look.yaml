@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: Apache-2.0
+# The ready score "Worth a look": facts of a company, what changed there, and how many of our people there did something.
+# It is about companies and is never added to the score of a person.
+#
+# A fact does not fade, but without a source and a day it counts nothing, and after twelve months half.
+score: worth-a-look
+about: companies
+rules:
+  # A new job ad that has one of the words of the watch.
+  - did: signals.job-ads
+    where: { our-word: ["yes"] }
+    points: 15
+    at_most: 30
+    half_in: 30 days
+
+  - did: signals.money
+    where: { what: [raised] }
+    points: 30
+    at_most: 30
+    half_in: 60 days
+
+  - did: signals.news
+    points: 5
+    at_most: 15
+    half_in: 30 days
+
+  # 10 to 200 people work there.
+  - fact: employees
+    from: 10
+    to: 200
+    points: 20
+
+  # In a country we sell to: two letters each, as [DE, PT]. Empty means that nobody has chosen yet, and it counts nothing.
+  - fact: country
+    one_of: []
+    points: 10
+
+  # Uses one of these products. Empty as above.
+  - fact: technology
+    one_of: []
+    points: 15
+
+  # How many of our people there did something in this time. How many, never who.
+  - active_people: 30 days
+    points: 10
+    at_most: 30

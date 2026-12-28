@@ -1,0 +1,311 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .page {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .heading {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .muted {
+    margin: 0;
+    color: var(--secondary);
+  }
+  .hint {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--secondary);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 16px;
+  }
+  /* Folded only on a phone. */
+  .rest {
+    display: contents;
+  }
+  .more {
+    display: none;
+  }
+  .filters label,
+  .terms label {
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--secondary);
+  }
+  /* How a text matches, then the text, as one field. */
+  .pair {
+    display: flex;
+    gap: 4px;
+  }
+  .pair input {
+    width: 160px;
+  }
+  .inline {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--secondary);
+    white-space: nowrap;
+  }
+  .inline select {
+    width: auto;
+  }
+
+  /* One band of numbers with hairlines between, as on the overview. */
+  /* A sentence in a table: it takes a second line before it pushes the last column out of sight. */
+  .reason {
+    display: block;
+    max-width: 240px;
+    padding-block: 6px;
+    white-space: normal;
+  }
+  .daysLine {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .split:empty {
+    display: none;
+  }
+  .tableTop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 12px;
+  }
+  .tableTop .heading {
+    margin: 0;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+  }
+
+  /* A kind of row to act on: its rule, the advice, then the rows. */
+  .kind {
+    display: grid;
+    gap: 12px;
+  }
+  .rule,
+  .advice {
+    margin: 0;
+    max-width: 72ch;
+  }
+  .rule {
+    color: var(--secondary);
+  }
+  .advice strong {
+    font-weight: 500;
+  }
+  /* What became of the rows sent: one line, and the headlines skipped with their reason. */
+  .sent {
+    display: grid;
+    gap: 4px;
+  }
+  .skipped {
+    margin: 0;
+    padding-inline-start: 20px;
+    font-size: 13px;
+    color: var(--secondary);
+  }
+
+  .without {
+    padding: 20px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--panel-radius);
+    background: var(--surface);
+  }
+  .without .muted {
+    max-width: 72ch;
+  }
+
+  .sources {
+    display: grid;
+    gap: 0;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* One source on one row: its icon, its name with the state of its account, one line of what it does, the action at
+     the end. What it holds or asks for opens under the text. */
+  .source {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+  }
+  .sourceMark {
+    --icon-size: 18px;
+    display: grid;
+    place-items: center;
+    align-self: start;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--secondary);
+  }
+  .sourceText {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .sourceHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+  }
+  .sourceHead h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .oneLine {
+    margin: 0;
+    overflow: hidden;
+    color: var(--secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .small {
+    margin: 0;
+    font-size: 13px;
+    color: var(--secondary);
+  }
+  .rowAction {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .wide,
+  .connection,
+  .picker {
+    grid-column: 2 / -1;
+  }
+  .connection,
+  .picker {
+    display: grid;
+    gap: 8px;
+  }
+  .picker fieldset {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .picker legend {
+    padding: 0 4px;
+    font-size: 13px;
+    color: var(--secondary);
+  }
+  .property {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .days {
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .days p {
+    margin: 0;
+  }
+  .progress {
+    display: grid;
+    gap: 4px;
+    max-width: 360px;
+  }
+  .progress progress {
+    width: 100%;
+    height: 4px;
+    accent-color: var(--accent);
+  }
+  .terms {
+    display: grid;
+    gap: 12px;
+    max-width: 480px;
+    margin-top: 12px;
+  }
+  .terms textarea {
+    font: inherit;
+    color: var(--text);
+  }
+
+  @media (width < 1050px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (width < 600px) {
+    /* Two fields a line, each as wide as its half; a text with the way it matches takes the whole line. */
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .filters label:has(.pair) {
+      grid-column: 1 / -1;
+    }
+    .filters:not([data-open]) .rest {
+      display: none;
+    }
+    .more {
+      display: flex;
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+    .filters :is(select, input) {
+      width: 100%;
+    }
+    .pair input {
+      width: 100%;
+    }
+    /* On a phone the action goes under the text, and the line of what a source does may wrap. */
+    .source {
+      grid-template-columns: 36px minmax(0, 1fr);
+    }
+    .rowAction {
+      grid-column: 2;
+      grid-row: auto;
+      justify-self: start;
+    }
+    .oneLine {
+      white-space: normal;
+    }
+  }
+}

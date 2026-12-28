@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: Apache-2.0
+kind: tool
+version: 1
+id: beta.company-search
+does: company.profile.search
+title: Search for companies
+about: Lists companies by trade and country, a page of rows at a time.
+docs: https://beta.test/docs/search
+effect: read
+input:
+  type: object
+  properties:
+    trade: { type: string }
+    country: { type: string, minLength: 2, maxLength: 2 }
+    limit: { type: integer, minimum: 1, maximum: 500, default: 50 }
+request:
+  method: POST
+  path: /companies/search
+  body:
+    filter: { industry: "${input.trade}", country: { $from: input.country, $words: { GB: UK } } }
+    size: "${input.limit}"
+answer:
+  form: json
+  rows: results
+  total: meta.total
+  job: { name: legal_name, domain: { $from: "website", $as: text }, employees: { $from: staff, $as: integer } }
+price: { per: row, amount: 0.5, unit: credit, usd: 0.001, most: input.limit, source: https://beta.test/pricing, checked: 2026-12-20 }
+next: { page: body.page, first: 1, more: meta.more }
+example: examples/beta/company-search.json
+checked: 2026-12-20

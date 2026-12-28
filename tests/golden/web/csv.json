@@ -1,0 +1,10 @@
+{
+"from": ["apps/web/src/lib/export.ts"],
+"cases": [
+{"input":[[["run_id","label","value"],["quotes","line, \"one\"\nwith éclair",-3],["windows line end","first\r\nsecond","a;b"],["details","{\"count\":1}","\""],["empty",null,null],["empty text",""," "],["numbers",0,1250000],["small numbers",-0.5,1e-7],["large numbers",1e+21,9007199254740991],["text that is a number","-3","3"],["signs","=1+1","+49 30 000000"],["more signs","@example","-"],["full-width signs","＝1+1","＋1"],["more full-width signs","＠example","－1"],["blanks in front","  +something"," =1"],["marks in front","﻿=1"," -1"],["control characters in front","\ttab","\rreturn"],["line end in front","\nnext","\n=next"],["already marked","'=1","'"],["a sign later on","a=1","1-2"],["writing systems","Füße, 東京, שלום","🙂"],["separators"," =1","one two"],[],["one cell"]]],"output":"﻿\"run_id\",\"label\",\"value\"\r\n\"quotes\",\"line, \"\"one\"\"\nwith éclair\",\"-3\"\r\n\"windows line end\",\"first\r\nsecond\",\"a;b\"\r\n\"details\",\"{\"\"count\"\":1}\",\"\"\"\"\r\n\"empty\",\"\",\"\"\r\n\"empty text\",\"\",\" \"\r\n\"numbers\",\"0\",\"1250000\"\r\n\"small numbers\",\"-0.5\",\"1e-7\"\r\n\"large numbers\",\"1e+21\",\"9007199254740991\"\r\n\"text that is a number\",\"'-3\",\"3\"\r\n\"signs\",\"'=1+1\",\"'+49 30 000000\"\r\n\"more signs\",\"'@example\",\"'-\"\r\n\"full-width signs\",\"'＝1+1\",\"'＋1\"\r\n\"more full-width signs\",\"'＠example\",\"'－1\"\r\n\"blanks in front\",\"'  +something\",\"' =1\"\r\n\"marks in front\",\"'﻿=1\",\"' -1\"\r\n\"control characters in front\",\"'\ttab\",\"'\rreturn\"\r\n\"line end in front\",\"'\nnext\",\"'\n=next\"\r\n\"already marked\",\"'=1\",\"'\"\r\n\"a sign later on\",\"a=1\",\"1-2\"\r\n\"writing systems\",\"Füße, 東京, שלום\",\"🙂\"\r\n\"separators\",\"' =1\",\"one two\"\r\n\r\n\"one cell\"\r\n"},
+{"input":[[]],"output":"﻿\r\n"},
+{"input":[[[]]],"output":"﻿\r\n"},
+{"input":[[[""]]],"output":"﻿\"\"\r\n"},
+{"input":[[[null,null,0,-1.5]]],"output":"﻿\"\",\"\",\"0\",\"-1.5\"\r\n"}
+]
+}

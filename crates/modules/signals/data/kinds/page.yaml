@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=../kinds.schema.json
+# A page that reads otherwise than at the last look, read by our own reader and by the rules of its robots.txt.
+kind: page
+version: 1
+title: { en: "A page changed", de: "Eine Seite hat sich geändert" }
+about: [page]
+every: day
+
+reads:
+  - with: page
+    for: [page]
+    ask: { address: "{address}", part: "{part}" }
+    gives: { link: address, day: read-on, lines: lines, was: price-before, now: price-now }
+    leave_out: [gone-since]
+    same: [[lines, day]]
+    tells: [price, changed]
+
+  - with: page
+    for: [page]
+    ask: { address: "{address}", part: "{part}" }
+    gives: { link: address, day: gone-since }
+    leave_out: [read-on, lines, price-before, price-now]
+    same: [[day]]
+    tells: [gone]
+
+tells:
+  price:
+    weight: 5
+    sentences:
+      en:
+        one: ["The prices on {thing} changed: {was} is now {now}.", "The prices on {thing} changed."]
+        many: ["{n} prices on {thing} changed."]
+      de:
+        one: ["Die Preise auf {thing} haben sich geändert: {was} ist jetzt {now}.", "Die Preise auf {thing} haben sich geändert."]
+        many: ["{n} Preise auf {thing} haben sich geändert."]
+  changed:
+    weight: 3
+    sentences:
+      en:
+        one: ["{thing} changed."]
+        many: ["{thing} changed in {n} places."]
+      de:
+        one: ["{thing} hat sich geändert."]
+        many: ["{thing} hat sich an {n} Stellen geändert."]
+  gone:
+    weight: 4
+    sentences:
+      en:
+        one: ["{thing} is gone."]
+        many: ["{thing} is gone."]
+      de:
+        one: ["{thing} ist nicht mehr da."]
+        many: ["{thing} ist nicht mehr da."]

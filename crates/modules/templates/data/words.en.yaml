@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: Apache-2.0
+# Words that the checks of a text look for, in English. Capitals do not count, and only whole words are found.
+language: en
+
+# Phrases that a filter for spam looks for, each with the name of its rule there. Filters change, and no single phrase
+# decides. So this is advice, and the page shows the source with its day.
+spam:
+  source: https://github.com/apache/spamassassin/blob/trunk/rules/20_phrases.cf
+  licence: Apache-2.0
+  read_on: 2026-12-23
+  words:
+    100% guaranteed: GUARANTEED_100_PERCENT
+    act now: ACT_NOW_CAPS
+    affordable prices: PRICES_ARE_AFFORDABLE
+    bad credit: BAD_CREDIT
+    dear friend: DEAR_FRIEND
+    dear sir: DEAR_SOMETHING
+    financial independence: FIN_FREE
+    financially free: FIN_FREE
+    free quote: FREE_QUOTE_INSTANT
+    investment advice: INVESTMENT_ADVICE
+    join millions: JOIN_MILLIONS
+    join thousands: JOIN_MILLIONS
+    lose weight: DIET_1
+    money back guarantee: MONEY_BACK
+    no credit check: BAD_CREDIT
+    no medical exam: NO_MEDICAL
+    one time offer: ONE_TIME
+    stock alert: STOCK_ALERT
+    strong buy: STRONG_BUY
+    to be removed from: EXCUSE_REMOVE
+    unclaimed money: UNCLAIMED_MONEY
+    unclaimed prizes: UNCLAIMED_MONEY
+
+# What somebody forgot to fill in or to take out. It holds a text, so only what no finished text says is in the list:
+# "your company" and "all you have to do" are usual words and count only between brackets. What is left over in every
+# language stands in `checks.yaml`.
+left_over:
+  texts:
+    - company name here
+    - insert name
+    - insert link
+    - tbd
+    - xxx
+    - john doe
+    - jane doe
+    - "123 main street"
+  # Between brackets of any kind, as in [Name] or <First name>.
+  in_brackets:
+    [name, first name, last name, company, product, city, date, link, url, address, title, role, sender, signature, your name, your company, company name, placeholder, text here, link here, to do, todo]
+
+# Words that are written with a capital and are no name of a person, a firm or a place that somebody could make up.
+usual_capitals:
+  days: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+  months: [January, February, March, April, May, June, July, August, September, October, November, December]
+  languages:
+    [English, German, French, Spanish, Italian, Portuguese, Dutch, Bulgarian, Polish, Czech, Danish, Swedish, Norwegian, Finnish, Greek, Hebrew, Arabic, Turkish, Chinese, Japanese]
+  places: [Europe, Asia, Africa, America, Internet, Web, Earth]
+  short: [I, OK, AM, PM, FAQ, PDF, CSV, API, URL, HTML, SEO, CEO, CTO, CFO, HR, IT, PR, VAT, GDPR, EU, UK, US, USA, USD, EUR, GBP, B2B, B2C, PS, RSVP, KB, MB, GB]
+  greetings: [Hi, Hello, Dear, Best, Kind, Regards, Thanks, Thank, Sincerely, Cheers, Mr, Mrs, Ms, Dr, Prof]
+  holidays: [Christmas, Easter, New Year]
+
+# A dot behind one of these ends no sentence.
+short_forms:
+  [Mr., Mrs., Ms., Dr., Prof., St., Jr., Sr., No., Nr., vs., etc., e.g., i.e., approx., est., max., min., incl., excl., dept., ext., tel., fig., vol., p., pp., Inc., Ltd., Co., Corp., a.m., p.m., U.S., U.K., Jan., Feb., Mar., Apr., Jun., Jul., Aug., Sep., Sept., Oct., Nov., Dec., Mon., Tue., Wed., Thu., Fri., Sat., Sun.]
+
+# For "{we} times we, {you} times you."
+we: [we, us, our, ours, ourselves]
+you: [you, your, yours, yourself, yourselves]

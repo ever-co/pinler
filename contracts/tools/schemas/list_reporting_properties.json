@@ -1,0 +1,26 @@
+{
+  "operationId": "listReportingProperties",
+  "name": "list_reporting_properties",
+  "description": "List the Search Console sites or GA4 properties the connected Google account can read.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "providerId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 96,
+        "pattern": "^[a-z0-9][a-z0-9.-]*$"
+      }
+    },
+    "required": [
+      "providerId"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

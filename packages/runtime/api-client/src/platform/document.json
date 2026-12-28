@@ -1,0 +1,937 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "What the web app expects of the module platform",
+    "version": "1"
+  },
+  "paths": {
+    "/v1/platform/modules": {
+      "get": {
+        "summary": "Lists the modules of this installation, with what the workspace switched.",
+        "operationId": "listModules",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Module"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-pinler-policy": {
+          "access": {
+            "credential": "signed_in"
+          },
+          "request_key": {
+            "on_repeat": "none"
+          },
+          "rate": "standard",
+          "origins": "own"
+        }
+      }
+    },
+    "/v1/platform/modules/{id}": {
+      "patch": {
+        "summary": "Switches a module on or off for the workspace.",
+        "operationId": "switchModule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SwitchPart"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Module"
+                }
+              }
+            }
+          }
+        },
+        "x-pinler-policy": {
+          "access": {
+            "credential": "signed_in",
+            "role": "owner"
+          },
+          "request_key": {
+            "on_repeat": "none"
+          },
+          "rate": "standard",
+          "origins": "own"
+        }
+      }
+    },
+    "/v1/platform/plugins": {
+      "get": {
+        "summary": "Lists the plugins of this installation, with what the workspace set.",
+        "operationId": "listPlugins",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Plugin"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-pinler-policy": {
+          "access": {
+            "credential": "signed_in"
+          },
+          "request_key": {
+            "on_repeat": "none"
+          },
+          "rate": "standard",
+          "origins": "own"
+        }
+      }
+    },
+    "/v1/platform/plugins/{id}": {
+      "patch": {
+        "summary": "Switches a plugin on or off for the workspace.",
+        "operationId": "switchPlugin",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SwitchPart"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plugin"
+                }
+              }
+            }
+          }
+        },
+        "x-pinler-policy": {
+          "access": {
+            "credential": "signed_in",
+            "role": "owner"
+          },
+          "request_key": {
+            "on_repeat": "none"
+          },
+          "rate": "standard",
+          "origins": "own"
+        }
+      }
+    },
+    "/v1/platform/plugins/{id}/settings": {
+      "put": {
+        "summary": "Replaces the settings of a plugin.",
+        "operationId": "savePluginSettings",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveSettings"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plugin"
+                }
+              }
+            }
+          }
+        },
+        "x-pinler-policy": {
+          "access": {
+            "credential": "signed_in",
+            "role": "owner"
+          },
+          "request_key": {
+            "on_repeat": "none"
+          },
+          "rate": "standard",
+          "origins": "own"
+        }
+      }
+    },
+    "/v1/platform/plugins/{id}/account": {
+      "patch": {
+        "summary": "Saves fields of the account a plugin works with.",
+        "operationId": "savePluginAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAccount"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plugin"
+                }
+              }
+            }
+          }
+        },
+        "x-pinler-policy": {
+          "access": {
+            "credential": "signed_in",
+            "role": "owner"
+          },
+          "request_key": {
+            "on_repeat": "none"
+          },
+          "rate": "standard",
+          "origins": "own"
+        }
+      },
+      "delete": {
+        "summary": "Removes the account of the workspace.",
+        "operationId": "removePluginAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plugin"
+                }
+              }
+            }
+          }
+        },
+        "x-pinler-policy": {
+          "access": {
+            "credential": "signed_in",
+            "role": "owner"
+          },
+          "request_key": {
+            "on_repeat": "none"
+          },
+          "rate": "standard",
+          "origins": "own"
+        }
+      }
+    },
+    "/v1/platform/plugins/{id}/accounts": {
+      "post": {
+        "summary": "Adds an account of a plugin beside the first one.",
+        "operationId": "addPluginAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveMoreAccount"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plugin"
+                }
+              }
+            }
+          }
+        },
+        "x-pinler-policy": {
+          "access": {
+            "credential": "signed_in",
+            "role": "owner"
+          },
+          "request_key": {
+            "on_repeat": "none"
+          },
+          "rate": "standard",
+          "origins": "own"
+        }
+      }
+    },
+    "/v1/platform/plugins/{id}/accounts/{accountId}": {
+      "patch": {
+        "summary": "Saves the label and fields of an account beside the first one.",
+        "operationId": "savePluginMoreAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveMoreAccount"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plugin"
+                }
+              }
+            }
+          }
+        },
+        "x-pinler-policy": {
+          "access": {
+            "credential": "signed_in",
+            "role": "owner"
+          },
+          "request_key": {
+            "on_repeat": "none"
+          },
+          "rate": "standard",
+          "origins": "own"
+        }
+      },
+      "delete": {
+        "summary": "Removes an account beside the first one.",
+        "operationId": "removePluginMoreAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plugin"
+                }
+              }
+            }
+          }
+        },
+        "x-pinler-policy": {
+          "access": {
+            "credential": "signed_in",
+            "role": "owner"
+          },
+          "request_key": {
+            "on_repeat": "none"
+          },
+          "rate": "standard",
+          "origins": "own"
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Phase": {
+        "type": "string",
+        "enum": [
+          "preview",
+          "stable",
+          "retiring"
+        ]
+      },
+      "Lock": {
+        "type": "object",
+        "description": "Why a part stays on.",
+        "required": [
+          "reason",
+          "sentence"
+        ],
+        "properties": {
+          "reason": {
+            "type": "string",
+            "enum": [
+              "always_on",
+              "needed_by",
+              "chosen_by_operator"
+            ]
+          },
+          "sentence": {
+            "type": "string",
+            "description": "The sentence a person reads."
+          }
+        }
+      },
+      "Module": {
+        "type": "object",
+        "description": "A module as a workspace sees it.",
+        "required": [
+          "id",
+          "title",
+          "summary",
+          "version",
+          "phase",
+          "on",
+          "lock"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "description": "Its name for people."
+          },
+          "summary": {
+            "type": "string",
+            "description": "What it does, in a sentence."
+          },
+          "version": {
+            "type": "string"
+          },
+          "phase": {
+            "$ref": "#/components/schemas/Phase"
+          },
+          "on": {
+            "type": "boolean",
+            "description": "Whether it is on for this workspace."
+          },
+          "lock": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Lock",
+                "description": "Why it cannot be switched off. Null: it can."
+              }
+            ]
+          }
+        }
+      },
+      "Choice": {
+        "type": "object",
+        "description": "One choice of a select.",
+        "required": [
+          "value",
+          "label"
+        ],
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      },
+      "FormField": {
+        "type": "object",
+        "description": "One field of a form, from a manifest.",
+        "required": [
+          "name",
+          "label",
+          "type",
+          "required"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "textarea",
+              "number",
+              "switch",
+              "select"
+            ]
+          },
+          "required": {
+            "type": "boolean",
+            "description": "Whether it must be filled in."
+          },
+          "placeholder": {
+            "type": "string"
+          },
+          "help": {
+            "type": "string"
+          },
+          "maxLength": {
+            "type": "integer"
+          },
+          "minimum": {
+            "type": "number"
+          },
+          "maximum": {
+            "type": "number"
+          },
+          "whole": {
+            "type": "boolean",
+            "description": "Whether a number must be whole."
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            },
+            "description": "For a select. A list the host keeps is filled in by the server."
+          }
+        }
+      },
+      "AccountField": {
+        "type": "object",
+        "description": "One credential of an account, from a manifest.",
+        "required": [
+          "name",
+          "label",
+          "secret",
+          "required"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "secret": {
+            "type": "boolean",
+            "description": "A secret is never sent back."
+          },
+          "required": {
+            "type": "boolean",
+            "description": "Whether an account is incomplete without it."
+          }
+        }
+      },
+      "AccountForm": {
+        "type": "object",
+        "description": "The credentials a workspace can save.",
+        "required": [
+          "fields",
+          "anyOf"
+        ],
+        "properties": {
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccountField"
+            }
+          },
+          "anyOf": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Sets of fields that are each enough beside the required ones."
+          }
+        }
+      },
+      "Account": {
+        "type": "object",
+        "description": "The account a workspace saved, without its secrets.",
+        "required": [
+          "filled",
+          "shown",
+          "savedAt"
+        ],
+        "properties": {
+          "filled": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The fields that have a value."
+          },
+          "shown": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "The values that are no secret."
+          },
+          "savedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "MoreAccount": {
+        "type": "object",
+        "description": "An account the workspace saved beside the first one, without its secrets.",
+        "required": [
+          "id",
+          "label",
+          "account"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The id a module names it by."
+          },
+          "label": {
+            "type": "string",
+            "description": "What a person recognises it by."
+          },
+          "account": {
+            "$ref": "#/components/schemas/Account"
+          }
+        }
+      },
+      "SettingsCheck": {
+        "type": "object",
+        "description": "What the check of the last change found.",
+        "required": [
+          "state",
+          "message"
+        ],
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "waiting",
+              "passed",
+              "failed"
+            ]
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What is wrong, when it failed."
+          }
+        }
+      },
+      "Plugin": {
+        "type": "object",
+        "description": "A plugin as a workspace sees it.",
+        "required": [
+          "id",
+          "title",
+          "summary",
+          "version",
+          "phase",
+          "on",
+          "lock",
+          "fake",
+          "configured",
+          "settingsForm",
+          "settings",
+          "accountForm",
+          "account",
+          "moreAccounts",
+          "usesOperatorsAccount",
+          "check"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "description": "Its name for people."
+          },
+          "summary": {
+            "type": "string",
+            "description": "What it does, in a sentence."
+          },
+          "version": {
+            "type": "string"
+          },
+          "phase": {
+            "$ref": "#/components/schemas/Phase"
+          },
+          "on": {
+            "type": "boolean",
+            "description": "Whether it is on for this workspace."
+          },
+          "lock": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Lock",
+                "description": "Why it cannot be switched off. Null: it can."
+              }
+            ]
+          },
+          "fake": {
+            "type": "boolean",
+            "description": "Whether it only pretends."
+          },
+          "configured": {
+            "type": "boolean",
+            "description": "Whether it has everything it needs."
+          },
+          "settingsForm": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FormField"
+            }
+          },
+          "settings": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            },
+            "description": "The values, with the defaults where nothing was chosen."
+          },
+          "accountForm": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/AccountForm",
+                "description": "Null: it takes no account of a workspace."
+              }
+            ]
+          },
+          "account": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Account",
+                "description": "Null: the workspace saved none."
+              }
+            ]
+          },
+          "moreAccounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MoreAccount"
+            },
+            "description": "The accounts the workspace saved beside the first one, in the order they were saved."
+          },
+          "usesOperatorsAccount": {
+            "type": "boolean",
+            "description": "Whether it works with the account of the operator."
+          },
+          "check": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SettingsCheck",
+                "description": "Null: nothing was checked yet."
+              }
+            ]
+          }
+        }
+      },
+      "SwitchPart": {
+        "type": "object",
+        "description": "What to do with a part.",
+        "required": [
+          "on"
+        ],
+        "properties": {
+          "on": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SaveSettings": {
+        "type": "object",
+        "description": "All settings of a plugin. A setting that is missing goes back to its default.",
+        "required": [
+          "settings"
+        ],
+        "properties": {
+          "settings": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            }
+          }
+        }
+      },
+      "SaveAccount": {
+        "type": "object",
+        "description": "Fields to change. A field that is not named keeps its value, and null empties one.",
+        "required": [
+          "fields"
+        ],
+        "properties": {
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "SaveMoreAccount": {
+        "type": "object",
+        "description": "An account beside the first one: its label, and fields to change. A field that is not named keeps its value, and null empties one.",
+        "required": [
+          "label",
+          "fields"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .checks {
+    display: grid;
+    gap: 4px;
+    max-width: 88ch;
+    margin: 0;
+    padding-inline-start: 20px;
+    list-style: disc;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .toFix {
+    color: var(--error);
+  }
+}

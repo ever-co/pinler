@@ -1,0 +1,19 @@
+{
+"from": ["apps/api/src/tool-prompt.ts","apps/api/src/tool-checks.ts"],
+"cases": [
+{"input":["{\"title\":\"Tip calculator\",\"html\":\"<p>Hi</p>\",\"height\":300}",null],"output":{"title":"Tip calculator","html":"<p>Hi</p>","height":300}},
+{"input":["{\"title\":\"Tip calculator\",\"html\":\"<p>Hi</p>\",\"height\":300}",500],"output":{"title":"Tip calculator","html":"<p>Hi</p>","height":500}},
+{"input":["{\"title\":\"Tip calculator\",\"html\":\"<p>Hi</p>\",\"height\":5}",null],"output":{"title":"Tip calculator","html":"<p>Hi</p>","height":120}},
+{"input":["{\"title\":\"Tip calculator\",\"html\":\"<p>Hi</p>\",\"height\":9000}",null],"output":{"title":"Tip calculator","html":"<p>Hi</p>","height":2000}},
+{"input":["{\"title\":\"Tip calculator\",\"html\":\"<p>Hi</p>\",\"height\":300.5}",null],"output":{"title":"Tip calculator","html":"<p>Hi</p>","height":480}},
+{"input":["{\"title\":\"Tip calculator\",\"html\":\"<p>Hi</p>\",\"height\":\"300\"}",null],"output":{"title":"Tip calculator","html":"<p>Hi</p>","height":480}},
+{"input":["{\"title\":\"Tip calculator\",\"html\":\"<p>Hi</p>\"}",120],"output":{"title":"Tip calculator","html":"<p>Hi</p>","height":120}},
+{"input":["{\"title\":\"  \",\"html\":\"<p>Hi</p>\",\"height\":300}",null],"error":"The model returned an empty mini-tool. Ask again."},
+{"input":["{\"title\":\"Tip calculator\",\"html\":7,\"height\":300}",null],"error":"The model returned an empty mini-tool. Ask again."},
+{"input":["{\"title\":\" xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \",\"html\":\" <p>Hi</p> \",\"height\":300}",null],"output":{"title":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","html":"<p>Hi</p>","height":300}},
+{"input":["null",null],"error":"The model returned an empty mini-tool. Ask again."},
+{"input":["{}",200],"error":"The model returned an empty mini-tool. Ask again."},
+{"input":["<p>Hi</p>",null],"error":"The model answered with something other than a mini-tool. Ask again, or describe the tool in other words."},
+{"input":["",null],"error":"The model answered with something other than a mini-tool. Ask again, or describe the tool in other words."}
+]
+}

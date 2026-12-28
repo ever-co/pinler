@@ -1,0 +1,12 @@
+{
+"from": ["apps/api/src/destinations.service.ts"],
+"cases": [
+{"note":"no goal given","input":[null],"output":"fit"},
+{"input":["fit"],"output":"fit"},
+{"input":["authority"],"output":"authority"},
+{"input":["reach"],"output":"reach"},
+{"input":["Fit"],"error":"Unknown ranking goal. Use fit, authority or reach.","status":400},
+{"input":[""],"error":"Unknown ranking goal. Use fit, authority or reach.","status":400},
+{"input":["popularity"],"error":"Unknown ranking goal. Use fit, authority or reach.","status":400}
+]
+}

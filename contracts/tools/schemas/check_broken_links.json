@@ -1,0 +1,39 @@
+{
+  "operationId": "checkBrokenLinks",
+  "name": "check_broken_links",
+  "description": "Check the links on one page, or crawl up to 10 pages of a site within robots.txt and check their links. Reports broken, redirected and blocked links and where each appears.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048,
+        "description": "A public web address. A bare host name is read as https."
+      },
+      "scope": {
+        "type": "string",
+        "enum": [
+          "page",
+          "site"
+        ]
+      },
+      "pages": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10
+      }
+    },
+    "required": [
+      "url"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

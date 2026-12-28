@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "id": "directory:example",
+  "kind": "directory",
+  "name": "Example Directory",
+  "url": "https://directory.example.com",
+  "topics": ["developer tools"],
+  "accepts": ["saas", "web-app", "mcp-server"],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://directory.example.com/submit",
+    "fields": [{ "name": "tagline", "max": 60 }, { "name": "description", "min": 20, "max": 200 }]
+  },
+  "policy": { "generatedText": "disclose" },
+  "review": { "days": 7, "source": "https://directory.example.com/faq", "readAt": "2026-11-20" },
+  "cost": "freemium",
+  "verifiedAt": "2026-11-20"
+}

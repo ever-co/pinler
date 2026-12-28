@@ -1,0 +1,2500 @@
+{
+  "components": {
+    "schemas": {
+      "AuditCampaign": {
+        "description": "The audits with the scope of the anchor.",
+        "properties": {
+          "anchorRunId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CampaignItem"
+            },
+            "type": "array"
+          },
+          "limit": {
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "offset": {
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/AuditScope"
+          }
+        },
+        "required": [
+          "anchorRunId",
+          "scope",
+          "limit",
+          "offset",
+          "hasMore",
+          "items"
+        ],
+        "type": "object"
+      },
+      "AuditComparison": {
+        "description": "Two audits compared page by page.",
+        "properties": {
+          "baseline": {
+            "$ref": "#/components/schemas/AuditSummary"
+          },
+          "current": {
+            "$ref": "#/components/schemas/AuditSummary"
+          },
+          "limit": {
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "offset": {
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "pages": {
+            "items": {
+              "$ref": "#/components/schemas/PageChange"
+            },
+            "type": "array"
+          },
+          "totalPages": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "baseline",
+          "current",
+          "limit",
+          "offset",
+          "totalPages",
+          "pages"
+        ],
+        "type": "object"
+      },
+      "AuditHistory": {
+        "description": "A page of the history.",
+        "properties": {
+          "hasMore": {
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AuditSummary"
+            },
+            "type": "array"
+          },
+          "limit": {
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "offset": {
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "limit",
+          "offset",
+          "hasMore",
+          "items"
+        ],
+        "type": "object"
+      },
+      "AuditScope": {
+        "description": "What an audit covered: where it began, how it found pages, how many it could read.",
+        "properties": {
+          "discovery": {
+            "description": "`sitemaps` or `links`.",
+            "type": "string"
+          },
+          "pageLimit": {
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "series": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sitemapUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "startUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "startUrl",
+          "discovery"
+        ],
+        "type": "object"
+      },
+      "AuditSummary": {
+        "description": "One audit, as the history lists it.",
+        "properties": {
+          "coverage": {
+            "description": "`unavailable`, `partial` or `recorded-scope`.",
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "findings": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "inspected": {
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "remaining": {
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "scope": {
+            "$ref": "#/components/schemas/AuditScope"
+          },
+          "status": {
+            "description": "`running`, `completed` or `failed`.",
+            "type": "string"
+          },
+          "unavailable": {
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "createdAt",
+          "status",
+          "scope",
+          "coverage",
+          "reasons"
+        ],
+        "type": "object"
+      },
+      "CampaignComparison": {
+        "description": "The counts of one audit of a campaign against the audit before it.",
+        "properties": {
+          "baselineRunId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "comparablePages": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "newlyReported": {
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "noLongerReported": {
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "unknown": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "baselineRunId",
+          "comparablePages",
+          "unknown"
+        ],
+        "type": "object"
+      },
+      "CampaignItem": {
+        "description": "One audit of a campaign.",
+        "properties": {
+          "comparison": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CampaignComparison"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "coverage": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "findingCount": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "inspectedPages": {
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "runId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "runId",
+          "createdAt",
+          "status",
+          "coverage"
+        ],
+        "type": "object"
+      },
+      "CrawlInput": {
+        "additionalProperties": false,
+        "description": "How to crawl a site. Every field may be left out.",
+        "properties": {
+          "deepest": {
+            "description": "The most links from the start: 20 when left out.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "exclude": {
+            "description": "No address that fits one of these patterns.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "include": {
+            "description": "Only addresses that fit one of these patterns, `*` for any text and `$` for the end.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "mostPages": {
+            "description": "The most pages to read: 500 when left out.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "parallel": {
+            "description": "Requests to one host at once: 2 when left out.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "pauseMs": {
+            "description": "The pause between two requests to one host in milliseconds: 500 when left out.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "readsSitemaps": {
+            "description": "Whether the pages the sitemaps name are read too: yes when left out.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "start": {
+            "description": "The first address. Without it: the home page of the project's domain.",
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "withNamesBelow": {
+            "description": "Whether the other names below the domain, such as its blog, belong to the site: no when left out.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "CrawlView": {
+        "description": "One crawl.",
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "endedAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "errors": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "health": {
+            "description": "From 0 to 100, once the crawl is over.",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "message": {
+            "description": "Why it failed.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notices": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "pages": {
+            "description": "Addresses read so far.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/Plan"
+          },
+          "projectId": {
+            "format": "uuid",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "start": {
+            "type": "string"
+          },
+          "state": {
+            "description": "`running`, `paused`, `stopping`, `done`, `stopped` or `failed`.",
+            "type": "string"
+          },
+          "warnings": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "start",
+          "state",
+          "plan",
+          "pages",
+          "errors",
+          "warnings",
+          "notices",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "FindingChange": {
+        "description": "One finding of a page in two audits.",
+        "properties": {
+          "baselineEvidence": {
+            "items": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "currentEvidence": {
+            "items": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "key": {
+            "type": "string"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "description": "`both`, `no-longer-reported`, `newly-reported` or `unknown`.",
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "state",
+          "baselineEvidence",
+          "currentEvidence"
+        ],
+        "type": "object"
+      },
+      "GroupCount": {
+        "description": "The issues of one group in the last crawl.",
+        "properties": {
+          "errors": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "group": {
+            "type": "string"
+          },
+          "notices": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "warnings": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "group",
+          "errors",
+          "warnings",
+          "notices"
+        ],
+        "type": "object"
+      },
+      "HealthPoint": {
+        "description": "One point of the trend.",
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "crawl": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "errors": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "health": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "notices": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "pages": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "warnings": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "crawl",
+          "at",
+          "pages",
+          "errors",
+          "warnings",
+          "notices"
+        ],
+        "type": "object"
+      },
+      "IssueFix": {
+        "description": "How to fix one issue, for a person and for an agent.",
+        "properties": {
+          "fix": {
+            "description": "How to fix it.",
+            "type": "string"
+          },
+          "issue": {
+            "$ref": "#/components/schemas/IssueRow"
+          },
+          "prompt": {
+            "description": "A task to give an agent that can change the site: the page, what was found, what to do and what to expect.",
+            "type": "string"
+          },
+          "why": {
+            "description": "Why it matters.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue",
+          "why",
+          "fix",
+          "prompt"
+        ],
+        "type": "object"
+      },
+      "IssueList": {
+        "description": "A page of the issues.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/IssueRow"
+            },
+            "type": "array"
+          },
+          "total": {
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total",
+          "items"
+        ],
+        "type": "object"
+      },
+      "IssueRow": {
+        "description": "One issue with what its rule says.",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "change": {
+            "description": "`new`, `open` or `fixed`, against the crawl before.",
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "group": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "key": {
+            "description": "Rule, page and part: the same in every crawl.",
+            "type": "string"
+          },
+          "part": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "related": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "severity": {
+            "description": "`error`, `warning` or `notice`.",
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "rule",
+          "severity",
+          "address",
+          "evidence",
+          "related",
+          "change"
+        ],
+        "type": "object"
+      },
+      "LinkIdea": {
+        "description": "A link that could help a page.",
+        "properties": {
+          "from": {
+            "description": "The page that could link.",
+            "format": "uri",
+            "type": "string"
+          },
+          "shared": {
+            "description": "The words their titles share.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "to": {
+            "description": "The page it could link to, which few pages link to.",
+            "format": "uri",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "shared"
+        ],
+        "type": "object"
+      },
+      "LinkRow": {
+        "description": "A link of one page.",
+        "properties": {
+          "address": {
+            "description": "The other end: where the link goes, or the page it comes from.",
+            "type": "string"
+          },
+          "anchor": {
+            "type": "string"
+          },
+          "inside": {
+            "type": "boolean"
+          },
+          "nofollow": {
+            "type": "boolean"
+          },
+          "place": {
+            "description": "`body`, `navigation`, `header`, `footer` or `aside`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "address",
+          "anchor",
+          "place",
+          "nofollow",
+          "inside"
+        ],
+        "type": "object"
+      },
+      "PageChange": {
+        "description": "One address in two audits.",
+        "properties": {
+          "baseline": {
+            "description": "`inspected`, `unavailable`, `discovered` or `unobserved`.",
+            "type": "string"
+          },
+          "current": {
+            "type": "string"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/FindingChange"
+            },
+            "type": "array"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "baseline",
+          "current",
+          "findings"
+        ],
+        "type": "object"
+      },
+      "PageDetail": {
+        "description": "One page with its links and its issues.",
+        "properties": {
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/IssueRow"
+            },
+            "type": "array"
+          },
+          "linksIn": {
+            "items": {
+              "$ref": "#/components/schemas/LinkRow"
+            },
+            "type": "array"
+          },
+          "linksOut": {
+            "items": {
+              "$ref": "#/components/schemas/LinkRow"
+            },
+            "type": "array"
+          },
+          "page": {
+            "$ref": "#/components/schemas/PageRow"
+          }
+        },
+        "required": [
+          "page",
+          "linksOut",
+          "linksIn",
+          "issues"
+        ],
+        "type": "object"
+      },
+      "PageList": {
+        "description": "A page of the pages table.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PageRow"
+            },
+            "type": "array"
+          },
+          "total": {
+            "description": "Pages that fit the filters.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total",
+          "items"
+        ],
+        "type": "object"
+      },
+      "PageRow": {
+        "description": "One address a crawl read.",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "asked": {
+            "type": "string"
+          },
+          "bytes": {
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "depth": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "firstByteMs": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "linksIn": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "linksOut": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "outcome": {
+            "description": "`read`, `not_html`, `refused`, `leads_away`, `redirect_loop`, `too_many_redirects`, `redirected`,\n`broken_redirect`, `robots_refused` or `no_answer`.",
+            "type": "string"
+          },
+          "place": {
+            "description": "Its place in the crawl.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "status": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "words": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "place",
+          "asked",
+          "address",
+          "outcome",
+          "words",
+          "linksOut",
+          "linksIn"
+        ],
+        "type": "object"
+      },
+      "Plan": {
+        "description": "How a person wants a site crawled.",
+        "properties": {
+          "deepest": {
+            "description": "The most links from the start.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "exclude": {
+            "description": "No address that fits one of these patterns.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "include": {
+            "description": "Only addresses that fit one of these patterns, `*` for any text and `$` for the end. Empty: every address.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "mostPages": {
+            "description": "The most pages to read.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "parallel": {
+            "description": "Requests to one host at once.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "pauseMs": {
+            "description": "The pause between two requests to one host, in milliseconds.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "readsSitemaps": {
+            "description": "Whether the pages the sitemaps name are read too.",
+            "type": "boolean"
+          },
+          "start": {
+            "description": "The first address.",
+            "format": "uri",
+            "type": "string"
+          },
+          "withNamesBelow": {
+            "description": "Whether the other names below the host of the start belong to the site, such as `blog.` of the start's host.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "start",
+          "mostPages",
+          "deepest",
+          "parallel",
+          "pauseMs",
+          "readsSitemaps"
+        ],
+        "type": "object"
+      },
+      "RuleView": {
+        "description": "One rule of the site audit.",
+        "properties": {
+          "fix": {
+            "description": "How to fix it.",
+            "type": "string"
+          },
+          "group": {
+            "description": "`answers`, `redirects`, `indexing`, `titles`, `descriptions`, `headings`, `content`, `links`, `images`,\n`languages`, `sitemaps`, `data`, `speed` or `experience`.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Its id, the same in every crawl.",
+            "type": "string"
+          },
+          "reach": {
+            "description": "`page` when it looks at one page, `site` when it compares pages.",
+            "type": "string"
+          },
+          "severity": {
+            "description": "`error`, `warning` or `notice`.",
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "why": {
+            "description": "Why it matters.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "group",
+          "severity",
+          "reach",
+          "title",
+          "why",
+          "fix"
+        ],
+        "type": "object"
+      },
+      "SiteHealth": {
+        "description": "The health of a project's site.",
+        "properties": {
+          "formula": {
+            "description": "How the health is counted.",
+            "type": "string"
+          },
+          "groups": {
+            "description": "The issues of the last crawl by group.",
+            "items": {
+              "$ref": "#/components/schemas/GroupCount"
+            },
+            "type": "array"
+          },
+          "last": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CrawlView",
+                "description": "The last crawl that ended, and the one that runs, if any."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "running": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CrawlView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "trend": {
+            "description": "The crawls that ended, the oldest first, at most the last 30.",
+            "items": {
+              "$ref": "#/components/schemas/HealthPoint"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "formula",
+          "trend",
+          "groups"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Audits",
+    "version": "1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/v1/audit-rules": {
+      "get": {
+        "description": "Every rule of the sets of rules that are on for the workspace: its group, severity, why it matters and how to fix it.",
+        "operationId": "listAuditRules",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RuleView"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "The rules, by id."
+          }
+        },
+        "summary": "List the rules of the site audit",
+        "x-pinler-policy": {
+          "access": {
+            "audience": "members",
+            "browser": true,
+            "credential": "required",
+            "integration_access": "read",
+            "open_to_viewers": false
+          },
+          "origins": "own",
+          "rate": "standard",
+          "request_key": {
+            "on_repeat": "none"
+          }
+        },
+        "x-pinler-tool": {
+          "description": "List the rules of the site audit with their group, severity, why they matter and how to fix them.",
+          "hints": {
+            "read_only": true
+          },
+          "name": "list_audit_rules",
+          "outside_text": false,
+          "refusal": "api"
+        }
+      }
+    },
+    "/v1/crawls/{crawlId}": {
+      "delete": {
+        "description": "Its pages, links and issues go with it. The next crawl is compared with the one before it.",
+        "operationId": "deleteCrawl",
+        "parameters": [
+          {
+            "description": "The crawl.",
+            "in": "path",
+            "name": "crawlId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrawlView"
+                }
+              }
+            },
+            "description": "The crawl that was deleted."
+          }
+        },
+        "summary": "Delete a crawl that is over",
+        "x-pinler-policy": {
+          "access": {
+            "audience": "members",
+            "browser": true,
+            "credential": "required",
+            "demo_unavailable": "The demo does not crawl outside sites. Open your own workspace to audit your site.",
+            "open_to_viewers": false
+          },
+          "origins": "own",
+          "rate": "standard",
+          "request_key": {
+            "on_repeat": "none"
+          }
+        },
+        "x-pinler-tool": {
+          "change": {
+            "read_by": "get_crawl",
+            "shows": [
+              {
+                "label": "Site",
+                "path": "start"
+              },
+              {
+                "label": "Started",
+                "path": "createdAt"
+              },
+              {
+                "label": "State until now",
+                "path": "state"
+              }
+            ],
+            "words": "Deletes this crawl with its pages and issues."
+          },
+          "description": "Delete a crawl that is over, with its pages and issues. Ask the person first.",
+          "hints": {
+            "destructive": true,
+            "idempotent": false,
+            "open_world": false,
+            "read_only": false
+          },
+          "name": "delete_crawl",
+          "refusal": "api"
+        }
+      },
+      "get": {
+        "operationId": "getCrawl",
+        "parameters": [
+          {
+            "description": "The crawl.",
+            "in": "path",
+            "name": "crawlId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrawlView"
+                }
+              }
+            },
+            "description": "The crawl."
+          }
+        },
+        "summary": "Read one crawl",
+        "x-pinler-policy": {
+          "access": {
+            "audience": "members",
+            "browser": true,
+            "credential": "required",
+            "integration_access": "read",
+            "open_to_viewers": false
+          },
+          "origins": "own",
+          "rate": "standard",
+          "request_key": {
+            "on_repeat": "none"
+          }
+        },
+        "x-pinler-tool": {
+          "description": "Read one crawl: its state, the pages read so far, its health and issue counts once it is over.",
+          "hints": {
+            "read_only": true
+          },
+          "name": "get_crawl",
+          "refusal": "api"
+        }
+      }
+    },
+    "/v1/crawls/{crawlId}/issues": {
+      "get": {
+        "description": "Each issue names its rule, its page and what was found. Without a filter of the change: the new and open ones.",
+        "operationId": "listCrawlIssues",
+        "parameters": [
+          {
+            "description": "The crawl.",
+            "in": "path",
+            "name": "crawlId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only issues of this rule.",
+            "in": "query",
+            "name": "rule",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only issues of the rules of this group.",
+            "in": "query",
+            "name": "group",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only issues of this severity.",
+            "in": "query",
+            "name": "severity",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only `new`, `open` or `fixed` issues. Without it: new and open.",
+            "in": "query",
+            "name": "change",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only issues of this page.",
+            "in": "query",
+            "name": "address",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "How many entries to return",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer",
+              "x-as-sent": true
+            }
+          },
+          {
+            "description": "How many entries to skip",
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer",
+              "x-as-sent": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssueList"
+                }
+              }
+            },
+            "description": "The issues that fit, errors first, with their number."
+          }
+        },
+        "summary": "List the issues a crawl found",
+        "x-pinler-policy": {
+          "access": {
+            "audience": "members",
+            "browser": true,
+            "credential": "required",
+            "integration_access": "read",
+            "open_to_viewers": false
+          },
+          "origins": "own",
+          "rate": "standard",
+          "request_key": {
+            "on_repeat": "none"
+          }
+        },
+        "x-pinler-tool": {
+          "description": "List the issues a crawl found, errors first: rule, page, evidence, and whether each is new, open or fixed against the crawl before. Filter by rule, group, severity, change or page.",
+          "hints": {
+            "read_only": true
+          },
+          "name": "list_crawl_issues",
+          "refusal": "api"
+        }
+      }
+    },
+    "/v1/crawls/{crawlId}/issues/fix": {
+      "get": {
+        "description": "What the rule says about it, and a ready task for an agent that can change the site.",
+        "operationId": "getIssueFix",
+        "parameters": [
+          {
+            "description": "The crawl.",
+            "in": "path",
+            "name": "crawlId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The key of the issue.",
+            "in": "query",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssueFix"
+                }
+              }
+            },
+            "description": "Why it matters, how to fix it, and the task for an agent."
+          }
+        },
+        "summary": "How to fix one issue",
+        "x-pinler-policy": {
+          "access": {
+            "audience": "members",
+            "browser": true,
+            "credential": "required",
+            "integration_access": "read",
+            "open_to_viewers": false
+          },
+          "origins": "own",
+          "rate": "standard",
+          "request_key": {
+            "on_repeat": "none"
+          }
+        },
+        "x-pinler-tool": {
+          "description": "Read how to fix one issue: why it matters, how to fix it, and a ready task with the page and the evidence. Use the task when you can change the site.",
+          "hints": {
+            "read_only": true
+          },
+          "name": "get_issue_fix",
+          "refusal": "api"
+        }
+      }
+    },
+    "/v1/crawls/{crawlId}/link-ideas": {
+      "get": {
+        "description": "For every page that may be shown in search results and that fewer than two pages link to: pages about the same\nthing, by the words of their titles, that could link to it. They are found when the crawl ends.",
+        "operationId": "listInternalLinkIdeas",
+        "parameters": [
+          {
+            "description": "The crawl.",
+            "in": "path",
+            "name": "crawlId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only the ideas of the page at this address that could link.",
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only the ideas of the page at this address that could be linked to.",
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "How many entries to return",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer",
+              "x-as-sent": true
+            }
+          },
+          {
+            "description": "How many entries to skip",
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer",
+              "x-as-sent": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/LinkIdea"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "The ideas: the page that could link, the page it could link to, and the words they share."
+          }
+        },
+        "summary": "Ideas for links within the site",
+        "x-pinler-policy": {
+          "access": {
+            "audience": "members",
+            "browser": true,
+            "credential": "required",
+            "integration_access": "read",
+            "open_to_viewers": false
+          },
+          "origins": "own",
+          "rate": "standard",
+          "request_key": {
+            "on_repeat": "none"
+          }
+        },
+        "x-pinler-tool": {
+          "description": "List ideas for links within the site: pages that few pages link to, and pages about the same thing that could link to them.",
+          "hints": {
+            "read_only": true
+          },
+          "name": "list_internal_link_ideas",
+          "refusal": "api"
+        }
+      }
+    },
+    "/v1/crawls/{crawlId}/pages": {
+      "get": {
+        "operationId": "listCrawlPages",
+        "parameters": [
+          {
+            "description": "The crawl.",
+            "in": "path",
+            "name": "crawlId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "A piece of the address or the title.",
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only pages with this outcome.",
+            "in": "query",
+            "name": "outcome",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only pages with this status.",
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "schema": {
+              "description": "How the pages table is sorted.",
+              "enum": [
+                "place",
+                "slowest",
+                "fewestWords",
+                "fewestLinksIn",
+                "deepest"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "How many entries to return",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer",
+              "x-as-sent": true
+            }
+          },
+          {
+            "description": "How many entries to skip",
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer",
+              "x-as-sent": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageList"
+                }
+              }
+            },
+            "description": "The pages that fit, with their number."
+          }
+        },
+        "summary": "List the pages a crawl read",
+        "x-pinler-policy": {
+          "access": {
+            "audience": "members",
+            "browser": true,
+            "credential": "required",
+            "integration_access": "read",
+            "open_to_viewers": false
+          },
+          "origins": "own",
+          "rate": "standard",
+          "request_key": {
+            "on_repeat": "none"
+          }
+        },
+        "x-pinler-tool": {
+          "description": "List the pages a crawl read: status, title, words, depth, links in and out, time to the first byte. Filter by a piece of the address or title, outcome or status; sort by slowest, fewestWords, fewestLinksIn or deepest.",
+          "hints": {
+            "read_only": true
+          },
+          "name": "list_crawl_pages",
+          "refusal": "api"
+        }
+      }
+    },
+    "/v1/crawls/{crawlId}/pages/{place}": {
+      "get": {
+        "operationId": "getCrawlPage",
+        "parameters": [
+          {
+            "description": "The crawl.",
+            "in": "path",
+            "name": "crawlId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The place of the page in the crawl.",
+            "in": "path",
+            "name": "place",
+            "required": true,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageDetail"
+                }
+              }
+            },
+            "description": "The page, the links on it, the pages that link to it, its issues."
+          }
+        },
+        "summary": "Read one page of a crawl with its links and issues",
+        "x-pinler-policy": {
+          "access": {
+            "audience": "members",
+            "browser": true,
+            "credential": "required",
+            "integration_access": "read",
+            "open_to_viewers": false
+          },
+          "origins": "own",
+          "rate": "standard",
+          "request_key": {
+            "on_repeat": "none"
+          }
+        },
+        "x-pinler-tool": {
+          "description": "Read one page of a crawl with the links on it, the pages that link to it and its issues.",
+          "hints": {
+            "read_only": true
+          },
+          "name": "get_crawl_page",
+          "refusal": "api"
+        }
+      }
+    },
+    "/v1/crawls/{crawlId}/pause": {
+      "post": {
+        "description": "The round that runs ends and writes its pages. Resume goes on where it stopped.",
+        "operationId": "pauseCrawl",
+        "parameters": [
+          {
+            "description": "The crawl.",
+            "in": "path",
+            "name": "crawlId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrawlView"
+                }
+              }
+            },
+            "description": "The crawl, paused."
+          }
+        },
+        "summary": "Pause a crawl",
+        "x-pinler-policy": {
+          "access": {
+            "audience": "members",
+            "browser": true,
+            "credential": "required",
+            "demo_unavailable": "The demo does not crawl outside sites. Open your own workspace to audit your site.",
+            "open_to_viewers": false
+          },
+          "origins": "own",
+          "rate": "standard",
+          "request_key": {
+            "on_repeat": "none"
+          }
+        },
+        "x-pinler-tool": {
+          "body": "empty-object",
+          "change": {
+            "read_by": "get_crawl",
+            "shows": [
+              {
+                "label": "Site",
+                "path": "start"
+              },
+              {
+                "label": "Started",
+                "path": "createdAt"
+              },
+              {
+                "label": "State until now",
+                "path": "state"
+              }
+            ],
+            "words": "Pauses this crawl."
+          },
+          "description": "Pause a running crawl. resume_crawl goes on where it stopped.",
+          "hints": {
+            "destructive": false,
+            "idempotent": true,
+            "open_world": false,
+            "read_only": false
+          },
+          "input": {
+            "rename": {
+              "path.crawlId": "crawlId"
+            }
+          },
+          "name": "pause_crawl",
+          "refusal": "api",
+          "undone_by": {
+            "tool": "resume_crawl"
+          }
+        }
+      }
+    },
+    "/v1/crawls/{crawlId}/resume": {
+      "post": {
+        "operationId": "resumeCrawl",
+        "parameters": [
+          {
+            "description": "The crawl.",
+            "in": "path",
+            "name": "crawlId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrawlView"
+                }
+              }
+            },
+            "description": "The crawl, running again."
+          }
+        },
+        "summary": "Resume a paused crawl",
+        "x-pinler-policy": {
+          "access": {
+            "audience": "members",
+            "browser": true,
+            "credential": "required",
+            "demo_unavailable": "The demo does not crawl outside sites. Open your own workspace to audit your site.",
+            "open_to_viewers": false
+          },
+          "origins": "own",
+          "rate": "standard",
+          "request_key": {
+            "on_repeat": "none"
+          }
+        },
+        "x-pinler-tool": {
+          "body": "empty-object",
+          "change": {
+            "read_by": "get_crawl",
+            "shows": [
+              {
+                "label": "Site",
+                "path": "start"
+              },
+              {
+                "label": "Started",
+                "path": "createdAt"
+              },
+              {
+                "label": "State until now",
+                "path": "state"
+              }
+            ],
+            "words": "Goes on with this crawl."
+          },
+          "description": "Resume a paused crawl.",
+          "hints": {
+            "destructive": false,
+            "idempotent": true,
+            "open_world": false,
+            "read_only": false
+          },
+          "input": {
+            "rename": {
+              "path.crawlId": "crawlId"
+            }
+          },
+          "name": "resume_crawl",
+          "refusal": "api",
+          "undone_by": {
+            "tool": "pause_crawl"
+          }
+        }
+      }
+    },
+    "/v1/crawls/{crawlId}/stop": {
+      "post": {
+        "description": "No more pages are read. The issues are found for the pages it read, and it ends as stopped.",
+        "operationId": "stopCrawl",
+        "parameters": [
+          {
+            "description": "The crawl.",
+            "in": "path",
+            "name": "crawlId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrawlView"
+                }
+              }
+            },
+            "description": "The crawl, stopping."
+          }
+        },
+        "summary": "Stop a crawl",
+        "x-pinler-policy": {
+          "access": {
+            "audience": "members",
+            "browser": true,
+            "credential": "required",
+            "demo_unavailable": "The demo does not crawl outside sites. Open your own workspace to audit your site.",
+            "open_to_viewers": false
+          },
+          "origins": "own",
+          "rate": "standard",
+          "request_key": {
+            "on_repeat": "none"
+          }
+        },
+        "x-pinler-tool": {
+          "body": "empty-object",
+          "change": {
+            "read_by": "get_crawl",
+            "shows": [
+              {
+                "label": "Site",
+                "path": "start"
+              },
+              {
+                "label": "Started",
+                "path": "createdAt"
+              },
+              {
+                "label": "State until now",
+                "path": "state"
+              }
+            ],
+            "words": "Stops this crawl."
+          },
+          "description": "Stop a crawl. Its issues are found for the pages it read.",
+          "hints": {
+            "destructive": false,
+            "idempotent": true,
+            "open_world": false,
+            "read_only": false
+          },
+          "input": {
+            "rename": {
+              "path.crawlId": "crawlId"
+            }
+          },
+          "name": "stop_crawl",
+          "refusal": "api"
+        }
+      }
+    },
+    "/v1/projects/{id}/audit-campaign": {
+      "get": {
+        "description": "Every audit with the scope of the anchor, newest first. A completed one is compared with the newest earlier\ncompleted audit of the campaign inside the dates.",
+        "operationId": "getAuditCampaign",
+        "parameters": [
+          {
+            "description": "The project.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The audit whose scope makes the campaign.",
+            "in": "query",
+            "name": "anchorRunId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The first day, YYYY-MM-DD in UTC.",
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The last day, YYYY-MM-DD in UTC.",
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "description": "From 1 to 50, 10 when left out.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Audits before the first one.",
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "format": "int64",
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditCampaign"
+                }
+              }
+            },
+            "description": "A page of the campaign."
+          }
+        },
+        "summary": "Read the campaign of an audit",
+        "x-pinler-policy": {
+          "access": {
+            "audience": "members",
+            "browser": true,
+            "credential": "required",
+            "integration_access": "read",
+            "open_to_viewers": false
+          },
+          "origins": "own",
+          "rate": "standard",
+          "request_key": {
+            "on_repeat": "none"
+          }
+        },
+        "x-pinler-tool": {
+          "description": "Read coverage and finding changes across stored audits matching the anchor run’s scope. Dates are inclusive UTC run dates. Use compare_audit_findings on a returned pair for its page evidence.",
+          "hints": {
+            "read_only": true
+          },
+          "input": {
+            "rename": {
+              "path.id": "projectId"
+            }
+          },
+          "name": "get_audit_campaign",
+          "refusal": "api"
+        }
+      }
+    },
+    "/v1/projects/{id}/audit-history": {
+      "get": {
+        "description": "Newest first. `from` and `to` are calendar days in UTC, both included.",
+        "operationId": "listAuditHistory",
+        "parameters": [
+          {
+            "description": "The project.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The first day, YYYY-MM-DD in UTC.",
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The last day, YYYY-MM-DD in UTC.",
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "description": "From 1 to 50, 10 when left out.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Audits before the first one.",
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "format": "int64",
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditHistory"
+                }
+              }
+            },
+            "description": "A page of audits."
+          }
+        },
+        "summary": "List a project's saved audits",
+        "x-pinler-policy": {
+          "access": {
+            "audience": "members",
+            "browser": true,
+            "credential": "required",
+            "integration_access": "read",
+            "open_to_viewers": false
+          },
+          "origins": "own",
+          "rate": "standard",
+          "request_key": {
+            "on_repeat": "none"
+          }
+        },
+        "x-pinler-tool": {
+          "description": "Read a project’s saved audit timeline, measured scope and page findings. Optional dates are inclusive UTC run dates.",
+          "hints": {
+            "read_only": true
+          },
+          "input": {
+            "rename": {
+              "path.id": "projectId"
+            }
+          },
+          "name": "list_audit_history",
+          "refusal": "api"
+        }
+      }
+    },
+    "/v1/projects/{id}/audit-history/{baselineId}/compare/{currentId}": {
+      "get": {
+        "description": "One entry per address of either audit, in the order of the addresses, with the state of the page in each audit and\nthe findings of both.",
+        "operationId": "compareAuditHistory",
+        "parameters": [
+          {
+            "description": "The project.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The earlier audit.",
+            "in": "path",
+            "name": "baselineId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The later audit.",
+            "in": "path",
+            "name": "currentId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pages, from 1 to 50, 10 when left out.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Pages before the first one.",
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "format": "int64",
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditComparison"
+                }
+              }
+            },
+            "description": "Both audits and a page of addresses."
+          }
+        },
+        "summary": "Compare two audits of the same scope",
+        "x-pinler-policy": {
+          "access": {
+            "audience": "members",
+            "browser": true,
+            "credential": "required",
+            "integration_access": "read",
+            "open_to_viewers": false
+          },
+          "origins": "own",
+          "rate": "standard",
+          "request_key": {
+            "on_repeat": "none"
+          }
+        },
+        "x-pinler-tool": {
+          "description": "Compare two same-scope archived audits and return per-page findings with run observation indices.",
+          "hints": {
+            "read_only": true
+          },
+          "input": {
+            "rename": {
+              "path.id": "projectId"
+            }
+          },
+          "name": "compare_audit_findings",
+          "refusal": "api"
+        }
+      }
+    },
+    "/v1/projects/{id}/crawls": {
+      "get": {
+        "operationId": "listCrawls",
+        "parameters": [
+          {
+            "description": "The project.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "How many entries to return",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer",
+              "x-as-sent": true
+            }
+          },
+          {
+            "description": "How many entries to skip",
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer",
+              "x-as-sent": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CrawlView"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "The crawls, the newest first."
+          }
+        },
+        "summary": "List the crawls of a project",
+        "x-pinler-policy": {
+          "access": {
+            "audience": "members",
+            "browser": true,
+            "credential": "required",
+            "integration_access": "read",
+            "open_to_viewers": false
+          },
+          "origins": "own",
+          "rate": "standard",
+          "request_key": {
+            "on_repeat": "none"
+          }
+        },
+        "x-pinler-tool": {
+          "description": "List the crawls of a project's site, the newest first, with their state, health and issue counts.",
+          "hints": {
+            "read_only": true
+          },
+          "input": {
+            "rename": {
+              "path.id": "projectId"
+            }
+          },
+          "name": "list_crawls",
+          "refusal": "api"
+        }
+      },
+      "post": {
+        "description": "Reads the rules for crawlers and the sitemaps, then the pages, in rounds that go on after a restart. One crawl of a\nworkspace runs at a time.",
+        "operationId": "startCrawl",
+        "parameters": [
+          {
+            "description": "The project.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CrawlInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrawlView"
+                }
+              }
+            },
+            "description": "The crawl, running."
+          }
+        },
+        "summary": "Start a crawl of a project's site",
+        "x-pinler-policy": {
+          "access": {
+            "audience": "members",
+            "browser": true,
+            "credential": "required",
+            "demo_unavailable": "The demo does not crawl outside sites. Open your own workspace to audit your site.",
+            "open_to_viewers": false
+          },
+          "origins": "own",
+          "rate": "standard",
+          "request_key": {
+            "on_repeat": "none"
+          }
+        },
+        "x-pinler-tool": {
+          "description": "Start a site audit: crawl the site of a project and find its problems. Give a start address, the most pages (up to 10,000), include and exclude patterns, or leave them out. One crawl of a workspace runs at a time; read it with get_crawl.",
+          "hints": {
+            "destructive": false,
+            "idempotent": false,
+            "open_world": true,
+            "read_only": false
+          },
+          "input": {
+            "rename": {
+              "path.id": "projectId"
+            }
+          },
+          "name": "start_crawl",
+          "refusal": "api",
+          "undone_by": {
+            "tool": "delete_crawl",
+            "with": {
+              "crawlId": {
+                "answer": "id"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/projects/{id}/site-health": {
+      "get": {
+        "operationId": "getSiteHealth",
+        "parameters": [
+          {
+            "description": "The project.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteHealth"
+                }
+              }
+            },
+            "description": "The formula, the last crawl, the trend and the issues by group."
+          }
+        },
+        "summary": "Read the health of a project's site",
+        "x-pinler-policy": {
+          "access": {
+            "audience": "members",
+            "browser": true,
+            "credential": "required",
+            "integration_access": "read",
+            "open_to_viewers": false
+          },
+          "origins": "own",
+          "rate": "standard",
+          "request_key": {
+            "on_repeat": "none"
+          }
+        },
+        "x-pinler-tool": {
+          "description": "Read the health of a project's site from 0 to 100 with its formula, the trend over the last crawls and the issues by group.",
+          "hints": {
+            "read_only": true
+          },
+          "input": {
+            "rename": {
+              "path.id": "projectId"
+            }
+          },
+          "name": "get_site_health",
+          "refusal": "api"
+        }
+      }
+    }
+  }
+}

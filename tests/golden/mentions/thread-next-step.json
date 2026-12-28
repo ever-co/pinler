@@ -1,0 +1,24 @@
+{
+"from": ["apps/api/src/outreach.ts"],
+"cases": [
+{"test":"apps/api/test/outreach.test.mjs: every state names the next step to take","input":["sent"],"output":"This prospect already has a thread waiting for an answer. Prepare a follow-up in it once one is due."},
+{"test":"apps/api/test/outreach.test.mjs: every state names the next step to take","input":["replied"],"output":"This prospect answered in its thread. Draft an answer there."},
+{"test":"apps/api/test/outreach.test.mjs: every state names the next step to take","input":["needs-you"],"output":"This prospect answered with a request only you can decide. Answer it yourself from your mail app, then set the thread's state."},
+{"test":"apps/api/test/outreach.test.mjs: every state names the next step to take","input":["agreed"],"output":"This prospect agreed in its thread. There is nothing more to send."},
+{"test":"apps/api/test/outreach.test.mjs: every state names the next step to take","input":["live"],"output":"This prospect's page carries the mention. There is nothing more to send."},
+{"test":"apps/api/test/outreach.test.mjs: every state names the next step to take","input":["removed"],"output":"This prospect's page no longer carries the mention. Answer them yourself from your mail app, then set the thread's state."},
+{"test":"apps/api/test/outreach.test.mjs: every state names the next step to take","input":["declined"],"output":"This prospect declined in its thread. Change the thread's state if they change their mind."},
+{"test":"apps/api/test/outreach.test.mjs: every state names the next step to take","input":["no-answer"],"output":"This prospect's thread got no answer. Record their reply in it if one comes."},
+{"test":"apps/api/test/outreach.test.mjs: every state names the next step to take","input":["redirected"],"output":"This prospect's thread was redirected to another address. Use the pitch it opened."},
+{"input":["sent"],"output":"This prospect already has a thread waiting for an answer. Prepare a follow-up in it once one is due."},
+{"input":["replied"],"output":"This prospect answered in its thread. Draft an answer there."},
+{"input":["needs-you"],"output":"This prospect answered with a request only you can decide. Answer it yourself from your mail app, then set the thread's state."},
+{"input":["agreed"],"output":"This prospect agreed in its thread. There is nothing more to send."},
+{"input":["live"],"output":"This prospect's page carries the mention. There is nothing more to send."},
+{"input":["removed"],"output":"This prospect's page no longer carries the mention. Answer them yourself from your mail app, then set the thread's state."},
+{"input":["declined"],"output":"This prospect declined in its thread. Change the thread's state if they change their mind."},
+{"input":["no-answer"],"output":"This prospect's thread got no answer. Record their reply in it if one comes."},
+{"input":["redirected"],"output":"This prospect's thread was redirected to another address. Use the pitch it opened."},
+{"input":["unknown"],"output":null}
+]
+}

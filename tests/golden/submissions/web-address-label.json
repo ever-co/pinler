@@ -1,0 +1,10 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"input":["github-pull-request"],"output":"Pull request address"},
+{"input":["github-issue"],"output":"Issue address"},
+{"input":["web-form"],"output":"Listing or confirmation address"},
+{"input":["registry-api"],"output":"Registry address"},
+{"input":["none"],"output":"Pull request address"}
+]
+}

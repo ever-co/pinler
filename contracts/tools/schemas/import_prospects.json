@@ -1,0 +1,43 @@
+{
+  "operationId": "importProspects",
+  "name": "import_prospects",
+  "description": "Add up to 200 page addresses or bare sites such as example.com, which stand for the whole site, with an optional note on where they came from. Lines that are not web addresses, blocked sites, the project's own sites and saved competitors come back refused with the reason.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "addresses": {
+        "minItems": 1,
+        "maxItems": 200,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "note": {
+        "type": "string",
+        "maxLength": 300
+      }
+    },
+    "required": [
+      "projectId",
+      "addresses"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

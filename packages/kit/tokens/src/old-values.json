@@ -1,0 +1,61 @@
+{
+  "from": [
+    "apps/web/src/app/globals.css",
+    "apps/web/src/components/sign-in-settings.module.css"
+  ],
+  "fonts": {
+    "font-sans": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+    "font-mono": "'SFMono-Regular', Consolas, monospace"
+  },
+  "scheme": "light dark",
+  "light": {
+    "bg": "#ffffff",
+    "surface": "#fafafa",
+    "subtle": "#f1f5f9",
+    "text": "#0f172a",
+    "secondary": "#475569",
+    "muted": "#626f82",
+    "border": "#dce2ea",
+    "ink": "#111318",
+    "on-ink": "#ffffff",
+    "accent": "#2453c7",
+    "tint": "#edf2ff",
+    "error": "#b91c1c",
+    "good": "#166534"
+  },
+  "dark": {
+    "bg": "#0f1419",
+    "surface": "#141a22",
+    "subtle": "#202936",
+    "text": "#e2e8f0",
+    "secondary": "#b0bac8",
+    "muted": "#9ca3af",
+    "border": "#334155",
+    "ink": "#ededed",
+    "on-ink": "#111318",
+    "accent": "#a8bfff",
+    "tint": "#1b2944",
+    "error": "#fca5a5",
+    "good": "#86efac"
+  },
+  "sizes": {
+    "text-size": "15px",
+    "text-line": "1.55",
+    "control-height": "40px",
+    "field-height": "42px",
+    "control-radius": "6px",
+    "panel-radius": "12px",
+    "focus-width": "2px",
+    "focus-offset": "3px",
+    "icon-size": "18px",
+    "icon-stroke": "1.75",
+    "sidebar-width": "244px"
+  },
+  "widths": [
+    480,
+    600,
+    760,
+    800,
+    1050
+  ]
+}

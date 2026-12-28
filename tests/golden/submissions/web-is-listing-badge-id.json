@@ -1,0 +1,8 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a listing badge links its image to the page that proves the listings","input":["plb_bbbbbbbbbbbbbbbbbbbbbb"],"output":true},
+{"test":"apps/web/tests/submissions.test.mjs: a listing badge links its image to the page that proves the listings","input":["plb_bbbbbbbbbbbbbbbbbbbbbb/../x"],"output":false},
+{"test":"apps/web/tests/submissions.test.mjs: a listing badge links its image to the page that proves the listings","input":["pssr_bbbbbbbbbbbbbbbbbbbbbb"],"output":false}
+]
+}

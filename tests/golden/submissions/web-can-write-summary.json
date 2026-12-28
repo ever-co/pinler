@@ -1,0 +1,9 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a connected model is offered only where the destination takes generated text","input":[null],"output":false},
+{"test":"apps/web/tests/submissions.test.mjs: a connected model is offered only where the destination takes generated text","input":[{"generatedText":"allowed"}],"output":true},
+{"test":"apps/web/tests/submissions.test.mjs: a connected model is offered only where the destination takes generated text","input":[{"generatedText":"disclose"}],"output":true},
+{"test":"apps/web/tests/submissions.test.mjs: a connected model is offered only where the destination takes generated text","input":[{"generatedText":"forbidden"}],"output":false}
+]
+}

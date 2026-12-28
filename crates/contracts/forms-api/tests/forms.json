@@ -1,0 +1,40 @@
+{
+  "forms": [
+    {
+      "form": {
+        "name": "Ask for a demo",
+        "state": "open",
+        "asks_for_an_address": true,
+        "choices": [
+          {
+            "field": "team",
+            "label": "How large is your team?",
+            "choices": [
+              { "id": "small", "label": "Up to 10" },
+              { "id": "large", "label": "More than 10" }
+            ]
+          }
+        ]
+      },
+      "shown": [
+        { "day": "2026-07-01", "times": 400 },
+        { "day": "2026-07-02", "times": 12 }
+      ],
+      "answers": [
+        {
+          "is": "honest",
+          "at": "2026-07-01T09:12:00Z",
+          "contact": "0193a000-0000-7000-8000-000000000001",
+          "arrival": { "marks": { "source": "march-news" }, "host": "directory.example", "path": "/f/demo-0123456789" },
+          "values": [
+            { "field": "name", "label": "Your name", "value": { "text": "Ben Okafor" } },
+            { "field": "team", "label": "How large is your team?", "value": { "choices": ["small"] } },
+            { "field": "call", "label": "Call me", "value": { "tick": true } }
+          ]
+        },
+        { "is": "spam", "at": "2026-07-01T10:00:00Z" }
+      ]
+    },
+    { "form": { "name": "Get our news", "state": "planned", "asks_for_an_address": true } }
+  ]
+}

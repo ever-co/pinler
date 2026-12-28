@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:local-maps",
+  "kind": "directory",
+  "name": "Local Maps",
+  "url": "https://local-maps.example.com",
+  "description": "A directory of local businesses.",
+  "topics": [
+    "local business"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://local-maps.example.com/add-a-business"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-02-20",
+  "staleAfterDays": 60
+}

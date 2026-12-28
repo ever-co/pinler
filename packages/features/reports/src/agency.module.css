@@ -1,0 +1,151 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .page {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+    container-type: inline-size;
+  }
+  .part {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    min-width: 0;
+  }
+  .part p {
+    margin: 0;
+  }
+  .part h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  .part .note {
+    color: var(--secondary);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .stack {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+  }
+
+  /* The report to look at on the left, a new one on the right, and one below the other in a narrow column. */
+  .pair,
+  .columns {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+  .pick,
+  .form label {
+    display: grid;
+    gap: 4px;
+    max-width: 360px;
+    min-width: 0;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 8px 12px;
+    min-width: 0;
+  }
+  .form label {
+    flex: 1 1 200px;
+  }
+  /* An action in words beside a button stands on the middle of it. */
+  .form > :global(.text-button) {
+    min-height: 36px;
+  }
+  .form > :global(.notice) {
+    flex-basis: 100%;
+  }
+  /* A code or a link that is shown once, with its button beside it where there is room. */
+  .issued {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 8px 12px;
+  }
+  .issued label {
+    flex: 1 1 240px;
+    min-width: 0;
+  }
+  .choices {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .choices legend {
+    padding: 0 0 4px;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+
+  /* The question somebody asks this project: set apart, since the answer shares its counts. */
+  .asked {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .given {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+  .given:last-child {
+    padding-bottom: 0;
+  }
+  @container (width >= 760px) {
+    .pair,
+    .columns {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+    }
+    .pair {
+      gap: 32px;
+      align-items: end;
+    }
+    /* Alone, the form of a new report stands where the choice would. */
+    .pair > :only-child {
+      grid-column: 1;
+    }
+  }
+}

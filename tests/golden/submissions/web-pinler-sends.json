@@ -1,0 +1,9 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submission-sending.test.mjs: Pinler offers to send only to a list that lets it","input":[{"destination":{"id":"github:example-org/awesome-example","name":"Awesome Example","kind":"curated-list","url":"https://github.com/example-org/awesome-example","description":null,"method":"github-pull-request","automation":"automatic","verifiedAt":"2026-12-07","stale":false}}],"output":true},
+{"test":"apps/web/tests/submission-sending.test.mjs: Pinler offers to send only to a list that lets it","input":[{"destination":{"id":"github:example-org/awesome-example","name":"Awesome Example","kind":"curated-list","url":"https://github.com/example-org/awesome-example","description":null,"method":"github-pull-request","automation":"prepared","verifiedAt":"2026-12-07","stale":false}}],"output":false},
+{"test":"apps/web/tests/submission-sending.test.mjs: Pinler offers to send only to a list that lets it","input":[{"destination":null}],"output":false},
+{"test":"apps/web/tests/submission-sending.test.mjs: Pinler offers to send only to a list that lets it","input":[{"destination":{"id":"github:example-org/awesome-example","name":"Awesome Example","kind":"curated-list","url":"https://github.com/example-org/awesome-example","description":null,"method":"registry-api","automation":"automatic","verifiedAt":"2026-12-07","stale":false}}],"output":false}
+]
+}

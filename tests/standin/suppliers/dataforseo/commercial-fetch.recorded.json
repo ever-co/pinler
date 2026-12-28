@@ -1,0 +1,459 @@
+{
+  "about": "Requests the old code sent in the old test or fixture apps/mcp/test/fixtures/commercial-fetch.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "dataforseo keywords {\"locationCode\":2724,\"keyword\":\"packing cases\"} / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "packing cases"
+            ],
+            "location_code": 2724,
+            "language_code": "en",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "cost": 8.99,
+          "tasks": [
+            {
+              "id": "task-keyword_ideas",
+              "status_code": 20000,
+              "cost": 0.0123,
+              "result": [
+                {
+                  "total_count": 40,
+                  "items_count": 1,
+                  "items": [
+                    {
+                      "keyword": "reusable packing case",
+                      "keyword_info": {
+                        "search_volume": 0,
+                        "cpc": 1.25,
+                        "last_updated_time": "2025-02-04 00:00:00 +00:00"
+                      },
+                      "keyword_properties": {
+                        "keyword_difficulty": 47
+                      },
+                      "search_intent_info": {
+                        "main_intent": "commercial"
+                      }
+                    }
+                  ],
+                  "location_code": 2724,
+                  "language_code": "en"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo competitors {\"locationCode\":2724} / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/competitors_domain/live",
+        "body": [
+          {
+            "target": "example.org",
+            "location_code": 2724,
+            "language_code": "en",
+            "item_types": [
+              "organic"
+            ],
+            "limit": 30
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "cost": 8.99,
+          "tasks": [
+            {
+              "id": "task-competitors_domain",
+              "status_code": 20000,
+              "cost": 0.0123,
+              "result": [
+                {
+                  "total_count": 40,
+                  "items_count": 1,
+                  "items": [
+                    {
+                      "domain": "other.example",
+                      "intersections": 12,
+                      "avg_position": 9.5
+                    }
+                  ],
+                  "location_code": 2724,
+                  "language_code": "en"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo domain {\"locationCode\":2724} / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/domain_rank_overview/live",
+        "body": [
+          {
+            "target": "example.org",
+            "location_code": 2724,
+            "language_code": "en"
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "cost": 8.99,
+          "tasks": [
+            {
+              "id": "task-domain_rank_overview",
+              "status_code": 20000,
+              "cost": 0.0123,
+              "result": [
+                {
+                  "total_count": 40,
+                  "items_count": 1,
+                  "items": [
+                    {
+                      "metrics": {
+                        "organic": {
+                          "count": 13,
+                          "etv": 21.4,
+                          "estimated_paid_traffic_cost": 2.75
+                        }
+                      }
+                    }
+                  ],
+                  "location_code": 2724,
+                  "language_code": "en"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo keyword-gap {\"locationCode\":2724,\"competitor\":\"WWW.OTHER.EXAMPLE\"} / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/domain_intersection/live",
+        "body": [
+          {
+            "target1": "other.example",
+            "target2": "example.org",
+            "intersections": false,
+            "item_types": [
+              "organic"
+            ],
+            "location_code": 2724,
+            "language_code": "en",
+            "order_by": [
+              "keyword_data.keyword_info.search_volume,desc"
+            ],
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "cost": 8.99,
+          "tasks": [
+            {
+              "id": "task-domain_intersection",
+              "status_code": 20000,
+              "cost": 0.0123,
+              "result": [
+                {
+                  "total_count": 40,
+                  "items_count": 1,
+                  "items": [
+                    {
+                      "keyword_data": {
+                        "keyword": "reusable packing case",
+                        "keyword_info": {
+                          "search_volume": 0,
+                          "cpc": 1.25,
+                          "last_updated_time": "2025-02-04 00:00:00 +00:00"
+                        },
+                        "keyword_properties": {
+                          "keyword_difficulty": 47
+                        },
+                        "search_intent_info": {
+                          "main_intent": "commercial"
+                        }
+                      },
+                      "first_domain_serp_element": {
+                        "type": "organic",
+                        "rank_group": 3,
+                        "rank_absolute": 4,
+                        "url": "https://other.example/products"
+                      },
+                      "second_domain_serp_element": null
+                    }
+                  ],
+                  "location_code": 2724,
+                  "language_code": "en"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo backlinks {} / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/backlinks/summary/live",
+        "body": [
+          {
+            "target": "example.org",
+            "include_subdomains": true,
+            "backlinks_status_type": "live"
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "cost": 8.99,
+          "tasks": [
+            {
+              "id": "task-summary",
+              "status_code": 20000,
+              "cost": 0.0123,
+              "result": [
+                {
+                  "target": "example.org",
+                  "backlinks": 16,
+                  "referring_domains": 3,
+                  "referring_main_domains": 2,
+                  "broken_backlinks": 0,
+                  "rank": 37
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo links {} / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/backlinks/backlinks/live",
+        "body": [
+          {
+            "target": "example.org",
+            "include_subdomains": true,
+            "backlinks_status_type": "live",
+            "mode": "as_is",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "cost": 8.99,
+          "tasks": [
+            {
+              "id": "task-backlinks",
+              "status_code": 20000,
+              "cost": 0.0123,
+              "result": [
+                {
+                  "total_count": 40,
+                  "items_count": 1,
+                  "items": [
+                    {
+                      "type": "backlink",
+                      "item_type": "anchor",
+                      "domain_from": "guide.example",
+                      "url_from": "https://guide.example/resources",
+                      "url_to": "https://example.org/case",
+                      "anchor": "packing",
+                      "dofollow": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo link-gap {\"competitor\":\"WWW.OTHER.EXAMPLE\"} / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/backlinks/domain_intersection/live",
+        "body": [
+          {
+            "targets": {
+              "1": "other.example"
+            },
+            "exclude_targets": [
+              "example.org"
+            ],
+            "include_subdomains": true,
+            "backlinks_status_type": "live",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "cost": 8.99,
+          "tasks": [
+            {
+              "id": "task-domain_intersection",
+              "status_code": 20000,
+              "cost": 0.0123,
+              "result": [
+                {
+                  "total_count": 40,
+                  "items_count": 1,
+                  "items": [
+                    {
+                      "domain_intersection": {
+                        "1": {
+                          "target": "guide.example",
+                          "backlinks": 9
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo keywords {\"locationCode\":2724,\"keyword\":\"no matching row\"} / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "no matching row"
+            ],
+            "location_code": 2724,
+            "language_code": "en",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "cost": 8.99,
+          "tasks": [
+            {
+              "id": "task-keyword_ideas",
+              "status_code": 40102,
+              "cost": 0,
+              "result": null
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "dataforseo keywords {\"locationCode\":2724,\"keyword\":\"invalid supplier task\"} / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+        "body": [
+          {
+            "keywords": [
+              "invalid supplier task"
+            ],
+            "location_code": 2724,
+            "language_code": "en",
+            "limit": 50
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "cost": 8.99,
+          "tasks": [
+            {
+              "id": "task-keyword_ideas",
+              "status_code": 40501,
+              "cost": 0,
+              "result": null
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

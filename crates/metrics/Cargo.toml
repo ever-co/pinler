@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-metrics"
+description = "Counters and timings a part reports, and the log of the server."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+prometheus-client.workspace = true
+thiserror.workspace = true
+tracing-subscriber.workspace = true

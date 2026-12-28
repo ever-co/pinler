@@ -1,0 +1,24 @@
+{
+"from": ["packages/destinations/src/mcp-registry.ts"],
+"cases": [
+{"input":["https://github.com/example-org/pg-bridge"],"output":"io.github.example-org/pg-bridge"},
+{"input":["https://www.github.com/example-org/pg-bridge"],"output":"io.github.example-org/pg-bridge"},
+{"input":["https://github.com/example-org/pg-bridge.git"],"output":"io.github.example-org/pg-bridge"},
+{"input":["https://github.com/example-org/pg-bridge/"],"output":"io.github.example-org/pg-bridge"},
+{"input":["https://GITHUB.com/Example-Org/Pg.Bridge"],"output":"io.github.Example-Org/Pg.Bridge"},
+{"input":["https://github.com/example-org/pg-bridge.git/"],"output":"io.github.example-org/pg-bridge"},
+{"input":["https://github.com/example-org/."],"output":null},
+{"input":["https://github.com/example-org/.."],"output":null},
+{"input":["https://github.com/ooooooooooooooooooooooooooooooooooooooo/r"],"output":"io.github.ooooooooooooooooooooooooooooooooooooooo/r"},
+{"input":["https://github.com/oooooooooooooooooooooooooooooooooooooooo/r"],"output":null},
+{"input":["https://github.com/-org/r"],"output":null},
+{"input":["http://github.com/example-org/pg-bridge"],"output":null},
+{"input":["https://github.com/example-org/pg-bridge/tree/main"],"output":null},
+{"input":["https://github.com/example-org"],"output":null},
+{"input":["https://github.com/example-org/pg-bridge?tab=readme"],"output":null},
+{"input":["https://gitlab.com/example-org/pg-bridge"],"output":null},
+{"input":[null],"output":null},
+{"input":[""],"output":null},
+{"input":["https://github.com/a/b.git.git"],"output":"io.github.a/b.git"}
+]
+}

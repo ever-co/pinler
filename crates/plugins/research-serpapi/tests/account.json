@@ -1,0 +1,20 @@
+{
+  "about": "Made-up answers in the documented form of the supplier, for the check of a saved key.",
+  "exchanges": [
+    {
+      "name": "a key the supplier knows",
+      "request": { "url": "https://serpapi.com/account.json", "query": { "api_key": "made-up-key" } },
+      "answer": { "json": { "account_status": "Active", "total_searches_left": 5958 } }
+    },
+    {
+      "name": "a key it does not know",
+      "request": { "url": "https://serpapi.com/account.json", "query": { "api_key": "revoked-key" } },
+      "answer": { "status": 401, "json": { "error": "Invalid API key: revoked-key" } }
+    },
+    {
+      "name": "a supplier that is down",
+      "request": { "url": "https://serpapi.com/account.json", "query": { "api_key": "late-key" } },
+      "answer": { "status": 503, "json": { "error": "Try again later: late-key" } }
+    }
+  ]
+}

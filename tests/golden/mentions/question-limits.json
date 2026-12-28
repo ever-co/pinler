@@ -1,0 +1,6 @@
+{
+"from": ["apps/api/src/buyer-questions.ts"],
+"cases": [
+{"note":"the constants of the module","input":[],"output":{"questions":50,"questionLength":300,"competitors":10,"suggestions":50,"defaultSuggestions":15}}
+]
+}

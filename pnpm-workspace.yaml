@@ -1,0 +1,15 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+  - 'packages/plugins/*'
+  - 'packages/contract/*'
+  - 'packages/features/*'
+  - 'packages/kit/*'
+  - 'packages/runtime/*'
+allowBuilds:
+  core-js: false
+  sharp: true
+  '@nestjs/core': false
+  esbuild: true
+minimumReleaseAgeExclude:
+  - lucide-react@1.84.0

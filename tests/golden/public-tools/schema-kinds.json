@@ -1,0 +1,21 @@
+{
+"from": ["apps/api/src/public-tools-schema.ts"],
+"cases": [
+{"name":"the kind recipe is refused","input":["recipe",{}],"error":"Choose a structured data kind: article, faq or qa."},
+{"name":"the kind constructor is refused","input":["constructor",{}],"error":"Choose a structured data kind: article, faq or qa."},
+{"name":"the kind __proto__ is refused","input":["__proto__",{}],"error":"Choose a structured data kind: article, faq or qa."},
+{"name":"the kind toString is refused","input":["toString",{}],"error":"Choose a structured data kind: article, faq or qa."},
+{"name":"the kind ARTICLE in capitals is refused","input":["ARTICLE",{}],"error":"Choose a structured data kind: article, faq or qa."},
+{"name":"an empty kind is refused","input":["",{}],"error":"Choose a structured data kind: article, faq or qa."},
+{"name":"an unknown kind and fields that are no object: the kind is named first","input":["recipe","text"],"error":"Choose a structured data kind: article, faq or qa."},
+{"name":"fields that are null","input":["article",null],"error":"Send the structured data fields as a JSON object."},
+{"name":"fields that are left out","input":["faq"],"error":"Send the structured data fields as a JSON object."},
+{"name":"fields that are text","input":["qa","text"],"error":"Send the structured data fields as a JSON object."},
+{"name":"fields that are a number","input":["article",42],"error":"Send the structured data fields as a JSON object."},
+{"name":"fields that are a list","input":["article",["article"]],"error":"Send the structured data fields as a JSON object."},
+{"name":"fields that are true","input":["faq",true],"error":"Send the structured data fields as a JSON object."},
+{"name":"an empty object for an article","input":["article",{}],"output":{"json":{"@context":"https://schema.org","@type":"Article"},"text":"{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\"\n}","script":"<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\"\n}\n</script>","issues":[{"field":"headline","severity":"error","message":"Add a headline. It is the title search engines show."},{"field":"imageUrls","severity":"warning","message":"Add at least one image; rich results need one."},{"field":"datePublished","severity":"warning","message":"Add datePublished so search engines can show when the article came out."},{"field":"authors","severity":"warning","message":"Add at least one author so search engines can credit the article."}]}},
+{"name":"an empty object for an FAQ","input":["faq",{}],"output":{"json":{"@context":"https://schema.org","@type":"FAQPage"},"text":"{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\"\n}","script":"<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\"\n}\n</script>","issues":[{"field":"items","severity":"error","message":"Add at least one question with its answer."}]}},
+{"name":"an empty object for a Q&A","input":["qa",{}],"output":{"json":{"@context":"https://schema.org","@type":"QAPage","mainEntity":{"@type":"Question","answerCount":0}},"text":"{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"QAPage\",\n  \"mainEntity\": {\n    \"@type\": \"Question\",\n    \"answerCount\": 0\n  }\n}","script":"<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"QAPage\",\n  \"mainEntity\": {\n    \"@type\": \"Question\",\n    \"answerCount\": 0\n  }\n}\n</script>","issues":[{"field":"question.name","severity":"error","message":"Add the question title."},{"field":"answers","severity":"error","message":"Add at least one answer."},{"field":"question.author.name","severity":"warning","message":"Add the author name for the question."}]}}
+]
+}

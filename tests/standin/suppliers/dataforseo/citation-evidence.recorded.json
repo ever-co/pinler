@@ -1,0 +1,67 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/citation-evidence.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "a bad supplier URL or cross-section span preserves the usable answer and sources / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/ai_optimization/chat_gpt/llm_responses/live",
+        "body": [
+          {
+            "user_prompt": "What was measured?",
+            "model_name": "test-model",
+            "web_search": true
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "result": [
+                {
+                  "items": [
+                    {
+                      "sections": [
+                        {
+                          "text": "Initial context.",
+                          "annotations": []
+                        },
+                        {
+                          "text": "Measured passage from the next block.",
+                          "annotations": [
+                            {
+                              "url": "https://docs.example.org/guide",
+                              "start_index": 9,
+                              "end_index": 16,
+                              "text": "passage"
+                            },
+                            {
+                              "url": "https://other.test/",
+                              "start_index": 50,
+                              "end_index": 55
+                            },
+                            {
+                              "url": "javascript:void(0)"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

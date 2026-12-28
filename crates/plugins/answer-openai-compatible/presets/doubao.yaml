@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+# Doubao Seed models on BytePlus ModelArk, international service, without web search.
+id: doubao
+title: Doubao
+docs: https://docs.byteplus.com/docs/en/modelark/model-pricing.md
+checked: 2026-12-21
+address: https://ark.ap-southeast.bytepluses.com/api/v3
+key_field: doubao_api_key
+routes:
+  - id: seed-mini
+    title: Doubao Seed 2.0 mini
+    model: seed-2-0-mini-260428
+    prices: { input: 0.10, output: 0.40 }
+  - id: seed-pro
+    title: Doubao Seed 2.0 pro
+    model: seed-2-0-pro-260328
+    prices: { input: 0.50, output: 3.00 }

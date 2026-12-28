@@ -1,0 +1,56 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/keyword-overview.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "reads difficulty, volume and competition for up to ten keywords with the operator account / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_overview/live",
+        "body": [
+          {
+            "keywords": [
+              "Time tracking app",
+              "unknown phrase"
+            ],
+            "location_name": "United States",
+            "language_code": "en"
+          }
+        ]
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "status_code": 20000,
+          "tasks": [
+            {
+              "status_code": 20000,
+              "cost": 0.0102,
+              "result": [
+                {
+                  "items": [
+                    {
+                      "keyword": "time tracking app",
+                      "keyword_info": {
+                        "search_volume": 6600,
+                        "competition": 0.41,
+                        "competition_level": "MEDIUM",
+                        "cpc": 7.2
+                      },
+                      "keyword_properties": {
+                        "keyword_difficulty": 63
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

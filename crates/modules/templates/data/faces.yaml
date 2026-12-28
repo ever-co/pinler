@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+# The six faces a project can choose from. Each is on the computers of most readers, so a mail loads nothing for it.
+# Where one is missing, the next of the row is taken. The last of a row is a kind of face, and every program has one of
+# it.
+#
+# A mail cannot ask which faces somebody has, so the page says "most readers" and promises no more.
+first: arial
+faces:
+  arial:
+    called: Arial
+    kind: without feet
+    row: [Arial, Helvetica, sans-serif]
+  verdana:
+    called: Verdana
+    kind: without feet
+    row: [Verdana, Geneva, sans-serif]
+  tahoma:
+    called: Tahoma
+    kind: without feet
+    row: [Tahoma, Verdana, sans-serif]
+  trebuchet:
+    called: Trebuchet
+    kind: without feet
+    row: [Trebuchet MS, Tahoma, sans-serif]
+  georgia:
+    called: Georgia
+    kind: with feet
+    row: [Georgia, Times New Roman, serif]
+  times:
+    called: Times
+    kind: with feet
+    row: [Times New Roman, Times, serif]

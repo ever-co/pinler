@@ -1,0 +1,12 @@
+{
+"from": ["apps/web/src/lib/press-releases.ts"],
+"cases": [
+{"test":"apps/web/tests/press-releases.test.mjs: names, files and choices stay readable","input":["funding"],"output":"funding"},
+{"test":"apps/web/tests/press-releases.test.mjs: names, files and choices stay readable","input":["merger"],"output":"other"},
+{"input":["launch"],"output":"launch"},
+{"input":["funding"],"output":"funding"},
+{"input":["Launch"],"output":"other"},
+{"input":[""],"output":"other"},
+{"input":["unknown"],"output":"other"}
+]
+}

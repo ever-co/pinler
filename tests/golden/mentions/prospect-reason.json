@@ -1,0 +1,13 @@
+{
+"from": ["apps/api/src/prospects.service.ts"],
+"cases": [
+{"input":[],"output":null},
+{"input":["cited"],"output":"cited"},
+{"input":["leaves-you-out"],"output":"leaves-you-out"},
+{"input":["link-gap"],"output":"link-gap"},
+{"input":["ranking-list"],"output":"ranking-list"},
+{"input":["imported"],"output":"imported"},
+{"input":["IMPORTED"],"error":"Give reason as cited, leaves-you-out, link-gap, ranking-list, imported."},
+{"input":[""],"error":"Give reason as cited, leaves-you-out, link-gap, ranking-list, imported."}
+]
+}

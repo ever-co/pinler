@@ -1,0 +1,41 @@
+{
+  "operationId": "suggestTitles",
+  "name": "suggest_titles",
+  "description": "Suggest title tags for a keyword with the operator's writing model. Unavailable until the operator sets one up.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "tone": {
+        "type": "string",
+        "enum": [
+          "informative",
+          "question",
+          "how-to",
+          "list",
+          "commercial",
+          "comparison"
+        ]
+      },
+      "audience": {
+        "type": "string",
+        "maxLength": 80
+      }
+    },
+    "required": [
+      "keyword"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

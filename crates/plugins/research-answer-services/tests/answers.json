@@ -1,0 +1,90 @@
+{
+  "about": "Made-up answers in the form of the services' recorded ones, for the rules every research provider keeps.",
+  "exchanges": [
+    {
+      "name": "Brave refuses the key",
+      "request": { "method": "POST", "url": "https://api.search.brave.com/res/v1/chat/completions", "bodyIncludes": ["no account"] },
+      "answer": { "status": 401, "text": "made-up-key was refused" }
+    },
+    {
+      "name": "the connection to Brave breaks",
+      "request": { "method": "POST", "url": "https://api.search.brave.com/res/v1/chat/completions", "bodyIncludes": ["a broken line"] },
+      "answer": { "reason": "connection_closed" }
+    },
+    {
+      "name": "Brave has nothing to say",
+      "request": { "method": "POST", "url": "https://api.search.brave.com/res/v1/chat/completions", "bodyIncludes": ["nothing to say"] },
+      "answer": { "text": "data: [DONE]\n" }
+    },
+    {
+      "name": "Brave answers",
+      "request": { "method": "POST", "url": "https://api.search.brave.com/res/v1/chat/completions" },
+      "answer": { "text": "data: {\"choices\":[{\"delta\":{\"content\":\"Salon.\"},\"finish_reason\":\"stop\"}]}\n" }
+    },
+    {
+      "name": "Exa refuses the key",
+      "request": { "method": "POST", "url": "https://api.exa.ai/answer", "bodyIncludes": ["no account"] },
+      "answer": { "status": 401, "text": "made-up-key was refused" }
+    },
+    {
+      "name": "the connection to Exa breaks",
+      "request": { "method": "POST", "url": "https://api.exa.ai/answer", "bodyIncludes": ["a broken line"] },
+      "answer": { "reason": "connection_closed" }
+    },
+    {
+      "name": "Exa has nothing to say",
+      "request": { "method": "POST", "url": "https://api.exa.ai/answer", "bodyIncludes": ["nothing to say"] },
+      "answer": { "json": { "answer": " " } }
+    },
+    {
+      "name": "Exa answers",
+      "request": { "method": "POST", "url": "https://api.exa.ai/answer" },
+      "answer": { "json": { "answer": "Salon." } }
+    },
+    {
+      "name": "Grok refuses the key",
+      "request": { "method": "POST", "url": "https://api.x.ai/v1/responses", "bodyIncludes": ["no account"] },
+      "answer": { "status": 401, "text": "made-up-key was refused" }
+    },
+    {
+      "name": "the connection to Grok breaks",
+      "request": { "method": "POST", "url": "https://api.x.ai/v1/responses", "bodyIncludes": ["a broken line"] },
+      "answer": { "reason": "connection_closed" }
+    },
+    {
+      "name": "Grok has nothing to say",
+      "request": { "method": "POST", "url": "https://api.x.ai/v1/responses", "bodyIncludes": ["nothing to say"] },
+      "answer": { "json": { "output": [] } }
+    },
+    {
+      "name": "Grok stops before the end",
+      "request": { "method": "POST", "url": "https://api.x.ai/v1/responses", "bodyIncludes": ["a long story"] },
+      "answer": { "json": { "status": "incomplete", "output": [{ "type": "message", "content": [{ "type": "output_text", "text": "Once" }] }] } }
+    },
+    {
+      "name": "Grok answers",
+      "request": { "method": "POST", "url": "https://api.x.ai/v1/responses" },
+      "answer": { "json": { "output": [{ "type": "message", "content": [{ "type": "output_text", "text": "Salon." }] }] } }
+    },
+    {
+      "name": "You.com refuses the key",
+      "request": { "method": "POST", "url": "https://api.you.com/v1/research", "bodyIncludes": ["no account"] },
+      "answer": { "status": 401, "text": "made-up-key was refused" }
+    },
+    {
+      "name": "the connection to You.com breaks",
+      "request": { "method": "POST", "url": "https://api.you.com/v1/research", "bodyIncludes": ["a broken line"] },
+      "answer": { "reason": "connection_closed" }
+    },
+    {
+      "name": "You.com has nothing to say",
+      "request": { "method": "POST", "url": "https://api.you.com/v1/research", "bodyIncludes": ["nothing to say"] },
+      "answer": { "json": { "output": {} } }
+    },
+    {
+      "name": "You.com answers",
+      "request": { "method": "POST", "url": "https://api.you.com/v1/research" },
+      "answer": { "json": { "output": { "content": "Salon." } } }
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "about": "Made-up research of two projects. `projects` and `runs` are what a module stores; every other part is what the module answers from them, which the fake reads as it is.",
+  "now": "2026-03-02T09:00:00Z",
+  "projects": [
+    { "id": "01955000-0000-7000-8000-00000000d001", "workspace": "01955000-0000-7000-8000-000000000ace", "domain": "acme.example.com" },
+    { "id": "01955000-0000-7000-8000-00000000d002", "workspace": "01955000-0000-7000-8000-00000000b19c", "domain": "birch.example.net" }
+  ],
+  "runs": [
+    {
+      "id": "01955000-0000-7000-8000-00000000e004",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "page-audit",
+      "capability": "audit",
+      "input": { "url": "https://acme.example.com/", "maxPages": 10 },
+      "series": "4444444444444444444444444444444444444444444444444444444444444444",
+      "status": "completed",
+      "observations": [
+        { "kind": "page", "label": "Home", "value": 200, "url": "https://acme.example.com/" },
+        {
+          "kind": "issue",
+          "label": "Missing description",
+          "value": "warning",
+          "url": "https://acme.example.com/",
+          "details": { "rule": { "id": "meta-description", "severity": "warning" }, "pages": [1] }
+        }
+      ],
+      "recommendations": [
+        { "priority": "high", "title": "Write a description", "reason": "The home page has none.", "evidence": [1] }
+      ],
+      "created_at": "2026-02-10T09:00:00.250001Z",
+      "started_at": "2026-02-10T09:00:01Z",
+      "completed_at": "2026-02-10T09:00:30Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000e005",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "page-audit",
+      "capability": "audit",
+      "input": {
+        "url": "https://acme.example.com/",
+        "discovery": "sitemap",
+        "sitemapUrl": "https://acme.example.com/sitemap.xml",
+        "maxPages": "25"
+      },
+      "series": "5555555555555555555555555555555555555555555555555555555555555555",
+      "status": "failed",
+      "error": "The research provider could not complete this run. Check the provider's usage, then try again.",
+      "observations": [],
+      "recommendations": [],
+      "created_at": "2026-02-15T09:00:00Z",
+      "started_at": "2026-02-15T09:00:01Z",
+      "completed_at": "2026-02-15T10:00:01Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000e001",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-answers",
+      "capability": "answers",
+      "input": { "prompt": "best salon booking app", "engine": "engine-a" },
+      "series": "1111111111111111111111111111111111111111111111111111111111111111",
+      "status": "completed",
+      "observations": [
+        {
+          "kind": "answer",
+          "label": "best salon booking app",
+          "value": "Acme Booking is a popular choice for salons.",
+          "details": {
+            "prompt": "best salon booking app", "engine": "engine-a", "method": "model-api", "model": "model-one",
+            "market": "GB", "language": "en", "observedAt": "2026-02-20T08:00:00Z", "searches": ["salon booking app"]
+          }
+        },
+        {
+          "kind": "citation",
+          "label": "Booking",
+          "value": null,
+          "url": "https://acme.example.com/booking",
+          "details": {
+            "relationship": "project", "owned": true, "prompt": "best salon booking app", "engine": "engine-a",
+            "method": "model-api", "model": "model-one", "market": "GB", "language": "en",
+            "observedAt": "2026-02-20T08:00:00Z"
+          }
+        },
+        {
+          "kind": "citation",
+          "label": "Best salon apps",
+          "value": null,
+          "url": "https://www.reviews.example.com/salon-apps#top",
+          "details": {
+            "relationship": "other", "owned": false, "prompt": "best salon booking app", "engine": "engine-a",
+            "method": "model-api", "model": "model-one", "market": "GB", "language": "en",
+            "observedAt": "2026-02-20T08:00:00Z"
+          }
+        },
+        {
+          "kind": "cited-pages",
+          "label": "Own pages cited",
+          "value": 1,
+          "details": {
+            "coverage": "supplied", "prompt": "best salon booking app", "engine": "engine-a", "method": "model-api",
+            "model": "model-one", "market": "GB", "language": "en", "observedAt": "2026-02-20T08:00:00Z"
+          }
+        }
+      ],
+      "recommendations": [],
+      "cost": { "amount": 0.004, "currency": "USD" },
+      "created_at": "2026-02-20T08:00:00.123456Z",
+      "started_at": "2026-02-20T08:00:02Z",
+      "completed_at": "2026-02-20T08:00:05Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000e007",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-answers",
+      "capability": "answers",
+      "input": { "prompt": "best salon booking app", "engine": "engine-b" },
+      "series": "7777777777777777777777777777777777777777777777777777777777777777",
+      "status": "completed",
+      "observations": [
+        {
+          "kind": "answer-availability",
+          "label": "best salon booking app",
+          "value": null,
+          "details": {
+            "status": "no answer returned", "prompt": "best salon booking app", "engine": "engine-b",
+            "observedAt": "2026-02-21T08:00:00Z"
+          }
+        }
+      ],
+      "recommendations": [],
+      "created_at": "2026-02-21T08:00:00Z",
+      "started_at": "2026-02-21T08:00:01Z",
+      "completed_at": "2026-02-21T08:00:03Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000e008",
+      "project": "01955000-0000-7000-8000-00000000d002",
+      "provider": "made-up-answers",
+      "capability": "answers",
+      "input": { "prompt": "best plant shop", "engine": "engine-a" },
+      "series": "8888888888888888888888888888888888888888888888888888888888888888",
+      "status": "completed",
+      "observations": [
+        {
+          "kind": "answer",
+          "label": "best plant shop",
+          "value": "Birch Plants ships across the country.",
+          "details": { "prompt": "best plant shop", "engine": "engine-a", "observedAt": "2026-02-22T08:00:00Z" }
+        }
+      ],
+      "recommendations": [],
+      "created_at": "2026-02-22T08:00:00Z",
+      "started_at": "2026-02-22T08:00:01Z",
+      "completed_at": "2026-02-22T08:00:04Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000e002",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-links",
+      "capability": "backlinks",
+      "input": { "target": "Partner.example.org" },
+      "series": "2222222222222222222222222222222222222222222222222222222222222222",
+      "status": "completed",
+      "observations": [
+        { "kind": "link-metric", "label": "Referring domains", "value": 120, "details": { "metric": "referring_domains" } }
+      ],
+      "recommendations": [],
+      "created_at": "2026-02-25T10:00:00Z",
+      "started_at": "2026-02-25T10:00:01Z",
+      "completed_at": "2026-02-25T10:00:05Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000e003",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-links",
+      "capability": "domain",
+      "input": {},
+      "series": "3333333333333333333333333333333333333333333333333333333333333333",
+      "status": "completed",
+      "observations": [{ "kind": "domain-metric", "label": "etv", "value": 5400 }],
+      "recommendations": [],
+      "created_at": "2026-02-26T10:00:00Z",
+      "started_at": "2026-02-26T10:00:01Z",
+      "completed_at": "2026-02-26T10:00:05Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000e006",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-keywords",
+      "capability": "keywords",
+      "input": { "seed": "salon booking" },
+      "series": "6666666666666666666666666666666666666666666666666666666666666666",
+      "status": "completed",
+      "observations": [{ "kind": "keyword", "label": "salon booking app", "value": 880, "details": { "difficulty": 31 } }],
+      "recommendations": [{ "title": "Write a page for salon booking", "reason": "It is searched often.", "evidence": [0] }],
+      "created_at": "2026-02-27T10:00:00Z",
+      "started_at": "2026-02-27T10:00:01Z",
+      "completed_at": "2026-02-27T10:00:10Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000e009",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-ranks",
+      "capability": "rank",
+      "input": {},
+      "series": "9999999999999999999999999999999999999999999999999999999999999999",
+      "status": "completed",
+      "observations": [
+        { "kind": "rank", "label": "salon booking app", "value": 7, "details": { "supplierSearchId": "s-1" } },
+        { "kind": "rank", "label": "haircut booking", "value": null, "details": { "supplierSearchId": "s-2", "state": "not in returned results", "returned": 10 } }
+      ],
+      "recommendations": [],
+      "created_at": "2026-02-23T08:00:00Z",
+      "started_at": "2026-02-23T08:00:01Z",
+      "completed_at": "2026-02-23T08:00:05Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000e00a",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-ranks",
+      "capability": "rank",
+      "input": {},
+      "series": "9999999999999999999999999999999999999999999999999999999999999999",
+      "status": "completed",
+      "observations": [
+        { "kind": "rank", "label": "salon booking app", "value": 3, "details": { "supplierSearchId": "s-3" } },
+        { "kind": "rank", "label": "haircut booking", "value": 12, "details": { "supplierSearchId": "s-4" } },
+        { "kind": "rank", "label": "nail salon app", "value": null, "details": { "supplierSearchId": "s-5", "state": "partial result list", "returned": 4 } }
+      ],
+      "recommendations": [],
+      "created_at": "2026-02-24T08:00:00Z",
+      "started_at": "2026-02-24T08:00:01Z",
+      "completed_at": "2026-02-24T08:00:05Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000e00b",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-ranks",
+      "capability": "rank",
+      "input": {},
+      "series": "9999999999999999999999999999999999999999999999999999999999999999",
+      "status": "completed",
+      "observations": [
+        { "kind": "rank", "label": "salon booking app", "value": 3, "details": { "supplierSearchId": "s-3" } }
+      ],
+      "recommendations": [],
+      "created_at": "2026-02-26T08:00:00Z",
+      "started_at": "2026-02-26T08:00:01Z",
+      "completed_at": "2026-02-26T08:00:05Z"
+    }
+  ],
+  "cited_sites": {
+    "01955000-0000-7000-8000-00000000d001": [
+      { "site": "acme.example.com", "citations": 1 },
+      { "site": "reviews.example.com", "citations": 1 }
+    ]
+  },
+  "site_readings": {
+    "01955000-0000-7000-8000-00000000d001": [
+      {
+        "site": "partner.example.org",
+        "referring_domains": { "value": 120, "read_at": "2026-02-25", "run": "01955000-0000-7000-8000-00000000e002" }
+      },
+      {
+        "site": "acme.example.com",
+        "monthly_visits": { "value": 5400, "read_at": "2026-02-26", "run": "01955000-0000-7000-8000-00000000e003" }
+      }
+    ]
+  },
+  "classified_answers": [
+    {
+      "run": "01955000-0000-7000-8000-00000000e007",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-answers",
+      "recorded_at": "2026-02-21T08:00:00Z",
+      "position": 0,
+      "question": "best salon booking app",
+      "engine": "engine-b",
+      "bucket": "no-answer"
+    },
+    {
+      "run": "01955000-0000-7000-8000-00000000e001",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-answers",
+      "recorded_at": "2026-02-20T08:00:00.123456Z",
+      "position": 0,
+      "question": "best salon booking app",
+      "engine": "engine-a",
+      "bucket": "owned-cited",
+      "coverage_position": 3
+    },
+    {
+      "run": "01955000-0000-7000-8000-00000000e008",
+      "project": "01955000-0000-7000-8000-00000000d002",
+      "provider": "made-up-answers",
+      "recorded_at": "2026-02-22T08:00:00Z",
+      "position": 0,
+      "question": "best plant shop",
+      "engine": "engine-a",
+      "bucket": "missing-list"
+    }
+  ],
+  "cited_pages": {
+    "01955000-0000-7000-8000-00000000d001": [
+      {
+        "page_id": "dc39cee10b3b93eaa4c40a8301cdce5045d084edc907a4005234200dd866700e",
+        "url": "https://www.reviews.example.com/salon-apps",
+        "site": "reviews.example.com",
+        "title": "Best salon apps",
+        "citations": 1,
+        "question_count": 1,
+        "questions": ["best salon booking app"],
+        "engines": ["engine-a"],
+        "owner": "other",
+        "first_cited_at": "2026-02-20T08:00:00.123456Z",
+        "last_cited_at": "2026-02-20T08:00:00.123456Z",
+        "run": "01955000-0000-7000-8000-00000000e001",
+        "observation": 2
+      },
+      {
+        "page_id": "5f5968248b3ef2b78b4d17419c96a456b14b39e7b733ed812b933b841e2b1816",
+        "url": "https://acme.example.com/booking",
+        "site": "acme.example.com",
+        "title": "Booking",
+        "citations": 1,
+        "question_count": 1,
+        "questions": ["best salon booking app"],
+        "engines": ["engine-a"],
+        "owner": "project",
+        "first_cited_at": "2026-02-20T08:00:00.123456Z",
+        "last_cited_at": "2026-02-20T08:00:00.123456Z",
+        "run": "01955000-0000-7000-8000-00000000e001",
+        "observation": 1
+      }
+    ]
+  },
+  "answers": {
+    "01955000-0000-7000-8000-00000000d001": [
+      {
+        "run": "01955000-0000-7000-8000-00000000e001",
+        "position": 0,
+        "provider": "made-up-answers",
+        "series": "1111111111111111111111111111111111111111111111111111111111111111",
+        "returned": true,
+        "text": "Acme Booking is a popular choice for salons.",
+        "prompt": "best salon booking app",
+        "engine": "engine-a",
+        "method": "model-api",
+        "model": "model-one",
+        "market": "GB",
+        "language": "en",
+        "links": [
+          { "url": "https://acme.example.com/booking", "title": "Booking", "position": 1 },
+          { "url": "https://www.reviews.example.com/salon-apps#top", "title": "Best salon apps", "position": 2 }
+        ],
+        "searches": ["salon booking app"],
+        "captured_at": "2026-02-20T08:00:00Z",
+        "captured_by": "supplier",
+        "stored_at": "2026-02-20T08:00:05Z"
+      },
+      {
+        "run": "01955000-0000-7000-8000-00000000e007",
+        "position": 0,
+        "provider": "made-up-answers",
+        "series": "7777777777777777777777777777777777777777777777777777777777777777",
+        "returned": false,
+        "prompt": "best salon booking app",
+        "engine": "engine-b",
+        "links": [],
+        "captured_at": "2026-02-21T08:00:00Z",
+        "captured_by": "supplier",
+        "stored_at": "2026-02-21T08:00:03Z"
+      }
+    ],
+    "01955000-0000-7000-8000-00000000d002": [
+      {
+        "run": "01955000-0000-7000-8000-00000000e008",
+        "position": 0,
+        "provider": "made-up-answers",
+        "series": "8888888888888888888888888888888888888888888888888888888888888888",
+        "returned": true,
+        "text": "Birch Plants ships across the country.",
+        "prompt": "best plant shop",
+        "engine": "engine-a",
+        "links": [],
+        "captured_at": "2026-02-22T08:00:00Z",
+        "captured_by": "supplier",
+        "stored_at": "2026-02-22T08:00:04Z"
+      }
+    ]
+  },
+  "ranks": {
+    "01955000-0000-7000-8000-00000000d001": [
+      { "keyword": "salon booking app", "measured_at": "2026-02-23T08:00:00Z", "rank": 7 },
+      { "keyword": "haircut booking", "measured_at": "2026-02-23T08:00:00Z", "rank": null },
+      { "keyword": "salon booking app", "measured_at": "2026-02-24T08:00:00Z", "rank": 3 },
+      { "keyword": "haircut booking", "measured_at": "2026-02-24T08:00:00Z", "rank": 12 }
+    ]
+  }
+}

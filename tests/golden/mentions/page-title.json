@@ -1,0 +1,22 @@
+{
+"from": ["apps/api/src/prospects.ts"],
+"cases": [
+{"test":"apps/api/test/prospects.test.mjs: reads the page title","input":["<head><title>\n  Best salon apps &amp; tools\n</title></head>"],"output":"Best salon apps & tools"},
+{"test":"apps/api/test/prospects.test.mjs: reads the page title","input":["<title></title>"],"output":null},
+{"test":"apps/api/test/prospects.test.mjs: reads the page title","input":["<h1>No title</h1>"],"output":null},
+{"input":["<title>The 9 best &amp; worst</title>"],"output":"The 9 best & worst"},
+{"input":["<TITLE lang=\"en\">  Two\n  lines\t here </TITLE>"],"output":"Two lines here"},
+{"input":["<title>&lt;b&gt;&quot;quoted&quot; &#39;one&#39; &apos;two&apos;&nbsp;end</title>"],"output":"<b>\"quoted\" 'one' 'two' end"},
+{"input":["<title>&amp;amp; &eacute; &#233;</title>"],"output":"&amp; &eacute; &#233;"},
+{"input":["<title></title>"],"output":null},
+{"input":["<title>   </title>"],"output":null},
+{"input":["<html><head></head></html>"],"output":null},
+{"input":["<title>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</title>"],"output":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},
+{"input":["<title>yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy</title>"],"output":"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"},
+{"input":["<title>first</title><title>second</title>"],"output":"first"},
+{"input":["<title>unclosed"],"output":null},
+{"input":["<title>a</title >"],"output":"a"},
+{"input":["<title>Café 😀 салон</title>"],"output":"Café 😀 салон"},
+{"input":["<title data-x=\"1\">attr</title>"],"output":"attr"}
+]
+}

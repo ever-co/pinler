@@ -1,0 +1,142 @@
+{
+  "about": "Made-up replies in the documented form of the supplier, for the tests of this plugin. No reply was asked of a supplier.",
+  "exchanges": [
+    {
+      "name": "a busy supplier",
+      "request": {
+        "method": "POST",
+        "url": "https://api.grok.com/v1/responses",
+        "bodyIncludes": [
+          "the supplier is busy"
+        ]
+      },
+      "answer": {
+        "status": 503,
+        "json": {
+          "error": "service unavailable"
+        }
+      }
+    },
+    {
+      "name": "a revoked key",
+      "request": {
+        "method": "POST",
+        "url": "https://api.grok.com/v1/responses",
+        "bodyIncludes": [
+          "a key that was revoked"
+        ]
+      },
+      "answer": {
+        "status": 401,
+        "json": {
+          "error": "invalid api key"
+        }
+      }
+    },
+    {
+      "name": "xai.grok-4-3-search",
+      "request": {
+        "method": "POST",
+        "url": "https://api.grok.com/v1/responses",
+        "bodyIncludes": [
+          "best salon booking app",
+          "\"model\":\"grok-4.3\"",
+          "web_search"
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-xai-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "resp_made_up",
+          "object": "response",
+          "status": "completed",
+          "model": "grok-4.3-test",
+          "output": [
+            {
+              "type": "web_search_call",
+              "id": "ws_made_up",
+              "status": "completed"
+            },
+            {
+              "type": "message",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "For salon booking, people often try Acme Booking and Birch Schedule. (xai.grok-4-3-search)",
+                  "annotations": [
+                    {
+                      "type": "url_citation",
+                      "url": "https://acme.example.com/salons",
+                      "title": "Acme Booking",
+                      "start_index": 0,
+                      "end_index": 10
+                    },
+                    {
+                      "type": "url_citation",
+                      "url": "https://reviews.example.com/booking-apps?utm_source=engine",
+                      "title": "Booking apps compared",
+                      "start_index": 0,
+                      "end_index": 10
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "usage": {
+            "input_tokens": 180,
+            "output_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    },
+    {
+      "name": "xai.grok-4-3",
+      "request": {
+        "method": "POST",
+        "url": "https://api.grok.com/v1/responses",
+        "bodyIncludes": [
+          "best salon booking app",
+          "\"model\":\"grok-4.3\""
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-xai-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "resp_made_up",
+          "object": "response",
+          "status": "completed",
+          "model": "grok-4.3-test",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "For salon booking, people often try Acme Booking and Birch Schedule. (xai.grok-4-3)",
+                  "annotations": []
+                }
+              ]
+            }
+          ],
+          "usage": {
+            "input_tokens": 180,
+            "output_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    }
+  ]
+}

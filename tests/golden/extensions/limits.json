@@ -1,0 +1,70 @@
+{
+  "audit-budget.ts auditLimits": {
+    "durationMs": 90000,
+    "requests": 125,
+    "transferBytes": 24000000,
+    "evidenceBytes": 2000000,
+    "observations": 5000,
+    "recommendations": 2000,
+    "pageFindings": 512
+  },
+  "sitemaps.ts discoveryLimits": {
+    "documents": 8,
+    "indexDepth": 2,
+    "entries": 100,
+    "robotsDeclarations": 100
+  },
+  "sitemaps.ts hubPages": 100,
+  "crawler.ts maxBytes": 2000000,
+  "crawler.ts crawlerToken": "EverPinler",
+  "crawler.ts crawlerUserAgent": "EverPinler/0.1",
+  "searchapi-resolve.ts batchLimit": 25,
+  "structured-page.ts limits": {
+    "scripts": 16,
+    "nodes": 64,
+    "depth": 8,
+    "preview": 160
+  },
+  "serpapi.ts searchTimeoutMs": 300000,
+  "dataforseo.ts keywordOverviewLimit": 10,
+  "public-checks.ts publicCheckLimits": {
+    "page": {
+      "durationMs": 40000,
+      "requests": 320,
+      "transferBytes": 12000000,
+      "evidenceBytes": 2000000,
+      "observations": 5000,
+      "recommendations": 2000,
+      "pageFindings": 512
+    },
+    "site": {
+      "durationMs": 75000,
+      "requests": 420,
+      "transferBytes": 30000000,
+      "evidenceBytes": 2000000,
+      "observations": 5000,
+      "recommendations": 2000,
+      "pageFindings": 512
+    },
+    "sitemap": {
+      "durationMs": 40000,
+      "requests": 30,
+      "transferBytes": 40000000,
+      "evidenceBytes": 2000000,
+      "observations": 5000,
+      "recommendations": 2000,
+      "pageFindings": 512
+    },
+    "headings": 500,
+    "linksPerPage": 150,
+    "linksPerSite": 200,
+    "sitePages": 10,
+    "sitemapUrls": 5000,
+    "sitemapDocuments": 25,
+    "sitemapBytes": 10000000,
+    "canonicalHops": 5,
+    "linkRedirects": 5,
+    "linkConcurrency": 8,
+    "requestsPerOtherHost": 50
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "about": "Hosts of source code. An address somebody left in a commit, a profile or a public event there is not kept. `gives` are the domains under which a host hands out addresses of its own, `rules` is the page the reason was read on, `documented` the page that names the domains, `read` the day of both.",
+  "hosts": [
+    {
+      "host": "github.com",
+      "below": true,
+      "gives": ["users.noreply.github.com"],
+      "reason": "Its rules forbid unsolicited mail to people found there, and any use of what they show that they did not agree to.",
+      "rules": "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies",
+      "documented": "https://docs.github.com/en/account-and-profile/reference/email-addresses-reference",
+      "read": "2026-12-23"
+    },
+    {
+      "host": "gitlab.com",
+      "below": true,
+      "gives": ["users.noreply.gitlab.com"],
+      "reason": "Its rules forbid taking information from it to send unsolicited messages to people.",
+      "rules": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/legal/acceptable-use-policy.md",
+      "documented": "https://docs.gitlab.com/administration/settings/email/",
+      "read": "2026-12-23"
+    },
+    {
+      "host": "bitbucket.org",
+      "below": true,
+      "gives": [],
+      "reason": "Its rules forbid gathering personal information of other people from it. It hands out no addresses of its own.",
+      "rules": "https://www.atlassian.com/legal/acceptable-use-policy",
+      "documented": null,
+      "read": "2026-12-23"
+    },
+    {
+      "host": "codeberg.org",
+      "below": true,
+      "gives": ["noreply.codeberg.org"],
+      "reason": "An address in a commit names its author. Nobody left it there to get mail.",
+      "rules": null,
+      "documented": "https://docs.codeberg.org/git/configuring-git/",
+      "read": "2026-12-23"
+    },
+    {
+      "host": "sr.ht",
+      "below": true,
+      "gives": [],
+      "reason": "Its rules forbid using what is collected there for recruiting, solicitation or profit.",
+      "rules": "https://man.sr.ht/terms.md",
+      "documented": null,
+      "read": "2026-12-23"
+    },
+    {
+      "host": "sourceforge.net",
+      "below": true,
+      "gives": ["users.sourceforge.net"],
+      "reason": "An address in a commit names its author. Nobody left it there to get mail.",
+      "rules": null,
+      "documented": "https://sourceforge.net/p/forge/documentation/User%20Email%20Alias",
+      "read": "2026-12-23"
+    },
+    {
+      "host": "gitee.com",
+      "below": true,
+      "gives": ["user.noreply.gitee.com"],
+      "reason": "An address in a commit names its author. Nobody left it there to get mail.",
+      "rules": null,
+      "documented": "https://gitee.com/oschina/git-osc/issues/I4TCKM",
+      "read": "2026-12-23"
+    },
+    {
+      "host": "huggingface.co",
+      "below": true,
+      "gives": ["users.noreply.huggingface.co"],
+      "reason": "Its rules forbid spam, and an address in a commit names its author. Nobody left it there to get mail.",
+      "rules": "https://huggingface.co/content-guidelines",
+      "documented": "https://discuss.huggingface.co/t/allow-huggingface-noreply-email-in-gpg-keys/152434",
+      "read": "2026-12-23"
+    },
+    {
+      "host": "launchpad.net",
+      "below": true,
+      "gives": [],
+      "reason": "It hides the addresses of people from everybody who is not signed in, to keep them from being collected.",
+      "rules": "https://ubuntu.com/docs/launchpad/user/explanation/collaborating-using-launchpad/",
+      "documented": null,
+      "read": "2026-12-23"
+    },
+    {
+      "host": "gitea.com",
+      "below": true,
+      "gives": [],
+      "reason": "Its rules forbid commercial spam, and an address in a commit names its author. Nobody left it there to get mail.",
+      "rules": "https://about.gitea.com/terms-of-service",
+      "documented": null,
+      "read": "2026-12-23"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/structured-page.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "the scoped HTTP collection path follows robots and records the final URL of the inspected HTML / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://publisher.example/robots.txt"
+      },
+      "answer": {
+        "status": 200,
+        "text": "User-agent: *\nDisallow: /draft"
+      },
+      "times": 1
+    },
+    {
+      "name": "the scoped HTTP collection path follows robots and records the final URL of the inspected HTML / call 1 / request 2",
+      "request": {
+        "method": "GET",
+        "url": "/robots.txt"
+      },
+      "answer": {
+        "status": 200,
+        "text": "User-agent: *\nDisallow: /draft"
+      },
+      "times": 1
+    },
+    {
+      "name": "the scoped HTTP collection path follows robots and records the final URL of the inspected HTML / call 1 / request 3",
+      "request": {
+        "method": "GET",
+        "url": "https://publisher.example/"
+      },
+      "answer": {
+        "status": 302,
+        "headers": {
+          "location": "/guide"
+        },
+        "text": ""
+      },
+      "times": 1
+    },
+    {
+      "name": "the scoped HTTP collection path follows robots and records the final URL of the inspected HTML / call 1 / request 4",
+      "request": {
+        "method": "GET",
+        "url": "/"
+      },
+      "answer": {
+        "status": 302,
+        "headers": {
+          "location": "/guide"
+        },
+        "text": ""
+      },
+      "times": 1
+    },
+    {
+      "name": "the scoped HTTP collection path follows robots and records the final URL of the inspected HTML / call 1 / request 5",
+      "request": {
+        "method": "GET",
+        "url": "https://publisher.example/guide"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html"
+        },
+        "text": "<html><title>Field guide</title><body><h1>Field guide</h1><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":[\"Article\",\"Report\"],\"headline\":\"Evidence guide\",\"datePublished\":\"2026-09-01\"},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"When is the office open?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Weekdays.\"}},{\"@type\":\"Question\",\"name\":\"How can I apply?\"}]}]}</script><a href=\"/draft\">Draft</a></body></html>"
+      },
+      "times": 1
+    },
+    {
+      "name": "the scoped HTTP collection path follows robots and records the final URL of the inspected HTML / call 1 / request 6",
+      "request": {
+        "method": "GET",
+        "url": "/guide"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html"
+        },
+        "text": "<html><title>Field guide</title><body><h1>Field guide</h1><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":[\"Article\",\"Report\"],\"headline\":\"Evidence guide\",\"datePublished\":\"2026-09-01\"},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"When is the office open?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Weekdays.\"}},{\"@type\":\"Question\",\"name\":\"How can I apply?\"}]}]}</script><a href=\"/draft\">Draft</a></body></html>"
+      },
+      "times": 1
+    }
+  ]
+}

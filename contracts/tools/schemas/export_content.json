@@ -1,0 +1,25 @@
+{
+  "operationId": "exportContent",
+  "name": "export_content",
+  "description": "Export everything the project holds about its content as one JSON document: the content settings, every headline with its keyword evidence, every article with all its saved versions, everything sent to sites, repositories and IndexNow, index checks and search performance. Use it when the person wants to keep, move or audit their content. It can be several megabytes for a large project: for one article, use get_content_article instead.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      }
+    },
+    "required": [
+      "projectId"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

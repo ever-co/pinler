@@ -1,0 +1,16 @@
+{
+  "name": "@ever-pinler/alert-sink-email",
+  "version": "0.1.0",
+  "description": "Email Pinler research alerts to an operator-chosen recipient list over SMTP",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": "./index.mjs",
+  "files": ["index.mjs", "README.md"],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "10.6.1"
+  },
+  "engines": { "node": ">=26.15.0" }
+}

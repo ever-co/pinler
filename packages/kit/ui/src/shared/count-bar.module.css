@@ -1,0 +1,47 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .count {
+    display: grid;
+    gap: 8px;
+    max-width: 480px;
+  }
+  .words {
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .words strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+  /* Each engine names the two parts of a bar in its own way, and drops a rule with a name it does not know. */
+  .bar {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 4px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 2px;
+    background: var(--tint);
+  }
+  .bar::-webkit-progress-bar {
+    background: var(--tint);
+  }
+  .bar::-webkit-progress-value {
+    background: var(--ink);
+  }
+  .bar::-moz-progress-bar {
+    background: var(--ink);
+  }
+  @media (forced-colors: active) {
+    .bar {
+      border: 1px solid;
+    }
+    .bar::-webkit-progress-value {
+      background: Highlight;
+    }
+    .bar::-moz-progress-bar {
+      background: Highlight;
+    }
+  }
+}

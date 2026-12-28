@@ -1,0 +1,51 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .body,
+  .proofs {
+    display: grid;
+    gap: 16px;
+  }
+  .body p,
+  .body ul,
+  .proofs dl,
+  .proofs dd {
+    margin: 0;
+  }
+  .proofs dt {
+    margin-bottom: 4px;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  /* The button stands below the sentence. Behind its last word it would read as a part of it. */
+  .proofs dd {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+  }
+  /* A token has no place to break, so it breaks anywhere. */
+  .proofs code {
+    overflow-wrap: anywhere;
+  }
+  .said {
+    display: grid;
+    gap: 4px;
+  }
+  .missed {
+    display: grid;
+    gap: 4px;
+    padding: 0;
+    color: var(--secondary);
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .controls span {
+    color: var(--secondary);
+    font-size: 13px;
+  }
+}

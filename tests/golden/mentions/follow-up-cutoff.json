@@ -1,0 +1,19 @@
+{
+"from": ["apps/api/src/outreach.ts"],
+"cases": [
+{"test":"apps/api/test/outreach.test.mjs: a follow-up is due once the delay passed, only while the thread waits and under the limit","input":[{"days":5,"limit":2},"2026-12-12T09:00:00.000Z"],"output":"2026-12-07T09:00:00.000Z"},
+{"note":"waiting, before the delay; the third value is the clock","input":[{"days":5,"limit":2},"2026-12-12T08:59:59.999Z"],"output":"2026-12-07T08:59:59.999Z"},
+{"note":"waiting, exactly at the delay; the third value is the clock","input":[{"days":5,"limit":2},"2026-12-12T09:00:00.000Z"],"output":"2026-12-07T09:00:00.000Z"},
+{"note":"waiting, after the delay; the third value is the clock","input":[{"days":5,"limit":2},"2026-12-13T09:00:00.000Z"],"output":"2026-12-08T09:00:00.000Z"},
+{"note":"one follow-up sent; the third value is the clock","input":[{"days":5,"limit":2},"2026-12-16T09:00:00.000Z"],"output":"2026-12-11T09:00:00.000Z"},
+{"note":"every follow-up sent; the third value is the clock","input":[{"days":5,"limit":2},"2026-12-16T09:00:00.000Z"],"output":"2026-12-11T09:00:00.000Z"},
+{"note":"follow-ups off; the third value is the clock","input":[{"days":5,"limit":0},"2027-01-06T09:00:00.000Z"],"output":"2027-01-01T09:00:00.000Z"},
+{"note":"the shortest delay; the third value is the clock","input":[{"days":2,"limit":1},"2026-12-09T09:00:00.000Z"],"output":"2026-12-07T09:00:00.000Z"},
+{"note":"the longest delay; the third value is the clock","input":[{"days":30,"limit":1},"2027-01-06T08:59:59.999Z"],"output":"2026-12-07T08:59:59.999Z"},
+{"note":"answered; the third value is the clock","input":[{"days":5,"limit":2},"2026-12-16T09:00:00.000Z"],"output":"2026-12-11T09:00:00.000Z"},
+{"note":"needs you; the third value is the clock","input":[{"days":5,"limit":2},"2026-12-16T09:00:00.000Z"],"output":"2026-12-11T09:00:00.000Z"},
+{"note":"agreed; the third value is the clock","input":[{"days":5,"limit":2},"2026-12-16T09:00:00.000Z"],"output":"2026-12-11T09:00:00.000Z"},
+{"note":"nothing went out; the third value is the clock","input":[{"days":5,"limit":2},"2026-12-16T09:00:00.000Z"],"output":"2026-12-11T09:00:00.000Z"},
+{"note":"more follow-ups than allowed; the third value is the clock","input":[{"days":5,"limit":2},"2026-12-16T09:00:00.000Z"],"output":"2026-12-11T09:00:00.000Z"}
+]
+}

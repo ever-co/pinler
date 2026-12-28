@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+kind: tool
+version: 1
+id: alpha.account
+title: Read the account
+about: Shows the name of the account and the credits it has left.
+docs: https://docs.alpha.test/me
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    name: { type: string }
+    credits: { type: number }
+request: { method: GET, path: /me }
+answer: { form: json, job: { name: name, credits: credits } }
+price: { per: free, source: https://alpha.test/pricing, checked: 2026-12-20 }
+example: examples/alpha/account.json
+checked: 2026-12-20

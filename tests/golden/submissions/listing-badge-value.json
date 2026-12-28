@@ -1,0 +1,17 @@
+{
+"from": ["apps/api/src/listing-badge-image.ts"],
+"cases": [
+{"test":"apps/api/test/listing-badge-image.test.mjs: the listing badge says how many sites list the product","input":[0],"output":"no sites yet"},
+{"test":"apps/api/test/listing-badge-image.test.mjs: the listing badge says how many sites list the product","input":[1],"output":"1 site"},
+{"test":"apps/api/test/listing-badge-image.test.mjs: the listing badge says how many sites list the product","input":[12],"output":"12 sites"},
+{"input":[0],"output":"no sites yet"},
+{"input":[1],"output":"1 site"},
+{"input":[2],"output":"2 sites"},
+{"input":[10],"output":"10 sites"},
+{"input":[1000],"output":"1000 sites"},
+{"input":[11],"output":"11 sites"},
+{"input":[99],"output":"99 sites"},
+{"input":[100],"output":"100 sites"},
+{"input":[123456789],"output":"123456789 sites"}
+]
+}

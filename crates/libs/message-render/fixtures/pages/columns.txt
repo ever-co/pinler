@@ -1,0 +1,15 @@
+Two boats
+
+The small one, for Ada
+
+See it: https://boats.example.com/small?for=Ada
+
+The large one, for a role
+
+---
+You joined News from the harbour.
+Leave (https://go.example.com/leave/2)
+Acme Boats is by Acme Boats Example Ltd, 1 Harbour Way, Exampletown
+Register number 000000
+Boats that float.
+Imprint (https://boats.example.com/imprint)

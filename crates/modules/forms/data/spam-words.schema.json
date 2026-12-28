@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phrases of offers nobody asked for",
+  "type": "object",
+  "properties": {
+    "phrases": {
+      "description": "The phrases, by language and reason.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SpamEntry"
+      },
+      "minItems": 1
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "phrases"
+  ],
+  "$defs": {
+    "Language": {
+      "description": "A language, such as `de` or `pt-BR`.",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+    },
+    "SpamEntry": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "description": "The language of the phrases. They are looked for in every answer.",
+          "$ref": "#/$defs/Language"
+        },
+        "reason": {
+          "description": "Why they are on the list.",
+          "$ref": "#/$defs/SpamReason"
+        },
+        "words": {
+          "description": "Phrases an honest visitor hardly writes. A star at the beginning or the end of a word stands for more letters.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "language",
+        "reason",
+        "words"
+      ]
+    },
+    "SpamReason": {
+      "description": "Why a phrase looks like spam.",
+      "oneOf": [
+        {
+          "description": "Links and visitors for sale.",
+          "type": "string",
+          "const": "links-for-sale"
+        },
+        {
+          "description": "Money without work, loans, lotteries.",
+          "type": "string",
+          "const": "easy-money"
+        },
+        {
+          "description": "Betting.",
+          "type": "string",
+          "const": "betting"
+        },
+        {
+          "description": "Medicine without a doctor.",
+          "type": "string",
+          "const": "medicine"
+        },
+        {
+          "description": "Offers of a sexual kind.",
+          "type": "string",
+          "const": "adult"
+        }
+      ]
+    }
+  }
+}

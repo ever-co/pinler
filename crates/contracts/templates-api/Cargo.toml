@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-templates-api"
+description = "What other modules ask the module templates: a saved text with its yes, and the finished message for each person."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of every crate that reads a brand: a fake in memory, and the suite that the fake and the module both pass.
+testing = ["dep:ever-pinler-test-utils"]
+
+[dependencies]
+ever-pinler-approvals-api.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-events-api.workspace = true
+ever-pinler-projects-api.workspace = true
+ever-pinler-test-utils = { workspace = true, optional = true }
+
+async-trait.workspace = true
+schemars.workspace = true
+serde.workspace = true
+time.workspace = true
+url.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+ever-pinler-templates-api = { path = ".", features = ["testing"] }
+
+serde_json.workspace = true
+tokio.workspace = true

@@ -1,0 +1,137 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* On demand: a feature that uses these names imports this file. */
+@reference "@ever-pinler/kit-tokens/tokens.css";
+@layer assistant {
+  .assistant-panel {
+    grid-area: conversation;
+    min-width: 0;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    max-height: 100dvh;
+    overflow: auto;
+    padding: 24px 16px;
+    border-inline: 1px solid var(--border);
+    background: var(--surface);
+    display: grid;
+    align-content: start;
+    gap: 20px;
+  }
+  .chat-full .assistant-panel {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: clamp(20px, 6vw, 120px);
+  }
+  .assistant-panel[hidden],
+  .assistant-research [hidden] {
+    display: none;
+  }
+  .assistant-research .form-row {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  }
+  .assistant-research fieldset {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .assistant-research .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .review-inputs {
+    display: grid;
+    gap: 10px;
+    margin: 12px 0 0;
+  }
+  .review-inputs dt {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .review-inputs dd {
+    margin: 2px 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 14rem;
+    overflow-y: auto;
+  }
+  .assistant-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .placement,
+  .assistant-prompts {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .placement button {
+    min-height: 32px;
+    width: 32px;
+    padding: 4px;
+    background: transparent;
+  }
+  .placement button[aria-pressed='true'] {
+    color: var(--accent);
+    background: var(--tint);
+  }
+  .assistant-tools,
+  .assistant-turns,
+  .turn {
+    display: grid;
+    gap: 12px;
+  }
+  .assistant-turns:empty {
+    display: none;
+  }
+  .assistant-prompts {
+    gap: 8px;
+  }
+  .assistant-prompts button {
+    font-size: 13px;
+    min-height: 32px;
+    padding: 4px 8px;
+  }
+  .turn {
+    padding-block: 16px;
+    border-block-start: 1px solid var(--border);
+    overflow-wrap: anywhere;
+  }
+  .turn-question {
+    border-inline-start: 3px solid var(--accent);
+    padding-inline: 12px;
+  }
+  .turn-answer {
+    white-space: pre-line;
+  }
+  .turn ul {
+    padding-inline-start: 20px;
+  }
+  .assistant-availability {
+    font-size: 13px;
+  }
+  .assistant-model-setup code {
+    overflow-wrap: anywhere;
+  }
+  .assistant-panel > button {
+    justify-self: start;
+  }
+  @media (max-width: theme(--breakpoint-conversation)) {
+    .assistant-panel,
+    .chat-full .assistant-panel {
+      border: 0;
+      max-width: 100%;
+      width: 100%;
+      min-height: 100dvh;
+      padding: 20px;
+    }
+    .placement button[aria-pressed] {
+      display: none;
+    }
+  }
+}

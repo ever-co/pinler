@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-text-comparison"
+description = "Which of two to four texts did better, in words, and how many people it takes to say so."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of every crate that compares texts: `templates.comparisons@1` in memory, and the suite that the fake and the
+# module `templates` both pass.
+testing = [
+  "dep:ever-pinler-core",
+  "dep:ever-pinler-projects-api",
+  "dep:ever-pinler-templates-api",
+  "dep:ever-pinler-test-utils",
+  "dep:uuid",
+]
+
+[dependencies]
+ever-pinler-core = { workspace = true, optional = true }
+ever-pinler-projects-api = { workspace = true, optional = true }
+ever-pinler-templates-api = { workspace = true, optional = true }
+ever-pinler-test-utils = { workspace = true, optional = true }
+
+thiserror.workspace = true
+time.workspace = true
+uuid = { workspace = true, optional = true }
+
+[dev-dependencies]
+ever-pinler-text-comparison = { path = ".", features = ["testing"] }
+
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+tokio.workspace = true

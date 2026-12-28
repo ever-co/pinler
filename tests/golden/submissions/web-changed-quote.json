@@ -1,0 +1,8 @@
+{
+"from": ["apps/web/src/lib/press-releases.ts"],
+"cases": [
+{"test":"apps/web/tests/press-releases.test.mjs: rewording a quote asks for the speaker's agreement again","input":[{"text":"We moved every report in a day.","speaker":"Dana Ortiz","role":"CTO, Example Salons","confirmed":true},{"text":"We moved two reports."}],"output":{"text":"We moved two reports.","speaker":"Dana Ortiz","role":"CTO, Example Salons","confirmed":false}},
+{"test":"apps/web/tests/press-releases.test.mjs: rewording a quote asks for the speaker's agreement again","input":[{"text":"We moved every report in a day.","speaker":"Dana Ortiz","role":"CTO, Example Salons","confirmed":true},{"role":"Founder"}],"output":{"text":"We moved every report in a day.","speaker":"Dana Ortiz","role":"Founder","confirmed":true}},
+{"test":"apps/web/tests/press-releases.test.mjs: rewording a quote asks for the speaker's agreement again","input":[{"text":"We moved every report in a day.","speaker":"Dana Ortiz","role":"CTO, Example Salons","confirmed":false},{"confirmed":true}],"output":{"text":"We moved every report in a day.","speaker":"Dana Ortiz","role":"CTO, Example Salons","confirmed":true}}
+]
+}

@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-supplier-evidence"
+description = "What the research suppliers share: their JSON read with care, safe links, positions of a project, answers with their sources."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of a supplier: the calls recorded from the old code, played back to the new one.
+testing = [
+  "dep:async-trait",
+  "dep:base64",
+  "dep:ever-pinler-answer-engine-api",
+  "dep:ever-pinler-answer-via-research",
+  "dep:ever-pinler-test-utils",
+  "ever-pinler-plugin-api/testing",
+]
+
+[dependencies]
+ever-pinler-answer-engine-api = { workspace = true, optional = true }
+ever-pinler-answer-via-research = { workspace = true, optional = true }
+ever-pinler-article-output.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-host-rules.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-research-provider-api.workspace = true
+ever-pinler-stable-json.workspace = true
+ever-pinler-test-utils = { workspace = true, optional = true }
+ever-pinler-text-rules.workspace = true
+
+async-trait = { workspace = true, optional = true }
+base64 = { workspace = true, optional = true }
+markdown.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+unicode-normalization.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+ever-pinler-supplier-evidence = { path = ".", features = ["testing"] }
+
+tokio.workspace = true

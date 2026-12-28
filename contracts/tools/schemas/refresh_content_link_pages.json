@@ -1,0 +1,28 @@
+{
+  "operationId": "refreshContentLinkPages",
+  "name": "refresh_content_link_pages",
+  "description": "Read the site's sitemaps, up to 100 pages, and, when Search Console is connected, its 500 most clicked pages of the last four weeks. New pages are added; listed pages keep their name and whether they are left out. A page first found in the sitemaps that a complete read no longer lists is marked missingSince and no longer suggested, and the mark goes when it is listed again. With Search Console it also reads the clicks of each published article over the last 28 days and the 28 before. Returns what was found, added, marked and brought back, how many articles were read, and what limited the reading.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      }
+    },
+    "required": [
+      "projectId"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

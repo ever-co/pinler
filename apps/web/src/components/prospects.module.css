@@ -1,0 +1,88 @@
+.filters {
+  margin-top: 16px;
+}
+.more {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.inner {
+  display: grid;
+  gap: 24px;
+  margin-top: 16px;
+  max-width: 720px;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.shortlisted {
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 1px 6px;
+  border: 1px solid var(--good);
+  border-radius: 4px;
+  color: var(--good);
+}
+.reasons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+.reasons li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kind {
+  font-weight: 500;
+}
+.kind::after {
+  content: ':';
+}
+.skip {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.skip label {
+  display: grid;
+  gap: 6px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.refused {
+  margin: 8px 0 0;
+  padding-inline-start: 18px;
+  overflow-wrap: anywhere;
+}
+.blocked h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.domains {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.domains li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+}
+.domains li + li {
+  border-top: 1px solid var(--border);
+}

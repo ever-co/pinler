@@ -1,0 +1,8 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a campaign says its pace and why nothing is due","input":[{"destinationId":"directory:alpha","destination":{"id":"directory:alpha","name":"Alpha"},"state":"proposed","position":1,"decidedAt":null,"submission":null,"next":null}],"output":"Proposed"},
+{"test":"apps/web/tests/submissions.test.mjs: a campaign says its pace and why nothing is due","input":[{"destinationId":"directory:alpha","destination":{"id":"directory:alpha","name":"Alpha"},"state":"approved","position":1,"decidedAt":null,"submission":{"id":"b","state":"needs_you"},"next":"approve"}],"output":"Approved, entry needs you"},
+{"test":"apps/web/tests/submissions.test.mjs: a campaign says its pace and why nothing is due","input":[{"destinationId":"directory:alpha","destination":null,"state":"approved","position":1,"decidedAt":null,"submission":null,"next":null}],"output":"No longer in the catalog"}
+]
+}

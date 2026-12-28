@@ -1,0 +1,108 @@
+{
+  "about": "Made-up replies in the documented form of the supplier, for the tests of this plugin. No reply was asked of a supplier.",
+  "exchanges": [
+    {
+      "name": "a busy supplier",
+      "request": {
+        "method": "POST",
+        "url": "https://api.mistral.ai/v1/chat/completions",
+        "bodyIncludes": [
+          "the supplier is busy"
+        ]
+      },
+      "answer": {
+        "status": 429,
+        "json": {
+          "message": "Requests rate limit exceeded"
+        }
+      }
+    },
+    {
+      "name": "no answer in time",
+      "request": {
+        "method": "POST",
+        "url": "https://api.mistral.ai/v1/chat/completions",
+        "bodyIncludes": [
+          "nobody answers"
+        ]
+      },
+      "answer": {
+        "reason": "timed_out"
+      }
+    },
+    {
+      "name": "mistral.small",
+      "request": {
+        "method": "POST",
+        "url": "https://api.mistral.ai/v1/chat/completions",
+        "bodyIncludes": [
+          "best salon booking app",
+          "\"model\":\"mistral-small-latest\""
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-mistral-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "mistral-small-latest-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (mistral.small)"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    },
+    {
+      "name": "mistral.large",
+      "request": {
+        "method": "POST",
+        "url": "https://api.mistral.ai/v1/chat/completions",
+        "bodyIncludes": [
+          "best salon booking app",
+          "\"model\":\"mistral-large-latest\""
+        ],
+        "headers": {
+          "authorization": "Bearer made-up-mistral-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "id": "made-up-1",
+          "object": "chat.completion",
+          "model": "mistral-large-latest-test",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "For salon booking, people often try Acme Booking and Birch Schedule. (mistral.large)"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 180,
+            "completion_tokens": 420,
+            "total_tokens": 600
+          }
+        }
+      }
+    }
+  ]
+}

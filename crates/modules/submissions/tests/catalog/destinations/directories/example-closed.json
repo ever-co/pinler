@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:closed-example",
+  "kind": "directory",
+  "name": "Closed Example",
+  "url": "https://closed.example.com",
+  "topics": ["saas"],
+  "accepts": ["saas"],
+  "method": "none",
+  "automation": "closed",
+  "policy": { "generatedText": "forbidden" },
+  "cost": "unknown",
+  "verifiedAt": null
+}

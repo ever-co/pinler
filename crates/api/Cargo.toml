@@ -1,0 +1,232 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-api"
+description = "The routes of every module behind one guard."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = ["full"]
+# The two sets of modules and plugins that are built and tested.
+full = ["alert-email", "alert-file", "alert-slack", "alert-telegram", "alert-webhook", "alerts", "answer-anthropic", "answer-gemini", "answer-mistral", "answer-openai-compatible", "answer-perplexity", "answer-xai", "audit-rules-core", "audits", "chat", "cms-ghost", "cms-wordpress", "connections", "content", "delivery", "destination-github", "destination-mcp-registry", "destination-web-form", "history-pinler-api", "identity", "identity-ever-id", "identity-facebook", "identity-github", "identity-google", "identity-linkedin", "inbox", "mail-sender-mailgun", "mail-sender-postmark", "mail-sender-resend", "mail-sender-sendgrid", "mail-sender-ses", "mail-sender-smtp", "mail-smtp", "mentions", "model-anthropic", "model-openai-compatible", "overview", "ownership-dns", "ownership-meta", "people", "platform", "projects", "public-tools", "reports", "research", "research-answer-evidence", "research-answer-services", "research-dataforseo", "research-google", "research-page-audit", "research-prism", "research-searchapi", "research-serpapi", "rule-answer-structure", "rule-broken-inbound-links", "rule-structured-page", "site-data", "site-source-bing", "site-source-matomo", "site-source-plausible", "site-source-posthog", "site-source-umami", "source-github", "submissions", "subscribers", "templates", "toolbox", "tools-http", "tools-mcp", "tools-native-domain", "tools-native-email", "usage", "visibility", "webhooks-http", "workspaces"]
+desktop = ["alert-email", "alert-file", "alert-slack", "alert-telegram", "alert-webhook", "alerts", "answer-anthropic", "answer-gemini", "answer-mistral", "answer-openai-compatible", "answer-perplexity", "answer-xai", "audit-rules-core", "audits", "chat", "cms-ghost", "cms-wordpress", "connections", "content", "delivery", "destination-github", "destination-mcp-registry", "destination-web-form", "identity", "inbox", "mail-sender-mailgun", "mail-sender-postmark", "mail-sender-resend", "mail-sender-sendgrid", "mail-sender-ses", "mail-sender-smtp", "mail-smtp", "mentions", "model-anthropic", "model-openai-compatible", "overview", "ownership-dns", "ownership-meta", "people", "platform", "projects", "public-tools", "reports", "research", "research-answer-evidence", "research-answer-services", "research-dataforseo", "research-google", "research-page-audit", "research-prism", "research-searchapi", "research-serpapi", "rule-answer-structure", "rule-broken-inbound-links", "rule-structured-page", "site-data", "site-source-bing", "site-source-matomo", "site-source-plausible", "site-source-posthog", "site-source-umami", "source-github", "submissions", "subscribers", "templates", "toolbox", "tools-http", "tools-mcp", "tools-native-domain", "tools-native-email", "usage", "visibility", "webhooks-http", "workspaces"]
+
+alerts = ["dep:ever-pinler-mod-alerts"]
+audits = ["dep:ever-pinler-mod-audits"]
+chat = ["dep:ever-pinler-mod-chat"]
+connections = ["dep:ever-pinler-mod-connections"]
+content = ["dep:ever-pinler-mod-content"]
+delivery = ["dep:ever-pinler-mod-delivery"]
+identity = ["dep:ever-pinler-mod-identity"]
+mail-sender-postmark = ["dep:ever-pinler-plugin-mail-sender-postmark"]
+mail-sender-resend = ["dep:ever-pinler-plugin-mail-sender-resend"]
+mail-sender-smtp = ["dep:ever-pinler-plugin-mail-sender-smtp"]
+mail-sender-ses = ["dep:ever-pinler-plugin-mail-sender-ses"]
+mail-sender-sendgrid = ["dep:ever-pinler-plugin-mail-sender-sendgrid"]
+mail-sender-mailgun = ["dep:ever-pinler-plugin-mail-sender-mailgun"]
+inbox = ["dep:ever-pinler-mod-inbox"]
+mentions = ["dep:ever-pinler-mod-mentions"]
+overview = ["dep:ever-pinler-mod-overview"]
+ownership-dns = ["dep:ever-pinler-plugin-ownership-dns"]
+ownership-meta = ["dep:ever-pinler-plugin-ownership-meta"]
+people = ["dep:ever-pinler-mod-people"]
+platform = ["dep:ever-pinler-mod-platform"]
+projects = ["dep:ever-pinler-mod-projects"]
+public-tools = ["dep:ever-pinler-mod-public-tools"]
+reports = ["dep:ever-pinler-mod-reports", "research"]
+research = ["dep:ever-pinler-mod-research", "usage"]
+site-data = ["dep:ever-pinler-mod-site-data"]
+submissions = ["dep:ever-pinler-mod-submissions"]
+usage = ["dep:ever-pinler-mod-usage"]
+visibility = ["dep:ever-pinler-mod-visibility"]
+alert-email = ["dep:ever-pinler-plugin-alert-email"]
+alert-file = ["dep:ever-pinler-plugin-alert-file"]
+alert-slack = ["dep:ever-pinler-plugin-alert-slack"]
+alert-telegram = ["dep:ever-pinler-plugin-alert-telegram"]
+alert-webhook = ["dep:ever-pinler-plugin-alert-webhook"]
+answer-anthropic = ["dep:ever-pinler-plugin-answer-anthropic"]
+answer-gemini = ["dep:ever-pinler-plugin-answer-gemini"]
+answer-mistral = ["dep:ever-pinler-plugin-answer-mistral"]
+answer-openai-compatible = ["dep:ever-pinler-plugin-answer-openai-compatible"]
+answer-perplexity = ["dep:ever-pinler-plugin-answer-perplexity"]
+answer-xai = ["dep:ever-pinler-plugin-answer-xai"]
+audit-rules-core = ["dep:ever-pinler-plugin-audit-rules-core"]
+cms-ghost = ["dep:ever-pinler-plugin-cms-ghost"]
+cms-wordpress = ["dep:ever-pinler-plugin-cms-wordpress"]
+identity-ever-id = ["dep:ever-pinler-plugin-identity-ever-id"]
+identity-facebook = ["dep:ever-pinler-plugin-identity-facebook"]
+identity-github = ["dep:ever-pinler-plugin-identity-github"]
+destination-github = ["dep:ever-pinler-plugin-destination-github"]
+destination-mcp-registry = ["dep:ever-pinler-plugin-destination-mcp-registry"]
+destination-web-form = ["dep:ever-pinler-plugin-destination-web-form"]
+history-pinler-api = ["dep:ever-pinler-plugin-history-pinler-api"]
+identity-google = ["dep:ever-pinler-plugin-identity-google"]
+identity-linkedin = ["dep:ever-pinler-plugin-identity-linkedin"]
+mail-smtp = ["dep:ever-pinler-plugin-mail-smtp"]
+model-anthropic = ["dep:ever-pinler-plugin-model-anthropic"]
+model-openai-compatible = ["dep:ever-pinler-plugin-model-openai-compatible"]
+rule-answer-structure = ["dep:ever-pinler-plugin-rule-answer-structure"]
+rule-structured-page = ["dep:ever-pinler-plugin-rule-structured-page"]
+rule-broken-inbound-links = ["dep:ever-pinler-plugin-rule-broken-inbound-links"]
+research-page-audit = ["dep:ever-pinler-plugin-research-page-audit"]
+research-answer-evidence = ["dep:ever-pinler-plugin-research-answer-evidence"]
+research-answer-services = ["dep:ever-pinler-plugin-research-answer-services"]
+research-dataforseo = ["dep:ever-pinler-plugin-research-dataforseo"]
+research-google = ["dep:ever-pinler-plugin-research-google"]
+research-prism = ["dep:ever-pinler-plugin-research-prism"]
+research-searchapi = ["dep:ever-pinler-plugin-research-searchapi"]
+research-serpapi = ["dep:ever-pinler-plugin-research-serpapi"]
+site-source-bing = ["dep:ever-pinler-plugin-site-source-bing"]
+site-source-matomo = ["dep:ever-pinler-plugin-site-source-matomo"]
+site-source-plausible = ["dep:ever-pinler-plugin-site-source-plausible"]
+site-source-posthog = ["dep:ever-pinler-plugin-site-source-posthog"]
+site-source-umami = ["dep:ever-pinler-plugin-site-source-umami"]
+source-github = ["dep:ever-pinler-plugin-source-github"]
+workspaces = ["dep:ever-pinler-mod-workspaces"]
+subscribers = ["dep:ever-pinler-mod-subscribers"]
+templates = ["dep:ever-pinler-mod-templates"]
+toolbox = ["dep:ever-pinler-mod-toolbox"]
+tools-http = ["dep:ever-pinler-plugin-tools-http"]
+tools-mcp = ["dep:ever-pinler-plugin-tools-mcp"]
+tools-native-domain = ["dep:ever-pinler-plugin-tools-native-domain"]
+tools-native-email = ["dep:ever-pinler-plugin-tools-native-email"]
+webhooks-http = ["dep:ever-pinler-plugin-webhooks-http"]
+
+[dependencies]
+ever-pinler-auth.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-http.workspace = true
+ever-pinler-mod-alerts = { workspace = true, optional = true }
+ever-pinler-mod-audits = { workspace = true, optional = true }
+ever-pinler-mod-chat = { workspace = true, optional = true }
+ever-pinler-mod-connections = { workspace = true, optional = true }
+ever-pinler-mod-content = { workspace = true, optional = true }
+ever-pinler-mod-delivery = { workspace = true, optional = true }
+ever-pinler-mod-identity = { workspace = true, optional = true }
+ever-pinler-mod-inbox = { workspace = true, optional = true }
+ever-pinler-mod-mentions = { workspace = true, optional = true }
+ever-pinler-mod-overview = { workspace = true, optional = true }
+ever-pinler-mod-people = { workspace = true, optional = true }
+ever-pinler-mod-platform = { workspace = true, optional = true }
+ever-pinler-mod-projects = { workspace = true, optional = true }
+ever-pinler-mod-public-tools = { workspace = true, optional = true }
+ever-pinler-mod-reports = { workspace = true, optional = true }
+ever-pinler-mod-research = { workspace = true, optional = true }
+ever-pinler-mod-workspaces = { workspace = true, optional = true }
+ever-pinler-mod-usage = { workspace = true, optional = true }
+ever-pinler-mod-visibility = { workspace = true, optional = true }
+ever-pinler-mod-site-data = { workspace = true, optional = true }
+ever-pinler-mod-submissions = { workspace = true, optional = true }
+ever-pinler-mod-subscribers = { workspace = true, optional = true }
+ever-pinler-mod-templates = { workspace = true, optional = true }
+ever-pinler-mod-toolbox = { workspace = true, optional = true }
+ever-pinler-module-api.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-plugin-host.workspace = true
+ever-pinler-plugin-alert-email = { workspace = true, optional = true }
+ever-pinler-plugin-alert-file = { workspace = true, optional = true }
+ever-pinler-plugin-alert-slack = { workspace = true, optional = true }
+ever-pinler-plugin-alert-telegram = { workspace = true, optional = true }
+ever-pinler-plugin-alert-webhook = { workspace = true, optional = true }
+ever-pinler-plugin-answer-anthropic = { workspace = true, optional = true }
+ever-pinler-plugin-answer-gemini = { workspace = true, optional = true }
+ever-pinler-plugin-answer-mistral = { workspace = true, optional = true }
+ever-pinler-plugin-answer-openai-compatible = { workspace = true, optional = true }
+ever-pinler-plugin-answer-perplexity = { workspace = true, optional = true }
+ever-pinler-plugin-answer-xai = { workspace = true, optional = true }
+ever-pinler-plugin-audit-rules-core = { workspace = true, optional = true }
+ever-pinler-plugin-cms-ghost = { workspace = true, optional = true }
+ever-pinler-plugin-cms-wordpress = { workspace = true, optional = true }
+ever-pinler-plugin-identity-ever-id = { workspace = true, optional = true }
+ever-pinler-plugin-identity-facebook = { workspace = true, optional = true }
+ever-pinler-plugin-identity-github = { workspace = true, optional = true }
+ever-pinler-plugin-destination-github = { workspace = true, optional = true }
+ever-pinler-plugin-destination-mcp-registry = { workspace = true, optional = true }
+ever-pinler-plugin-destination-web-form = { workspace = true, optional = true }
+ever-pinler-plugin-history-pinler-api = { workspace = true, optional = true }
+ever-pinler-plugin-identity-google = { workspace = true, optional = true }
+ever-pinler-plugin-identity-linkedin = { workspace = true, optional = true }
+ever-pinler-plugin-mail-sender-postmark = { workspace = true, optional = true }
+ever-pinler-plugin-mail-sender-resend = { workspace = true, optional = true }
+ever-pinler-plugin-mail-smtp = { workspace = true, optional = true }
+ever-pinler-plugin-mail-sender-smtp = { workspace = true, optional = true }
+ever-pinler-plugin-mail-sender-ses = { workspace = true, optional = true }
+ever-pinler-plugin-mail-sender-sendgrid = { workspace = true, optional = true }
+ever-pinler-plugin-mail-sender-mailgun = { workspace = true, optional = true }
+ever-pinler-plugin-model-anthropic = { workspace = true, optional = true }
+ever-pinler-plugin-model-openai-compatible = { workspace = true, optional = true }
+ever-pinler-plugin-ownership-dns = { workspace = true, optional = true }
+ever-pinler-plugin-ownership-meta = { workspace = true, optional = true }
+ever-pinler-plugin-rule-answer-structure = { workspace = true, optional = true }
+ever-pinler-plugin-rule-structured-page = { workspace = true, optional = true }
+ever-pinler-plugin-rule-broken-inbound-links = { workspace = true, optional = true }
+ever-pinler-plugin-research-page-audit = { workspace = true, optional = true }
+ever-pinler-plugin-research-answer-evidence = { workspace = true, optional = true }
+ever-pinler-plugin-research-answer-services = { workspace = true, optional = true }
+ever-pinler-plugin-research-dataforseo = { workspace = true, optional = true }
+ever-pinler-plugin-research-google = { workspace = true, optional = true }
+ever-pinler-plugin-research-prism = { workspace = true, optional = true }
+ever-pinler-plugin-research-searchapi = { workspace = true, optional = true }
+ever-pinler-plugin-research-serpapi = { workspace = true, optional = true }
+ever-pinler-plugin-site-source-bing = { workspace = true, optional = true }
+ever-pinler-plugin-site-source-matomo = { workspace = true, optional = true }
+ever-pinler-plugin-site-source-plausible = { workspace = true, optional = true }
+ever-pinler-plugin-site-source-posthog = { workspace = true, optional = true }
+ever-pinler-plugin-site-source-umami = { workspace = true, optional = true }
+ever-pinler-plugin-source-github = { workspace = true, optional = true }
+ever-pinler-plugin-tools-http = { workspace = true, optional = true }
+ever-pinler-plugin-tools-mcp = { workspace = true, optional = true }
+ever-pinler-plugin-tools-native-domain = { workspace = true, optional = true }
+ever-pinler-plugin-tools-native-email = { workspace = true, optional = true }
+ever-pinler-plugin-webhooks-http = { workspace = true, optional = true }
+
+axum.workspace = true
+http-body-util.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tower-http = { workspace = true, features = ["decompression-br", "decompression-deflate", "decompression-gzip"] }
+utoipa.workspace = true
+
+[dev-dependencies]
+ever-pinler-content-api = { workspace = true, features = ["testing"] }
+ever-pinler-db = { workspace = true, features = ["testing"] }
+ever-pinler-events.workspace = true
+ever-pinler-identity-api = { workspace = true, features = ["testing"] }
+ever-pinler-jobs = { workspace = true, features = ["testing"] }
+ever-pinler-mcp.workspace = true
+ever-pinler-metrics.workspace = true
+ever-pinler-model-api.workspace = true
+ever-pinler-module-api = { workspace = true, features = ["testing"] }
+ever-pinler-page-rule-api.workspace = true
+ever-pinler-plugin-api = { workspace = true, features = ["testing"] }
+ever-pinler-plugin-answer-fake.workspace = true
+ever-pinler-plugin-model-fake.workspace = true
+ever-pinler-plugin-research-fake.workspace = true
+ever-pinler-plugin-site-source-fake.workspace = true
+ever-pinler-projects-api = { workspace = true, features = ["testing"] }
+ever-pinler-research-api = { workspace = true, features = ["testing"] }
+ever-pinler-research-data-api.workspace = true
+ever-pinler-research-provider-api.workspace = true
+ever-pinler-site-data-api.workspace = true
+ever-pinler-site-source-api = { workspace = true, features = ["testing"] }
+ever-pinler-submissions-api = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+ever-pinler-usage-api.workspace = true
+ever-pinler-vault.workspace = true
+ever-pinler-visibility-api.workspace = true
+
+flate2.workspace = true
+sea-orm.workspace = true
+serde.workspace = true
+time.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+tower.workspace = true
+uuid.workspace = true

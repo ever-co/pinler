@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Domains at which millions of people have their mailbox",
+  "type": "object",
+  "required": [
+    "domains"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "domains": {
+      "description": "In small letters.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$"
+      }
+    }
+  }
+}

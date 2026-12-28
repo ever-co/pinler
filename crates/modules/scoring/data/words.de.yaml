@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=words.schema.json
+# Der Satz zu jeder Zeile einer Bewertung, auf Deutsch. In jeder Liste zählt der erste, dessen Stellen alle einen Wert
+# haben, also hat der letzte keine.
+reasons:
+  did:
+    forms.filled-in: ["*{form}* ausgefüllt", "Ein Formular ausgefüllt"]
+    inbox.answered: ["Auf *{letter}* geantwortet: {kind}", "Geantwortet: {kind}", "Auf eine E-Mail geantwortet"]
+    attribution.goal-reached: ["Das Ziel *{goal}* erreicht", "Ein Ziel erreicht"]
+    subscribers.confirmed: ["Die Zielgruppe *{audience}* bestätigt", "Eine Zielgruppe bestätigt"]
+    subscribers.left: ["Die Zielgruppe *{audience}* verlassen", "Eine Zielgruppe verlassen"]
+    delivery.link-followed: ["*{link}* geöffnet", "Einen Link geöffnet"]
+    signals.job-ads: ["Neue Stelle: *{title}*", "Neue Stelle"]
+    signals.money: ["{amount} {currency} Kapital bekommen", "Kapital bekommen"]
+    signals.news: ["In den Nachrichten: *{title}*", "In den Nachrichten"]
+  facts:
+    employees: ["{employees} Leute arbeiten dort", "Die Zahl der Leute, die dort arbeiten"]
+    country: ["Sitzt in {country}", "Das Land"]
+    technology: ["Verwendet {technology}", "Verwendet eines der Produkte"]
+  active_people:
+    one: "Eine Person, die wir dort kennen, war aktiv"
+    many: "{times} Personen, die wir dort kennen, waren aktiv"
+  twice: "{what}, zweimal"
+  times: "{what}, {times} Mal"
+  dated: "{what}, {day}. {month}"
+  months: [Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]

@@ -1,0 +1,31 @@
+{
+  "about": "Who is signed in at the providers of the reference app. The clients exist only here, and their secrets are made up.",
+  "identity": {
+    "ever-id": {
+      "issuer": "https://id.example.com",
+      "clientId": "reference-ever-id",
+      "clientSecret": "made-up-ever-id",
+      "person": { "id": "5001", "name": "Ines Moreau", "email": "ines.moreau@slotwise.example.com" }
+    },
+    "google": {
+      "clientId": "reference-google",
+      "clientSecret": "made-up-google",
+      "person": { "id": "5002", "name": "Ines Moreau", "email": "ines.moreau@slotwise.example.com" }
+    },
+    "github": {
+      "clientId": "reference-github",
+      "clientSecret": "made-up-github",
+      "person": { "id": "5003", "name": "Ines Moreau", "email": "ines.moreau@slotwise.example.com" }
+    },
+    "linkedin": {
+      "clientId": "reference-linkedin",
+      "clientSecret": "made-up-linkedin",
+      "person": { "id": "5004", "name": "Ines Moreau", "email": "ines.moreau@slotwise.example.com" }
+    },
+    "facebook": {
+      "clientId": "reference-facebook",
+      "clientSecret": "made-up-facebook",
+      "person": { "id": "5005", "name": "Ines Moreau", "email": "ines.moreau@slotwise.example.com" }
+    }
+  }
+}

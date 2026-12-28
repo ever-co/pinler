@@ -1,0 +1,2 @@
+# Keep publisher-supplied bytes and whitespace intact on every host.
+texts/*.txt -text -whitespace

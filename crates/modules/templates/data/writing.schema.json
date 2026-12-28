@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "What a model is told and asked when it helps to write",
+  "type": "object",
+  "required": [ "version", "dated", "rules", "parts", "questions", "form_of_address" ],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "description": "Goes up with every change.", "type": "integer", "minimum": 1 },
+    "dated": {
+      "type": "string",
+      "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+    },
+    "rules": {
+      "type": "object",
+      "required": [ "always", "with_a_voice", "with_examples" ],
+      "additionalProperties": false,
+      "properties": {
+        "always": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/order" }
+        },
+        "with_a_voice": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/order" }
+        },
+        "with_examples": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/order" }
+        }
+      }
+    },
+    "parts": {
+      "description": "The heading above each part.",
+      "type": "object",
+      "required": [
+        "product",
+        "goal",
+        "voice",
+        "examples",
+        "text",
+        "original",
+        "samples",
+        "template",
+        "place",
+        "facts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "product": { "$ref": "#/$defs/heading" },
+        "goal": { "$ref": "#/$defs/heading" },
+        "voice": { "$ref": "#/$defs/heading" },
+        "examples": { "$ref": "#/$defs/heading" },
+        "text": { "$ref": "#/$defs/heading" },
+        "original": { "$ref": "#/$defs/heading" },
+        "samples": { "$ref": "#/$defs/heading" },
+        "template": { "$ref": "#/$defs/heading" },
+        "place": { "$ref": "#/$defs/heading" },
+        "facts": { "$ref": "#/$defs/heading" }
+      }
+    },
+    "questions": {
+      "type": "object",
+      "required": [
+        "text",
+        "subjects",
+        "shorter",
+        "clearer",
+        "in_our_voice",
+        "reminder",
+        "translation",
+        "second_look",
+        "voice_from_samples",
+        "personal"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "$ref": "#/$defs/question" },
+        "subjects": { "$ref": "#/$defs/question" },
+        "shorter": { "$ref": "#/$defs/question" },
+        "clearer": { "$ref": "#/$defs/question" },
+        "in_our_voice": { "$ref": "#/$defs/question" },
+        "reminder": { "$ref": "#/$defs/question" },
+        "translation": { "$ref": "#/$defs/question" },
+        "second_look": { "$ref": "#/$defs/question" },
+        "voice_from_samples": { "$ref": "#/$defs/question" },
+        "personal": { "$ref": "#/$defs/question" }
+      }
+    },
+    "form_of_address": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z]{2}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [ "formal", "familiar" ],
+        "additionalProperties": false,
+        "properties": {
+          "formal": { "$ref": "#/$defs/order" },
+          "familiar": { "$ref": "#/$defs/order" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "order": {
+      "type": "string",
+      "pattern": "^[A-Z].{10,300}\\.$"
+    },
+    "heading": {
+      "type": "string",
+      "pattern": "^[A-Z][a-z, ]+$"
+    },
+    "question": {
+      "type": "object",
+      "required": [ "gives", "asks", "answers" ],
+      "additionalProperties": false,
+      "properties": {
+        "gives": {
+          "description": "The parts that go along, in this order.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "product",
+              "goal",
+              "voice",
+              "examples",
+              "text",
+              "original",
+              "samples",
+              "template",
+              "place",
+              "facts"
+            ]
+          }
+        },
+        "asks": { "type": "string", "minLength": 40, "maxLength": 1000 },
+        "answers": {
+          "description": "What comes back, in words. The form itself stands in the code.",
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-tool-runner-api"
+description = "The seam that runs a described tool: its price before the call, the call, and long work asked about."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of a tool runner: the suite that every one of them passes, in both forms.
+testing = ["dep:ever-pinler-test-utils", "ever-pinler-plugin-api/testing"]
+
+[dependencies]
+ever-pinler-catalog-api.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-test-utils = { workspace = true, optional = true }
+
+async-trait.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+ever-pinler-tool-runner-api = { path = ".", features = ["testing"] }
+ever-pinler-plugin-api = { workspace = true, features = ["testing"] }
+
+tokio.workspace = true

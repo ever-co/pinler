@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-plugin-source-github"
+description = "Reads lists on GitHub, and opens the pull requests and issues a workspace approves with its own account."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-source-control-api.workspace = true
+
+base64.workspace = true
+serde_json.workspace = true
+time.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+ever-pinler-plugin-api = { workspace = true, features = ["testing"] }
+ever-pinler-source-control-api = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+serde.workspace = true
+tokio.workspace = true

@@ -1,0 +1,20 @@
+{
+  "about": "Made-up answers in the documented form of the supplier, for the check of a saved key.",
+  "exchanges": [
+    {
+      "name": "a key the supplier knows",
+      "request": { "url": "https://www.searchapi.io/api/v1/search_analytics", "query": { "time_period": "last_day" }, "headers": { "authorization": "Bearer made-up-key" } },
+      "answer": { "json": { "summary": { "total_searches": 17 } } }
+    },
+    {
+      "name": "a key it does not know",
+      "request": { "url": "https://www.searchapi.io/api/v1/search_analytics", "query": { "time_period": "last_day" }, "headers": { "authorization": "Bearer revoked-key" } },
+      "answer": { "status": 401, "json": { "error": "Invalid API key: revoked-key" } }
+    },
+    {
+      "name": "a supplier that is down",
+      "request": { "url": "https://www.searchapi.io/api/v1/search_analytics", "query": { "time_period": "last_day" }, "headers": { "authorization": "Bearer late-key" } },
+      "answer": { "status": 503, "json": { "error": "Try again later: late-key" } }
+    }
+  ]
+}

@@ -1,0 +1,833 @@
+{
+  "from": [
+    "packages/providers/src/index.ts",
+    "packages/providers/src/writers.ts",
+    "packages/providers/src/rules.ts"
+  ],
+  "runs": [
+    {
+      "what": "an unknown provider",
+      "error": "Unsupported provider or operation."
+    },
+    {
+      "what": "an unknown operation",
+      "error": "Unsupported provider or operation."
+    },
+    {
+      "what": "an operation named constructor",
+      "error": "Unsupported provider or operation."
+    },
+    {
+      "what": "an unconfigured provider with an empty saved set",
+      "error": "The selected provider needs credentials for this deployment or tenant."
+    },
+    {
+      "what": "an unconfigured provider with nothing saved",
+      "error": "The selected provider needs credentials for this deployment or tenant."
+    },
+    {
+      "what": "an unknown and unconfigured provider",
+      "error": "Unsupported provider or operation."
+    },
+    {
+      "what": "describe an unknown provider",
+      "error": "Unknown provider."
+    },
+    {
+      "what": "describe an unknown writer",
+      "error": "Unknown writing model."
+    },
+    {
+      "what": "run an unknown writer",
+      "error": "Unknown writing model."
+    },
+    {
+      "what": "run Claude with an empty saved set",
+      "error": "Connect this writing model with an API key first."
+    },
+    {
+      "what": "run Claude with a blank key",
+      "error": "Connect this writing model with an API key first."
+    },
+    {
+      "what": "the plan of an unknown provider",
+      "error": "Unknown research operation."
+    }
+  ],
+  "providers": [
+    {
+      "what": "nothing",
+      "error": "Incompatible research provider manifest."
+    },
+    {
+      "what": "a text",
+      "error": "Incompatible research provider manifest."
+    },
+    {
+      "what": "version 2",
+      "error": "Incompatible research provider manifest."
+    },
+    {
+      "what": "version \"1\" as text",
+      "error": "Incompatible research provider manifest."
+    },
+    {
+      "what": "no version",
+      "error": "Incompatible research provider manifest."
+    },
+    {
+      "what": "id of one letter",
+      "error": "Incompatible research provider manifest."
+    },
+    {
+      "what": "id of two letters",
+      "output": "registered"
+    },
+    {
+      "what": "id of 64 characters",
+      "output": "registered"
+    },
+    {
+      "what": "id of 65 characters",
+      "error": "Incompatible research provider manifest."
+    },
+    {
+      "what": "id with a capital",
+      "error": "Incompatible research provider manifest."
+    },
+    {
+      "what": "id with an underscore",
+      "error": "Incompatible research provider manifest."
+    },
+    {
+      "what": "id with an accented letter",
+      "error": "Incompatible research provider manifest."
+    },
+    {
+      "what": "id that starts with a digit",
+      "error": "Incompatible research provider manifest."
+    },
+    {
+      "what": "id with a trailing line break",
+      "error": "Incompatible research provider manifest."
+    },
+    {
+      "what": "name that is a number",
+      "error": "Incompatible research provider manifest."
+    },
+    {
+      "what": "empty name",
+      "output": "registered"
+    },
+    {
+      "what": "no run",
+      "error": "Incompatible research provider manifest."
+    },
+    {
+      "what": "no configured",
+      "error": "Incompatible research provider manifest."
+    },
+    {
+      "what": "no operations",
+      "error": "Incompatible research provider manifest."
+    },
+    {
+      "what": "no operation in the list",
+      "error": "Incompatible research provider manifest."
+    },
+    {
+      "what": "a built-in id",
+      "error": "Duplicate research provider: serpapi"
+    },
+    {
+      "what": "a built-in id and version 2",
+      "error": "Incompatible research provider manifest."
+    },
+    {
+      "what": "per call without metered",
+      "error": "A per-call operation must declare metering and implement a local call estimate."
+    },
+    {
+      "what": "per call without a call estimate",
+      "error": "A per-call operation must declare metering and implement a local call estimate."
+    },
+    {
+      "what": "a built-in id, per call without a call estimate",
+      "error": "Duplicate research provider: searchapi"
+    },
+    {
+      "what": "a valid operator provider",
+      "output": "registered"
+    },
+    {
+      "what": "the same operator provider again",
+      "error": "Duplicate research provider: g22-measure"
+    },
+    {
+      "what": "a valid per-call provider",
+      "output": "registered"
+    }
+  ],
+  "writers": [
+    {
+      "what": "nothing",
+      "error": "Incompatible writing model manifest."
+    },
+    {
+      "what": "version 2",
+      "error": "Incompatible writing model manifest."
+    },
+    {
+      "what": "id of one letter",
+      "error": "Incompatible writing model manifest."
+    },
+    {
+      "what": "id of 65 characters",
+      "error": "Incompatible writing model manifest."
+    },
+    {
+      "what": "id with an accented letter",
+      "error": "Incompatible writing model manifest."
+    },
+    {
+      "what": "name that is a number",
+      "error": "Incompatible writing model manifest."
+    },
+    {
+      "what": "credential fields not a list",
+      "error": "Incompatible writing model manifest."
+    },
+    {
+      "what": "no configured",
+      "error": "Incompatible writing model manifest."
+    },
+    {
+      "what": "no complete",
+      "error": "Incompatible writing model manifest."
+    },
+    {
+      "what": "the built-in id",
+      "error": "Duplicate writing model: claude"
+    },
+    {
+      "what": "a valid operator writer",
+      "output": "registered"
+    },
+    {
+      "what": "the same operator writer again",
+      "error": "Duplicate writing model: g22-writer"
+    }
+  ],
+  "pageRules": [
+    {
+      "what": "nothing",
+      "error": "Page rule must define inspect."
+    },
+    {
+      "what": "no inspect",
+      "error": "Page rule must define inspect."
+    },
+    {
+      "what": "opt-in as text",
+      "error": "Page rule optIn must be a boolean."
+    },
+    {
+      "what": "opt-in as null",
+      "error": "Page rule optIn must be a boolean."
+    },
+    {
+      "what": "version 2",
+      "error": "Incompatible or duplicate rule."
+    },
+    {
+      "what": "id of one letter",
+      "error": "Incompatible or duplicate rule."
+    },
+    {
+      "what": "id of two letters",
+      "output": "registered"
+    },
+    {
+      "what": "id of 300 characters",
+      "output": "registered"
+    },
+    {
+      "what": "id with a capital",
+      "error": "Incompatible or duplicate rule."
+    },
+    {
+      "what": "id with an accented letter",
+      "error": "Incompatible or duplicate rule."
+    },
+    {
+      "what": "the built-in id answer-structure",
+      "error": "Incompatible or duplicate rule."
+    },
+    {
+      "what": "a recommendation rule id",
+      "output": "registered"
+    },
+    {
+      "what": "a valid opt-in rule",
+      "output": "registered"
+    },
+    {
+      "what": "a valid rule that always runs",
+      "output": "registered"
+    },
+    {
+      "what": "the same rule again",
+      "error": "Incompatible or duplicate rule."
+    }
+  ],
+  "recommendationRules": [
+    {
+      "what": "nothing",
+      "error": "Recommendation rule must define evaluate."
+    },
+    {
+      "what": "no evaluate",
+      "error": "Recommendation rule must define evaluate."
+    },
+    {
+      "what": "version 2",
+      "error": "Incompatible or duplicate rule."
+    },
+    {
+      "what": "id of one letter",
+      "error": "Incompatible or duplicate rule."
+    },
+    {
+      "what": "the built-in id",
+      "error": "Incompatible or duplicate rule."
+    },
+    {
+      "what": "a page rule id",
+      "output": "registered"
+    },
+    {
+      "what": "a valid operator rule",
+      "output": "registered"
+    }
+  ],
+  "order": {
+    "providers": [
+      "page-audit",
+      "answer-evidence",
+      "dataforseo",
+      "serpapi",
+      "searchapi",
+      "prism-places",
+      "prism-forums",
+      "brave-answers",
+      "exa-answer",
+      "grok-search",
+      "you-research",
+      "search-console",
+      "google-analytics",
+      "g2",
+      "g222222222222222222222222222222222222222222222222222222222222222",
+      "g22-empty-name",
+      "g22-measure",
+      "g22-planned"
+    ],
+    "writers": [
+      "claude",
+      "g22-writer"
+    ],
+    "pageRules": [
+      "answer-structure",
+      "structured-page-evidence",
+      "rr",
+      "rxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "broken-inbound-links",
+      "g22-opt-in",
+      "g22-always"
+    ],
+    "optionalPageRules": [
+      "structured-page-evidence",
+      "g22-opt-in"
+    ],
+    "auditPageRuleOptions": [
+      "structured-page-evidence",
+      "g22-opt-in"
+    ],
+    "recommendationRules": [
+      "broken-inbound-links",
+      "answer-structure",
+      "g22-advice"
+    ]
+  },
+  "evidence": [
+    {
+      "what": "no evidence",
+      "error": "Rule returned an invalid evidence reference."
+    },
+    {
+      "what": "evidence -1",
+      "error": "Rule returned an invalid evidence reference."
+    },
+    {
+      "what": "evidence 1.5",
+      "error": "Rule returned an invalid evidence reference."
+    },
+    {
+      "what": "evidence past the end",
+      "error": "Rule returned an invalid evidence reference."
+    },
+    {
+      "what": "evidence as text",
+      "error": "Rule returned an invalid evidence reference."
+    },
+    {
+      "what": "evidence 0 and 1",
+      "output": {
+        "observations": [
+          {
+            "kind": "link-metric",
+            "label": "broken backlinks",
+            "value": 3
+          },
+          {
+            "kind": "note",
+            "label": "Second",
+            "value": 1
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "Investigate broken inbound links",
+            "reason": "The supplier reported 3 broken backlinks. Inspect the individual referring and destination URLs before changing redirects.",
+            "priority": "medium",
+            "evidence": [
+              0
+            ]
+          },
+          {
+            "title": "Look",
+            "reason": "Because",
+            "evidence": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "what": "evidence 1",
+      "output": {
+        "observations": [
+          {
+            "kind": "link-metric",
+            "label": "broken backlinks",
+            "value": 3
+          },
+          {
+            "kind": "note",
+            "label": "Second",
+            "value": 1
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "Investigate broken inbound links",
+            "reason": "The supplier reported 3 broken backlinks. Inspect the individual referring and destination URLs before changing redirects.",
+            "priority": "medium",
+            "evidence": [
+              0
+            ]
+          },
+          {
+            "title": "Look",
+            "reason": "Because",
+            "evidence": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "what": "a later rule sees what an earlier one added",
+      "output": {
+        "observations": [
+          {
+            "kind": "link-metric",
+            "label": "broken backlinks",
+            "value": 3
+          },
+          {
+            "kind": "note",
+            "label": "Second",
+            "value": 1
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "Investigate broken inbound links",
+            "reason": "The supplier reported 3 broken backlinks. Inspect the individual referring and destination URLs before changing redirects.",
+            "priority": "medium",
+            "evidence": [
+              0
+            ]
+          },
+          {
+            "title": "First",
+            "reason": "One",
+            "evidence": [
+              0
+            ]
+          },
+          {
+            "title": "Second saw Investigate broken inbound links and First",
+            "reason": "Two",
+            "evidence": [
+              1
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "pageRuleHost": [
+    {
+      "what": "one finding, nothing chosen",
+      "output": {
+        "observations": 3,
+        "first": [
+          {
+            "kind": "answer-structure",
+            "label": "Question headings",
+            "value": 1,
+            "details": {
+              "examples": [
+                "Why?"
+              ],
+              "rule": "answer-structure",
+              "method": "http"
+            },
+            "url": "https://shop.example.test/page"
+          },
+          {
+            "kind": "answer-structure",
+            "label": "Question without an adjacent answer",
+            "value": "Why?",
+            "url": "https://shop.example.test/page",
+            "details": {
+              "rule": "answer-structure",
+              "method": "http"
+            }
+          },
+          {
+            "kind": "g22-finding",
+            "label": "Finding 0",
+            "value": 0,
+            "url": "https://shop.example.test/page",
+            "details": {
+              "rule": "g22-sized",
+              "method": "http",
+              "extra": 0
+            }
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "Review the answer to “Why?”",
+            "reason": "The captured question heading has no intervening text before the next heading or the end of the section. Check the visible page.",
+            "priority": "medium",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "title": "Act",
+            "reason": "Because",
+            "priority": "low",
+            "evidence": [
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "what": "one finding, the opt-in rule chosen",
+      "output": {
+        "observations": 4,
+        "first": [
+          {
+            "kind": "answer-structure",
+            "label": "Question headings",
+            "value": 1,
+            "details": {
+              "examples": [
+                "Why?"
+              ],
+              "rule": "answer-structure",
+              "method": "http"
+            },
+            "url": "https://shop.example.test/page"
+          },
+          {
+            "kind": "answer-structure",
+            "label": "Question without an adjacent answer",
+            "value": "Why?",
+            "url": "https://shop.example.test/page",
+            "details": {
+              "rule": "answer-structure",
+              "method": "http"
+            }
+          },
+          {
+            "kind": "g22-finding",
+            "label": "Finding 0",
+            "value": 0,
+            "url": "https://shop.example.test/page",
+            "details": {
+              "rule": "g22-sized",
+              "method": "http",
+              "extra": 0
+            }
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "Review the answer to “Why?”",
+            "reason": "The captured question heading has no intervening text before the next heading or the end of the section. Check the visible page.",
+            "priority": "medium",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "title": "Act",
+            "reason": "Because",
+            "priority": "low",
+            "evidence": [
+              2
+            ]
+          },
+          {
+            "title": "Act",
+            "reason": "Because",
+            "priority": "low",
+            "evidence": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "what": "one finding, another rule chosen",
+      "output": {
+        "observations": 4,
+        "first": [
+          {
+            "kind": "answer-structure",
+            "label": "Question headings",
+            "value": 1,
+            "details": {
+              "examples": [
+                "Why?"
+              ],
+              "rule": "answer-structure",
+              "method": "http"
+            },
+            "url": "https://shop.example.test/page"
+          },
+          {
+            "kind": "answer-structure",
+            "label": "Question without an adjacent answer",
+            "value": "Why?",
+            "url": "https://shop.example.test/page",
+            "details": {
+              "rule": "answer-structure",
+              "method": "http"
+            }
+          },
+          {
+            "kind": "structured-page-coverage",
+            "label": "Embedded Article and FAQ inspection",
+            "value": "no JSON-LD blocks",
+            "details": {
+              "scripts": 0,
+              "parsed": 0,
+              "visited": 0,
+              "entities": {
+                "articles": 0,
+                "faqPages": 0,
+                "questions": 0,
+                "answers": 0
+              },
+              "limits": {
+                "scripts": 16,
+                "nodes": 64,
+                "depth": 8,
+                "preview": 160
+              },
+              "limitations": [],
+              "rule": "structured-page-evidence",
+              "method": "http"
+            },
+            "url": "https://shop.example.test/page"
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "Review the answer to “Why?”",
+            "reason": "The captured question heading has no intervening text before the next heading or the end of the section. Check the visible page.",
+            "priority": "medium",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "title": "Act",
+            "reason": "Because",
+            "priority": "low",
+            "evidence": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "what": "510 findings of a fetched page",
+      "output": {
+        "observations": 512,
+        "first": [
+          {
+            "kind": "answer-structure",
+            "label": "Question headings",
+            "value": 1,
+            "details": {
+              "examples": [
+                "Why?"
+              ],
+              "rule": "answer-structure",
+              "method": "http"
+            },
+            "url": "https://shop.example.test/page"
+          },
+          {
+            "kind": "answer-structure",
+            "label": "Question without an adjacent answer",
+            "value": "Why?",
+            "url": "https://shop.example.test/page",
+            "details": {
+              "rule": "answer-structure",
+              "method": "http"
+            }
+          },
+          {
+            "kind": "g22-finding",
+            "label": "Finding 0",
+            "value": 0,
+            "url": "https://shop.example.test/page",
+            "details": {
+              "rule": "g22-sized",
+              "method": "http",
+              "extra": 0
+            }
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "Review the answer to “Why?”",
+            "reason": "The captured question heading has no intervening text before the next heading or the end of the section. Check the visible page.",
+            "priority": "medium",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "title": "Act",
+            "reason": "Because",
+            "priority": "low",
+            "evidence": [
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "what": "511 findings of a fetched page",
+      "error": "The individual page finding limit was reached.",
+      "type": "AuditLimit"
+    },
+    {
+      "what": "512 findings of a fetched page",
+      "error": "The individual page finding limit was reached.",
+      "type": "AuditLimit"
+    },
+    {
+      "what": "511 findings of a fetched page and the opt-in rule",
+      "error": "The individual page finding limit was reached.",
+      "type": "AuditLimit"
+    },
+    {
+      "what": "600 findings of a pasted page",
+      "output": {
+        "observations": 602,
+        "first": [
+          {
+            "kind": "answer-structure",
+            "label": "Question headings",
+            "value": 1,
+            "details": {
+              "examples": [
+                "Why?"
+              ],
+              "rule": "answer-structure",
+              "method": "snapshot"
+            },
+            "url": "https://shop.example.test/page"
+          },
+          {
+            "kind": "answer-structure",
+            "label": "Question without an adjacent answer",
+            "value": "Why?",
+            "url": "https://shop.example.test/page",
+            "details": {
+              "rule": "answer-structure",
+              "method": "snapshot"
+            }
+          },
+          {
+            "kind": "g22-finding",
+            "label": "Finding 0",
+            "value": 0,
+            "url": "https://shop.example.test/page",
+            "details": {
+              "rule": "g22-sized",
+              "method": "snapshot",
+              "extra": 0
+            }
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "Review the answer to “Why?”",
+            "reason": "The captured question heading has no intervening text before the next heading or the end of the section. Check the visible page.",
+            "priority": "medium",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "title": "Act",
+            "reason": "Because",
+            "priority": "low",
+            "evidence": [
+              2
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

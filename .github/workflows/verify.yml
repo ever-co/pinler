@@ -1,0 +1,60 @@
+name: Verify Ever Pinler
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [develop]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.repository_owner != 'ever-co' || vars.CI_IN_CLUSTER == 'true' }}
+    runs-on: ${{ vars.RUNNER_LINUX_X64_8 || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Select the runner package registry
+        if: ${{ vars.CI_IN_CLUSTER == 'true' && vars.VERDACCIO_REGISTRY != '' }}
+        env:
+          REGISTRY: ${{ vars.VERDACCIO_REGISTRY }}
+        run: |
+          if curl --silent --show-error --fail --max-time 5 --retry 2 "${REGISTRY%/}/-/ping" >/dev/null; then
+            echo "NPM_CONFIG_REGISTRY=${REGISTRY%/}/" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Package cache unavailable. Using the public npm registry."
+          fi
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: ${{ vars.CI_IN_CLUSTER != 'true' && 'pnpm' || '' }}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify
+      - run: pnpm --filter @ever-pinler/web exec playwright install --with-deps chromium
+      - run: pnpm --filter @ever-pinler/web test:e2e
+      - run: pnpm --filter @ever-pinler/web test:e2e:integrated
+      - run: node scripts/setup.mjs && docker compose config --quiet
+      - name: Start the standalone stack
+        run: |
+          docker compose build --build-arg NPM_CONFIG_REGISTRY
+          docker compose up --no-build --wait --wait-timeout 180
+      - name: Read the running services
+        run: |
+          curl --fail --retry 10 --retry-all-errors http://127.0.0.1:4310/health
+          curl --fail --retry 10 --retry-all-errors http://127.0.0.1:4312/health
+          curl --fail --retry 10 --retry-all-errors --output /dev/null http://127.0.0.1:4311
+      - name: Verify the inventories from both final images
+        run: |
+          docker build --build-arg NPM_CONFIG_REGISTRY -f apps/docs/Dockerfile -t ever-pinler-docs:verify .
+          for role in runtime documentation; do
+            image=ever-pinler:local
+            if [ "$role" = documentation ]; then image=ever-pinler-docs:verify; fi
+            dest=$(mktemp -d)
+            container=$(docker create "$image")
+            docker cp "$container:/usr/share/doc/ever-pinler/." "$dest/"
+            docker rm "$container"
+            node scripts/verify-image-notices.mjs "$dest" "$role"
+          done

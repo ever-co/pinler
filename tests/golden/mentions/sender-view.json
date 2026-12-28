@@ -1,0 +1,8 @@
+{
+"from": ["apps/api/src/pitches.service.ts"],
+"cases": [
+{"note":"no settings row","input":[null],"output":{"sender":null,"defaultOptOut":"If you would rather not hear from me about this, reply and I will not write again."}},
+{"input":[{"sender":{"name":"Ines Moreau","company":"Chairbook","postalAddress":"4 Sample Lane, Exampleton","optOut":"If you would rather not hear from me about this, reply and I will not write again."}}],"output":{"sender":{"name":"Ines Moreau","company":"Chairbook","postalAddress":"4 Sample Lane, Exampleton","optOut":"If you would rather not hear from me about this, reply and I will not write again."},"defaultOptOut":"If you would rather not hear from me about this, reply and I will not write again."}},
+{"input":[{"sender":null}],"output":{"sender":null,"defaultOptOut":"If you would rather not hear from me about this, reply and I will not write again."}}
+]
+}

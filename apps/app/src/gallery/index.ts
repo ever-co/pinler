@@ -1,0 +1,53 @@
+// SPDX-License-Identifier: Apache-2.0
+import { defineFeature } from '@ever-pinler/contract-feature';
+
+/** The kit, one page per group at `/kit/<group>`, and a page made for paper, at `/kit/report`. */
+export const galleryFeature = defineFeature({
+  id: 'gallery',
+  labels: {
+    en: {
+      kit: 'Kit',
+      base: 'Base',
+      vocabulary: 'Vocabulary',
+      parts: 'Parts',
+      records: 'Records',
+      turns: 'Your turn and steps',
+      plans: 'Plans',
+      research: 'Research',
+      entry: 'Sign in',
+      assistant: 'Chat',
+      icons: 'Icons',
+      native: 'Native controls',
+      fragment: 'Places inside a page',
+      rows: 'Rows',
+      frame: 'Frame',
+      error: 'Error page',
+      report: 'Results report',
+      charts: 'Charts',
+      table: 'Table',
+      longTable: 'Long table',
+    },
+  },
+  routes: [
+    { frame: 'bare', path: '/kit', title: 'kit', access: 'public', screen: () => import('./gallery.tsx') },
+    { frame: 'bare', path: '/kit/base', title: 'base', access: 'public', screen: () => import('./base.tsx') },
+    { frame: 'bare', path: '/kit/vocabulary', title: 'vocabulary', access: 'public', screen: () => import('./vocabulary.tsx') },
+    { frame: 'bare', path: '/kit/parts', title: 'parts', access: 'public', screen: () => import('./parts.tsx') },
+    { frame: 'bare', path: '/kit/records', title: 'records', access: 'public', screen: () => import('./records.tsx') },
+    { frame: 'bare', path: '/kit/turns', title: 'turns', access: 'public', screen: () => import('./turns.tsx') },
+    { frame: 'bare', path: '/kit/plans', title: 'plans', access: 'public', screen: () => import('./plans.tsx') },
+    { frame: 'bare', path: '/kit/research', title: 'research', access: 'public', screen: () => import('./research.tsx') },
+    { frame: 'bare', path: '/kit/entry', title: 'entry', access: 'public', screen: () => import('./entry.tsx') },
+    { frame: 'bare', path: '/kit/assistant', title: 'assistant', access: 'public', screen: () => import('./assistant.tsx') },
+    { frame: 'bare', path: '/kit/native', title: 'native', access: 'public', screen: () => import('./native.tsx') },
+    { frame: 'bare', path: '/kit/fragment', title: 'fragment', access: 'public', screen: () => import('./fragment.tsx') },
+    { frame: 'bare', path: '/kit/fragment/rows', title: 'rows', access: 'public', screen: () => import('./fragment-rows.tsx') },
+    { frame: 'bare', path: '/kit/icons', title: 'icons', access: 'public', screen: () => import('./icons.tsx') },
+    { frame: 'bare', path: '/kit/frame', title: 'frame', access: 'public', screen: () => import('./frame.tsx') },
+    { frame: 'bare', path: '/kit/error', title: 'error', access: 'public', screen: () => import('./error.tsx') },
+    { frame: 'bare', path: '/kit/charts', title: 'charts', access: 'public', screen: () => import('./charts.tsx') },
+    { frame: 'bare', path: '/kit/table', title: 'table', access: 'public', screen: () => import('./table.tsx') },
+    { frame: 'bare', path: '/kit/long-table', title: 'longTable', access: 'public', screen: () => import('./long-table.tsx') },
+    { frame: 'report', path: '/kit/report', title: 'report', access: 'public', screen: () => import('./report.tsx') },
+  ],
+});

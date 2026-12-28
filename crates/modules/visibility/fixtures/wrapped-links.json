@@ -1,0 +1,58 @@
+{
+  "about": "Made-up answers of a link wrapper, for the tests of the module. Nothing was asked of a real site.",
+  "exchanges": [
+    {
+      "name": "a wrapper that sends to the page",
+      "request": {
+        "method": "GET",
+        "url": "https://redirect.example.com/abc"
+      },
+      "answer": {
+        "status": 302,
+        "headers": {
+          "location": "https://acme.example.com/salons?utm_source=engine"
+        }
+      }
+    },
+    {
+      "name": "a wrapper that sends on to another wrapper",
+      "request": {
+        "method": "GET",
+        "url": "https://redirect.example.com/def"
+      },
+      "answer": {
+        "status": 301,
+        "headers": {
+          "location": "/hop?to=birch"
+        }
+      }
+    },
+    {
+      "name": "the second wrapper",
+      "request": {
+        "method": "GET",
+        "url": "https://redirect.example.com/hop",
+        "query": {
+          "to": "birch"
+        }
+      },
+      "answer": {
+        "status": 307,
+        "headers": {
+          "location": "https://www.birch.example.com/pricing"
+        }
+      }
+    },
+    {
+      "name": "a wrapper that has lost its page",
+      "request": {
+        "method": "GET",
+        "url": "https://redirect.example.com/gone"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    }
+  ]
+}

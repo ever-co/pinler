@@ -1,0 +1,7 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a campaign says its pace and why nothing is due","input":[{"count":3,"per":"day","sent":1,"remaining":2}],"output":"Up to 3 entries a day. 1 sent in the last 24 hours."},
+{"test":"apps/web/tests/submissions.test.mjs: a campaign says its pace and why nothing is due","input":[{"count":1,"per":"week","sent":0,"remaining":1}],"output":"Up to 1 entry a week. 0 sent in the last 7 days."}
+]
+}

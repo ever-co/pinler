@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-mod-submissions"
+description = "Lists, registries, directories and launch sites for a product: the entry is prepared from its profile, and a person approves and sends it."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-alerts-api.workspace = true
+ever-pinler-auth.workspace = true
+ever-pinler-catalog-api.workspace = true
+ever-pinler-core.workspace = true
+ever-pinler-db.workspace = true
+ever-pinler-destination-api.workspace = true
+ever-pinler-destinations.workspace = true
+ever-pinler-events.workspace = true
+ever-pinler-http.workspace = true
+ever-pinler-jobs.workspace = true
+ever-pinler-mentions-api.workspace = true
+ever-pinler-model-api.workspace = true
+ever-pinler-module-api.workspace = true
+ever-pinler-page-reader.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-projects-api.workspace = true
+ever-pinler-public-links-api.workspace = true
+ever-pinler-research-api.workspace = true
+ever-pinler-research-data-api.workspace = true
+ever-pinler-source-control-api.workspace = true
+ever-pinler-submissions-api.workspace = true
+ever-pinler-text-rules.workspace = true
+ever-pinler-vault.workspace = true
+
+axum.workspace = true
+futures-util.workspace = true
+regex.workspace = true
+sea-orm.workspace = true
+sea-orm-migration.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tracing.workspace = true
+url.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+ever-pinler-alerts-api = { workspace = true, features = ["testing"] }
+ever-pinler-db = { workspace = true, features = ["testing"] }
+ever-pinler-destination-api = { workspace = true, features = ["testing"] }
+ever-pinler-golden-cases.workspace = true
+ever-pinler-identity-api = { workspace = true, features = ["testing"] }
+ever-pinler-mentions-api = { workspace = true, features = ["testing"] }
+ever-pinler-module-api = { workspace = true, features = ["testing"] }
+ever-pinler-plugin-api = { workspace = true, features = ["testing"] }
+ever-pinler-projects-api = { workspace = true, features = ["testing"] }
+ever-pinler-research-api = { workspace = true, features = ["testing"] }
+ever-pinler-research-data-api = { workspace = true, features = ["testing"] }
+ever-pinler-submissions-api = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+tokio.workspace = true
+tower.workspace = true

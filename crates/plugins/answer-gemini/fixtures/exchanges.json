@@ -1,0 +1,156 @@
+{
+  "about": "Made-up replies in the documented form of the supplier, for the tests of this plugin. No reply was asked of a supplier.",
+  "exchanges": [
+    {
+      "name": "a busy supplier",
+      "request": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+        "bodyIncludes": [
+          "the supplier is busy"
+        ]
+      },
+      "answer": {
+        "status": 503,
+        "json": {
+          "error": {
+            "code": 503,
+            "status": "UNAVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "name": "a revoked key",
+      "request": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+        "bodyIncludes": [
+          "a key that was revoked"
+        ]
+      },
+      "answer": {
+        "status": 403,
+        "json": {
+          "error": {
+            "code": 403,
+            "status": "PERMISSION_DENIED"
+          }
+        }
+      }
+    },
+    {
+      "name": "a failure of the supplier",
+      "request": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+        "bodyIncludes": [
+          "the supplier fails"
+        ]
+      },
+      "answer": {
+        "status": 500,
+        "json": {
+          "error": {
+            "code": 500,
+            "status": "INTERNAL"
+          }
+        }
+      }
+    },
+    {
+      "name": "gemini.flash-lite-search",
+      "request": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+        "bodyIncludes": [
+          "best salon booking app",
+          "googleSearch"
+        ],
+        "headers": {
+          "x-goog-api-key": "made-up-gemini-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "candidates": [
+            {
+              "content": {
+                "role": "model",
+                "parts": [
+                  {
+                    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (gemini.flash-lite-search)"
+                  }
+                ]
+              },
+              "finishReason": "STOP",
+              "index": 0,
+              "groundingMetadata": {
+                "webSearchQueries": [
+                  "salon booking app"
+                ],
+                "groundingChunks": [
+                  {
+                    "web": {
+                      "uri": "https://acme.example.com/salons",
+                      "title": "Acme Booking"
+                    }
+                  },
+                  {
+                    "web": {
+                      "uri": "https://reviews.example.com/booking-apps?utm_source=engine",
+                      "title": "Booking apps compared"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 180,
+            "candidatesTokenCount": 420
+          },
+          "modelVersion": "gemini-3.1-flash-lite-test"
+        }
+      }
+    },
+    {
+      "name": "gemini.flash-lite",
+      "request": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+        "bodyIncludes": [
+          "best salon booking app"
+        ],
+        "headers": {
+          "x-goog-api-key": "made-up-gemini-key"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "candidates": [
+            {
+              "content": {
+                "role": "model",
+                "parts": [
+                  {
+                    "text": "For salon booking, people often try Acme Booking and Birch Schedule. (gemini.flash-lite)"
+                  }
+                ]
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 180,
+            "candidatesTokenCount": 420
+          },
+          "modelVersion": "gemini-3.1-flash-lite-test"
+        }
+      }
+    }
+  ]
+}

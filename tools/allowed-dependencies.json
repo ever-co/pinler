@@ -1,0 +1,214 @@
+{
+  "everywhere": [
+    "async-trait",
+    "base64",
+    "schemars",
+    "semver",
+    "serde",
+    "serde_json",
+    "thiserror",
+    "time",
+    "url",
+    "uuid"
+  ],
+  "more": {
+    "crates/contracts/webhook-delivery": {
+      "hmac": "signs a delivery in memory",
+      "sha2": "the hash of both signatures, computed in memory"
+    },
+    "crates/contracts/mail-sender": {
+      "hmac": "signs the requests of the made-up service in memory, behind the feature `fake`",
+      "sha2": "the hash of that signature, computed in memory"
+    },
+    "crates/contracts/receivers-api": {
+      "serde-saphyr": "reads the table of the events that leave in memory, behind the feature `testing`"
+    },
+    "crates/contracts/catalog": {
+      "regex": "matches the pattern of a field, in memory",
+      "ruzstd": "unpacks the bundle of the catalog in memory",
+      "serde-saphyr": "reads the YAML files of the catalog in memory",
+      "serde_path_to_error": "names the field of an error in a file"
+    },
+    "crates/libs/tool-template": {
+      "jmespath": "parses an expression of a tool file in memory; the library evaluates it itself, with a limit on its steps",
+      "percent-encoding": "writes a value into a path or a query"
+    },
+    "crates/libs/stable-json": {
+      "sha2": "the hash of the canonical form, computed in memory"
+    },
+    "crates/libs/field-agree": {
+      "unicode-normalization": "tables of characters, no input or output"
+    },
+    "crates/libs/local-time": {
+      "jiff": "the time zones, compiled in; neither the clock nor the zone of the computer is asked"
+    },
+    "crates/libs/mail-form": {
+      "lettre": "writes a mail into bytes, in memory"
+    },
+    "crates/libs/mail-heads": {
+      "mail-parser": "reads the heads and the parts of a mail, from bytes in memory"
+    },
+    "crates/libs/mail-service": {
+      "hmac": "signs a text with a secret, in memory",
+      "mail-parser": "tests only, behind the feature `testing`: reads a mail back from its bytes, in memory",
+      "sha2": "the sum the signature is made of, in memory"
+    },
+    "crates/libs/reply-text": {
+      "html5gum": "reads HTML as a browser does, from text in memory"
+    },
+    "crates/libs/number-rules": {
+      "serde-saphyr": "reads the file of the rules in memory"
+    },
+    "crates/libs/point-rules": {
+      "serde-saphyr": "reads the file of the rules in memory"
+    },
+    "crates/libs/form-check": {
+      "serde-saphyr": "reads the sentences of a page and the list of what is never asked in memory",
+      "unicode-normalization": "tables of characters, no input or output",
+      "unicode-properties": "tables of characters, no input or output"
+    },
+    "crates/libs/oidc": {
+      "ring": "checks the signature of a token with a key of the issuer, in memory; the stand-in issuer of the tests signs with it"
+    },
+    "crates/libs/text-rules": {
+      "unicode-normalization": "tables of characters, no input or output",
+      "unicode-properties": "tables of characters, no input or output"
+    },
+    "crates/plugins/alert-slack": {
+      "tokio": "the one short wait a busy service asks for within a delivery"
+    },
+    "crates/plugins/alert-telegram": {
+      "tokio": "the one short wait a busy service asks for within a delivery"
+    },
+    "crates/plugins/identity-ever-id": {
+      "sha2": "the subject of a person, the hash of the issuer and their sub, computed in memory"
+    },
+    "crates/plugins/identity-fake": {
+      "sha2": "compares a proof key with its challenge, as a sign-in server does, computed in memory"
+    },
+    "crates/contracts/mail": {
+      "minijinja": "fills the templates of a message in memory"
+    },
+    "crates/plugins/cms-wordpress": {
+      "sha2": "the name of the copy of a cover, from the address of the picture, computed in memory"
+    },
+    "crates/plugins/cms-ghost": {
+      "hmac": "signs the token of a request in memory",
+      "sha2": "the hash of that signature, computed in memory"
+    },
+    "crates/plugins/mail-sender-sendgrid": {
+      "rustls-pki-types": "the type a public key is handed to rustls-webpki in",
+      "rustls-webpki": "checks the signature of a request with the public key of an account, in memory"
+    },
+    "crates/plugins/mail-sender-ses": {
+      "rustls-pki-types": "the type a certificate is handed to rustls-webpki in",
+      "rustls-webpki": "checks the signature of a message with the key of a certificate, in memory",
+      "sha2": "the hash of a call that is signed, computed in memory"
+    },
+    "crates/plugins/mail-smtp": {
+      "lettre": "the SMTP client: mail-smtp is the one plugin that talks to a server itself, because mail travels over SMTP and not through the guarded HTTP client",
+      "tokio": "the time limit around a conversation with the mail server"
+    },
+    "crates/plugins/ownership-meta": {
+      "html5gum": "reads HTML as a browser does, from text in memory"
+    },
+    "crates/plugins/research-google": {
+      "futures-util": "asks several properties for their sites at once",
+      "percent-encoding": "writes the name of a property into a path"
+    },
+    "crates/plugins/research-searchapi": {
+      "tokio": "the pause the supplier asks for before it tells the page behind a redirect"
+    },
+    "crates/plugins/research-serpapi": {
+      "tokio": "the pause before the archive of a search is read again"
+    },
+    "crates/plugins/tools-http": {
+      "tokio": "waits until the pace of a service has room for the call that fetches the result of its work"
+    },
+    "crates/plugins/tools-native-email": {
+      "futures-util": "looks up the domains of a list a few at a time"
+    },
+    "crates/modules/agents": {
+      "serde-saphyr": "reads the YAML file of the limits in memory"
+    },
+    "crates/modules/signals": {
+      "regex": "tests only: reads the address of a post by the patterns of a data file, in memory",
+      "serde-saphyr": "reads the YAML files of the kinds of signals in memory"
+    },
+    "crates/libs/answer-text": {
+      "unicode-normalization": "tables of characters, no input or output"
+    },
+    "crates/libs/answer-wire": {
+      "serde-saphyr": "reads the YAML presets of answer engines in memory"
+    },
+    "crates/libs/cms-wire": {
+      "percent-encoding": "writes a slug or an id as one part of an address, in memory"
+    },
+    "crates/libs/crawler": {
+      "encoding_rs": "the character sets of pages, no input or output",
+      "flate2": "unpacks sitemaps that come packed, from bytes in memory",
+      "futures-util": "reads several pages at once without a runtime",
+      "html5gum": "reads HTML as a browser does, from text in memory",
+      "percent-encoding": "compares addresses with the patterns of robots rules",
+      "quick-xml": "reads sitemaps, from bytes in memory",
+      "sha2": "the fingerprint of the text of a page"
+    },
+    "crates/libs/article-output": {
+      "markdown": "reads the text of an article into a tree, in memory",
+      "sha1": "the id Git gives a file, computed in memory",
+      "sha2": "the hash of an article, computed in memory"
+    },
+    "crates/libs/supplier-evidence": {
+      "markdown": "the kinds of nodes in the tree of an answer, read in memory",
+      "unicode-normalization": "tables of characters, no input or output"
+    },
+    "crates/libs/page-text": {
+      "html5ever": "reads HTML into the tree a browser builds, from text in memory",
+      "percent-encoding": "reads the address of a mail link",
+      "regex": "finds the e-mail addresses in the text of a page, in memory"
+    },
+    "crates/libs/destinations": {
+      "icu_collator": "the order of letters of Unicode, compiled-in tables, no input or output",
+      "regex": "reads the placeholders of a template and the lines of a Markdown list, in memory",
+      "unicode-normalization": "tables of characters, no input or output"
+    },
+    "crates/libs/golden-cases": {
+      "sha2": "compares a long text with a recorded one by its digest, in memory"
+    },
+    "crates/libs/structured-data": {
+      "regex": "reads the tags of an answer and a date, in memory"
+    },
+    "crates/libs/page-checks": {
+      "futures-util": "asks for several links at once",
+      "regex": "reads the canonical of a header, in memory",
+      "scraper": "names the elements of a tree that was read"
+    },
+    "crates/plugins/rule-structured-page": {
+      "sha2": "the hash of the name a finding is about, computed in memory"
+    },
+    "crates/libs/apart": {
+      "tokio": "waits for a rule of a plugin no longer than its time"
+    },
+    "crates/libs/page-reader": {
+      "futures-util": "waits for an answer and for the end of the time at once",
+      "html5ever": "reads a page piece by piece, so its reader can stop one that takes too long, in memory",
+      "scraper": "keeps a page as the tree a browser makes of it, in memory",
+      "tokio": "waits as long as a site asks for"
+    },
+    "crates/libs/readability": {
+      "regex": "takes the markup out of a text, in memory",
+      "unicode-normalization": "tables of characters, no input or output"
+    },
+    "crates/libs/audience-rule": {
+      "unicode-normalization": "tables of characters, no input or output"
+    },
+    "crates/libs/message-render": {
+      "markdown": "reads the text of a template into a tree, in memory",
+      "serde-saphyr": "reads the file of the endings of web addresses, which is compiled in",
+      "unicode-normalization": "tables of characters, no input or output"
+    },
+    "crates/libs/template-words": {
+      "utoipa": "writes the schemas of the API document, no input or output"
+    }
+  }
+}

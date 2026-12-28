@@ -1,0 +1,40 @@
+.manager,
+.row {
+  display: grid;
+  gap: 12px;
+}
+.row {
+  padding-block-start: 16px;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.manager > :global(.panel-title) {
+  margin: 0;
+}
+.capture summary {
+  color: var(--accent);
+}
+.capture form,
+.capture > p {
+  margin-block: 12px;
+}
+.capture > a,
+.row p,
+.form label,
+.actions {
+  font-size: 14px;
+}
+.form,
+.actions {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.form label {
+  display: grid;
+  max-width: 100%;
+}
+.actions {
+  align-items: center;
+}

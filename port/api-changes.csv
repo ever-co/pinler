@@ -1,0 +1,356 @@
+operation,difference,why
+GET /v1/workspaces,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/workspace/members/{userId},answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/workspace/members/{userId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+DELETE /v1/workspace/members/{userId},answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+DELETE /v1/workspace/members/{userId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+DELETE /v1/workspace/members/{userId},answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/workspace/invitations,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/workspace/invitations,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/workspace/invitations,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+DELETE /v1/workspace/invitations/{invitationId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/invitations/preview,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/workspace/invitations,answer 200 /*/invitedBy is missing in the recording,The list says which owner made a link and who joined with it; the old one named nobody.
+GET /v1/workspace/invitations,answer 200 /*/acceptedBy is missing in the recording,The list says which owner made a link and who joined with it; the old one named nobody.
+POST /v1/workspace/invitations,answer 201 /invitation/invitedBy is missing in the recording,The list says which owner made a link and who joined with it; the old one named nobody.
+POST /v1/workspace/invitations,answer 201 /invitation/acceptedBy is missing in the recording,The list says which owner made a link and who joined with it; the old one named nobody.
+DELETE /v1/workspace/invitations/{invitationId},answer 200 /invitedBy is missing in the recording,The list says which owner made a link and who joined with it; the old one named nobody.
+DELETE /v1/workspace/invitations/{invitationId},answer 200 /acceptedBy is missing in the recording,The list says which owner made a link and who joined with it; the old one named nobody.
+POST /v1/invitations/preview,answer 200 /joiningAs is missing in the recording,"The offer says which account would join, for somebody who has several; the old one named the inviter only."
+POST /v1/invitations/accept,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/invitations/accept,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/invitations/accept,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /api/auth/integration-keys,answer 401 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /api/auth/create-integration-key,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /api/auth/create-integration-key,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /api/auth/create-integration-key,answer 401 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /api/auth/revoke-integration-key,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /api/auth/revoke-integration-key,answer 401 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /api/auth/revoke-integration-key,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects,answer 401 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id},answer 401 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/auth/session,answer 401 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /api/auth/sign-in/email,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /api/auth/list-accounts,answer 401 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /api/auth/unlink-account,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /api/auth/unlink-account,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /api/auth/unlink-account,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /api/auth/anonymous,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /api/auth/anonymous,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /api/auth/anonymous,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /api/auth/anonymous,answer 429 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /api/auth/anonymous,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /api/auth/sign-in/social,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /api/auth/link-social,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /api/auth/callback/{provider},request query code is not in the document,"The provider writes the query, and the server reads it whole as it was sent; the document declares none of it, so no check of the way in refuses a name the provider adds."
+GET /api/auth/callback/{provider},request query state is not in the document,"The provider writes the query, and the server reads it whole as it was sent; the document declares none of it, so no check of the way in refuses a name the provider adds."
+GET /api/auth/callback/{provider},request query iss is not in the document,"The provider writes the query, and the server reads it whole as it was sent; the document declares none of it, so no check of the way in refuses a name the provider adds."
+GET /v1/destinations/lookup,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/destinations/lookup,answer 200 /terms is missing in the recording,"What the destination asks and gives, such as its prices and the badge it wants, is new: the old server kept none of it."
+GET /v1/destinations,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/profile,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PUT /v1/projects/{id}/profile,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/submissions,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/submissions,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/submissions/{submissionId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/submissions/{submissionId}/handoff,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/submissions/{submissionId}/handoff,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/submissions/{submissionId}/handoff,answer 200 /plan is missing in the recording,"The answer says which plan of the destination a person picked, a choice the old app did not have."
+GET /v1/projects/{id}/submissions/{submissionId}/handoff,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/{submissionId}/approve,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/{submissionId}/approve,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/{submissionId}/approve,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/{submissionId}/result,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/{submissionId}/result,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/{submissionId}/withdraw,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/submissions/{submissionId},answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/submissions/{submissionId},answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/{submissionId}/check,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/{submissionId}/check,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/{submissionId}/check,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/submissions/summary,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/submissions/report,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/submissions/report,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/shared/submission-reports/{projectId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/shared/listing-badges/{badgeId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/shared/listing-badges/{badgeId}/badge.svg,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/report/share,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/report/share,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/report/share,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/submissions/badge,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/badge,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/badge,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+DELETE /v1/projects/{id}/submissions/badge,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/destination-candidates,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/destination-candidates/lists,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/destination-recommendations,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/submissions/{submissionId}/replacements,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/submissions/{submissionId}/replacements,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/submission-campaign,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PUT /v1/projects/{id}/submission-campaign,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PUT /v1/projects/{id}/submission-campaign,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submission-campaign/targets,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submission-campaign/targets,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submission-campaign/approve-all,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/press-releases,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/press-releases,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/press-releases/{releaseId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/press-releases/{releaseId},answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/press-releases/{releaseId},answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/press-releases/{releaseId}/approve,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/press-releases/{releaseId}/approve,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/press-releases/{releaseId}/archive,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/press-releases/{releaseId}/export,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/press-releases/{releaseId}/export,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/press-releases/{releaseId},"request /quotes/*/confirmed ""yes"" is no boolean","The API document always took only true or false there; the old server read any other value as not confirmed, and the new one refuses it."
+POST /v1/projects/{id}/profile/facts,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/profile/facts,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/{submissionId}/summary-suggestion,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/{submissionId}/summary-suggestion,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/{submissionId}/summary-suggestion,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/{submissionId}/summary-suggestion,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/{submissionId}/summary-suggestion,answer 502 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PUT /v1/github-connection,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PUT /v1/github-connection,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+DELETE /v1/github-connection,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/github-connection,answer 200 /sendingOff is missing in the recording,The answer says why Pinler sends nothing by itself when the way to send is switched off; the old server had no such switch.
+PUT /v1/github-connection,answer 200 /sendingOff is missing in the recording,The answer says why Pinler sends nothing by itself when the way to send is switched off; the old server had no such switch.
+DELETE /v1/github-connection,answer 200 /sendingOff is missing in the recording,The answer says why Pinler sends nothing by itself when the way to send is switched off; the old server had no such switch.
+POST /v1/projects/{id}/submissions/{submissionId}/send,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/submissions/{submissionId}/send,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/demo,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/alert-sinks,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/alert-rules,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/alert-rules/{ruleId}/state,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/alerts,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/alerts/{alertId}/read,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/alerts/{alertId}/retry,answer 409 body is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/providers,answer 200 /*/kind is missing in the recording,"The new list holds every plugin a workspace keeps keys for, so each provider says what it is for."
+GET /v1/providers,answer 200 /*/summary is missing in the recording,"The new list holds every plugin a workspace keeps keys for, so each provider says in a line what it does."
+GET /v1/providers,answer 401 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/providers/{providerId}/settings,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/providers/{providerId}/settings,answer 200 /takesAccount is missing in the recording,A provider says whether it takes keys of the workspace; a model of the operator may take none.
+GET /v1/providers/{providerId}/settings,answer 200 /usesOperatorsAccount is missing in the recording,A provider says whether it works with the keys of the installation until the workspace saves its own.
+GET /v1/providers/{providerId}/settings,answer 200 /check is missing in the recording,"The settings carry what the last check of the saved keys found, a check the old app did not have."
+PATCH /v1/providers/{providerId}/settings,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/providers/{providerId}/settings,answer 200 /takesAccount is missing in the recording,A provider says whether it takes keys of the workspace; a model of the operator may take none.
+PATCH /v1/providers/{providerId}/settings,answer 200 /usesOperatorsAccount is missing in the recording,A provider says whether it works with the keys of the installation until the workspace saves its own.
+PATCH /v1/providers/{providerId}/settings,answer 200 /check is missing in the recording,"The settings carry what the last check of the saved keys found, a check the old app did not have."
+PATCH /v1/providers/{providerId}/settings,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+DELETE /v1/providers/{providerId}/settings,answer 200 /takesAccount is missing in the recording,A provider says whether it takes keys of the workspace; a model of the operator may take none.
+DELETE /v1/providers/{providerId}/settings,answer 200 /usesOperatorsAccount is missing in the recording,A provider says whether it works with the keys of the installation until the workspace saves its own.
+DELETE /v1/providers/{providerId}/settings,answer 200 /check is missing in the recording,"The settings carry what the last check of the saved keys found, a check the old app did not have."
+DELETE /v1/providers/{providerId}/settings,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/runs,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/runs,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/runs,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/runs,answer 503 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/runs,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/runs,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/runs/{runId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/briefs,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/briefs,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/estimates,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/estimates,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/estimates,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/schedules,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/schedules,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/schedules/{scheduleId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/runs/{runId}/observations/{index}/rank-watch,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/runs/{runId}/observations/{index}/rank-watch,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/runs/{runId}/observations/{index}/rank-watch,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/runs/{runId}/observations/{index}/rank-watch,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/runs/{runId}/observations/{index}/rank-watch,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/public-tools,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/public-tools/structured-data,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/actions/{actionId},answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/actions/{actionId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/dashboard,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/dashboard,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/public-tools/outline,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/public-tools/outline,answer 401 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/public-tools/outline,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/public-tools/outline,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/public-tools/outline,answer 422 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/public-tools/outline,answer 429 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/public-tools/sitemap-urls,answer 422 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/public-tools/canonical,answer 422 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/public-tools/broken-links,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/public-tools/broken-links,answer 422 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/public-tools/broken-links,answer 429 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/public-tools/robots-txt,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/public-tools/robots-txt,answer 422 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/usage,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/buyer-questions,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PUT /v1/projects/{id}/buyer-questions,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PUT /v1/projects/{id}/buyer-questions,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/buyer-questions/suggestions,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/buyer-questions/track,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/buyer-questions/track,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/buyer-questions/track,answer 503 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/buyer-questions/track,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/cited-pages,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/cited-pages/{pageId}/check,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/cited-pages/{pageId}/check,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/public-tools/title-ideas,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/public-tools/title-ideas,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/public-tools/title-ideas,answer 503 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/public-tools/keyword-difficulty,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/public-tools/keyword-difficulty,answer 503 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/prospects,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/prospects,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/prospects/{prospectId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/prospects/{prospectId},answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/prospects/{prospectId},answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/prospects/{prospectId}/check,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PUT /v1/projects/{id}/outreach/targeting,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PUT /v1/projects/{id}/outreach/targeting,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/outreach/blocked-domains/unblock,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/packs/{packId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/packs/{packId}/apply,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/packs/{packId}/apply,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/packs/{packId}/apply,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/prospects/{prospectId}/contacts,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/prospects/{prospectId}/contacts/refresh,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/pitches,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/pitches,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/pitches,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/pitches/{pitchId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/pitches/{pitchId},answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/pitches/{pitchId},answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/pitches/approve,"request /pitches/*/pitchId ""first"" is no uuid","An entry without the id of a pitch is still answered on its own, beside the others. The document says what such an id looks like."
+POST /v1/projects/{id}/pitches/approve,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/pitches/approve,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/pitches/{pitchId}/approve,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/pitches/{pitchId}/handoff,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/pitches/{pitchId}/sent,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/pitches/{pitchId}/sent,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/answer-cohorts,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/answer-cohorts,answer 401 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/answer-cohorts,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/pitches/{pitchId}/write,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/pitches/{pitchId}/write,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PUT /v1/projects/{id}/outreach/follow-up-settings,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/outreach/report,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/outreach,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/outreach,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/outreach/{threadId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/outreach/{threadId},answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/outreach/{threadId},answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/outreach/{threadId}/replies,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+DELETE /v1/projects/{id}/outreach/{threadId}/replies/{replyId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/outreach/{threadId}/follow-up,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/outreach/{threadId}/reply-draft,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/outreach/{threadId}/check,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/outreach/{threadId}/check,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/outreach/{threadId}/check,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/outreach/{threadId}/redirect,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/outreach/{threadId}/redirect,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/content/settings,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PUT /v1/projects/{id}/content/settings,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/headlines,request /headlines/*/headline has 161 characters,"The document gives the rules of one headline. One that breaks a rule is skipped with its reason and the others are kept, as before."
+POST /v1/projects/{id}/content/headlines,"request /headlines/*/slug ""Gift Cards"" is not written as ^[a-z0-9]+(?:-[a-z0-9]+)*$","The document gives the rules of one headline. One that breaks a rule is skipped with its reason and the others are kept, as before."
+POST /v1/projects/{id}/content/headlines,request /headlines/*/tone is not in the document,"The document gives the rules of one headline. One that breaks a rule is skipped with its reason and the others are kept, as before."
+POST /v1/projects/{id}/content/headlines,request /headlines/*/brief has 5001 characters,"The document gives the rules of one headline. One that breaks a rule is skipped with its reason and the others are kept, as before."
+POST /v1/projects/{id}/content/headlines,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/headlines,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/content/headlines,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/content/headlines/{headlineId},answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/content/headlines/{headlineId},answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/headlines/{headlineId}/schedule,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/headlines/{headlineId}/schedule,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/suggestions,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/suggestions,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/suggestions,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/suggestions,request body is missing in the recording,"A request without a body is still taken as an empty one. The document shows the body as every other one, which a client sends."
+GET /v1/projects/{id}/saved-views,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/saved-views,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/saved-views,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/saved-views,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/saved-views/{viewId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/saved-views/{viewId},answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/saved-views/{viewId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/saved-views/{viewId},answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/reports,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/reports/{reportId},answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/reports/{reportId},answer 401 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/reports/{reportId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/agency-reports,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/agency-reports/{reportId}/share,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/agency-reports/{reportId}/summary,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/agency-invitations/preview,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/agency-approvals,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/agency-approvals,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+DELETE /v1/projects/{id}/agency-approvals/{approvalId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/shared/agency-reports/{reportId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/shared/agency-reports/{reportId},answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/content/headlines/{headlineId}/brief,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/headlines/{headlineId}/article,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/headlines/{headlineId}/article,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/headlines/{headlineId}/article,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/content/articles,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/content/articles/{articleId},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/content/articles/{articleId},answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/content/articles/{articleId}/versions/{revision},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/articles/{articleId}/approve,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/headlines/{headlineId}/write,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/headlines/{headlineId}/write,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/headlines/{headlineId}/write,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/headlines/{headlineId}/write,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/content/headlines/{headlineId}/writing,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/ownership,answer 200 /lastSeenAt is missing in the recording,"The answer says when a check last found the proof, because a proof now stands while nobody can look at the site."
+POST /v1/projects/{id}/ownership/check,answer 200 /lastSeenAt is missing in the recording,"The answer says when a check last found the proof, because a proof now stands while nobody can look at the site."
+GET /v1/projects/{id}/ownership,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/ownership/check,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/ownership/check,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PUT /v1/projects/{id}/content/articles/{articleId}/tool,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PUT /v1/projects/{id}/content/articles/{articleId}/tool,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PUT /v1/projects/{id}/content/articles/{articleId}/tool,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/articles/{articleId}/tool/write,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/articles/{articleId}/tool/write,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/articles/{articleId}/tool/write,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/articles/{articleId}/tool/write,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/headlines/{headlineId}/article,answer 201 /toolOrigin is missing in the recording,"New: the answer says who wrote the mini-tool and how long its code is, so a person knows both before the approval."
+POST /v1/projects/{id}/content/headlines/{headlineId}/article,answer 201 /toolCharacters is missing in the recording,"New: the answer says who wrote the mini-tool and how long its code is, so a person knows both before the approval."
+GET /v1/projects/{id}/content/articles/{articleId},answer 200 /toolOrigin is missing in the recording,"New: the answer says who wrote the mini-tool and how long its code is, so a person knows both before the approval."
+GET /v1/projects/{id}/content/articles/{articleId},answer 200 /toolCharacters is missing in the recording,"New: the answer says who wrote the mini-tool and how long its code is, so a person knows both before the approval."
+PATCH /v1/projects/{id}/content/articles/{articleId},answer 200 /toolOrigin is missing in the recording,"New: the answer says who wrote the mini-tool and how long its code is, so a person knows both before the approval."
+PATCH /v1/projects/{id}/content/articles/{articleId},answer 200 /toolCharacters is missing in the recording,"New: the answer says who wrote the mini-tool and how long its code is, so a person knows both before the approval."
+PATCH /v1/projects/{id}/content/articles/{articleId},answer 200 /previousRevision is missing in the recording,"New: the answer of a change names the version before it, which can be brought back."
+PUT /v1/projects/{id}/content/articles/{articleId}/tool,answer 200 /toolOrigin is missing in the recording,"New: the answer says who wrote the mini-tool and how long its code is, so a person knows both before the approval."
+PUT /v1/projects/{id}/content/articles/{articleId}/tool,answer 200 /toolCharacters is missing in the recording,"New: the answer says who wrote the mini-tool and how long its code is, so a person knows both before the approval."
+PUT /v1/projects/{id}/content/articles/{articleId}/tool,answer 200 /previousRevision is missing in the recording,"New: the answer of a change names the version before it, which can be brought back."
+DELETE /v1/projects/{id}/content/articles/{articleId}/tool,answer 200 /toolOrigin is missing in the recording,"New: the answer says who wrote the mini-tool and how long its code is, so a person knows both before the approval."
+DELETE /v1/projects/{id}/content/articles/{articleId}/tool,answer 200 /toolCharacters is missing in the recording,"New: the answer says who wrote the mini-tool and how long its code is, so a person knows both before the approval."
+DELETE /v1/projects/{id}/content/articles/{articleId}/tool,answer 200 /previousRevision is missing in the recording,"New: the answer of a change names the version before it, which can be brought back."
+POST /v1/projects/{id}/content/articles/{articleId}/approve,answer 200 /toolOrigin is missing in the recording,"New: the answer says who wrote the mini-tool and how long its code is, so a person knows both before the approval."
+POST /v1/projects/{id}/content/articles/{articleId}/approve,answer 200 /toolCharacters is missing in the recording,"New: the answer says who wrote the mini-tool and how long its code is, so a person knows both before the approval."
+POST /v1/projects/{id}/content/articles/{articleId}/publish,answer 200 /toolOrigin is missing in the recording,"New: the answer says who wrote the mini-tool and how long its code is, so a person knows both before the approval."
+POST /v1/projects/{id}/content/articles/{articleId}/publish,answer 200 /toolCharacters is missing in the recording,"New: the answer says who wrote the mini-tool and how long its code is, so a person knows both before the approval."
+POST /v1/projects/{id}/content/articles/{articleId}/publish,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/articles/{articleId}/publish,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/articles/{articleId}/unpublish,answer 200 /toolOrigin is missing in the recording,"New: the answer says who wrote the mini-tool and how long its code is, so a person knows both before the approval."
+POST /v1/projects/{id}/content/articles/{articleId}/unpublish,answer 200 /toolCharacters is missing in the recording,"New: the answer says who wrote the mini-tool and how long its code is, so a person knows both before the approval."
+GET /v1/projects/{id}/content/published,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/content/published,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/content/published/{slug},answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/webhooks,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/webhooks,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/webhooks,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/webhooks,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/content/webhooks/{webhookId},answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+GET /v1/projects/{id}/content/webhooks/{webhookId}/deliveries,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/deliveries/{deliveryId}/retry,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/deliveries/{deliveryId}/retry,answer 409 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+POST /v1/projects/{id}/content/deliveries/{deliveryId}/retry,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/content/site,answer 404 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/content/site,answer 400 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.
+PATCH /v1/projects/{id}/content/site,answer 403 body as application/json is not in the document,Every refusal of the new server is a problem document; it keeps the message of the old answer.

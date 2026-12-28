@@ -1,0 +1,28 @@
+{
+  "note": "Settings of port/settings.csv that no public docs page names, each with why an operator never sets it. A name may end with * for all that start so. tools/lib/doc-settings.mjs reads this file.",
+  "settings": {
+    "NEXT_PUBLIC_PINLER_SOURCE_OFFER": "The image build writes it.",
+    "NODE_ENV": "The start command and the images set it.",
+    "NEXT_TELEMETRY_DISABLED": "The start command sets it.",
+    "NODE_EXTRA_CA_CERTS": "Node.js reads it, for a company certificate, before Pinler starts.",
+    "NPM_CONFIG_REGISTRY": "Only the build of an image reads it.",
+    "TZ": "The start command sets it, so that days are counted in UTC.",
+    "PINLER_BROWSER_*": "Workspace keys of the browser tests.",
+    "PINLER_TEST_*": "Only the tests read it.",
+    "PINLER_GITHUB_API_URL": "Tests point the reader at a server of their own.",
+    "PINLER_LISTING_FETCH_ORIGIN": "Tests point the reader at a server of their own.",
+    "PINLER_MCP_REGISTRY_URL": "Tests point the reader at a server of their own.",
+    "PINLER_STORY_FETCH_ORIGIN": "Tests point the reader at a server of their own.",
+    "POSTGRES_DB": "The Compose file sets it for its database container.",
+    "POSTGRES_PASSWORD": "The Compose file fills it from PINLER_POSTGRES_PASSWORD.",
+    "POSTGRES_USER": "The Compose file sets it for its database container.",
+    "PGBINARY": "The database driver reads it.",
+    "PGOPTIONS": "The database driver reads it.",
+    "PGCLIENT_ENCODING": "The database driver reads it.",
+    "PGREPLICATION": "The database driver reads it.",
+    "PGSSLMODE": "The database driver reads it.",
+    "PGSSLNEGOTIATION": "The database driver reads it.",
+    "PGAPPNAME": "The database driver reads it.",
+    "PGCONNECT_TIMEOUT": "The database driver reads it."
+  }
+}

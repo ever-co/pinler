@@ -1,0 +1,19 @@
+{
+"from": ["apps/api/src/buyer-questions.service.ts"],
+"cases": [
+{"input":[],"output":90},
+{"input":["90"],"output":90},
+{"input":["1"],"output":1},
+{"input":["365"],"output":365},
+{"input":["0"],"error":"Give days as a whole number from 1 to 365."},
+{"input":["366"],"error":"Give days as a whole number from 1 to 365."},
+{"input":["07"],"output":7},
+{"input":[" 7"],"error":"Give days as a whole number from 1 to 365."},
+{"input":["7.0"],"error":"Give days as a whole number from 1 to 365."},
+{"input":["1e2"],"error":"Give days as a whole number from 1 to 365."},
+{"input":["-1"],"error":"Give days as a whole number from 1 to 365."},
+{"input":["abc"],"error":"Give days as a whole number from 1 to 365."},
+{"input":[""],"error":"Give days as a whole number from 1 to 365."},
+{"input":["9007199254740993"],"error":"Give days as a whole number from 1 to 365."}
+]
+}

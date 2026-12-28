@@ -1,0 +1,6 @@
+{
+"from": ["apps/api/src/pitch-closing.ts"],
+"cases": [
+{"note":"the sentence a waiting write ends with when its prospect is skipped","input":[],"output":{"skippedBeforeWriting":"The pitch was skipped before writing started, so nothing was written."}}
+]
+}

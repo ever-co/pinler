@@ -1,0 +1,191 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .new {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .list {
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .due {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+
+  /* An approved or sent pitch reads apart from a draft at a glance. */
+  .settled {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+
+  /* The open pitch, on a surface of its own under its row. */
+  .opened {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .editor {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  .section {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+  .section + .section,
+  .section + .page {
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .fields {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .thirds {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .quiet,
+  .standing {
+    max-width: 72ch;
+    font-size: 14px;
+  }
+  .standing {
+    color: var(--text);
+  }
+  .small {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* The e-mail itself: the one part of the page that looks like what it is, a sheet with its words on it. */
+  .letter {
+    min-width: 0;
+    max-width: 720px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+  }
+  .letter > .words {
+    padding: 16px;
+  }
+  .envelope {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 4px 16px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .envelope dt {
+    color: var(--muted);
+  }
+  .envelope dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .words {
+    max-width: 72ch;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .footer {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+    padding-inline-start: 12px;
+    border-inline-start: 2px solid var(--border);
+  }
+  .footer > .words {
+    color: var(--secondary);
+  }
+
+  .checks {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding-inline-start: 20px;
+    list-style: disc;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .toFix {
+    color: var(--error);
+    font-size: 14px;
+  }
+  .point {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    min-width: 0;
+  }
+
+  /* One step of a thread, such as its state: the control with what went wrong under it. */
+  .step {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+  }
+  .step :global(textarea) {
+    max-width: 720px;
+  }
+  .reply {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+    margin: 0;
+    padding-inline-start: 12px;
+    border-inline-start: 2px solid var(--ink);
+  }
+  .page {
+    margin: 0;
+  }
+  .page pre {
+    max-height: 280px;
+    overflow: auto;
+    background: var(--bg);
+  }
+
+  .batch,
+  .sections {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* A long name of a page wraps beside its box and not under it. */
+  .batch :global(.check) {
+    align-items: baseline;
+  }
+
+  @media (width < 640px) {
+    .thirds {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .editor {
+      padding: 16px;
+    }
+  }
+}

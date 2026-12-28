@@ -1,0 +1,236 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/news-search.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "news results keep each story once with its publisher, date and receipt, clusters included / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google_news",
+          "q": "salon no-shows",
+          "hl": "en",
+          "gl": "gb",
+          "so": "1"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "news-search",
+            "status": "Success",
+            "created_at": "2026-12-08 09:00:00 UTC"
+          },
+          "news_results": [
+            {
+              "position": 1,
+              "title": "Salons add deposits as no-shows climb",
+              "link": "https://news.example.com/salons-deposits",
+              "source": {
+                "name": "Example News",
+                "icon": "https://tracker.example/icon.png",
+                "authors": [
+                  "Ana Ruiz"
+                ]
+              },
+              "thumbnail": "https://tracker.example/pixel.gif",
+              "date": "12/07/2026, 08:00 AM, +0000 UTC",
+              "iso_date": "2026-12-07T08:00:00Z"
+            },
+            {
+              "position": 2,
+              "title": "Booking apps",
+              "highlight": {
+                "title": "Booking apps cut missed visits by a third",
+                "link": "https://trade.example.org/booking-apps",
+                "source": {
+                  "name": "Trade Weekly"
+                },
+                "iso_date": "yesterday"
+              },
+              "stories": [
+                {
+                  "title": "Salons add deposits as no-shows climb",
+                  "link": "https://news.example.com/salons-deposits"
+                },
+                {
+                  "title": "A story without an address"
+                },
+                {
+                  "title": "Script link",
+                  "link": "javascript:alert(1)"
+                },
+                {
+                  "title": "Reminder texts for clinics",
+                  "link": "https://clinics.example.net/reminders",
+                  "source": {
+                    "name": " "
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "a news search sorts by relevance unless asked, and keeps at most 20 stories / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google_news",
+          "q": "salon",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "id": "news-many",
+            "status": "Success"
+          },
+          "news_results": [
+            {
+              "title": "Story 0",
+              "link": "https://news.example.com/0"
+            },
+            {
+              "title": "Story 1",
+              "link": "https://news.example.com/1"
+            },
+            {
+              "title": "Story 2",
+              "link": "https://news.example.com/2"
+            },
+            {
+              "title": "Story 3",
+              "link": "https://news.example.com/3"
+            },
+            {
+              "title": "Story 4",
+              "link": "https://news.example.com/4"
+            },
+            {
+              "title": "Story 5",
+              "link": "https://news.example.com/5"
+            },
+            {
+              "title": "Story 6",
+              "link": "https://news.example.com/6"
+            },
+            {
+              "title": "Story 7",
+              "link": "https://news.example.com/7"
+            },
+            {
+              "title": "Story 8",
+              "link": "https://news.example.com/8"
+            },
+            {
+              "title": "Story 9",
+              "link": "https://news.example.com/9"
+            },
+            {
+              "title": "Story 10",
+              "link": "https://news.example.com/10"
+            },
+            {
+              "title": "Story 11",
+              "link": "https://news.example.com/11"
+            },
+            {
+              "title": "Story 12",
+              "link": "https://news.example.com/12"
+            },
+            {
+              "title": "Story 13",
+              "link": "https://news.example.com/13"
+            },
+            {
+              "title": "Story 14",
+              "link": "https://news.example.com/14"
+            },
+            {
+              "title": "Story 15",
+              "link": "https://news.example.com/15"
+            },
+            {
+              "title": "Story 16",
+              "link": "https://news.example.com/16"
+            },
+            {
+              "title": "Story 17",
+              "link": "https://news.example.com/17"
+            },
+            {
+              "title": "Story 18",
+              "link": "https://news.example.com/18"
+            },
+            {
+              "title": "Story 19",
+              "link": "https://news.example.com/19"
+            },
+            {
+              "title": "Story 20",
+              "link": "https://news.example.com/20"
+            },
+            {
+              "title": "Story 21",
+              "link": "https://news.example.com/21"
+            },
+            {
+              "title": "Story 22",
+              "link": "https://news.example.com/22"
+            },
+            {
+              "title": "Story 23",
+              "link": "https://news.example.com/23"
+            },
+            {
+              "title": "Story 24",
+              "link": "https://news.example.com/24"
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "a news search refuses an empty or long phrase or an unknown order before any request, and a failed search says so / call 4 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google_news",
+          "q": "salon",
+          "hl": "en",
+          "gl": "gb"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "search_metadata": {
+            "status": "Error"
+          },
+          "error": "Quota"
+        }
+      },
+      "times": 1
+    }
+  ]
+}

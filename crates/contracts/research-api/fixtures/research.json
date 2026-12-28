@@ -1,0 +1,324 @@
+{
+  "about": "Made-up runs, watches, schedules and figures of two projects in two workspaces, for the fake of research.runs@1.",
+  "now": "2026-03-02T09:00:00Z",
+  "projects": [
+    { "id": "01955000-0000-7000-8000-00000000d001", "workspace": "01955000-0000-7000-8000-000000000ace" },
+    { "id": "01955000-0000-7000-8000-00000000d002", "workspace": "01955000-0000-7000-8000-00000000b19c" }
+  ],
+  "operations": [
+    { "provider": "made-up-serp", "capability": "rank" },
+    { "provider": "made-up-answers", "capability": "answers" },
+    { "provider": "made-up-keywords", "capability": "keywords" }
+  ],
+  "runs": [
+    {
+      "id": "01955000-0000-7000-8000-00000000e010",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-serp",
+      "capability": "rank",
+      "input": { "keyword": "salon booking app", "domain": "acme.example.com" },
+      "series": "1010101010101010101010101010101010101010101010101010101010101010",
+      "status": "completed",
+      "schedule": "01955000-0000-7000-8000-00000000a005",
+      "observations": [
+        { "kind": "keyword", "label": "salon booking app", "value": 880 },
+        {
+          "kind": "rank",
+          "label": "salon booking app",
+          "value": 4,
+          "url": "https://acme.example.com/booking",
+          "details": {
+            "market": "us",
+            "country": "US",
+            "language": "en",
+            "device": "desktop",
+            "observedAt": "2026-02-25T10:00:05Z",
+            "supplierSearchId": "search-17"
+          }
+        }
+      ],
+      "recommendations": [],
+      "cost": { "amount": 0.002, "currency": "USD" },
+      "created_at": "2026-02-25T10:00:00Z",
+      "started_at": "2026-02-25T10:00:01Z",
+      "completed_at": "2026-02-25T10:00:10Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000e011",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-serp",
+      "capability": "rank",
+      "input": { "keyword": "salon booking app", "domain": "acme.example.com" },
+      "series": "1010101010101010101010101010101010101010101010101010101010101010",
+      "status": "completed",
+      "schedule": "01955000-0000-7000-8000-00000000a005",
+      "observations": [
+        { "kind": "rank", "label": "salon booking app", "value": 7, "details": { "market": "us", "device": 2 } }
+      ],
+      "recommendations": [],
+      "created_at": "2026-02-18T10:00:00Z",
+      "started_at": "2026-02-18T10:00:01Z",
+      "completed_at": "2026-02-18T10:00:10Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000e012",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-serp",
+      "capability": "rank",
+      "input": { "keyword": "haircut booking", "domain": "acme.example.com" },
+      "series": "1212121212121212121212121212121212121212121212121212121212121212",
+      "status": "completed",
+      "observations": [
+        { "kind": "rank", "label": "haircut booking", "value": 2 },
+        { "kind": "rank", "label": "haircut booking", "value": 9 }
+      ],
+      "recommendations": [
+        { "priority": "high", "title": "Link the booking page from the home page", "reason": "Two pages compete for one search.", "evidence": [0, 1] }
+      ],
+      "created_at": "2026-02-26T10:00:00Z",
+      "started_at": "2026-02-26T10:00:01Z",
+      "completed_at": "2026-02-26T10:00:10Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000e013",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-answers",
+      "capability": "answers",
+      "input": { "prompt": "best salon booking app", "brand": "Acme", "comparisonDomains": ["rival.example.org"], "engine": "engine-a" },
+      "series": "1313131313131313131313131313131313131313131313131313131313131313",
+      "status": "queued",
+      "schedule": "01955000-0000-7000-8000-00000000a001",
+      "observations": [],
+      "recommendations": [],
+      "created_at": "2026-03-02T08:00:00Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000e014",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-keywords",
+      "capability": "keywords",
+      "input": { "seed": "salon booking" },
+      "series": "1414141414141414141414141414141414141414141414141414141414141414",
+      "status": "failed",
+      "error": "The supplier did not answer in time.",
+      "observations": [],
+      "recommendations": [],
+      "created_at": "2026-03-01T07:00:00Z",
+      "started_at": "2026-03-01T07:00:01Z",
+      "completed_at": "2026-03-01T07:05:00Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000e020",
+      "project": "01955000-0000-7000-8000-00000000d002",
+      "provider": "made-up-serp",
+      "capability": "rank",
+      "input": { "keyword": "salon booking app", "domain": "birch.example.net" },
+      "series": "2020202020202020202020202020202020202020202020202020202020202020",
+      "status": "completed",
+      "observations": [{ "kind": "rank", "label": "salon booking app", "value": 1 }],
+      "recommendations": [],
+      "created_at": "2026-02-28T10:00:00Z",
+      "started_at": "2026-02-28T10:00:01Z",
+      "completed_at": "2026-02-28T10:00:10Z"
+    }
+  ],
+  "watches": [
+    {
+      "id": "01955000-0000-7000-8000-00000000c001",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "name": "best salon booking app",
+      "kind": "prompt",
+      "provider": "made-up-answers",
+      "capability": "answers",
+      "input": { "prompt": "best salon booking app", "brand": "Acme", "comparisonDomains": ["rival.example.org"], "engine": "engine-a" },
+      "created_at": "2026-02-10T09:00:00Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000c002",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "name": "how to book a haircut online",
+      "kind": "prompt",
+      "provider": "made-up-answers",
+      "capability": "answers",
+      "input": { "prompt": "how to book a haircut online", "brand": "Acme Old", "engine": "engine-a" },
+      "created_at": "2026-02-11T09:00:00Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000c003",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "name": "salon software for small teams",
+      "kind": "prompt",
+      "provider": "made-up-answers",
+      "capability": "answers",
+      "input": { "prompt": "salon software for small teams", "brand": "Acme", "comparisonDomains": ["rival.example.org"], "engine": "engine-a" },
+      "created_at": "2026-02-12T09:00:00Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000c004",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "name": "salon booking app",
+      "kind": "keyword",
+      "provider": "made-up-serp",
+      "capability": "rank",
+      "input": { "keyword": "salon booking app", "domain": "acme.example.com" },
+      "created_at": "2026-02-13T09:00:00Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000c010",
+      "project": "01955000-0000-7000-8000-00000000d002",
+      "name": "best salon booking app",
+      "kind": "prompt",
+      "provider": "made-up-answers",
+      "capability": "answers",
+      "input": { "prompt": "best salon booking app", "brand": "Birch", "engine": "engine-a" },
+      "created_at": "2026-02-10T09:00:00Z"
+    }
+  ],
+  "schedules": [
+    {
+      "id": "01955000-0000-7000-8000-00000000a001",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-answers",
+      "capability": "answers",
+      "input": { "prompt": "best salon booking app", "brand": "Acme", "comparisonDomains": ["rival.example.org"], "engine": "engine-a" },
+      "interval_minutes": 1440,
+      "next_run_at": "2026-03-03T08:00:00Z",
+      "enabled": true,
+      "created_at": "2026-02-10T09:00:00Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000a002",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-answers",
+      "capability": "answers",
+      "input": { "prompt": "how to book a haircut online", "brand": "Acme Old", "engine": "engine-a" },
+      "interval_minutes": 10080,
+      "next_run_at": "2026-03-04T09:00:00Z",
+      "enabled": true,
+      "created_at": "2026-02-11T09:00:00Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000a003",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-answers",
+      "capability": "answers",
+      "input": { "prompt": "how to book a haircut online", "brand": "Acme Old", "engine": "engine-a" },
+      "interval_minutes": 43200,
+      "next_run_at": "2026-03-20T09:00:00Z",
+      "enabled": false,
+      "created_at": "2026-02-14T09:00:00Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000a005",
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "provider": "made-up-serp",
+      "capability": "rank",
+      "input": { "keyword": "salon booking app", "domain": "acme.example.com" },
+      "interval_minutes": 10080,
+      "next_run_at": "2026-03-04T10:00:00Z",
+      "enabled": true,
+      "created_at": "2026-02-13T09:00:00Z"
+    },
+    {
+      "id": "01955000-0000-7000-8000-00000000a010",
+      "project": "01955000-0000-7000-8000-00000000d002",
+      "provider": "made-up-answers",
+      "capability": "answers",
+      "input": { "prompt": "best salon booking app", "brand": "Birch", "engine": "engine-a" },
+      "interval_minutes": 1440,
+      "next_run_at": "2026-03-03T08:00:00Z",
+      "enabled": true,
+      "created_at": "2026-02-10T09:00:00Z"
+    }
+  ],
+  "actions": [
+    {
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "id": "01955000-0000-7000-8000-00000000b001",
+      "run": "01955000-0000-7000-8000-00000000e012",
+      "position": 0,
+      "title": "Link the booking page from the home page",
+      "reason": "Two pages compete for one search.",
+      "priority": "high",
+      "status": "open",
+      "created_at": "2026-02-26T10:00:11Z"
+    },
+    {
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "id": "01955000-0000-7000-8000-00000000b002",
+      "run": "01955000-0000-7000-8000-00000000e010",
+      "position": 0,
+      "title": "Answer the question of prices on the booking page",
+      "reason": "Answers cite a page of prices.",
+      "priority": "medium",
+      "status": "in_progress",
+      "created_at": "2026-02-25T10:00:11Z"
+    },
+    {
+      "project": "01955000-0000-7000-8000-00000000d002",
+      "id": "01955000-0000-7000-8000-00000000b010",
+      "run": "01955000-0000-7000-8000-00000000e020",
+      "position": 0,
+      "title": "Keep the first place",
+      "reason": "Birch ranks first.",
+      "priority": "low",
+      "status": "verified",
+      "created_at": "2026-02-28T10:00:11Z"
+    }
+  ],
+  "briefs": [
+    {
+      "project": "01955000-0000-7000-8000-00000000d001",
+      "id": "01955000-0000-7000-8000-00000000f101",
+      "run": "01955000-0000-7000-8000-00000000e012",
+      "title": "A page for haircut booking",
+      "created_at": "2026-02-27T08:00:00Z"
+    }
+  ],
+  "figures": {
+    "01955000-0000-7000-8000-00000000d001": {
+      "days": 30,
+      "run_counts": { "queued": 1, "running": 0, "completed": 3, "failed": 1 },
+      "answer_coverage": [
+        {
+          "provider": "made-up-answers",
+          "engine": "engine-a",
+          "method": "api",
+          "samples": 6,
+          "no_answer": 1,
+          "mention_known": 6,
+          "mentioned": 4,
+          "citation_known": 5,
+          "cited": 2
+        }
+      ],
+      "organic_ranks": [
+        {
+          "provider": "made-up-serp",
+          "series": "1010101010101010101010101010101010101010101010101010101010101010",
+          "keyword": "salon booking app",
+          "samples": 2,
+          "ranked_samples": 2,
+          "best_position": 4,
+          "latest_position": 4,
+          "latest_evidence": {
+            "run": "01955000-0000-7000-8000-00000000e010",
+            "position": 1,
+            "observed_at": "2026-02-25T10:00:05Z",
+            "date_source": "supplier",
+            "returned": 100,
+            "status": "ranked"
+          }
+        }
+      ]
+    }
+  },
+  "estimates": {
+    "made-up-answers": {
+      "series": "1313131313131313131313131313131313131313131313131313131313131313",
+      "metered_runs": 1,
+      "planned_calls": 1,
+      "cost": { "currency": "USD", "samples": 3, "minimum": 0.01, "maximum": 0.03, "mean": 0.02 }
+    }
+  }
+}

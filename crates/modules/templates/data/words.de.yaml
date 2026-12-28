@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: Apache-2.0
+# Words that the checks of a text look for, in German. Only whole words are found.
+language: de
+
+# No list with a source and a licence was found for German. Until there is one, the rule says nothing about a German
+# text.
+spam: null
+
+# What somebody forgot to fill in or to take out. It holds a text, so usual words such as "Ihre Firma" count only between
+# brackets. What is left over in every language stands in `checks.yaml`.
+left_over:
+  texts:
+    - beispiel.de
+    - name einfügen
+    - link einfügen
+    - text einfügen
+    - blindtext
+    - tbd
+    - xxx
+    - max mustermann
+    - erika mustermann
+    - musterfirma
+    - musterstraße 1
+  # Between brackets of any kind, as in [Name] or <Vorname>.
+  in_brackets:
+    [name, vorname, nachname, firma, unternehmen, produkt, ort, stadt, datum, link, url, adresse, anrede, titel, rolle, absender, unterschrift, ihr name, ihre firma, firmenname, platzhalter, hier einfügen, todo]
+
+# Words that are written with a capital and are no name of a person, a firm or a place that somebody could make up. In
+# German every noun has a capital, so this list alone cannot tell a name from a noun. See the note on `nouns`.
+usual_capitals:
+  days: [Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonnabend, Sonntag]
+  months: [Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]
+  languages:
+    [Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Bulgarisch, Polnisch, Tschechisch, Dänisch, Schwedisch, Türkisch]
+  places: [Europa, Asien, Afrika, Amerika, Internet, Web]
+  short: [OK, FAQ, PDF, CSV, API, URL, HTML, SEO, IT, PR, HR, DSGVO, EU, USA, UK, EUR, USD, B2B, B2C, PS, GmbH, AG, UG, KG, MwSt, KB, MB, GB]
+  greetings: [Hallo, Guten, Liebe, Lieber, Sehr, Beste, Viele, Grüße, Freundliche, Dank, Danke, Herr, Frau, Dr, Prof]
+  polite: [Sie, Ihnen, Ihr, Ihre, Ihrem, Ihren, Ihrer, Ihres]
+  holidays: [Weihnachten, Ostern, Neujahr]
+  # The most usual nouns of a mail about work. They are a start and not a dictionary: how many good German texts are
+  # held has to be measured before personal texts are offered in German.
+  nouns:
+    [Abend, Adresse, Alltag, Angebot, Anfang, Anfrage, Anfragen, Angebote, Anruf, Antwort, Antworten, Arbeit, Artikel, Aufgabe, Aufgaben, Aufwand, Auswahl, Beispiel, Beispiele, Bericht, Berichte, Beratung, Bereich, Bestellung, Bestellungen, Besuch, Bild, Bilder, Blick, Brief, Buch, Büro, Daten, Dienst, Dienste, Ende, Entwicklung, Erfahrung, Erfahrungen, Ergebnis, Ergebnisse, Fall, Fehler, Firma, Firmen, Form, Frage, Fragen, Freude, Funktion, Funktionen, Gast, Geld, Geschäft, Gespräch, Grund, Gruppe, Hand, Haus, Hilfe, Idee, Ideen, Information, Informationen, Interesse, Jahr, Jahre, Jahren, Kauf, Kosten, Kunde, Kunden, Kundinnen, Laden, Leben, Leistung, Leistungen, Leser, Leute, Lieferung, Lösung, Lösungen, Mail, Markt, Mensch, Menschen, Minute, Minuten, Mitarbeiter, Mitarbeiterinnen, Moment, Monat, Monate, Monaten, Morgen, Möglichkeit, Nachricht, Nachrichten, Nachmittag, Name, Nutzen, Ort, Partner, Personen, Plan, Platz, Preis, Preise, Problem, Produkt, Produkte, Projekt, Projekte, Qualität, Rechnung, Rechnungen, Schritt, Schritte, Seite, Seiten, Service, Sicht, Software, Sprache, Stadt, Standort, Standorte, Standorten, Start, Stelle, Stunde, Stunden, Tag, Tage, Tagen, Team, Teil, Teile, Termin, Termine, Text, Texte, Thema, Themen, Tipp, Tipps, Uhr, Unternehmen, Unterlagen, Vergleich, Verkauf, Vertrag, Vorteil, Weg, Welt, Werkzeug, Werkzeuge, Wert, Wissen, Woche, Wochen, Wort, Worte, Wörter, Wunsch, Zahl, Zahlen, Zeit, Ziel, Ziele, Zukunft, Zusammenarbeit]
+
+# A dot behind one of these ends no sentence.
+short_forms:
+  [z. B., z.B., d. h., d.h., u. a., u.a., u. U., i. d. R., o. ä., usw., bzw., ca., ggf., evtl., inkl., exkl., zzgl., bspw., sog., vgl., max., min., Nr., Str., Dr., Prof., Hr., Fr., Dipl., Ing., Tel., Abs., Art., Abb., S., St., Std., Min., Mio., Mrd., Tsd., Jan., Feb., Apr., Jun., Jul., Aug., Sept., Okt., Nov., Dez., Mo., Di., Mi., Do., Sa., So.]
+
+# For "{we} times we, {you} times you." A word with a capital is looked for only so: "Sie" is the
+# reader and "sie" is somebody else. At the beginning of a sentence it can be either and is taken for the reader.
+we: [wir, uns, unser, unsere, unserem, unseren, unserer, unseres]
+you:
+  [Sie, Ihnen, Ihr, Ihre, Ihrem, Ihren, Ihrer, Ihres, du, dich, dir, dein, deine, deinem, deinen, deiner, deines, euch, euer, eure, eurem, euren, eurer]

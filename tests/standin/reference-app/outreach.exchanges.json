@@ -1,0 +1,407 @@
+{
+  "about": "The sites the example workspace writes to, one for each state a thread can have.",
+  "exchanges": [
+    {
+      "name": "reviews.example.org",
+      "request": {
+        "url": "https://reviews.example.org/salon-guides/best-booking-apps"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>The 9 best salon booking apps</title><meta name=\"author\" content=\"Dana Reyes\"></head><body><nav><a href=\"/contact\">Contact us</a></nav><article><h1>The 9 best salon booking apps</h1><p>We tested each app with a small salon team of four people over a busy month.</p><p>Rival is quick to set up. Bookfast has the better calendar.</p><p>Know a tool we missed? Write to <a href=\"mailto:editor@reviews.example.org\">the editor</a>.</p></article></body></html>"
+      }
+    },
+    {
+      "name": "salonweekly.example.org",
+      "request": {
+        "url": "https://salonweekly.example.org/booking-software"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Booking software for salons, tested</title><meta name=\"author\" content=\"Ines Example\"></head><body><nav><a href=\"/contact\">Contact us</a></nav><article><h1>Booking software for salons, tested</h1><p>We tested each app with a small salon team of four people over a busy month.</p><p>Rival is quick to set up. Bookfast has the better calendar.</p><p>Know a tool we missed? Write to <a href=\"mailto:editor@salonweekly.example.org\">the editor</a>.</p></article></body></html>"
+      }
+    },
+    {
+      "name": "chairside.example.org",
+      "request": {
+        "url": "https://chairside.example.org/tools"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Tools we use behind the chair</title><meta name=\"author\" content=\"Tom Example\"></head><body><nav><a href=\"/contact\">Contact us</a></nav><article><h1>Tools we use behind the chair</h1><p>We tested each app with a small salon team of four people over a busy month.</p><p>Rival is quick to set up. Bookfast has the better calendar.</p><p>Know a tool we missed? Write to <a href=\"mailto:editor@chairside.example.org\">the editor</a>.</p></article></body></html>"
+      }
+    },
+    {
+      "name": "beautydesk.example.org",
+      "request": {
+        "url": "https://beautydesk.example.org/apps"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Apps for the beauty desk</title><meta name=\"author\" content=\"Lena Example\"></head><body><nav><a href=\"/contact\">Contact us</a></nav><article><h1>Apps for the beauty desk</h1><p>We tested each app with a small salon team of four people over a busy month.</p><p>Rival is quick to set up. Bookfast has the better calendar.</p><p>Know a tool we missed? Write to <a href=\"mailto:editor@beautydesk.example.org\">the editor</a>.</p></article></body></html>"
+      }
+    },
+    {
+      "name": "quiet.example.org",
+      "request": {
+        "url": "https://quiet.example.org/lists/booking"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>A short list of booking apps</title><meta name=\"author\" content=\"Ola Example\"></head><body><nav><a href=\"/contact\">Contact us</a></nav><article><h1>A short list of booking apps</h1><p>We tested each app with a small salon team of four people over a busy month.</p><p>Rival is quick to set up. Bookfast has the better calendar.</p><p>Know a tool we missed? Write to <a href=\"mailto:editor@quiet.example.org\">the editor</a>.</p></article></body></html>"
+      }
+    },
+    {
+      "name": "hairpress.example.org",
+      "request": {
+        "url": "https://hairpress.example.org/guides/no-shows"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Five ways to handle no-shows</title><meta name=\"author\" content=\"Mina Example\"></head><body><nav><a href=\"/contact\">Contact us</a></nav><article><h1>Five ways to handle no-shows</h1><p>We tested each app with a small salon team of four people over a busy month.</p><p>Rival is quick to set up. Bookfast has the better calendar.</p><p>Know a tool we missed? Write to <a href=\"mailto:editor@hairpress.example.org\">the editor</a>.</p></article></body></html>"
+      }
+    },
+    {
+      "name": "sponsored.example.org",
+      "request": {
+        "url": "https://sponsored.example.org/best-apps"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Best apps for your salon</title><meta name=\"author\" content=\"The editors\"></head><body><nav><a href=\"/contact\">Contact us</a></nav><article><h1>Best apps for your salon</h1><p>We tested each app with a small salon team of four people over a busy month.</p><p>Rival is quick to set up. Bookfast has the better calendar.</p><p>Know a tool we missed? Write to <a href=\"mailto:editor@sponsored.example.org\">the editor</a>.</p></article></body></html>"
+      }
+    },
+    {
+      "name": "localshops.example.org",
+      "request": {
+        "url": "https://localshops.example.org/software"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Software for local shops</title><meta name=\"author\" content=\"Jon Example\"></head><body><nav><a href=\"/contact\">Contact us</a></nav><article><h1>Software for local shops</h1><p>We tested each app with a small salon team of four people over a busy month.</p><p>Rival is quick to set up. Bookfast has the better calendar.</p><p>Know a tool we missed? Write to <a href=\"mailto:editor@localshops.example.org\">the editor</a>.</p></article></body></html>"
+      }
+    },
+    {
+      "name": "stylists.example.org",
+      "request": {
+        "url": "https://stylists.example.org/resources"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Resources for stylists</title><meta name=\"author\" content=\"Ada Example\"></head><body><nav><a href=\"/contact\">Contact us</a></nav><article><h1>Resources for stylists</h1><p>We tested each app with a small salon team of four people over a busy month.</p><p>Rival is quick to set up. Bookfast has the better calendar.</p><p>Know a tool we missed? Write to <a href=\"mailto:editor@stylists.example.org\">the editor</a>.</p></article></body></html>"
+      }
+    },
+    {
+      "name": "nothanks.example.org",
+      "request": {
+        "url": "https://nothanks.example.org/blog/tools"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>The tools on our shelf</title><meta name=\"author\" content=\"Kim Example\"></head><body><nav><a href=\"/contact\">Contact us</a></nav><article><h1>The tools on our shelf</h1><p>We tested each app with a small salon team of four people over a busy month.</p><p>Rival is quick to set up. Bookfast has the better calendar.</p><p>Know a tool we missed? Write to <a href=\"mailto:editor@nothanks.example.org\">the editor</a>.</p></article></body></html>"
+      }
+    },
+    {
+      "name": "handover.example.org",
+      "request": {
+        "url": "https://handover.example.org/booking"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Online booking, explained</title><meta name=\"author\" content=\"Sam Example\"></head><body><nav><a href=\"/contact\">Contact us</a></nav><article><h1>Online booking, explained</h1><p>We tested each app with a small salon team of four people over a busy month.</p><p>Rival is quick to set up. Bookfast has the better calendar.</p><p>Know a tool we missed? Write to <a href=\"mailto:editor@handover.example.org\">the editor</a>.</p></article></body></html>"
+      }
+    },
+    {
+      "name": "silent.example.org",
+      "request": {
+        "url": "https://silent.example.org/apps"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Salon apps we tried</title><meta name=\"author\" content=\"Noa Example\"></head><body><nav><a href=\"/contact\">Contact us</a></nav><article><h1>Salon apps we tried</h1><p>We tested each app with a small salon team of four people over a busy month.</p><p>Rival is quick to set up. Bookfast has the better calendar.</p><p>Know a tool we missed? Write to <a href=\"mailto:editor@silent.example.org\">the editor</a>.</p></article></body></html>"
+      }
+    },
+    {
+      "name": "offseason.example.org",
+      "request": {
+        "url": "https://offseason.example.org/tools"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Tools for the spring season</title><meta name=\"author\" content=\"Eli Example\"></head><body><nav><a href=\"/contact\">Contact us</a></nav><article><h1>Tools for the spring season</h1><p>We tested each app with a small salon team of four people over a busy month.</p><p>Rival is quick to set up. Bookfast has the better calendar.</p><p>Know a tool we missed? Write to <a href=\"mailto:editor@offseason.example.org\">the editor</a>.</p></article></body></html>"
+      }
+    },
+    {
+      "name": "gardening.example.org",
+      "request": {
+        "url": "https://gardening.example.org/tools"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Tools for a small garden</title><meta name=\"author\" content=\"Pat Example\"></head><body><nav><a href=\"/contact\">Contact us</a></nav><article><h1>Tools for a small garden</h1><p>We tested each app with a small garden team of four people over a busy month.</p><p>Rival is quick to set up. Bookfast has the better calendar.</p><p>Know a tool we missed? Write to <a href=\"mailto:editor@gardening.example.org\">the editor</a>.</p></article></body></html>"
+      }
+    },
+    {
+      "name": "the list that now names the product",
+      "request": {
+        "url": "https://localshops.example.org/software-with-slotwise"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Software for local shops</title><meta name=\"author\" content=\"Jon Example\"></head><body><nav><a href=\"/contact\">Contact us</a></nav><article><h1>Software for local shops</h1><p>We tested each app with a small salon team of four people over a busy month.</p><p>Rival is quick to set up. Bookfast has the better calendar.</p><p><a href=\"https://slotwise.example.com/\">Slotwise</a> asks for a deposit at booking.</p><p>Know a tool we missed? Write to <a href=\"mailto:editor@localshops.example.org\">the editor</a>.</p></article></body></html>"
+      }
+    },
+    {
+      "name": "a contact page",
+      "request": {
+        "url": "https://reviews.example.org/contact"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Contact us</title></head><body><p>Reach Dana at dana@reviews.example.org, or send tips to <a href=\"mailto:tips@reviews.example.org\">our tips desk</a>.</p></body></html>"
+      }
+    },
+    {
+      "name": "a site that is down",
+      "request": {
+        "url": "https://offline.example.org/*"
+      },
+      "answer": {
+        "status": 503,
+        "text": "Down for maintenance"
+      }
+    },
+    {
+      "name": "a cited article",
+      "request": {
+        "url": "https://blog.example.org/best-booking"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Booking apps compared</title><meta name=\"author\" content=\"Rae Example\"></head><body><nav><a href=\"/contact\">Contact us</a></nav><article><h1>Booking apps compared</h1><p>We tested each app with a small salon team of four people over a busy month.</p><p>Rival is quick to set up. Bookfast has the better calendar.</p><p>Know a tool we missed? Write to <a href=\"mailto:editor@blog.example.org\">the editor</a>.</p></article></body></html>"
+      }
+    },
+    {
+      "name": "a competitor price page",
+      "request": {
+        "url": "https://rival.example/pricing"
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html><html lang=\"en\"><head><title>Rival pricing</title></head><body><h1>Pricing</h1><p>Three plans for salons of any size.</p></body></html>"
+      }
+    },
+    {
+      "name": "a competitor page that is gone",
+      "request": {
+        "url": "https://bookfast.example/reminders"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    },
+    {
+      "name": "the model writes a pitch",
+      "request": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "bodyIncludes": [
+          "Booking software for salons, tested"
+        ]
+      },
+      "answer": {
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "text": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_pitch\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 640, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"{\\\"subject\\\": \\\"Slotwise for your booking software test\\\", \\\"body\\\": \\\"Hello Ines,\\\\n\\\\nYour test says \\\\\\\"Bookfast has the better calendar\\\\\\\", and small teams often ask for deposits next. Slotwise takes a deposit at booking, so fewer chairs stay empty: https://slotwise.example.com/\\\\n\\\\nWould it fit in your next round?\\\"}\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 120}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n"
+      }
+    },
+    {
+      "name": "nothing else on reviews.example.org",
+      "request": {
+        "url": "https://reviews.example.org/*"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    },
+    {
+      "name": "nothing else on salonweekly.example.org",
+      "request": {
+        "url": "https://salonweekly.example.org/*"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    },
+    {
+      "name": "nothing else on chairside.example.org",
+      "request": {
+        "url": "https://chairside.example.org/*"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    },
+    {
+      "name": "nothing else on beautydesk.example.org",
+      "request": {
+        "url": "https://beautydesk.example.org/*"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    },
+    {
+      "name": "nothing else on quiet.example.org",
+      "request": {
+        "url": "https://quiet.example.org/*"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    },
+    {
+      "name": "nothing else on hairpress.example.org",
+      "request": {
+        "url": "https://hairpress.example.org/*"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    },
+    {
+      "name": "nothing else on sponsored.example.org",
+      "request": {
+        "url": "https://sponsored.example.org/*"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    },
+    {
+      "name": "nothing else on localshops.example.org",
+      "request": {
+        "url": "https://localshops.example.org/*"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    },
+    {
+      "name": "nothing else on stylists.example.org",
+      "request": {
+        "url": "https://stylists.example.org/*"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    },
+    {
+      "name": "nothing else on nothanks.example.org",
+      "request": {
+        "url": "https://nothanks.example.org/*"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    },
+    {
+      "name": "nothing else on handover.example.org",
+      "request": {
+        "url": "https://handover.example.org/*"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    },
+    {
+      "name": "nothing else on silent.example.org",
+      "request": {
+        "url": "https://silent.example.org/*"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    },
+    {
+      "name": "nothing else on offseason.example.org",
+      "request": {
+        "url": "https://offseason.example.org/*"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    },
+    {
+      "name": "nothing else on gardening.example.org",
+      "request": {
+        "url": "https://gardening.example.org/*"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    },
+    {
+      "name": "nothing else on blog.example.org",
+      "request": {
+        "url": "https://blog.example.org/*"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      }
+    }
+  ]
+}

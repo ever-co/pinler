@@ -1,0 +1,31 @@
+{
+"from": ["apps/api/src/site-authority.ts","apps/api/src/prospects.ts"],
+"cases": [
+{"name":"\"example.com\"","input":["example.com"],"output":"example.com"},
+{"name":"\"www.example.com\"","input":["www.example.com"],"output":"example.com"},
+{"name":"\"WWW.Example.COM\"","input":["WWW.Example.COM"],"output":"example.com"},
+{"name":"\"https://www.example.com/path\"","input":["https://www.example.com/path"],"output":"example.com"},
+{"name":"\"http://example.com:8080/\"","input":["http://example.com:8080/"],"output":"example.com"},
+{"name":"\"example.com:8080\"","input":["example.com:8080"],"output":"example.com"},
+{"name":"\"user:pass@example.com\"","input":["user:pass@example.com"],"output":"example.com"},
+{"name":"\"https://user@example.com/\"","input":["https://user@example.com/"],"output":"example.com"},
+{"name":"\"example.com.\"","input":["example.com."],"output":"example.com"},
+{"name":"\"www.example.com.\"","input":["www.example.com."],"output":"example.com"},
+{"name":"\"blog.example.com\"","input":["blog.example.com"],"output":"blog.example.com"},
+{"name":"\"xn--exmple-cua.example\"","input":["xn--exmple-cua.example"],"output":"xn--exmple-cua.example"},
+{"name":"\"exämple.example\"","input":["exämple.example"],"output":"xn--exmple-cua.example"},
+{"name":"\"例え.test\"","input":["例え.test"],"output":"xn--r8jz45g.test"},
+{"name":"\"127.0.0.1\"","input":["127.0.0.1"],"output":"127.0.0.1"},
+{"name":"\"[::1]\"","input":["[::1]"],"output":"[::1]"},
+{"name":"\"www.test\"","input":["www.test"],"output":"test"},
+{"name":"\"www\"","input":["www"],"output":"www"},
+{"name":"\"\"","input":[""],"output":null},
+{"name":"\" \"","input":[" "],"output":null},
+{"name":"\"not a site\"","input":["not a site"],"output":null},
+{"name":"\"https://\"","input":["https://"],"output":null},
+{"name":"\"ftp://example.com\"","input":["ftp://example.com"],"output":"example.com"},
+{"name":"\"example.com/path?q=1#top\"","input":["example.com/path?q=1#top"],"output":"example.com"},
+{"name":"\"EXAMPLE.com.\"","input":["EXAMPLE.com."],"output":"example.com"},
+{"name":"\"www.www.example.com\"","input":["www.www.example.com"],"output":"www.example.com"}
+]
+}

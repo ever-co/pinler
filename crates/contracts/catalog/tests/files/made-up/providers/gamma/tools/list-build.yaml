@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: Apache-2.0
+kind: tool
+version: 1
+id: gamma.list-build
+does: company.profile.search
+title: Build a long list of companies
+about: Starts a list that takes some minutes and gives it as a table.
+docs: https://gamma.test/docs/lists
+effect: read
+input:
+  type: object
+  required: [trade]
+  properties:
+    trade: { type: string }
+    limit: { type: integer, minimum: 1, maximum: 500, default: 100 }
+request:
+  method: POST
+  path: /lists
+  form: { "trade[]": "${input.trade}", size: "${input.limit}" }
+wait:
+  id: list.id
+  poll: /lists/${id}
+  every: 5s
+  until: "state == 'ready'"
+  failed: "state == 'failed'"
+  atMost: 30m
+  result: /lists/${id}/rows.csv
+answer:
+  form: csv
+  separator: ";"
+  rows: "@"
+  job: { name: Name, domain: Domain }
+price: { per: free, source: https://gamma.test/terms, checked: 2026-12-20 }
+example: examples/gamma/list-build.json
+checked: 2026-12-20

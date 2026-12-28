@@ -1,0 +1,6 @@
+{
+"from": ["apps/api/src/prospects.ts"],
+"cases": [
+{"note":"the constants of the module","input":[],"output":{"prospectReasons":["cited","leaves-you-out","link-gap","ranking-list","imported"],"targetingReasons":["cited","link-gap","ranking-list","imported"],"prospectStates":["open","shortlisted","skipped"],"prospectLimits":{"imports":200,"note":300,"skipReason":300,"languages":20,"blockedDomains":500},"readingFreshDays":30}}
+]
+}

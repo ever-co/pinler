@@ -1,0 +1,14 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .legal {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .legal a {
+    color: var(--secondary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

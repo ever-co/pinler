@@ -1,0 +1,8 @@
+{
+"from": ["packages/destinations/src/markdown.ts"],
+"cases": [
+{"note":"x.ai is found inside max.ai","input":["- [Max](https://max.ai) - Another product.",{"name":"X","repositoryUrl":null,"websiteUrl":"https://x.ai"}],"output":[{"line":1,"text":"- [Max](https://max.ai) - Another product."}]},
+{"note":"an address before a full stop is missed","input":["- See https://x.ai. It is the product.",{"name":"X","repositoryUrl":null,"websiteUrl":"https://x.ai"}],"output":[]},
+{"note":"only the first place of a line is tried, so a second address is missed","input":["- [Aim](https://x.aim) and [X](https://x.ai) - Two links.",{"name":"Y","repositoryUrl":null,"websiteUrl":"https://x.ai"}],"output":[]}
+]
+}

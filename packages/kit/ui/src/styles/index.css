@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* One order of layers, declared before anything else, so a file that loads later changes nothing that is drawn.
+   `kit` holds the three files every page needs. They share a layer on purpose: the old single file decided by
+   specificity (a hovered text button, a narrow select in the sidebar), and only one layer keeps those decisions. */
+@import './layers.css';
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(reset);
+@import '@ever-pinler/kit-tokens/tokens.css';
+@import './base.css';
+@import './frame.css';
+@import './vocabulary.css';
+@import 'tailwindcss/utilities.css' layer(utilities);

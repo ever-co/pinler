@@ -1,0 +1,187 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  .intro {
+    margin: 0 0 16px;
+  }
+
+  /* Starting a release: the choice of what is announced beside its button. */
+  .new {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 16px;
+    min-width: 0;
+  }
+  .inline {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-width: 0;
+  }
+  .inline label {
+    display: grid;
+    gap: 6px;
+    flex: 1 1 240px;
+    min-width: 0;
+    max-width: 480px;
+  }
+  /* The choice of a state is a short word and a count: it keeps a short field. */
+  .filters {
+    grid-template-columns: minmax(0, 240px);
+    margin-bottom: 16px;
+  }
+
+  .releases {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* An open release: its fields, its checks, its text and its approval, one part after the other. */
+  .editor {
+    display: grid;
+    gap: 20px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    min-width: 0;
+  }
+  .editor > p {
+    margin: 0;
+  }
+  .section {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+  .section + .section {
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  /* The editor keeps its parts apart itself; right in a panel they need their own room above the line. */
+  :global(.panel) > .section + .section {
+    margin-top: 20px;
+  }
+  .section h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .section p {
+    margin: 0;
+  }
+  .section > ul {
+    margin-top: 0;
+  }
+  .field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+  /* Words people write read in the face of the page; addresses and the text to copy stay in the fixed face. */
+  .prose {
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .count {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .blocking {
+    color: var(--error);
+  }
+
+  .quotes {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+  .quotes h5 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .quote {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    padding: 12px 16px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .quote legend {
+    padding: 0 6px;
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  /* The box keeps its size beside a sentence that wraps on a narrow screen. */
+  .quote :global(.check) {
+    flex-wrap: nowrap;
+  }
+  .quote :global(.check) input {
+    flex: none;
+  }
+
+  .inline .format {
+    flex: 0 1 240px;
+  }
+  .copy {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 40px;
+  }
+  .text {
+    max-height: 420px;
+    margin: 0;
+    padding: 12px;
+    overflow: auto;
+    font-size: 13px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  /* A heading of the distribution with the action that belongs to its list. */
+  .sectionHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .articles {
+    display: grid;
+    gap: 4px;
+    justify-items: start;
+    margin-top: 4px;
+  }
+
+  /* The questions of a cited page wrap, so the button of its row keeps its place. */
+  .cited {
+    max-width: 72ch;
+  }
+
+  /* On a phone the nested boxes give their room to the fields. */
+  @media (max-width: 600px) {
+    .editor {
+      padding: 12px;
+    }
+    .quote {
+      padding: 8px 12px 12px;
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+# Prices at the busy hours, the higher of the two; searches are not charged apart from their tokens.
+id: deepseek
+title: DeepSeek
+docs: https://api-docs.deepseek.com/quick_start/pricing
+checked: 2026-12-21
+address: https://api.deepseek.com
+key_field: deepseek_api_key
+routes:
+  - id: flash
+    title: DeepSeek Flash
+    model: deepseek-flash
+    prices: { input: 0.30, output: 1.20 }
+  - id: flash-search
+    title: DeepSeek Flash with web search
+    model: deepseek-flash
+    search: search_tool
+    tool: deepseek_web_search
+    prices: { input: 0.30, output: 1.20 }
+  - id: pro
+    title: DeepSeek V4 Pro
+    model: deepseek-v4-pro
+    prices: { input: 1.32, output: 3.96 }

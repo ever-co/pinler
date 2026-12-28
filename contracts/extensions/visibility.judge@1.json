@@ -1,0 +1,495 @@
+{
+  "contract": "visibility.judge@1",
+  "envelope": {
+    "$defs": {
+      "Call": {
+        "additionalProperties": false,
+        "description": "What travels with every call beside its input. A member it does not know is refused, so a credential can never ride\nalong: credentials reach a plugin through its host handle, or beside the envelope in a transport of its own.",
+        "properties": {
+          "connection": {
+            "description": "The connected account the call uses, when there is one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "deadline": {
+            "description": "When the caller stops waiting.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/$defs/CallId",
+            "description": "The id of this call. A repeat carries the same one."
+          },
+          "workspace": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CallWorkspace"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The workspace. Absent when the contract keeps it from its plugins, or when the call is for the installation."
+          }
+        },
+        "required": [
+          "id",
+          "deadline"
+        ],
+        "type": "object"
+      },
+      "CallId": {
+        "description": "One call of a contract. A repeated call carries the same id, so the other side can notice it.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "CallWorkspace": {
+        "additionalProperties": false,
+        "description": "The workspace a call is made for, as much as the other side may know.",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/WorkspaceId",
+            "description": "Its id."
+          },
+          "kind": {
+            "$ref": "#/$defs/WorkspaceKind",
+            "description": "What kind it is."
+          }
+        },
+        "required": [
+          "id",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "ContractRef": {
+        "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*@[1-9][0-9]*$",
+        "type": "string"
+      },
+      "OperationName": {
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "WorkspaceId": {
+        "description": "A workspace: the row of the host's list every other table points at.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "WorkspaceKind": {
+        "description": "What kind of workspace it is.",
+        "oneOf": [
+          {
+            "const": "operator",
+            "description": "Named by the operator in the settings of the installation.",
+            "type": "string"
+          },
+          {
+            "const": "personal",
+            "description": "Belongs to one person with an account.",
+            "type": "string"
+          },
+          {
+            "const": "team",
+            "description": "Shared by people.",
+            "type": "string"
+          },
+          {
+            "const": "visitor",
+            "description": "Belongs to a visitor who has no account yet.",
+            "type": "string"
+          },
+          {
+            "const": "demo",
+            "description": "Belongs to the public demo.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "description": "A call in its JSON form. A member it does not know, such as credentials, is refused.",
+    "properties": {
+      "call": {
+        "$ref": "#/$defs/Call",
+        "description": "Who calls, for whom and until when."
+      },
+      "contract": {
+        "$ref": "#/$defs/ContractRef",
+        "description": "The contract and its major version."
+      },
+      "input": {
+        "description": "The input of the operation."
+      },
+      "operation": {
+        "$ref": "#/$defs/OperationName",
+        "description": "The operation."
+      }
+    },
+    "required": [
+      "contract",
+      "operation",
+      "call",
+      "input"
+    ],
+    "title": "Envelope",
+    "type": "object"
+  },
+  "error": {
+    "$defs": {
+      "Failure": {
+        "description": "What the caller does after a failure.",
+        "oneOf": [
+          {
+            "const": "retry",
+            "description": "Try again later. Never for an operation marked [`Resend::Never`].",
+            "type": "string"
+          },
+          {
+            "const": "permanent",
+            "description": "This call will never work.",
+            "type": "string"
+          },
+          {
+            "const": "halt",
+            "description": "Nothing with this account or this plugin will work until a person changes something.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Why a call failed.",
+    "properties": {
+      "code": {
+        "description": "A stable word for programs.",
+        "type": "string"
+      },
+      "kind": {
+        "$ref": "#/$defs/Failure",
+        "description": "What the caller does now."
+      },
+      "log": {
+        "description": "What happened, for the log. Never a secret, never shown to a person.",
+        "type": "string"
+      },
+      "person": {
+        "description": "The sentence a person may read, when the contract allows one.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "wait_seconds": {
+        "description": "How many seconds to wait before the next try, when the other side said so.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "kind",
+      "code",
+      "log"
+    ],
+    "title": "CallError",
+    "type": "object"
+  },
+  "operations": [
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "Candidate": {
+            "description": "A place in the answer where a company may be named, with the passage around it.",
+            "properties": {
+              "end": {
+                "description": "Where it ends, after its last character.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "number": {
+                "description": "Its number, unique within the request.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "start": {
+                "description": "Where the passage starts, counted in characters of the stored answer.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "text": {
+                "description": "The passage, as cleaned for reading.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "number",
+              "start",
+              "end",
+              "text"
+            ],
+            "type": "object"
+          },
+          "JudgedCompany": {
+            "description": "A tracked company, as the judge sees it.",
+            "properties": {
+              "candidates": {
+                "description": "Where it may be named.",
+                "items": {
+                  "$ref": "#/$defs/Candidate"
+                },
+                "type": "array"
+              },
+              "description": {
+                "description": "What it does, in one line, so that two companies of one name can be told apart.",
+                "type": "string"
+              },
+              "domains": {
+                "description": "Its domains.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "id": {
+                "description": "Its id.",
+                "type": "string"
+              },
+              "names": {
+                "description": "Its name and other names.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "id",
+              "names",
+              "domains",
+              "description",
+              "candidates"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "One answer to judge.",
+        "properties": {
+          "answer": {
+            "description": "The answer, as cleaned for reading.",
+            "type": "string"
+          },
+          "companies": {
+            "description": "The companies with candidates.",
+            "items": {
+              "$ref": "#/$defs/JudgedCompany"
+            },
+            "type": "array"
+          },
+          "language": {
+            "description": "Its language, where it is known.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "answer",
+          "companies"
+        ],
+        "title": "JudgeRequest",
+        "type": "object"
+      },
+      "name": "judge",
+      "output": {
+        "$defs": {
+          "MentionState": {
+            "description": "What a company is in an answer that has a candidate for it.",
+            "oneOf": [
+              {
+                "const": "named",
+                "description": "A real mention of the company.",
+                "type": "string"
+              },
+              {
+                "const": "other_meaning",
+                "description": "The word means something else here.",
+                "type": "string"
+              },
+              {
+                "const": "other_company",
+                "description": "Another company of the same name.",
+                "type": "string"
+              },
+              {
+                "const": "knows_nothing",
+                "description": "The engine says it does not know the company.",
+                "type": "string"
+              }
+            ]
+          },
+          "Tone": {
+            "description": "The tone in which an answer speaks of a company.",
+            "oneOf": [
+              {
+                "const": "positive",
+                "description": "Praise.",
+                "type": "string"
+              },
+              {
+                "const": "neutral",
+                "description": "Plain.",
+                "type": "string"
+              },
+              {
+                "const": "mixed",
+                "description": "Praise and criticism.",
+                "type": "string"
+              },
+              {
+                "const": "negative",
+                "description": "Criticism.",
+                "type": "string"
+              }
+            ]
+          },
+          "Verdict": {
+            "description": "The ruling on one company.",
+            "properties": {
+              "company": {
+                "description": "The id of the company.",
+                "type": "string"
+              },
+              "passage": {
+                "description": "The number of the candidate that carries the verdict.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "recommended": {
+                "description": "The answer puts it forward as a choice. Only a real mention can be.",
+                "type": "boolean"
+              },
+              "state": {
+                "$ref": "#/$defs/MentionState",
+                "description": "What it is in the answer."
+              },
+              "state_confidence": {
+                "description": "How sure the judge is of the state, from 0 to 1.",
+                "format": "double",
+                "type": "number"
+              },
+              "tone": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Tone"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The tone, for a real mention where the judge rules on one."
+              },
+              "tone_confidence": {
+                "description": "How sure it is of the tone, from 0 to 1, where it gave one.",
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "company",
+              "state",
+              "recommended",
+              "state_confidence",
+              "passage"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The verdicts on one answer.",
+        "properties": {
+          "by_name_only": {
+            "description": "It ruled on names alone, with no reading: every candidate counts as named, with no tone.",
+            "type": "boolean"
+          },
+          "unjudged": {
+            "default": [],
+            "description": "The companies it could not rule on, which stay unjudged and are asked again later.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "verdicts": {
+            "description": "One per company of the request.",
+            "items": {
+              "$ref": "#/$defs/Verdict"
+            },
+            "type": "array"
+          },
+          "version": {
+            "description": "The version of the judge that ruled, as [`VisibilityJudge::version`] says it.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "verdicts",
+          "version",
+          "by_name_only"
+        ],
+        "title": "Judged",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "never"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "name": "version",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The version of a judge.",
+        "properties": {
+          "by_name_only": {
+            "description": "It rules on names alone.",
+            "type": "boolean"
+          },
+          "version": {
+            "description": "It changes whenever a verdict could change: the request, the schema, the model or the way candidates are cut.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "by_name_only"
+        ],
+        "title": "JudgeVersion",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    }
+  ],
+  "seam": "contribution"
+}

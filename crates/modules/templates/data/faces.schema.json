@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The faces a project can choose from",
+  "type": "object",
+  "required": [ "first", "faces" ],
+  "additionalProperties": false,
+  "properties": {
+    "first": {
+      "description": "The one that is taken until somebody chooses.",
+      "type": "string",
+      "pattern": "^[a-z]+$"
+    },
+    "faces": {
+      "type": "object",
+      "minProperties": 6,
+      "maxProperties": 6,
+      "propertyNames": {
+        "pattern": "^[a-z]+$"
+      },
+      "additionalProperties": { "$ref": "#/$defs/face" }
+    }
+  },
+  "$defs": {
+    "face": {
+      "type": "object",
+      "required": [ "called", "kind", "row" ],
+      "additionalProperties": false,
+      "properties": {
+        "called": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z ]+$"
+        },
+        "kind": {
+          "enum": [ "with feet", "without feet" ]
+        },
+        "row": {
+          "description": "The first one a computer has is taken. The last one is a kind that every program has.",
+          "type": "array",
+          "minItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z -]+$"
+          }
+        }
+      }
+    }
+  }
+}

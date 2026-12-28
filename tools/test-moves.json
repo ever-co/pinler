@@ -1,0 +1,14 @@
+[
+  {
+    "from": "ever-pinler-page-checks",
+    "to": "ever-pinler-page-reader",
+    "tests": [
+      "a_cut_counts_units_of_utf_16",
+      "a_failure_nobody_worded_is_not_shown",
+      "a_reader_stays_on_its_site",
+      "a_text_of_many_lines_becomes_one",
+      "every_failure_has_the_sentence_it_had",
+      "www_is_the_same_site_and_a_name_below_belongs_to_it"
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+Ever Pinler
+Copyright 2026 Ever Co. LTD and contributors
+
+Pinler code is licensed under the Apache License, Version 2.0 (see LICENSE).
+The destination playbooks and their guide retain CC BY-SA 4.0 (see packages/destinations/catalog/LICENSE).
+
+It includes software of these projects, under the licence named. CREDITS.md lists the files.
+
+GitHub Spec Kit
+Copyright GitHub, Inc.
+Licensed under the MIT License (see .specify/UPSTREAM-LICENSE)
+
+validator.js
+Copyright (c) 2018 Chris O'Hara <cohara87@gmail.com>
+Licensed under the MIT License (see LICENSES/MIT-validator.js.txt)
+
+micromark
+Copyright (c) Titus Wormer <tituswormer@gmail.com>
+Licensed under the MIT License (see LICENSES/MIT-micromark.txt)

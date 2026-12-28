@@ -1,0 +1,84 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/prism.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "community research retains the returned wording and engagement, with a page distinct from missing data / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://forum.supplier.example/v1/posts/search",
+        "query": {
+          "q": "citations",
+          "limit": "2",
+          "sort": "new"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "data": [
+            {
+              "id": "p-1",
+              "forum": "Measurement",
+              "title": "Which pages get cited?",
+              "score": 0,
+              "num_comments": 4,
+              "created_utc": 1700000000
+            }
+          ],
+          "meta": {
+            "after": null
+          }
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "community research retains the returned wording and engagement, with a page distinct from missing data / call 2 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://forum.supplier.example/v1/posts/search",
+        "query": {
+          "q": "citations",
+          "limit": "2",
+          "sort": "new"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "data": [],
+          "meta": {}
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "community research retains the returned wording and engagement, with a page distinct from missing data / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://forum.supplier.example/v1/posts/search",
+        "query": {
+          "q": "citations",
+          "limit": "2",
+          "sort": "new"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "error": "private supplier text"
+        }
+      },
+      "times": 1
+    }
+  ]
+}

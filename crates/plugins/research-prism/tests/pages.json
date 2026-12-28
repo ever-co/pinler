@@ -1,0 +1,44 @@
+{
+  "about": "Made-up pages in the form of the gateways' recorded ones, for the rules every research provider keeps.",
+  "exchanges": [
+    {
+      "name": "no account for places",
+      "request": { "url": "https://places.supplier.example/v1/places/search", "query": { "q": "no account" } },
+      "answer": { "status": 401, "text": "made-up-key was refused" }
+    },
+    {
+      "name": "the connection to the places breaks",
+      "request": { "url": "https://places.supplier.example/v1/places/search", "query": { "q": "a broken line" } },
+      "answer": { "reason": "connection_closed" }
+    },
+    {
+      "name": "a page of places",
+      "request": { "url": "https://places.supplier.example/v1/places/search" },
+      "answer": {
+        "json": {
+          "data": [
+            { "place_id": "a", "name": "Salon", "website": "www.salon.example.com/visit", "rating": 4.5 },
+            { "place_id": "b", "name": "Another salon", "website": "https://other.example.org" },
+            { "place_id": "c", "name": "One more than was asked for" }
+          ],
+          "meta": { "count": 3, "next_page": "" }
+        }
+      }
+    },
+    {
+      "name": "no account for forums",
+      "request": { "url": "https://forums.supplier.example/v1/posts/search", "query": { "q": "no account" } },
+      "answer": { "status": 401, "text": "made-up-key was refused" }
+    },
+    {
+      "name": "the connection to the forums breaks",
+      "request": { "url": "https://forums.supplier.example/v1/posts/search", "query": { "q": "a broken line" } },
+      "answer": { "reason": "connection_closed" }
+    },
+    {
+      "name": "a page of discussions",
+      "request": { "url": "https://forums.supplier.example/v1/posts/search" },
+      "answer": { "json": { "data": [{ "id": "p-1", "title": "Which salon?", "score": 0 }], "meta": { "after": "p-1" } } }
+    }
+  ]
+}

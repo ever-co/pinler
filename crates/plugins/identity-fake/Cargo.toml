@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-plugin-identity-fake"
+description = "A sign-in provider in memory, for tests of everything that happens around a provider."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-identity-provider-api.workspace = true
+ever-pinler-plugin-api.workspace = true
+
+async-trait.workspace = true
+base64.workspace = true
+sha2.workspace = true
+time.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+ever-pinler-identity-provider-api = { workspace = true, features = ["testing"] }
+
+tokio.workspace = true

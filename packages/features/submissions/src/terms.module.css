@@ -1,0 +1,30 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@layer parts {
+  /* What the destination asks, a label and its facts a row; one below the other on a narrow screen. */
+  .terms {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 8px 16px;
+    margin: 8px 0 0;
+  }
+  .terms > div {
+    display: contents;
+  }
+  .terms dt {
+    color: var(--secondary);
+  }
+  .terms dd,
+  .terms p {
+    margin: 0;
+  }
+  @media (max-width: 480px) {
+    .terms {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    .terms > div {
+      display: block;
+      padding-block: 4px;
+    }
+  }
+}

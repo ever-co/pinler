@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-mod-signals"
+description = "What changed at the companies, pages and products a project watches: the kinds of signals and their sentences."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+
+schemars.workspace = true
+serde.workspace = true
+serde-saphyr.workspace = true
+
+[dev-dependencies]
+ever-pinler-catalog-api.workspace = true
+
+regex.workspace = true
+serde_json.workspace = true
+url.workspace = true

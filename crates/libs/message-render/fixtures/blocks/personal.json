@@ -1,0 +1,97 @@
+{
+  "subject": [
+    {
+      "words": {
+        "text": "A boat for "
+      }
+    },
+    {
+      "field": {
+        "field": "contact.first_name",
+        "when_empty": "leave-out"
+      }
+    }
+  ],
+  "preview": [
+    {
+      "words": {
+        "text": "Built by four people."
+      }
+    }
+  ],
+  "body": {
+    "v": "1",
+    "blocks": [
+      {
+        "content": {
+          "text": {
+            "line": [
+              {
+                "words": {
+                  "text": "Hello "
+                }
+              },
+              {
+                "field": {
+                  "field": "contact.first_name",
+                  "when_empty": "leave-out"
+                }
+              },
+              {
+                "words": {
+                  "text": ","
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "content": {
+          "personal": {
+            "place": "opening",
+            "about": "why this boat fits their work",
+            "sentences": 2,
+            "otherwise": [
+              {
+                "words": {
+                  "text": "We build boats for people like "
+                }
+              },
+              {
+                "field": {
+                  "field": "contact.first_name"
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "content": {
+          "quote": {
+            "line": [
+              {
+                "words": {
+                  "text": "It never leaked."
+                }
+              },
+              "break",
+              {
+                "words": {
+                  "text": "Not once.",
+                  "italic": true
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

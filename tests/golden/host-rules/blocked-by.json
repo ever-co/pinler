@@ -1,0 +1,8 @@
+{
+"from": ["apps/api/src/prospects.ts"],
+"cases": [
+{"input":["blog.linkfarm.example",["a.example","linkfarm.example"]],"output":"linkfarm.example"},
+{"input":["a.example",["b.a.example"]],"output":null},
+{"input":["a.example",[]],"output":null}
+]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mailboxes that belong to a job and to no person",
+  "type": "object",
+  "required": [
+    "names"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "names": {
+      "description": "What stands before the @, in small letters and without what follows a plus sign.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+      }
+    }
+  }
+}

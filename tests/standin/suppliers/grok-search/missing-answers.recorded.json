@@ -1,0 +1,55 @@
+{
+  "about": "Requests the old code sent in the old test or fixture tests/record/extensions/runs/missing-answers.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "third answer service answers without naming a model / call 1 / request 1",
+      "request": {
+        "method": "POST",
+        "url": "https://api.x.ai/v1/responses",
+        "body": {
+          "model": "grok-g22",
+          "input": [
+            {
+              "role": "user",
+              "content": "g22 no model named"
+            }
+          ],
+          "tools": [
+            {
+              "type": "web_search"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "output": [
+            {
+              "type": "message",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Ships in two days.",
+                  "annotations": [
+                    {
+                      "type": "url_citation",
+                      "url": "https://shop.example.test/shipping",
+                      "title": "Shipping",
+                      "start_index": 0,
+                      "end_index": 17
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "times": 1
+    }
+  ]
+}

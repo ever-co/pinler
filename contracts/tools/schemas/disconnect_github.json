@@ -1,0 +1,19 @@
+{
+  "operationId": "disconnectGitHub",
+  "name": "disconnect_github",
+  "description": "Forget the GitHub account connected to this workspace. Entries already sent stay open on GitHub.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {}
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
+  "execution": {
+    "taskSupport": "forbidden"
+  }
+}

@@ -1,0 +1,22 @@
+{
+"from": ["apps/api/src/outreach.ts"],
+"cases": [
+{"test":"apps/api/test/outreach.test.mjs: a follow-up is due once the delay passed, only while the thread waits and under the limit","input":[{"state":"sent","followUpsSent":0,"lastOutgoingAt":"2026-12-07T09:00:00.000Z"},{"days":5,"limit":2}],"output":"2026-12-12T09:00:00.000Z"},
+{"test":"apps/api/test/outreach.test.mjs: a follow-up is due once the delay passed, only while the thread waits and under the limit","input":[{"state":"sent","followUpsSent":2,"lastOutgoingAt":"2026-12-07T09:00:00.000Z"},{"days":5,"limit":2}],"output":null},
+{"test":"apps/api/test/outreach.test.mjs: a follow-up is due once the delay passed, only while the thread waits and under the limit","input":[{"state":"replied","followUpsSent":0,"lastOutgoingAt":"2026-12-07T09:00:00.000Z"},{"days":5,"limit":2}],"output":null},
+{"test":"apps/api/test/outreach.test.mjs: a follow-up is due once the delay passed, only while the thread waits and under the limit","input":[{"state":"sent","followUpsSent":0,"lastOutgoingAt":null},{"days":5,"limit":2}],"output":null},
+{"note":"waiting, before the delay","input":[{"state":"sent","followUpsSent":0,"lastOutgoingAt":"2026-12-07T09:00:00.000Z"},{"days":5,"limit":2}],"output":"2026-12-12T09:00:00.000Z"},
+{"note":"waiting, exactly at the delay","input":[{"state":"sent","followUpsSent":0,"lastOutgoingAt":"2026-12-07T09:00:00.000Z"},{"days":5,"limit":2}],"output":"2026-12-12T09:00:00.000Z"},
+{"note":"waiting, after the delay","input":[{"state":"sent","followUpsSent":0,"lastOutgoingAt":"2026-12-07T09:00:00.000Z"},{"days":5,"limit":2}],"output":"2026-12-12T09:00:00.000Z"},
+{"note":"one follow-up sent","input":[{"state":"sent","followUpsSent":1,"lastOutgoingAt":"2026-12-07T09:00:00.000Z"},{"days":5,"limit":2}],"output":"2026-12-12T09:00:00.000Z"},
+{"note":"every follow-up sent","input":[{"state":"sent","followUpsSent":2,"lastOutgoingAt":"2026-12-07T09:00:00.000Z"},{"days":5,"limit":2}],"output":null},
+{"note":"follow-ups off","input":[{"state":"sent","followUpsSent":0,"lastOutgoingAt":"2026-12-07T09:00:00.000Z"},{"days":5,"limit":0}],"output":null},
+{"note":"the shortest delay","input":[{"state":"sent","followUpsSent":0,"lastOutgoingAt":"2026-12-07T09:00:00.000Z"},{"days":2,"limit":1}],"output":"2026-12-09T09:00:00.000Z"},
+{"note":"the longest delay","input":[{"state":"sent","followUpsSent":0,"lastOutgoingAt":"2026-12-07T09:00:00.000Z"},{"days":30,"limit":1}],"output":"2027-01-06T09:00:00.000Z"},
+{"note":"answered","input":[{"state":"replied","followUpsSent":0,"lastOutgoingAt":"2026-12-07T09:00:00.000Z"},{"days":5,"limit":2}],"output":null},
+{"note":"needs you","input":[{"state":"needs-you","followUpsSent":0,"lastOutgoingAt":"2026-12-07T09:00:00.000Z"},{"days":5,"limit":2}],"output":null},
+{"note":"agreed","input":[{"state":"agreed","followUpsSent":0,"lastOutgoingAt":"2026-12-07T09:00:00.000Z"},{"days":5,"limit":2}],"output":null},
+{"note":"nothing went out","input":[{"state":"sent","followUpsSent":0,"lastOutgoingAt":null},{"days":5,"limit":2}],"output":null},
+{"note":"more follow-ups than allowed","input":[{"state":"sent","followUpsSent":3,"lastOutgoingAt":"2026-12-07T09:00:00.000Z"},{"days":5,"limit":2}],"output":null}
+]
+}

@@ -1,0 +1,1100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "How fast Pinler sends, when it slows down and when it stops",
+  "type": "object",
+  "required": [
+    "written_by",
+    "letters",
+    "newsletters",
+    "service_mail",
+    "warm_up",
+    "limits",
+    "held_days",
+    "work",
+    "health",
+    "good_hours"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "written_by": {
+      "description": "Who wrote this file. The page of the senders names them.",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 100
+    },
+    "letters": {
+      "description": "First e-mails to people who did not ask for them.",
+      "type": "object",
+      "required": [
+        "a_day",
+        "to_one_person",
+        "reminders",
+        "reminder_after_days"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "a_day": {
+          "description": "So many a day from one sender. 20 is the ceiling for everybody.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "to_one_person": {
+          "description": "So many to one person of a project.",
+          "type": "object",
+          "required": [
+            "is",
+            "in_days",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1
+            },
+            "in_days": {
+              "description": "In so many days.",
+              "type": "integer",
+              "minimum": 90,
+              "maximum": 365
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "reminders": {
+          "description": "So many reminders to one letter.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "reminder_after_days": {
+          "description": "A reminder goes out after so many days at the earliest.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 90
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        }
+      }
+    },
+    "newsletters": {
+      "description": "E-mails to people who said yes.",
+      "type": "object",
+      "required": [
+        "to_one_person"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "to_one_person": {
+          "description": "So many to one person of a project.",
+          "type": "object",
+          "required": [
+            "is",
+            "in_days",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "in_days": {
+              "description": "In so many days.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 365
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        }
+      }
+    },
+    "service_mail": {
+      "description": "Confirmations, codes and answers of the product.",
+      "type": "object",
+      "required": [
+        "an_hour"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "an_hour": {
+          "description": "So many an hour from one sender.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        }
+      }
+    },
+    "warm_up": {
+      "description": "How much a domain sends until it is known.",
+      "type": "object",
+      "required": [
+        "steps",
+        "after_that_a_day",
+        "a_step_back_after_silent_days",
+        "from_the_start_after_silent_days",
+        "grows_under_bounced_percent",
+        "grows_under_spam_percent",
+        "known_domain_months",
+        "known_domain_a_day",
+        "steps_back_after_a_pause"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "steps": {
+          "description": "The steps, the first one first.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        },
+        "after_that_a_day": {
+          "description": "So many a day from one domain after the last step.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "a_step_back_after_silent_days": {
+          "description": "After so many silent days it goes one step back.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 365
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "from_the_start_after_silent_days": {
+          "description": "After so many silent days it starts again.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 365
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "grows_under_bounced_percent": {
+          "description": "It grows only with fewer bounces than this.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 2
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "grows_under_spam_percent": {
+          "description": "It grows only with fewer marks as spam than this.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 0.1
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "known_domain_months": {
+          "description": "A domain counts as known after so many months of sending.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "known_domain_a_day": {
+          "description": "So many a day are believed for a known domain.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "steps_back_after_a_pause": {
+          "description": "So many steps lower after a pause.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        }
+      }
+    },
+    "limits": {
+      "description": "Limits beside the day of a domain.",
+      "type": "object",
+      "required": [
+        "hours_of_a_day",
+        "an_hour_at_least",
+        "to_one_provider_a_minute",
+        "provider_wait_hours",
+        "of_a_workspace_a_day",
+        "testing_a_day"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "hours_of_a_day": {
+          "description": "A day is spread over so many hours.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 24
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "an_hour_at_least": {
+          "description": "The part of an hour is never smaller.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "to_one_provider_a_minute": {
+          "description": "So many a minute to one receiving provider.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "provider_wait_hours": {
+          "description": "How long a receiver gets nothing after it said \"too many\", the first time first.",
+          "type": "object",
+          "required": [
+            "are",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "are": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 10,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 72
+              }
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "of_a_workspace_a_day": {
+          "description": "So many a day from one workspace.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000000
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "testing_a_day": {
+          "description": "So many a day while no domain is ready.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        }
+      }
+    },
+    "held_days": {
+      "description": "How many days a message may be held for a cause nobody planned.",
+      "type": "object",
+      "required": [
+        "service",
+        "answer",
+        "newsletter",
+        "letter"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "service": {
+          "description": "A confirmation or a code.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "answer": {
+          "description": "An answer.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "newsletter": {
+          "description": "A newsletter.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "letter": {
+          "description": "A letter.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        }
+      }
+    },
+    "work": {
+      "description": "How a server works on what waits.",
+      "type": "object",
+      "required": [
+        "batches_at_once",
+        "single_at_once",
+        "turn_seconds",
+        "turn_mails",
+        "calls_at_once",
+        "places_at_once",
+        "shared_in_turns_of"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "batches_at_once": {
+          "description": "So many batches at the same time on one server.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "single_at_once": {
+          "description": "So many mails to one waiting person at the same time on one server.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "turn_seconds": {
+          "description": "A turn of a batch ends after so many seconds.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "turn_mails": {
+          "description": "A turn of a batch ends after so many mails.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "calls_at_once": {
+          "description": "So many calls at the same time in one batch.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "places_at_once": {
+          "description": "A batch takes so many places of a day at once.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "shared_in_turns_of": {
+          "description": "Two groups of one sender take turns of so many places.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        }
+      }
+    },
+    "health": {
+      "description": "When a sender is watched and when it is paused.",
+      "type": "object",
+      "required": [
+        "over_days",
+        "too_few_mails",
+        "bounced",
+        "spam",
+        "one_group",
+        "reports_missing_hours",
+        "figures_kept_months"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "over_days": {
+          "description": "The shares are counted over so many days.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "too_few_mails": {
+          "description": "With fewer mails there is no judgement.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "bounced": {
+          "description": "Bounced for good.",
+          "type": "object",
+          "required": [
+            "watch_over_percent",
+            "pause_over_percent",
+            "pause_from"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "watch_over_percent": {
+              "description": "Watched above this share.",
+              "type": "object",
+              "required": [
+                "is",
+                "why"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "is": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 2
+                },
+                "why": {
+                  "$ref": "#/$defs/why"
+                }
+              }
+            },
+            "pause_over_percent": {
+              "description": "Paused above this share.",
+              "type": "object",
+              "required": [
+                "is",
+                "why"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "is": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 3
+                },
+                "why": {
+                  "$ref": "#/$defs/why"
+                }
+              }
+            },
+            "pause_from": {
+              "description": "And from so many on.",
+              "type": "object",
+              "required": [
+                "is",
+                "why"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "is": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "why": {
+                  "$ref": "#/$defs/why"
+                }
+              }
+            }
+          }
+        },
+        "spam": {
+          "description": "Marked as spam.",
+          "type": "object",
+          "required": [
+            "watch_over_percent",
+            "pause_over_percent",
+            "pause_from"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "watch_over_percent": {
+              "description": "Watched above this share.",
+              "type": "object",
+              "required": [
+                "is",
+                "why"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "is": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 0.1
+                },
+                "why": {
+                  "$ref": "#/$defs/why"
+                }
+              }
+            },
+            "pause_over_percent": {
+              "description": "Paused above this share.",
+              "type": "object",
+              "required": [
+                "is",
+                "why"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "is": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 0.1
+                },
+                "why": {
+                  "$ref": "#/$defs/why"
+                }
+              }
+            },
+            "pause_from": {
+              "description": "And from so many on.",
+              "type": "object",
+              "required": [
+                "is",
+                "why"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "is": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "why": {
+                  "$ref": "#/$defs/why"
+                }
+              }
+            }
+          }
+        },
+        "one_group": {
+          "description": "Not accepted or failed in one group.",
+          "type": "object",
+          "required": [
+            "stop_over_percent",
+            "after_mails"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "stop_over_percent": {
+              "description": "The group stops above this share.",
+              "type": "object",
+              "required": [
+                "is",
+                "why"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "is": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100
+                },
+                "why": {
+                  "$ref": "#/$defs/why"
+                }
+              }
+            },
+            "after_mails": {
+              "description": "And after so many mails.",
+              "type": "object",
+              "required": [
+                "is",
+                "why"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "is": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "why": {
+                  "$ref": "#/$defs/why"
+                }
+              }
+            }
+          }
+        },
+        "reports_missing_hours": {
+          "description": "Reports are missing after so many hours.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 168
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "figures_kept_months": {
+          "description": "Figures are kept for so many months.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        }
+      }
+    },
+    "good_hours": {
+      "description": "In which hours people react.",
+      "type": "object",
+      "required": [
+        "over_days",
+        "from_reactions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "over_days": {
+          "description": "Read from so many days.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 7,
+              "maximum": 365
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        },
+        "from_reactions": {
+          "description": "Shown from so many reactions on.",
+          "type": "object",
+          "required": [
+            "is",
+            "why"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "is": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "why": {
+              "$ref": "#/$defs/why"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "why": {
+      "description": "Why it is this number, in a sentence.",
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200
+    },
+    "step": {
+      "type": "object",
+      "required": [
+        "to_day",
+        "a_day",
+        "why"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "to_day": {
+          "description": "The last day of this step, counted in days on which the domain sent.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "a_day": {
+          "description": "So many a day.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "why": {
+          "$ref": "#/$defs/why"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,516 @@
+{
+  "about": "Answer surfaces read through a supplier, answering with what the old provider of consumer surfaces returned for recorded supplier replies (tests/golden/extensions/old-searchapi-consumers.json and old-search-surface-evidence.json).",
+  "id": "answer-surfaces",
+  "name": "Recorded answer surfaces",
+  "operations": {
+    "answers": {
+      "metered": true,
+      "description": "Observe one answer and its cited pages.",
+      "fields": [
+        {
+          "name": "prompt",
+          "label": "Buyer question",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "engine",
+          "label": "Answer surface (defaults to Google AI Mode)",
+          "type": "select",
+          "options": [
+            "google_ai_mode",
+            "chatgpt",
+            "gemini"
+          ]
+        },
+        {
+          "name": "country",
+          "label": "Two-letter country override",
+          "type": "text"
+        },
+        {
+          "name": "brand",
+          "label": "Brand name to match",
+          "type": "text"
+        }
+      ]
+    }
+  },
+  "answers": [
+    {
+      "operation": "answers",
+      "when": {
+        "prompt": "A busy supplier?"
+      },
+      "error": {
+        "kind": "retry",
+        "code": "busy",
+        "log": "the supplier is busy"
+      }
+    },
+    {
+      "operation": "answers",
+      "when": {
+        "engine": "gemini",
+        "prompt": "Is anything there?"
+      },
+      "result": {
+        "observations": [
+          {
+            "kind": "answer-availability",
+            "label": "Which page describes the process?",
+            "value": null,
+            "details": {
+              "prompt": "Which page describes the process?",
+              "engine": "gemini",
+              "method": "search-surface",
+              "market": "GB",
+              "language": "en-GB",
+              "projectMarket": "DE",
+              "projectLanguage": "fr",
+              "requestedCountry": "DE",
+              "marketSource": "supplier search parameters",
+              "languageSource": "supplier response metadata",
+              "model": "chosen",
+              "modelSource": "provider",
+              "status": "no answer returned",
+              "supplierSearchId": "fixture-search",
+              "observedAt": "2026-09-14T07:00:00Z"
+            }
+          },
+          {
+            "kind": "collection-receipt",
+            "label": "Supplier requests",
+            "value": 1,
+            "details": {
+              "engine": "gemini",
+              "method": "search-surface",
+              "supplierSearchId": "fixture-search",
+              "observedAt": "2026-09-14T07:00:00Z",
+              "supplierRequests": 1,
+              "searchSubmissions": 1
+            }
+          }
+        ],
+        "recommendations": []
+      }
+    },
+    {
+      "operation": "answers",
+      "when": {
+        "engine": "chatgpt"
+      },
+      "result": {
+        "observations": [
+          {
+            "kind": "answer",
+            "label": "Which page describes the process?",
+            "value": "  A recorded statement.\n",
+            "details": {
+              "engine": "chatgpt",
+              "method": "search-surface",
+              "model": "fixture model",
+              "modelSource": "provider",
+              "supplierSearchId": "fixture-search",
+              "observedAt": "2026-09-14T07:00:00Z",
+              "prompt": "Which page describes the process?",
+              "market": "DE",
+              "language": null,
+              "projectMarket": "DE",
+              "projectLanguage": "fr",
+              "requestedCountry": "DE",
+              "marketSource": "supplier search parameters",
+              "languageSource": "not reported"
+            }
+          },
+          {
+            "kind": "mention",
+            "label": "project.example",
+            "value": 0,
+            "details": {
+              "engine": "chatgpt",
+              "method": "search-surface",
+              "model": "fixture model",
+              "modelSource": "provider",
+              "supplierSearchId": "fixture-search",
+              "observedAt": "2026-09-14T07:00:00Z",
+              "prompt": "Which page describes the process?",
+              "market": "DE",
+              "language": null,
+              "projectMarket": "DE",
+              "projectLanguage": "fr",
+              "requestedCountry": "DE",
+              "marketSource": "supplier search parameters",
+              "languageSource": "not reported",
+              "match": "case-insensitive literal phrase"
+            }
+          },
+          {
+            "kind": "citation",
+            "label": "Observed source",
+            "value": "https://research.example/claim",
+            "url": "https://research.example/claim",
+            "details": {
+              "engine": "chatgpt",
+              "method": "search-surface",
+              "model": "fixture model",
+              "modelSource": "provider",
+              "supplierSearchId": "fixture-search",
+              "observedAt": "2026-09-14T07:00:00Z",
+              "prompt": "Which page describes the process?",
+              "market": "DE",
+              "language": null,
+              "projectMarket": "DE",
+              "projectLanguage": "fr",
+              "requestedCountry": "DE",
+              "marketSource": "supplier search parameters",
+              "languageSource": "not reported",
+              "owned": false,
+              "relationship": "unclassified",
+              "attachment": "provider-block",
+              "passages": [
+                {
+                  "blockPath": "/text_blocks/0",
+                  "referenceIndex": 0,
+                  "quote": "A recorded statement."
+                }
+              ],
+              "passageCount": 1
+            }
+          },
+          {
+            "kind": "cited-pages",
+            "label": "Distinct project URLs cited",
+            "value": 0,
+            "details": {
+              "engine": "chatgpt",
+              "method": "search-surface",
+              "model": "fixture model",
+              "modelSource": "provider",
+              "supplierSearchId": "fixture-search",
+              "observedAt": "2026-09-14T07:00:00Z",
+              "prompt": "Which page describes the process?",
+              "market": "DE",
+              "language": null,
+              "projectMarket": "DE",
+              "projectLanguage": "fr",
+              "requestedCountry": "DE",
+              "marketSource": "supplier search parameters",
+              "languageSource": "not reported",
+              "coverage": "supplied",
+              "invalidSources": 0
+            }
+          },
+          {
+            "kind": "collection-receipt",
+            "label": "Supplier requests",
+            "value": 1,
+            "details": {
+              "engine": "chatgpt",
+              "method": "search-surface",
+              "supplierSearchId": "fixture-search",
+              "observedAt": "2026-09-14T07:00:00Z",
+              "supplierRequests": 1,
+              "searchSubmissions": 1,
+              "reportedClaimEnds": {
+                "positions": [
+                  {
+                    "characterOffset": 23,
+                    "sourceOrdinal": 0,
+                    "url": "https://research.example/claim"
+                  }
+                ],
+                "valid": 1,
+                "unresolved": 0
+              },
+              "webSearchRequested": true,
+              "webSearchPerformed": false,
+              "truncated": null
+            }
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "Compare the cited sources for this buyer question",
+            "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+            "evidence": [
+              0,
+              3,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "operation": "answers",
+      "when": {
+        "engine": "gemini"
+      },
+      "result": {
+        "observations": [
+          {
+            "kind": "answer",
+            "label": "Which page describes the process?",
+            "value": "  A recorded statement.\n",
+            "details": {
+              "engine": "gemini",
+              "method": "search-surface",
+              "model": "fixture model",
+              "modelSource": "provider",
+              "supplierSearchId": "fixture-search",
+              "observedAt": "2026-09-14T07:00:00Z",
+              "prompt": "Which page describes the process?",
+              "market": "DE",
+              "language": "it",
+              "projectMarket": "DE",
+              "projectLanguage": "fr",
+              "requestedCountry": "DE",
+              "marketSource": "supplier search parameters",
+              "languageSource": "supplier response metadata",
+              "detectedLocation": "Reading, UK"
+            }
+          },
+          {
+            "kind": "mention",
+            "label": "project.example",
+            "value": 0,
+            "details": {
+              "engine": "gemini",
+              "method": "search-surface",
+              "model": "fixture model",
+              "modelSource": "provider",
+              "supplierSearchId": "fixture-search",
+              "observedAt": "2026-09-14T07:00:00Z",
+              "prompt": "Which page describes the process?",
+              "market": "DE",
+              "language": "it",
+              "projectMarket": "DE",
+              "projectLanguage": "fr",
+              "requestedCountry": "DE",
+              "marketSource": "supplier search parameters",
+              "languageSource": "supplier response metadata",
+              "detectedLocation": "Reading, UK",
+              "match": "case-insensitive literal phrase"
+            }
+          },
+          {
+            "kind": "citation",
+            "label": "Observed source",
+            "value": "https://research.example/claim",
+            "url": "https://research.example/claim",
+            "details": {
+              "engine": "gemini",
+              "method": "search-surface",
+              "model": "fixture model",
+              "modelSource": "provider",
+              "supplierSearchId": "fixture-search",
+              "observedAt": "2026-09-14T07:00:00Z",
+              "prompt": "Which page describes the process?",
+              "market": "DE",
+              "language": "it",
+              "projectMarket": "DE",
+              "projectLanguage": "fr",
+              "requestedCountry": "DE",
+              "marketSource": "supplier search parameters",
+              "languageSource": "supplier response metadata",
+              "detectedLocation": "Reading, UK",
+              "owned": false,
+              "relationship": "unclassified",
+              "attachment": "provider-block",
+              "passages": [
+                {
+                  "blockPath": "/text_blocks/0",
+                  "referenceIndex": 0,
+                  "quote": "A recorded statement."
+                }
+              ],
+              "passageCount": 1
+            }
+          },
+          {
+            "kind": "cited-pages",
+            "label": "Distinct project URLs cited",
+            "value": 0,
+            "details": {
+              "engine": "gemini",
+              "method": "search-surface",
+              "model": "fixture model",
+              "modelSource": "provider",
+              "supplierSearchId": "fixture-search",
+              "observedAt": "2026-09-14T07:00:00Z",
+              "prompt": "Which page describes the process?",
+              "market": "DE",
+              "language": "it",
+              "projectMarket": "DE",
+              "projectLanguage": "fr",
+              "requestedCountry": "DE",
+              "marketSource": "supplier search parameters",
+              "languageSource": "supplier response metadata",
+              "detectedLocation": "Reading, UK",
+              "coverage": "supplied",
+              "invalidSources": 0
+            }
+          },
+          {
+            "kind": "collection-receipt",
+            "label": "Supplier requests",
+            "value": 1,
+            "details": {
+              "engine": "gemini",
+              "method": "search-surface",
+              "supplierSearchId": "fixture-search",
+              "observedAt": "2026-09-14T07:00:00Z",
+              "supplierRequests": 1,
+              "searchSubmissions": 1
+            }
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "Compare the cited sources for this buyer question",
+            "reason": "This answer cites other sources. Review the linked claims and check whether a relevant project page already answers the question.",
+            "evidence": [
+              0,
+              3,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "operation": "answers",
+      "when": {
+        "engine": "google_ai_mode"
+      },
+      "result": {
+        "observations": [
+          {
+            "kind": "answer",
+            "label": "Where is the evidence?",
+            "value": "Supplier Markdown with different formatting.",
+            "details": {
+              "engine": "google_ai_mode",
+              "method": "search-surface",
+              "supplierSearchId": "<key:1>",
+              "prompt": "Where is the evidence?",
+              "market": "US",
+              "language": "en"
+            }
+          },
+          {
+            "kind": "mention",
+            "label": "example.org",
+            "value": 0,
+            "details": {
+              "engine": "google_ai_mode",
+              "method": "search-surface",
+              "supplierSearchId": "<key:1>",
+              "prompt": "Where is the evidence?",
+              "market": "US",
+              "language": "en",
+              "match": "case-insensitive literal phrase"
+            }
+          },
+          {
+            "kind": "citation",
+            "label": "Help",
+            "value": "https://example.org/help",
+            "url": "https://example.org/help",
+            "details": {
+              "engine": "google_ai_mode",
+              "method": "search-surface",
+              "supplierSearchId": "<key:1>",
+              "prompt": "Where is the evidence?",
+              "market": "US",
+              "language": "en",
+              "owned": true,
+              "relationship": "project",
+              "matchedDomain": "example.org",
+              "attachment": "provider-block",
+              "passages": [
+                {
+                  "blockPath": "/text_blocks/1/items/0",
+                  "referenceIndex": 1,
+                  "quote": "An item under the group."
+                }
+              ],
+              "passageCount": 1
+            }
+          },
+          {
+            "kind": "citation",
+            "label": "Source",
+            "value": "https://source.example/item",
+            "url": "https://source.example/item",
+            "details": {
+              "engine": "google_ai_mode",
+              "method": "search-surface",
+              "supplierSearchId": "<key:1>",
+              "prompt": "Where is the evidence?",
+              "market": "US",
+              "language": "en",
+              "owned": false,
+              "relationship": "unclassified",
+              "attachment": "provider-block",
+              "passages": [
+                {
+                  "blockPath": "/text_blocks/0",
+                  "referenceIndex": 8,
+                  "quote": "First observed claim."
+                },
+                {
+                  "blockPath": "/text_blocks/1",
+                  "referenceIndex": 8,
+                  "quote": "An item under the group."
+                },
+                {
+                  "blockPath": "/text_blocks/2",
+                  "referenceIndex": 8,
+                  "quote": "Third observed claim."
+                }
+              ],
+              "passageCount": 4
+            }
+          },
+          {
+            "kind": "citation",
+            "label": "Background",
+            "value": "https://unlinked.example/other",
+            "url": "https://unlinked.example/other",
+            "details": {
+              "engine": "google_ai_mode",
+              "method": "search-surface",
+              "supplierSearchId": "<key:1>",
+              "prompt": "Where is the evidence?",
+              "market": "US",
+              "language": "en",
+              "owned": false,
+              "relationship": "unclassified",
+              "attachment": "source-list",
+              "passages": [],
+              "passageCount": 0
+            }
+          },
+          {
+            "kind": "cited-pages",
+            "label": "Distinct project URLs cited",
+            "value": 1,
+            "details": {
+              "engine": "google_ai_mode",
+              "method": "search-surface",
+              "supplierSearchId": "<key:1>",
+              "prompt": "Where is the evidence?",
+              "market": "US",
+              "language": "en",
+              "coverage": "supplied",
+              "invalidSources": 0
+            }
+          }
+        ],
+        "recommendations": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+"from": ["packages/providers/src/contact-points.ts"],
+"cases": [
+{"input":["press@a.example"],"output":true},
+{"input":["Press+x@a.example"],"output":true},
+{"input":["dana@a.example"],"output":false},
+{"input":["editor.in.chief@a.example"],"output":false},
+{"input":["PR@a.example"],"output":true}
+]
+}

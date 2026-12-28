@@ -1,0 +1,8 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: the prepared file says where it goes","input":[{"method":"github-pull-request","repository":"example-org/awesome-example","base":{"branch":"main","sha":"blob-1"},"file":"README.md","entry":"- [Pg Bridge](https://github.com/example-org/pg-bridge) - Query PostgreSQL.","line":6,"before":null,"after":null,"section":"Databases","content":null,"pullRequest":{"title":"Add Pg Bridge","body":"Adds it."},"issue":null,"form":null,"checklist":[]}],"output":"example-org/awesome-example · README.md · line 6"},
+{"test":"apps/web/tests/submissions.test.mjs: the prepared file says where it goes","input":[{"method":"github-pull-request","repository":"example-org/awesome-example","base":{"branch":"main","sha":"blob-1"},"file":"servers/pg-bridge.json","entry":"- [Pg Bridge](https://github.com/example-org/pg-bridge) - Query PostgreSQL.","line":null,"before":null,"after":null,"section":"Databases","content":null,"pullRequest":{"title":"Add Pg Bridge","body":"Adds it."},"issue":null,"form":null,"checklist":[]}],"output":"example-org/awesome-example · servers/pg-bridge.json"},
+{"test":"apps/web/tests/submissions.test.mjs: the prepared file says where it goes","input":[{"method":"registry-api","repository":null,"base":null,"file":"server.json","entry":"Query PostgreSQL.","line":null,"before":null,"after":null,"section":null,"content":"{}","pullRequest":null,"issue":null,"form":null,"checklist":[],"registry":{"api":"mcp-registry","name":"io.github.example-org/pg-bridge"}}],"output":"io.github.example-org/pg-bridge · server.json"}
+]
+}

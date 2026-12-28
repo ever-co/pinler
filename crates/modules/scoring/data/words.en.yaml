@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=words.schema.json
+# The sentence of each line of a score, in English. In each list the first counts whose places all have a value, so the
+# last one has none.
+reasons:
+  did:
+    forms.filled-in: ["Filled in *{form}*", "Filled in a form"]
+    inbox.answered: ["Answered *{letter}*: {kind}", "Answered: {kind}", "Answered an e-mail"]
+    attribution.goal-reached: ["Reached the goal *{goal}*", "Reached a goal"]
+    subscribers.confirmed: ["Confirmed the audience *{audience}*", "Confirmed an audience"]
+    subscribers.left: ["Left the audience *{audience}*", "Left an audience"]
+    delivery.link-followed: ["Followed *{link}*", "Followed a link"]
+    signals.job-ads: ["New job ad: *{title}*", "New job ad"]
+    signals.money: ["Raised {amount} {currency}", "Raised money"]
+    signals.news: ["In the news: *{title}*", "In the news"]
+  facts:
+    employees: ["{employees} people work there", "The number of people who work there"]
+    country: ["Is in {country}", "Its country"]
+    technology: ["Uses {technology}", "Uses one of the products"]
+  active_people:
+    one: "One of our people there was active"
+    many: "{times} of our people there were active"
+  twice: "{what}, twice"
+  times: "{what}, {times} times"
+  dated: "{what}, {day} {month}"
+  months: [January, February, March, April, May, June, July, August, September, October, November, December]

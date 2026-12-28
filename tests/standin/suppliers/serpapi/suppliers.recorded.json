@@ -1,0 +1,71 @@
+{
+  "about": "Requests the old code sent in the old test or fixture packages/providers/test/suppliers.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "all ten answer collection routes preserve source and method using recorded protocol shapes / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google_ai_mode",
+          "q": "Which source explains measurement?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "text_blocks": [
+            {
+              "snippet": "Example is a source."
+            }
+          ],
+          "references": [
+            {
+              "link": "https://example.org/source"
+            }
+          ]
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "all ten answer collection routes preserve source and method using recorded protocol shapes / call 6 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://serpapi.com/search.json",
+        "query": {
+          "engine": "google",
+          "q": "Which source explains measurement?",
+          "hl": "en",
+          "gl": "us"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "ai_overview": {
+            "text_blocks": [
+              {
+                "snippet": "Example is a source."
+              }
+            ],
+            "references": [
+              {
+                "link": "https://example.org/source"
+              }
+            ]
+          }
+        }
+      },
+      "times": 1
+    }
+  ]
+}

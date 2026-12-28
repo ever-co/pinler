@@ -1,0 +1,9 @@
+{
+"from": ["packages/destinations/src/catalog.ts"],
+"cases": [
+{"test":"packages/destinations/test/engine.test.mjs: catalog loading rejects duplicates, unknown prerequisites and relative operator files","input":["","<temporary folder 1>"],"output":[{"schemaVersion":1,"id":"github:example/awesome-example","revision":3,"kind":"curated-list","name":"Awesome Example","url":"https://github.com/example/awesome-example","topics":["databases"],"accepts":["mcp-server","library"],"method":"github-pull-request","automation":"automatic","target":{"layout":"markdown-list","repository":"example/awesome-example","file":"README.md","sections":"by-heading","ordering":"alphabetical"},"entry":{"template":"[{{name}}]({{repositoryUrl}}) - {{summary}}","summaryMaxLength":80},"pullRequest":{"title":"Add {{name}}"},"eligibility":[{"fact":"repository.stars","min":50,"reason":"The list accepts projects with at least 50 stars."}],"requires":[],"policy":{"generatedText":"allowed","checklist":["End the description with a period."]},"cost":"free","verifiedAt":"2026-12-07","staleAfterDays":60}]},
+{"test":"packages/destinations/test/engine.test.mjs: catalog loading rejects duplicates, unknown prerequisites and relative operator files","input":["<temporary folder 2>/extra.json","<temporary folder 1>"],"error":"Duplicate destination ID: github:example/awesome-example"},
+{"test":"packages/destinations/test/engine.test.mjs: catalog loading rejects duplicates, unknown prerequisites and relative operator files","input":["<temporary folder 2>/extra.json","<temporary folder 1>"],"error":"Destination github:example/b requires an unknown destination: directory:missing"},
+{"test":"packages/destinations/test/engine.test.mjs: catalog loading rejects duplicates, unknown prerequisites and relative operator files","input":["relative.json","<temporary folder 1>"],"error":"Destination files require absolute paths."}
+]
+}

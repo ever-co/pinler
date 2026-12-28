@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-mod-public-tools"
+description = "The free checks anyone can run without an account, limited for each caller."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-db.workspace = true
+ever-pinler-crawler.workspace = true
+ever-pinler-http.workspace = true
+ever-pinler-module-api.workspace = true
+ever-pinler-page-checks.workspace = true
+ever-pinler-plugin-api.workspace = true
+ever-pinler-readability.workspace = true
+ever-pinler-research-provider-api.workspace = true
+ever-pinler-robots-report.workspace = true
+ever-pinler-structured-data.workspace = true
+ever-pinler-text-rules.workspace = true
+
+async-trait.workspace = true
+axum.workspace = true
+base64.workspace = true
+regex.workspace = true
+sea-orm.workspace = true
+sea-orm-migration.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+url.workspace = true
+utoipa.workspace = true
+utoipa-axum.workspace = true
+
+[dev-dependencies]
+ever-pinler-db = { workspace = true, features = ["testing"] }
+ever-pinler-module-api = { workspace = true, features = ["testing"] }
+ever-pinler-test-utils.workspace = true
+
+futures-util.workspace = true

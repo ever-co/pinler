@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+kind: jobs
+version: 1
+area: company
+title: Companies
+about: Finding companies and what is known about them in public.
+jobs:
+  - id: company.profile.search
+    title: Search for companies
+    about: Lists companies of a trade in a country.
+    effect: read
+    gives: list
+    input:
+      type: object
+      properties:
+        trade: { type: string }
+        country: { type: string, minLength: 2, maxLength: 2 }
+        limit: { type: integer, minimum: 1, maximum: 500, default: 50 }
+    output:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }
+        domain: { type: string }
+        employees: { type: integer }

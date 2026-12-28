@@ -1,0 +1,66 @@
+{
+  "about": "Requests the old code sent in the old test or fixture apps/api/test/connections.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "tenant credential custody, activation, PKCE grants and authorized property selection / call 13 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "https://analyticsadmin.googleapis.com/v1beta/accountSummaries",
+        "query": {
+          "pageSize": "200"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "accountSummaries": [
+            {
+              "propertySummaries": [
+                {
+                  "property": "properties/42",
+                  "displayName": "First"
+                }
+              ]
+            }
+          ],
+          "nextPageToken": "next-page"
+        }
+      },
+      "times": 1
+    },
+    {
+      "name": "tenant credential custody, activation, PKCE grants and authorized property selection / call 13 / request 2",
+      "request": {
+        "method": "GET",
+        "url": "https://analyticsadmin.googleapis.com/v1beta/accountSummaries",
+        "query": {
+          "pageSize": "200",
+          "pageToken": "next-page"
+        }
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "accountSummaries": [
+            {
+              "propertySummaries": [
+                {
+                  "property": "properties/43",
+                  "displayName": "Second"
+                }
+              ]
+            }
+          ],
+          "nextPageToken": ""
+        }
+      },
+      "times": 1
+    }
+  ]
+}

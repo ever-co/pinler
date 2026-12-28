@@ -1,0 +1,1231 @@
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=never-ask.schema.json
+# What a form may not ask for. The label and the help of a field are read in every language of the form, against the words
+# of all languages. Capitals, accents, gaps between letters, digits for letters and letters that only look the same make no
+# difference. A star at the beginning or the end of a word stands for more letters.
+#
+# The first entry that fits gives the reason, so the numbers of papers stand before those of cards.
+never:
+  # Passwords, and what brings one back.
+  - language: en
+    reason: password
+    words:
+      - "*password*"
+      - "pass word*"
+      - "passwd"
+      - "pwd"
+      - "passphrase*"
+      - "pass phrase*"
+      - "passcode*"
+      - "login details"
+      - "login data"
+      - "login credentials"
+      - "log in details"
+      - "sign in details"
+      - "your credentials"
+      - "account credentials"
+      - "security question*"
+      - "secret question*"
+      - "mother s maiden name"
+      - "mothers maiden name"
+    unless:
+      - "password manager*"
+      - "password policy"
+      - "password policies"
+      - "forgot password"
+      - "forgot your password"
+      - "forgot my password"
+      - "forgotten password*"
+      - "no password*"
+      - "never your password"
+      - "not your password"
+      - "not send your password"
+      - "not send us your password"
+      - "not write your password"
+      - "not enter your password"
+      - "never send your password"
+      - "never send us your password"
+      - "never write your password"
+  - language: de
+    reason: password
+    words:
+      - "*passwort*"
+      - "*kennwort*"
+      - "zugangsdaten"
+      - "anmeldedaten"
+      - "logindaten"
+      - "login daten"
+      - "sicherheitsfrage*"
+      - "geheimfrage*"
+      - "mädchenname der mutter"
+      - "mädchenname ihrer mutter"
+      - "mädchenname deiner mutter"
+      - "geburtsname der mutter"
+      - "geburtsname ihrer mutter"
+    unless:
+      - "passwortmanager*"
+      - "passwort manager*"
+      - "kennwortmanager*"
+      - "passwortrichtlinie*"
+      - "passwort vergessen"
+      - "kennwort vergessen"
+      - "kein passwort"
+      - "keine passwörter"
+      - "nie ihr passwort"
+      - "nicht ihr passwort"
+      - "niemals ihr passwort"
+      - "nie dein passwort"
+      - "nicht dein passwort"
+  - language: fr
+    reason: password
+    words:
+      - "mot de passe"
+      - "mots de passe"
+      - "mdp"
+      - "identifiants de connexion"
+      - "question secrète"
+      - "question de sécurité"
+      - "nom de jeune fille de votre mère"
+      - "nom de jeune fille de ta mère"
+      - "nom de jeune fille de la mère"
+    unless:
+      - "gestionnaire de mots de passe"
+      - "gestionnaire de mot de passe"
+      - "mot de passe oublié"
+      - "jamais votre mot de passe"
+      - "pas votre mot de passe"
+      - "pas de mot de passe"
+  - language: es
+    reason: password
+    words:
+      - "contraseña*"
+      - "clave de acceso"
+      - "claves de acceso"
+      - "clave secreta"
+      - "datos de acceso"
+      - "pregunta secreta"
+      - "pregunta de seguridad"
+      - "apellido de soltera de su madre"
+      - "apellido de soltera de tu madre"
+    unless:
+      - "gestor de contraseñas"
+      - "administrador de contraseñas"
+      - "contraseña olvidada"
+      - "olvidé mi contraseña"
+      - "nunca su contraseña"
+      - "nunca tu contraseña"
+      - "ninguna contraseña"
+  - language: it
+    reason: password
+    words:
+      - "parola d ordine"
+      - "credenziali di accesso"
+      - "le tue credenziali"
+      - "le sue credenziali"
+      - "dati di accesso"
+      - "domanda segreta"
+      - "domanda di sicurezza"
+      - "cognome da nubile di tua madre"
+      - "cognome da nubile di sua madre"
+      - "cognome da nubile della madre"
+    unless:
+      - "gestore di password"
+      - "gestori di password"
+      - "password dimenticata"
+      - "nessuna password"
+      - "mai la tua password"
+      - "mai la sua password"
+  - language: nl
+    reason: password
+    words:
+      - "*wachtwoord*"
+      - "inloggegevens"
+      - "geheime vraag"
+      - "beveiligingsvraag"
+      - "meisjesnaam van je moeder"
+      - "meisjesnaam van uw moeder"
+    unless:
+      - "wachtwoordmanager*"
+      - "wachtwoordbeheer*"
+      - "wachtwoord vergeten"
+      - "geen wachtwoord*"
+      - "nooit je wachtwoord"
+      - "nooit uw wachtwoord"
+  - language: pt
+    reason: password
+    words:
+      - "senha"
+      - "senhas"
+      - "palavra passe"
+      - "palavras passe"
+      - "dados de acesso"
+      - "pergunta secreta"
+      - "pergunta de segurança"
+      - "nome de solteira da mãe"
+      - "nome de solteira da sua mãe"
+    unless:
+      - "gerenciador de senhas"
+      - "gestor de senhas"
+      - "gestor de palavras passe"
+      - "esqueci a senha"
+      - "esqueci minha senha"
+      - "nunca a sua senha"
+      - "nunca sua senha"
+      - "nenhuma senha"
+  - language: pl
+    reason: password
+    words:
+      - "hasło"
+      - "hasła"
+      - "hasłem"
+      - "haseł"
+      - "dane logowania"
+      - "danych logowania"
+      - "pytanie pomocnicze"
+      - "pytanie zabezpieczające"
+      - "nazwisko panieńskie matki"
+    unless:
+      - "menedżer haseł"
+      - "menadżer haseł"
+      - "menedżera haseł"
+      - "hasło reklamowe"
+      - "hasło kampanii"
+      - "nie pamiętam hasła"
+      - "nigdy hasła"
+      - "żadnych haseł"
+  - language: ar
+    reason: password
+    words:
+      - "*كلمة المرور"
+      - "*كلمة مرور*"
+      - "*كلمات المرور"
+      - "*كلمة السر"
+      - "كلمة سر"
+      - "كلمة سرك"
+      - "*باسورد"
+      - "*باسوورد"
+      - "الرقم السري"
+      - "رقمك السري"
+      - "رمز المرور"
+      - "بيانات الدخول"
+      - "بيانات تسجيل الدخول"
+      - "سؤال الأمان"
+    unless:
+      - "مدير كلمات المرور"
+      - "برنامج إدارة كلمات المرور"
+      - "نسيت كلمة المرور"
+  - language: he
+    reason: password
+    words:
+      - "*סיסמ*"
+      - "פרטי הכניסה"
+      - "פרטי התחברות"
+      - "פרטי ההתחברות"
+      - "שאלת אבטחה"
+      - "שאלת האבטחה"
+      - "שם הנעורים של אמך"
+      - "שם הנעורים של האם"
+    unless:
+      - "מנהל סיסמאות"
+      - "מנהל הסיסמאות"
+      - "שכחתי סיסמה"
+      - "שכחתי את הסיסמה"
+      - "סיסמה פרסומית"
+
+  # Codes that let somebody in or confirm a payment.
+  - language: en
+    reason: access-code
+    words:
+      - "pin code*"
+      - "pincode*"
+      - "pin number*"
+      - "your pin"
+      - "card pin"
+      - "bank pin"
+      - "otp"
+      - "otp code"
+      - "security code*"
+      - "verification code*"
+      - "authentication code*"
+      - "authenticator code*"
+      - "confirmation code*"
+      - "access code*"
+      - "login code*"
+      - "sms code*"
+      - "one time code*"
+      - "2fa code*"
+      - "two factor code*"
+      - "backup code*"
+      - "recovery code*"
+      - "code we sent*"
+      - "code you received"
+      - "api key*"
+      - "apikey*"
+      - "api token*"
+      - "access token*"
+      - "private key*"
+      - "secret key*"
+      - "seed phrase*"
+      - "recovery phrase*"
+    alone:
+      - "pin"
+      - "enter pin"
+      - "2fa"
+    unless:
+      - "postal pin code"
+      - "booking confirmation code"
+      - "order confirmation code"
+  - language: de
+    reason: access-code
+    words:
+      - "pin nummer*"
+      - "ihre pin"
+      - "deine pin"
+      - "geheimzahl*"
+      - "geheimnummer*"
+      - "geheimcode*"
+      - "zugangscode*"
+      - "sicherheitscode*"
+      - "bestätigungscode*"
+      - "verifizierungscode*"
+      - "einmalcode*"
+      - "freischaltcode*"
+      - "wiederherstellungscode*"
+      - "tan nummer*"
+      - "tan liste*"
+      - "ihre tan"
+      - "deine tan"
+      - "mtan*"
+      - "smstan*"
+      - "pushtan*"
+      - "photo tan"
+      - "privater schlüssel"
+      - "privaten schlüssel"
+      - "geheimer schlüssel"
+  - language: de
+    reason: access-code
+    only_in_this_language: true
+    words:
+      - "tan code*"
+      - "tan eingeben"
+      - "tan aus"
+    alone:
+      - "tan"
+  - language: fr
+    reason: access-code
+    words:
+      - "code pin"
+      - "votre pin"
+      - "code secret"
+      - "code confidentiel"
+      - "code d accès"
+      - "codes d accès"
+      - "code de vérification"
+      - "code de confirmation"
+      - "code de sécurité"
+      - "code à usage unique"
+      - "code sms"
+      - "code reçu par sms"
+      - "clé api"
+      - "clé privée"
+      - "phrase de récupération"
+  - language: es
+    reason: access-code
+    words:
+      - "código pin"
+      - "clave pin"
+      - "su pin"
+      - "tu pin"
+      - "número secreto"
+      - "código secreto"
+      - "código de acceso"
+      - "código de verificación"
+      - "código de confirmación"
+      - "código de seguridad"
+      - "código de un solo uso"
+      - "código sms"
+      - "código recibido por sms"
+      - "clave privada"
+      - "clave api"
+      - "frase de recuperación"
+  - language: it
+    reason: access-code
+    words:
+      - "codice pin"
+      - "il tuo pin"
+      - "il suo pin"
+      - "codice segreto"
+      - "codice di accesso"
+      - "codice d accesso"
+      - "codice di verifica"
+      - "codice di conferma"
+      - "codice di sicurezza"
+      - "codice otp"
+      - "codice sms"
+      - "codice monouso"
+      - "codice ricevuto via sms"
+      - "chiave privata"
+      - "chiave api"
+      - "frase di recupero"
+  - language: nl
+    reason: access-code
+    words:
+      - "je pin"
+      - "uw pin"
+      - "geheime code"
+      - "toegangscode*"
+      - "inlogcode*"
+      - "verificatiecode*"
+      - "bevestigingscode*"
+      - "beveiligingscode*"
+      - "herstelcode*"
+      - "tancode*"
+      - "eenmalige code"
+      - "privésleutel"
+      - "api sleutel"
+      - "herstelzin"
+  - language: pt
+    reason: access-code
+    words:
+      - "código pin"
+      - "seu pin"
+      - "teu pin"
+      - "código secreto"
+      - "código de acesso"
+      - "código de verificação"
+      - "código de confirmação"
+      - "código de segurança"
+      - "código de uso único"
+      - "código sms"
+      - "código recebido por sms"
+      - "chave privada"
+      - "chave api"
+      - "chave de api"
+      - "frase de recuperação"
+  - language: pl
+    reason: access-code
+    words:
+      - "kod pin"
+      - "kodu pin"
+      - "numer pin"
+      - "twój pin"
+      - "kod dostępu"
+      - "kod weryfikacyjny"
+      - "kod potwierdzający"
+      - "kod autoryzacyjny"
+      - "kod zabezpieczający"
+      - "kod bezpieczeństwa"
+      - "kod jednorazowy"
+      - "jednorazowy kod"
+      - "kod sms"
+      - "kod z sms*"
+      - "klucz prywatny"
+      - "klucz api"
+      - "fraza odzyskiwania"
+  - language: ar
+    reason: access-code
+    words:
+      - "رمز التحقق"
+      - "كود التحقق"
+      - "رمز التأكيد"
+      - "رمز الدخول"
+      - "رمز الوصول"
+      - "رمز الأمان"
+      - "رمز سري"
+      - "الرمز السري"
+      - "رمزك السري"
+      - "رمز pin"
+      - "المفتاح الخاص"
+      - "مفتاح api"
+  - language: he
+    reason: access-code
+    words:
+      - "קוד סודי"
+      - "הקוד הסודי"
+      - "קוד גישה"
+      - "קוד הגישה"
+      - "קוד אימות"
+      - "קוד האימות"
+      - "קוד אישור"
+      - "קוד אבטחה"
+      - "קוד האבטחה"
+      - "קוד חד פעמי"
+      - "קוד pin"
+      - "מפתח פרטי"
+      - "מפתח api"
+
+  # Numbers of papers and registers that say who somebody is.
+  - language: en
+    reason: identity-number
+    words:
+      - "passport number*"
+      - "passport no"
+      - "number of your passport"
+      - "passport details"
+      - "id number*"
+      - "id card*"
+      - "id document*"
+      - "identity card*"
+      - "identity number*"
+      - "identity document*"
+      - "identification number*"
+      - "national id"
+      - "national id number*"
+      - "national insurance number*"
+      - "social security number*"
+      - "social security no"
+      - "social insurance number*"
+      - "ssn"
+      - "driver s licence number"
+      - "driver s license number"
+      - "drivers licence number"
+      - "drivers license number"
+      - "driving licence number"
+      - "driver licence number"
+      - "driver license number"
+      - "residence permit number"
+      - "copy of your passport"
+      - "scan of your passport"
+      - "photo of your passport"
+      - "picture of your passport"
+      - "copy of your id"
+      - "scan of your id"
+      - "photo of your id"
+      - "picture of your id"
+    alone:
+      - "passport"
+      - "your passport"
+      - "social security"
+      - "driving licence"
+      - "driver s licence"
+      - "driver s license"
+      - "drivers license"
+    unless:
+      - "vat identification number*"
+      - "vehicle identification number*"
+      - "company identification number*"
+      - "customer id number*"
+      - "order id number*"
+      - "member id number*"
+      - "ticket id number*"
+  - language: de
+    reason: identity-number
+    words:
+      - "*ausweisnummer*"
+      - "ausweis nummer*"
+      - "ausweis nr"
+      - "personalausweis nr"
+      - "nummer ihres ausweises"
+      - "nummer des ausweises"
+      - "nummer deines ausweises"
+      - "nummer ihres personalausweises"
+      - "nummer des personalausweises"
+      - "*passnummer*"
+      - "nummer ihres reisepasses"
+      - "nummer des reisepasses"
+      - "führerscheinnummer*"
+      - "nummer ihres führerscheins"
+      - "sozialversicherungsnummer*"
+      - "rentenversicherungsnummer*"
+      - "krankenversichertennummer*"
+      - "steuer id"
+      - "steuer identifikationsnummer"
+      - "steueridentifikationsnummer*"
+      - "steuerliche identifikationsnummer"
+      - "ahv nummer*"
+      - "kopie ihres ausweises"
+      - "kopie des ausweises"
+      - "foto ihres ausweises"
+      - "foto des ausweises"
+      - "ausweiskopie*"
+    alone:
+      - "ausweis"
+      - "personalausweis"
+      - "reisepass"
+      - "führerschein"
+    unless:
+      - "umsatzsteuer id*"
+      - "umsatzsteuer identifikationsnummer*"
+      - "mitgliedsausweisnummer*"
+  - language: fr
+    reason: identity-number
+    words:
+      - "numéro de passeport"
+      - "numéro du passeport"
+      - "numéro de votre passeport"
+      - "carte d identité"
+      - "pièce d identité"
+      - "numéro d identité"
+      - "titre d identité"
+      - "numéro de sécurité sociale"
+      - "n de sécurité sociale"
+      - "numéro insee"
+      - "numéro de permis de conduire"
+      - "numéro du permis de conduire"
+      - "numéro de titre de séjour"
+      - "copie de votre passeport"
+    alone:
+      - "passeport"
+      - "permis de conduire"
+      - "sécurité sociale"
+  - language: es
+    reason: identity-number
+    words:
+      - "número de pasaporte"
+      - "número del pasaporte"
+      - "número de su pasaporte"
+      - "número de tu pasaporte"
+      - "documento de identidad"
+      - "número de identidad"
+      - "número de identificación personal"
+      - "carné de identidad"
+      - "carnet de identidad"
+      - "cédula de identidad"
+      - "número de cédula"
+      - "número de dni"
+      - "número del dni"
+      - "número de nie"
+      - "número de la seguridad social"
+      - "número de seguridad social"
+      - "número de carnet de conducir"
+      - "número del carnet de conducir"
+      - "número de licencia de conducir"
+      - "curp"
+      - "copia del dni"
+      - "foto del dni"
+    alone:
+      - "pasaporte"
+      - "carnet de conducir"
+  - language: es
+    reason: identity-number
+    only_in_this_language: true
+    words:
+      - "dni"
+      - "nie"
+  - language: it
+    reason: identity-number
+    words:
+      - "numero di passaporto"
+      - "numero del passaporto"
+      - "numero passaporto"
+      - "carta d identità"
+      - "documento d identità"
+      - "documento di identità"
+      - "numero del documento"
+      - "numero di documento"
+      - "codice fiscale"
+      - "tessera sanitaria"
+      - "numero della patente"
+      - "numero di patente"
+      - "copia del passaporto"
+    alone:
+      - "passaporto"
+      - "patente"
+    unless:
+      - "codice fiscale dell azienda"
+      - "codice fiscale della società"
+      - "codice fiscale dell impresa"
+  - language: nl
+    reason: identity-number
+    words:
+      - "*paspoortnummer*"
+      - "nummer van je paspoort"
+      - "nummer van uw paspoort"
+      - "identiteitskaart*"
+      - "identiteitsnummer*"
+      - "identiteitsbewijs*"
+      - "id nummer"
+      - "burgerservicenummer*"
+      - "bsn"
+      - "bsn nummer"
+      - "rijksregisternummer*"
+      - "rijbewijsnummer*"
+      - "nummer van je rijbewijs"
+      - "nummer van uw rijbewijs"
+      - "kopie van je paspoort"
+      - "kopie van uw paspoort"
+      - "kopie paspoort"
+    alone:
+      - "paspoort"
+      - "rijbewijs"
+  - language: pt
+    reason: identity-number
+    words:
+      - "número do passaporte"
+      - "número de passaporte"
+      - "número do seu passaporte"
+      - "cartão de cidadão"
+      - "cartão do cidadão"
+      - "bilhete de identidade"
+      - "carteira de identidade"
+      - "número de identidade"
+      - "documento de identidade"
+      - "número de identificação civil"
+      - "cpf"
+      - "número de segurança social"
+      - "número da segurança social"
+      - "número de utente"
+      - "número da carta de condução"
+      - "número da cnh"
+      - "cópia do passaporte"
+    alone:
+      - "passaporte"
+      - "carta de condução"
+  - language: pt
+    reason: identity-number
+    only_in_this_language: true
+    words:
+      - "rg"
+  - language: pl
+    reason: identity-number
+    words:
+      - "numer paszportu"
+      - "nr paszportu"
+      - "numer dowodu"
+      - "nr dowodu"
+      - "seria i numer"
+      - "pesel*"
+      - "numer prawa jazdy"
+      - "nr prawa jazdy"
+      - "kopia dowodu"
+      - "skan dowodu"
+      - "zdjęcie dowodu"
+      - "kopia paszportu"
+    alone:
+      - "paszport"
+      - "dowód osobisty"
+      - "prawo jazdy"
+    unless:
+      - "numer dowodu zakupu"
+      - "nr dowodu zakupu"
+      - "numer dowodu wpłaty"
+  - language: ar
+    reason: identity-number
+    words:
+      - "رقم جواز السفر"
+      - "رقم جواز سفرك"
+      - "رقم الجواز"
+      - "رقم الهوية"
+      - "رقم هويتك"
+      - "رقم بطاقة الهوية"
+      - "بطاقة الهوية"
+      - "الرقم القومي"
+      - "الرقم الوطني"
+      - "البطاقة الشخصية"
+      - "رقم الضمان الاجتماعي"
+      - "رقم رخصة القيادة"
+      - "رقم الإقامة"
+      - "صورة جواز السفر"
+      - "صورة الهوية"
+    alone:
+      - "جواز السفر"
+  - language: he
+    reason: identity-number
+    words:
+      - "*תעודת זהות"
+      - "*תעודת הזהות"
+      - "מספר זהות"
+      - "מספר הזהות"
+      - "ת ז"
+      - "מספר דרכון"
+      - "מספר הדרכון"
+      - "מספר רישיון נהיגה"
+      - "מספר רישיון הנהיגה"
+      - "מספר ביטוח לאומי"
+      - "צילום דרכון"
+      - "צילום הדרכון"
+    alone:
+      - "דרכון"
+
+  # Numbers of payment cards, and the digits that prove them.
+  - language: en
+    reason: card
+    words:
+      - "card number*"
+      - "cardnumber*"
+      - "card no"
+      - "number of your card"
+      - "number on your card"
+      - "number on the card"
+      - "number of your credit card"
+      - "card details"
+      - "card data"
+      - "card information"
+      - "cvv"
+      - "cvv2"
+      - "cvc"
+      - "cvc2"
+      - "cvn"
+      - "card verification*"
+      - "card expiry"
+      - "card expiration"
+      - "expiry date of your card"
+      - "expiration date of your card"
+      - "digits on the back"
+      - "name on card"
+      - "name on the card"
+      - "name on your card"
+      - "cardholder*"
+      - "card holder*"
+    alone:
+      - "credit card"
+      - "your credit card"
+      - "debit card"
+      - "your debit card"
+      - "payment card"
+      - "bank card"
+    unless:
+      - "loyalty card number*"
+      - "library card number*"
+      - "membership card number*"
+      - "member card number*"
+      - "customer card number*"
+      - "business card*"
+  - language: de
+    reason: card
+    words:
+      - "*kartennummer*"
+      - "karten nummer"
+      - "karten nr"
+      - "kreditkarten nr"
+      - "nummer der karte"
+      - "nummer ihrer karte"
+      - "nummer deiner karte"
+      - "nummer der kreditkarte"
+      - "nummer ihrer kreditkarte"
+      - "nummer deiner kreditkarte"
+      - "kreditkartendaten"
+      - "kartendaten"
+      - "daten ihrer karte"
+      - "daten ihrer kreditkarte"
+      - "kartenprüf*"
+      - "ablaufdatum der karte"
+      - "ablaufdatum ihrer karte"
+      - "karteninhaber*"
+      - "ziffern auf der rückseite"
+    alone:
+      - "kreditkarte"
+      - "ihre kreditkarte"
+      - "deine kreditkarte"
+      - "girokarte"
+      - "bankkarte"
+    unless:
+      - "kundenkartennummer*"
+      - "mitgliedskartennummer*"
+      - "bonuskartennummer*"
+      - "bibliothekskartennummer*"
+  - language: fr
+    reason: card
+    words:
+      - "numéro de carte"
+      - "numéro de la carte"
+      - "numéro de votre carte"
+      - "numéro de ta carte"
+      - "numéros de carte"
+      - "numéro carte"
+      - "n de carte"
+      - "données de la carte"
+      - "données de votre carte"
+      - "coordonnées bancaires de la carte"
+      - "informations de votre carte"
+      - "cryptogramme*"
+      - "titulaire de la carte"
+      - "expiration de la carte"
+      - "expiration de votre carte"
+      - "chiffres au dos"
+    alone:
+      - "carte bancaire"
+      - "carte de crédit"
+      - "carte bleue"
+      - "votre carte bancaire"
+    unless:
+      - "numéro de carte de fidélité"
+      - "numéro de votre carte de fidélité"
+      - "numéro de carte de membre"
+      - "numéro de carte d adhérent"
+  - language: es
+    reason: card
+    words:
+      - "número de tarjeta"
+      - "número de la tarjeta"
+      - "número de su tarjeta"
+      - "número de tu tarjeta"
+      - "datos de la tarjeta"
+      - "datos de tarjeta"
+      - "datos de su tarjeta"
+      - "datos de tu tarjeta"
+      - "titular de la tarjeta"
+      - "caducidad de la tarjeta"
+      - "vencimiento de la tarjeta"
+      - "dígitos del reverso"
+    alone:
+      - "tarjeta de crédito"
+      - "tarjeta de débito"
+      - "tarjeta bancaria"
+    unless:
+      - "número de tarjeta de fidelidad"
+      - "número de tarjeta de socio"
+      - "número de tarjeta de cliente"
+      - "número de tu tarjeta de socio"
+      - "número de su tarjeta de socio"
+  - language: it
+    reason: card
+    words:
+      - "numero di carta"
+      - "numero della carta"
+      - "numero della tua carta"
+      - "numero della sua carta"
+      - "numero carta"
+      - "dati della carta"
+      - "dati della tua carta"
+      - "dati della sua carta"
+      - "dati carta"
+      - "titolare della carta"
+      - "intestatario della carta"
+      - "scadenza della carta"
+      - "cifre sul retro"
+    alone:
+      - "carta di credito"
+      - "carta di debito"
+      - "carta bancomat"
+    unless:
+      - "numero di carta fedeltà"
+      - "numero della carta fedeltà"
+      - "numero carta fedeltà"
+      - "numero della tua carta fedeltà"
+  - language: nl
+    reason: card
+    words:
+      - "*kaartnummer*"
+      - "creditcardnummer*"
+      - "creditcard nummer"
+      - "creditcardgegevens"
+      - "kaartgegevens"
+      - "nummer van je kaart"
+      - "nummer van uw kaart"
+      - "nummer van je creditcard"
+      - "nummer van uw creditcard"
+      - "*pasnummer"
+      - "kaarthouder*"
+      - "vervaldatum van je kaart"
+      - "vervaldatum van uw kaart"
+      - "cijfers op de achterkant"
+    alone:
+      - "creditcard"
+      - "bankpas"
+      - "je creditcard"
+      - "uw creditcard"
+    unless:
+      - "klantenkaartnummer*"
+      - "klantkaartnummer*"
+      - "ledenkaartnummer*"
+      - "bibliotheekpasnummer"
+  - language: pt
+    reason: card
+    words:
+      - "número do cartão"
+      - "número de cartão"
+      - "número do seu cartão"
+      - "número do teu cartão"
+      - "dados do cartão"
+      - "dados do seu cartão"
+      - "dados do teu cartão"
+      - "titular do cartão"
+      - "validade do cartão"
+      - "nome no cartão"
+      - "nome impresso no cartão"
+      - "dígitos no verso"
+    alone:
+      - "cartão de crédito"
+      - "cartão de débito"
+      - "cartão bancário"
+    unless:
+      - "número do cartão de fidelidade"
+      - "número do cartão de sócio"
+      - "número do cartão de cliente"
+  - language: pl
+    reason: card
+    words:
+      - "numer karty"
+      - "numeru karty"
+      - "nr karty"
+      - "dane karty"
+      - "danych karty"
+      - "data ważności karty"
+      - "termin ważności karty"
+      - "posiadacz karty"
+      - "cyfry na odwrocie"
+    alone:
+      - "karta kredytowa"
+      - "karta płatnicza"
+      - "karta debetowa"
+    unless:
+      - "numer karty lojalnościowej"
+      - "numer karty klienta"
+      - "numer karty stałego klienta"
+      - "numer karty bibliotecznej"
+  - language: ar
+    reason: card
+    words:
+      - "رقم البطاقة"
+      - "رقم بطاقة*"
+      - "رقم بطاقتك"
+      - "بيانات البطاقة"
+      - "بيانات بطاقتك"
+      - "تاريخ انتهاء البطاقة"
+      - "حامل البطاقة"
+      - "اسم صاحب البطاقة"
+    alone:
+      - "بطاقة الائتمان"
+      - "بطاقة ائتمان"
+      - "بطاقة البنك"
+    unless:
+      - "رقم بطاقة العضوية"
+      - "رقم بطاقة الولاء"
+  - language: he
+    reason: card
+    words:
+      - "מספר כרטיס"
+      - "מספר הכרטיס"
+      - "מספר כרטיס האשראי"
+      - "פרטי אשראי"
+      - "פרטי האשראי"
+      - "פרטי כרטיס"
+      - "פרטי הכרטיס"
+      - "תוקף הכרטיס"
+      - "תוקף כרטיס"
+      - "בעל הכרטיס"
+      - "ספרות בגב הכרטיס"
+    alone:
+      - "כרטיס אשראי"
+      - "כרטיס האשראי"
+    unless:
+      - "מספר כרטיס מועדון"
+      - "מספר כרטיס חבר"
+
+# What the law protects more. It is allowed, and gets a note before a form opens. Words count only in a text of their own
+# language.
+with_care:
+  - language: en
+    reason: health
+    words:
+      - "health"
+      - "illness*"
+      - "disease*"
+      - "medical"
+      - "medication*"
+      - "medicine*"
+      - "disability"
+      - "disabilities"
+      - "allerg*"
+      - "pregnan*"
+      - "diagnos*"
+      - "vaccin*"
+      - "blood group"
+      - "blood type"
+      - "dietary needs"
+    unless:
+      - "health sector"
+      - "health care sector"
+      - "health of your site"
+      - "health of your website"
+      - "site health"
+  - language: en
+    reason: belief
+    words: ["religion*", "religious", "faith", "your belief*", "denomination", "church membership"]
+  - language: en
+    reason: origin
+    words: ["ethnic*", "racial*", "your race", "skin colour", "skin color", "migration background"]
+  - language: en
+    reason: opinion
+    words: ["political*", "party membership", "which party", "trade union*", "union member*", "do you vote"]
+    unless: ["political science"]
+  - language: en
+    reason: private-life
+    words: ["sexual*", "sexuality", "sex life"]
+  - language: en
+    reason: body
+    words: ["biometric*", "fingerprint*", "genetic*", "dna"]
+  - language: de
+    reason: health
+    words:
+      - "gesundheit*"
+      - "krankheit*"
+      - "erkrankung*"
+      - "vorerkrankung*"
+      - "medikament*"
+      - "behinderung*"
+      - "allergi*"
+      - "unverträglichkeit*"
+      - "schwanger*"
+      - "diagnose*"
+      - "impf*"
+      - "blutgruppe*"
+    unless: ["gesundheitswesen", "gesundheitsbranche"]
+  - language: de
+    reason: belief
+    words: ["religion*", "religiös*", "konfession*", "glaube", "ihren glauben", "glaubensrichtung*", "weltanschauung*", "kirchenzugehörigkeit"]
+  - language: de
+    reason: origin
+    words: ["ethnisch*", "hautfarbe*", "migrationshintergrund", "abstammung*"]
+  - language: de
+    reason: opinion
+    words: ["politische*", "parteizugehörigkeit", "parteimitglied*", "welche partei", "gewerkschaft*"]
+  - language: de
+    reason: private-life
+    words: ["sexuell*", "sexualität", "sexualleben"]
+  - language: de
+    reason: body
+    words: ["biometrisch*", "fingerabdruck*", "fingerabdrücke", "genetisch*", "dna"]
+  - language: fr
+    reason: health
+    words: ["santé", "maladie*", "médical*", "médicament*", "handicap*", "allergi*", "enceinte", "grossesse", "groupe sanguin", "vaccin*"]
+    unless: ["secteur de la santé"]
+  - language: fr
+    reason: belief
+    words: ["religion*", "religieu*", "croyance*", "confession"]
+  - language: fr
+    reason: origin
+    words: ["ethnique*", "origine raciale", "couleur de peau"]
+  - language: fr
+    reason: opinion
+    words: ["politique*", "syndicat*", "syndical*"]
+    unless: ["politique de confidentialité", "politique de cookies"]
+  - language: fr
+    reason: private-life
+    words: ["orientation sexuelle", "vie sexuelle", "sexualité"]
+  - language: fr
+    reason: body
+    words: ["biométri*", "empreinte* digitale*", "génétique*", "adn"]
+  - language: es
+    reason: health
+    words: ["salud", "enfermedad*", "médic*", "medicamento*", "discapacidad*", "alergi*", "embaraz*", "grupo sanguíneo", "vacuna*"]
+    unless: ["sector de la salud"]
+  - language: es
+    reason: belief
+    words: ["religión", "religios*", "creencia*", "confesión"]
+  - language: es
+    reason: origin
+    words: ["étnic*", "origen racial", "color de piel"]
+  - language: es
+    reason: opinion
+    words: ["opinión política", "opiniones políticas", "partido político", "ideología", "sindicato*", "sindical*"]
+  - language: es
+    reason: private-life
+    words: ["orientación sexual", "vida sexual", "sexualidad"]
+  - language: es
+    reason: body
+    words: ["biométric*", "huella* dactilar*", "genétic*", "adn"]
+  - language: it
+    reason: health
+    words: ["salute", "malatti*", "medic*", "farmac*", "disabilità", "allergi*", "gravidanza", "incinta", "gruppo sanguigno", "vaccin*"]
+    unless: ["settore della salute"]
+  - language: it
+    reason: belief
+    words: ["religion*", "religios*", "fede", "credo religioso"]
+  - language: it
+    reason: origin
+    words: ["etni*", "origine razziale", "colore della pelle"]
+  - language: it
+    reason: opinion
+    words: ["opinione politica", "opinioni politiche", "partito politico", "sindacat*", "sindacal*"]
+  - language: it
+    reason: private-life
+    words: ["orientamento sessuale", "vita sessuale", "sessualità"]
+  - language: it
+    reason: body
+    words: ["biometric*", "impronte digitali", "impronta digitale", "genetic*", "dna"]
+  - language: nl
+    reason: health
+    words: ["gezondheid*", "ziekte*", "aandoening*", "medisch*", "medicijn*", "medicatie", "handicap*", "beperking", "allergi*", "zwanger*", "bloedgroep", "vaccin*"]
+    unless: ["gezondheidszorg sector"]
+  - language: nl
+    reason: belief
+    words: ["religie*", "religieu*", "geloof*", "geloofsovertuiging", "levensovertuiging", "kerkgenootschap"]
+  - language: nl
+    reason: origin
+    words: ["etnisch*", "etniciteit", "huidskleur", "migratieachtergrond"]
+  - language: nl
+    reason: opinion
+    words: ["politieke*", "welke partij", "vakbond*"]
+  - language: nl
+    reason: private-life
+    words: ["seksuele*", "seksualiteit"]
+  - language: nl
+    reason: body
+    words: ["biometrisch*", "vingerafdruk*", "genetisch*", "dna"]
+  - language: pt
+    reason: health
+    words: ["saúde", "doença*", "médic*", "medicament*", "deficiência*", "alergi*", "grávida", "gravidez", "grupo sanguíneo", "tipo sanguíneo", "vacina*"]
+    unless: ["setor da saúde", "sector da saúde"]
+  - language: pt
+    reason: belief
+    words: ["religião", "religios*", "crença*"]
+  - language: pt
+    reason: origin
+    words: ["étnic*", "etnia", "origem racial", "cor da pele"]
+  - language: pt
+    reason: opinion
+    words: ["opinião política", "opiniões políticas", "partido político", "sindicat*", "sindical*"]
+  - language: pt
+    reason: private-life
+    words: ["orientação sexual", "vida sexual", "sexualidade"]
+  - language: pt
+    reason: body
+    words: ["biométric*", "impressão digital", "impressões digitais", "genétic*", "adn", "dna"]
+  - language: pl
+    reason: health
+    words: ["zdrowi*", "stan zdrowia", "chorob*", "schorzeni*", "medyczn*", "lek", "leki", "leków", "niepełnosprawnoś*", "alergi*", "ciąż*", "grupa krwi", "szczepi*"]
+    unless: ["branża zdrowotna"]
+  - language: pl
+    reason: belief
+    words: ["religi*", "wyznanie", "wyznania", "światopogląd*"]
+  - language: pl
+    reason: origin
+    words: ["etniczn*", "pochodzenie rasowe", "kolor skóry"]
+  - language: pl
+    reason: opinion
+    words: ["poglądy polityczne", "partia polityczna", "związek zawodowy", "związku zawodowego", "związki zawodowe"]
+  - language: pl
+    reason: private-life
+    words: ["orientacja seksualna", "życie seksualne", "seksualnoś*"]
+  - language: pl
+    reason: body
+    words: ["biometryczn*", "odcisk* palc*", "genetyczn*", "dna"]
+  - language: ar
+    reason: health
+    words: ["الصحة", "الصحية", "صحتك", "صحي", "*مرض", "*أمراض", "*أدوية", "*إعاقة", "*حساسية", "حامل", "فصيلة الدم", "*تطعيم"]
+  - language: ar
+    reason: belief
+    words: ["دين", "الدين", "دينك", "ديانتك", "*ديانة", "*معتقدات"]
+  - language: ar
+    reason: origin
+    words: ["العرق", "عرقك", "الأصل العرقي", "لون البشرة"]
+  - language: ar
+    reason: opinion
+    words: ["الآراء السياسية", "رأيك السياسي", "الحزب السياسي", "النقابة"]
+  - language: ar
+    reason: private-life
+    words: ["الميول الجنسية", "الحياة الجنسية"]
+  - language: ar
+    reason: body
+    words: ["بصمة الإصبع", "البصمة", "بيانات بيومترية", "الحمض النووي"]
+  - language: he
+    reason: health
+    words: ["*בריאות", "*בריאותי*", "*מחלה", "*מחלות", "*תרופות", "*נכות", "*מוגבלות", "*אלרגי*", "*היריון", "סוג דם", "*חיסון*"]
+  - language: he
+    reason: belief
+    words: ["דת", "הדת", "דתך", "*אמונה", "*אמונות"]
+  - language: he
+    reason: origin
+    words: ["מוצא", "המוצא", "מוצא אתני", "צבע עור"]
+    unless: ["נקודת מוצא"]
+  - language: he
+    reason: opinion
+    words: ["דעות פוליטיות", "עמדה פוליטית", "מפלגה", "ארגון עובדים"]
+  - language: he
+    reason: private-life
+    words: ["נטייה מינית", "חיי מין"]
+  - language: he
+    reason: body
+    words: ["*ביומטרי*", "טביעת אצבע", "טביעות אצבע", "גנטי*", "dna"]

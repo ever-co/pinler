@@ -1,0 +1,253 @@
+.queue {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.position {
+  flex: none;
+  min-width: 28px;
+  padding: 2px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-align: center;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--secondary);
+}
+.add {
+  margin-bottom: 12px;
+}
+.add form {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.detail {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.preview {
+  max-height: 360px;
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.blocking {
+  color: var(--error);
+}
+.articleForm .wide {
+  max-width: none;
+}
+.address {
+  overflow-wrap: anywhere;
+}
+.schedule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-top: 12px;
+}
+.newerPages {
+  margin-top: 12px;
+}
+.siteForm {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.keyFile {
+  composes: detail;
+}
+.siteForm :global(.actions),
+.keyFile :global(.actions) {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.keyFile :global(.actions) {
+  margin-top: 0;
+}
+.google {
+  margin-top: 16px;
+}
+.coverFigure {
+  display: grid;
+  gap: 6px;
+  max-width: 480px;
+  margin: 0 0 8px;
+}
+.coverImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.coverSearch {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.coverQuery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+.coverQuery label {
+  flex: 1 1 240px;
+  max-width: 420px;
+}
+.coverGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  max-height: 420px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+.coverOption {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: var(--subtle);
+}
+.coverOption img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.coverOption[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+.coverChoice {
+  display: grid;
+  gap: 8px;
+}
+.videoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+  max-height: 460px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+.videoOption {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0 0 6px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: var(--subtle);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.videoOption img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.videoOption span {
+  padding: 0 6px;
+  overflow-wrap: anywhere;
+}
+.videoOption[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+.videoOption:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.videoPlace {
+  max-width: 420px;
+}
+.exportActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.fields {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.fields legend {
+  margin-bottom: 4px;
+  padding: 0;
+  font-weight: 550;
+}
+.field {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  align-items: end;
+  gap: 8px 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.field > :global(.text-button) {
+  justify-self: start;
+  min-height: 40px;
+}
+.field label:global(.check) {
+  display: flex;
+  min-height: 40px;
+}
+.pageSetForm :global(.actions) {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.rowActions {
+  display: flex;
+  gap: 16px;
+}
+.toolFrame {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+}
+.pagePreview h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}

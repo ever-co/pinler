@@ -1,0 +1,20 @@
+{
+"from": ["apps/api/src/pitches.ts"],
+"cases": [
+{"test":"apps/api/test/pitches.test.mjs: one person's address on a UK or Canadian site is flagged, a shared mailbox is not","input":["<html class=\"x\" lang=\"en_GB\">"],"output":"en-gb"},
+{"test":"apps/api/test/pitches.test.mjs: one person's address on a UK or Canadian site is flagged, a shared mailbox is not","input":["<html>"],"output":null},
+{"input":["<html lang=\"en-GB\">"],"output":"en-gb"},
+{"input":["<html lang=en_US>"],"output":"en-us"},
+{"input":["<html lang='fr-CA'>"],"output":"fr-ca"},
+{"input":["<html lang=\"zh_Hant_TW\">"],"output":"zh-hant_tw"},
+{"input":["<HTML LANG=\"DE\">"],"output":"de"},
+{"input":["<html class=\"x\" lang = \"pt-BR\">"],"output":"pt-br"},
+{"input":["<html data-lang=\"es\">"],"output":"es"},
+{"input":["<html>"],"output":null},
+{"input":["<html lang=\"\">"],"output":null},
+{"input":["<html lang=\"english\">"],"output":"eng"},
+{"input":["<html lang=\"e\">"],"output":null},
+{"input":["<body lang=\"it\">"],"output":null},
+{"input":["<html\nlang=\"nl-be\">"],"output":"nl-be"}
+]
+}

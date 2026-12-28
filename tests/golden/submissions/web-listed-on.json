@@ -1,0 +1,8 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: a listing badge links its image to the page that proves the listings","input":[0,0,[0,1,12]],"output":"Not listed on any site yet."},
+{"test":"apps/web/tests/submissions.test.mjs: a listing badge links its image to the page that proves the listings","input":[1,1,[0,1,12]],"output":"Listed on 1 site."},
+{"test":"apps/web/tests/submissions.test.mjs: a listing badge links its image to the page that proves the listings","input":[12,2,[0,1,12]],"output":"Listed on 12 sites."}
+]
+}

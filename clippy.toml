@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-print-in-tests = true
+disallowed-methods = [
+  { path = "std::env::var", reason = "settings are read once at boot through ever_pinler_core::env" },
+  { path = "std::env::var_os", reason = "settings are read once at boot through ever_pinler_core::env" },
+  { path = "std::env::vars", reason = "settings are read once at boot through ever_pinler_core::env" },
+  { path = "time::OffsetDateTime::now_utc", reason = "time comes from the Clock, so tests can set it" },
+  { path = "std::time::SystemTime::now", reason = "time comes from the Clock, so tests can set it" },
+  { path = "uuid::Uuid::now_v7", reason = "ids come from the IdGenerator, so tests can set them" },
+  { path = "tokio::sync::mpsc::unbounded_channel", reason = "a bounded channel slows the sender down, an unbounded one fills the memory", allow-invalid = true },
+]

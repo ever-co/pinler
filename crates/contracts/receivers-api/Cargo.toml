@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "ever-pinler-receivers-api"
+description = "What a module says about an event that may leave Pinler, and what others ask the module receivers."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# For tests of every crate that declares an event for outside or tells a receiver: the table of the events that leave, a
+# fake in memory, and the suite that the fake and the module both pass.
+testing = ["dep:ever-pinler-test-utils", "dep:serde-saphyr"]
+
+[dependencies]
+ever-pinler-core.workspace = true
+ever-pinler-events-api.workspace = true
+ever-pinler-projects-api.workspace = true
+ever-pinler-test-utils = { workspace = true, optional = true }
+
+async-trait.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde-saphyr = { workspace = true, optional = true }
+serde_json.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+ever-pinler-receivers-api = { path = ".", features = ["testing"] }
+
+tokio.workspace = true

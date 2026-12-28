@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "search-es",
+  "revision": 1,
+  "category": "locale",
+  "market": "ES",
+  "language": "es",
+  "name": "Búsqueda en España",
+  "description": "Comprueba búsquedas de marca en móvil y las preguntas sobre opiniones en España.",
+  "checks": [
+    {
+      "id": "opiniones",
+      "name": "Opiniones en búsquedas móviles",
+      "kind": "keyword",
+      "providerId": "serpapi",
+      "capability": "rank",
+      "input": { "keyword": "{{domain}} opiniones", "device": "mobile", "country": "ES" }
+    },
+    {
+      "id": "pregunta",
+      "name": "Opiniones en respuestas",
+      "kind": "prompt",
+      "providerId": "searchapi",
+      "capability": "answers",
+      "input": { "prompt": "¿Qué opiniones hay sobre {{domain}} en España?", "brand": "{{domain}}" }
+    }
+  ]
+}

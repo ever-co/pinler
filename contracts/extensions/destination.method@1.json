@@ -1,0 +1,5404 @@
+{
+  "contract": "destination.method@1",
+  "envelope": {
+    "$defs": {
+      "Call": {
+        "additionalProperties": false,
+        "description": "What travels with every call beside its input. A member it does not know is refused, so a credential can never ride\nalong: credentials reach a plugin through its host handle, or beside the envelope in a transport of its own.",
+        "properties": {
+          "connection": {
+            "description": "The connected account the call uses, when there is one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "deadline": {
+            "description": "When the caller stops waiting.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/$defs/CallId",
+            "description": "The id of this call. A repeat carries the same one."
+          },
+          "workspace": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CallWorkspace"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The workspace. Absent when the contract keeps it from its plugins, or when the call is for the installation."
+          }
+        },
+        "required": [
+          "id",
+          "deadline"
+        ],
+        "type": "object"
+      },
+      "CallId": {
+        "description": "One call of a contract. A repeated call carries the same id, so the other side can notice it.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "CallWorkspace": {
+        "additionalProperties": false,
+        "description": "The workspace a call is made for, as much as the other side may know.",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/WorkspaceId",
+            "description": "Its id."
+          },
+          "kind": {
+            "$ref": "#/$defs/WorkspaceKind",
+            "description": "What kind it is."
+          }
+        },
+        "required": [
+          "id",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "ContractRef": {
+        "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*@[1-9][0-9]*$",
+        "type": "string"
+      },
+      "OperationName": {
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "WorkspaceId": {
+        "description": "A workspace: the row of the host's list every other table points at.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "WorkspaceKind": {
+        "description": "What kind of workspace it is.",
+        "oneOf": [
+          {
+            "const": "operator",
+            "description": "Named by the operator in the settings of the installation.",
+            "type": "string"
+          },
+          {
+            "const": "personal",
+            "description": "Belongs to one person with an account.",
+            "type": "string"
+          },
+          {
+            "const": "team",
+            "description": "Shared by people.",
+            "type": "string"
+          },
+          {
+            "const": "visitor",
+            "description": "Belongs to a visitor who has no account yet.",
+            "type": "string"
+          },
+          {
+            "const": "demo",
+            "description": "Belongs to the public demo.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "description": "A call in its JSON form. A member it does not know, such as credentials, is refused.",
+    "properties": {
+      "call": {
+        "$ref": "#/$defs/Call",
+        "description": "Who calls, for whom and until when."
+      },
+      "contract": {
+        "$ref": "#/$defs/ContractRef",
+        "description": "The contract and its major version."
+      },
+      "input": {
+        "description": "The input of the operation."
+      },
+      "operation": {
+        "$ref": "#/$defs/OperationName",
+        "description": "The operation."
+      }
+    },
+    "required": [
+      "contract",
+      "operation",
+      "call",
+      "input"
+    ],
+    "title": "Envelope",
+    "type": "object"
+  },
+  "error": {
+    "$defs": {
+      "Failure": {
+        "description": "What the caller does after a failure.",
+        "oneOf": [
+          {
+            "const": "retry",
+            "description": "Try again later. Never for an operation marked [`Resend::Never`].",
+            "type": "string"
+          },
+          {
+            "const": "permanent",
+            "description": "This call will never work.",
+            "type": "string"
+          },
+          {
+            "const": "halt",
+            "description": "Nothing with this account or this plugin will work until a person changes something.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "Why a call failed.",
+    "properties": {
+      "code": {
+        "description": "A stable word for programs.",
+        "type": "string"
+      },
+      "kind": {
+        "$ref": "#/$defs/Failure",
+        "description": "What the caller does now."
+      },
+      "log": {
+        "description": "What happened, for the log. Never a secret, never shown to a person.",
+        "type": "string"
+      },
+      "person": {
+        "description": "The sentence a person may read, when the contract allows one.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "wait_seconds": {
+        "description": "How many seconds to wait before the next try, when the other side said so.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "kind",
+      "code",
+      "log"
+    ],
+    "title": "CallError",
+    "type": "object"
+  },
+  "operations": [
+    {
+      "in_transaction": false,
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The input of an operation that needs none.",
+        "title": "Nothing",
+        "type": "object"
+      },
+      "name": "describe",
+      "output": {
+        "$defs": {
+          "Method": {
+            "description": "How a destination takes entries.",
+            "oneOf": [
+              {
+                "const": "github-pull-request",
+                "description": "A pull request on a GitHub repository.",
+                "type": "string"
+              },
+              {
+                "const": "github-issue",
+                "description": "An issue on a GitHub repository.",
+                "type": "string"
+              },
+              {
+                "const": "registry-api",
+                "description": "A registry with its own publishing route.",
+                "type": "string"
+              },
+              {
+                "const": "web-form",
+                "description": "A form on a site, sent by a person.",
+                "type": "string"
+              },
+              {
+                "const": "agent-api",
+                "description": "The site's own API, server for agents or skill file, called with the customer's own key.",
+                "type": "string"
+              },
+              {
+                "const": "none",
+                "description": "The destination finds products by itself.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What a method can do.",
+        "properties": {
+          "sends": {
+            "description": "Those of them it sends itself, once a person approved the entry. The others go out by hand.",
+            "items": {
+              "$ref": "#/$defs/Method"
+            },
+            "type": "array"
+          },
+          "serves": {
+            "description": "The ways in it knows.",
+            "items": {
+              "$ref": "#/$defs/Method"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "serves",
+          "sends"
+        ],
+        "title": "Serves",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "AgentRoute": {
+            "description": "A way for an agent to send the entry.",
+            "properties": {
+              "auth": {
+                "description": "`none`, `token`, `oauth`, `device-code` or `api-key`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "docs": {
+                "description": "The page that describes it.",
+                "type": "string"
+              },
+              "draftOnly": {
+                "description": "The route makes a draft that the person confirms on the site.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "kind": {
+                "description": "`rest`, `mcp` or `skill`.",
+                "type": "string"
+              },
+              "url": {
+                "description": "The endpoint, where it is known.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "docs"
+            ],
+            "type": "object"
+          },
+          "Automation": {
+            "description": "How much of sending Pinler may do.",
+            "oneOf": [
+              {
+                "const": "automatic",
+                "description": "Pinler may send after the person approved the exact content.",
+                "type": "string"
+              },
+              {
+                "const": "prepared",
+                "description": "Pinler prepares the entry and the person sends it.",
+                "type": "string"
+              },
+              {
+                "const": "closed",
+                "description": "The destination takes nothing now.",
+                "type": "string"
+              }
+            ]
+          },
+          "Backlink": {
+            "description": "A badge or a link back that the destination asks for.",
+            "properties": {
+              "checkAfterDays": {
+                "description": "After how many days the destination looks for it.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "kind": {
+                "description": "`badge`, `link` or `either`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "required": {
+                "description": "`always`, `free-route`, `optional`, `asked` or `no`.",
+                "type": "string"
+              },
+              "where": {
+                "description": "`homepage`, `footer` or `any-page`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "required"
+            ],
+            "type": "object"
+          },
+          "CallError": {
+            "description": "Why a call failed.",
+            "properties": {
+              "code": {
+                "description": "A stable word for programs.",
+                "type": "string"
+              },
+              "kind": {
+                "$ref": "#/$defs/Failure",
+                "description": "What the caller does now."
+              },
+              "log": {
+                "description": "What happened, for the log. Never a secret, never shown to a person.",
+                "type": "string"
+              },
+              "person": {
+                "description": "The sentence a person may read, when the contract allows one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "wait_seconds": {
+                "description": "How many seconds to wait before the next try, when the other side said so.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "code",
+              "log"
+            ],
+            "type": "object"
+          },
+          "ContractRef": {
+            "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*@[1-9][0-9]*$",
+            "type": "string"
+          },
+          "Cost": {
+            "description": "What a listing costs, in one word.",
+            "oneOf": [
+              {
+                "const": "free",
+                "description": "Free.",
+                "type": "string"
+              },
+              {
+                "const": "freemium",
+                "description": "Free, with paid parts.",
+                "type": "string"
+              },
+              {
+                "const": "paid",
+                "description": "Paid.",
+                "type": "string"
+              },
+              {
+                "const": "unknown",
+                "description": "Not known.",
+                "type": "string"
+              }
+            ]
+          },
+          "DestinationKind": {
+            "description": "What kind of place a destination is. A label for people: behaviour follows [`Method`].",
+            "oneOf": [
+              {
+                "const": "curated-list",
+                "description": "A list on GitHub.",
+                "type": "string"
+              },
+              {
+                "const": "registry",
+                "description": "A registry with a publishing route.",
+                "type": "string"
+              },
+              {
+                "const": "directory",
+                "description": "A directory with a form.",
+                "type": "string"
+              },
+              {
+                "const": "launch-platform",
+                "description": "A launch site.",
+                "type": "string"
+              }
+            ]
+          },
+          "EarnedStep": {
+            "description": "Something the maker has to do on the site first.",
+            "properties": {
+              "count": {
+                "description": "How many.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "kind": {
+                "description": "`vote` or `karma`.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "count"
+            ],
+            "type": "object"
+          },
+          "EligibilityRule": {
+            "description": "A floor the destination publishes.",
+            "properties": {
+              "equals": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Expected"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The value must be this one."
+              },
+              "fact": {
+                "description": "What is compared, such as `repository.stars`.",
+                "type": "string"
+              },
+              "max": {
+                "description": "The largest value.",
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "min": {
+                "description": "The smallest value.",
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "present": {
+                "description": "The value must be there, or must not.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "reason": {
+                "description": "What a person reads when it is not met.",
+                "type": "string"
+              },
+              "route": {
+                "description": "The rule holds only for this route in: `free` or `paid`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "fact",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "EntryProfile": {
+            "description": "The words of a product an entry is made of.",
+            "properties": {
+              "description": {
+                "description": "The description.",
+                "type": "string"
+              },
+              "license": {
+                "description": "The licence.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "description": "The name.",
+                "type": "string"
+              },
+              "repositoryUrl": {
+                "description": "The repository.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "summary": {
+                "description": "The one-line summary.",
+                "type": "string"
+              },
+              "websiteUrl": {
+                "description": "The website.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "summary",
+              "description"
+            ],
+            "type": "object"
+          },
+          "EntryTemplate": {
+            "description": "The line of a Markdown list.",
+            "properties": {
+              "summaryMaxLength": {
+                "description": "The longest summary the list shows.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "template": {
+                "description": "The text of the item, without its bullet.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "template",
+              "summaryMaxLength"
+            ],
+            "type": "object"
+          },
+          "Expected": {
+            "anyOf": [
+              {
+                "description": "Yes or no.",
+                "type": "boolean"
+              },
+              {
+                "description": "A word.",
+                "type": "string"
+              }
+            ],
+            "description": "A value an eligibility rule compares with."
+          },
+          "Failure": {
+            "description": "What the caller does after a failure.",
+            "oneOf": [
+              {
+                "const": "retry",
+                "description": "Try again later. Never for an operation marked [`Resend::Never`].",
+                "type": "string"
+              },
+              {
+                "const": "permanent",
+                "description": "This call will never work.",
+                "type": "string"
+              },
+              {
+                "const": "halt",
+                "description": "Nothing with this account or this plugin will work until a person changes something.",
+                "type": "string"
+              }
+            ]
+          },
+          "FormField": {
+            "description": "A length limit of a field of a form.",
+            "properties": {
+              "max": {
+                "description": "The most characters.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "min": {
+                "description": "The fewest characters.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "name": {
+                "description": "Which field: `name`, `tagline`, `short`, `description`, `feature`, `story`, `priceText` or `message`.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          },
+          "FormPage": {
+            "description": "A web form.",
+            "properties": {
+              "botCheck": {
+                "description": "A bot check guards the form, so a person sends it.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "fields": {
+                "description": "The length limits the site publishes.",
+                "items": {
+                  "$ref": "#/$defs/FormField"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "host": {
+                "description": "The site of the form, when it lies on another site than the destination.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url": {
+                "description": "The page of the form.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "type": "object"
+          },
+          "GeneratedText": {
+            "description": "What the destination thinks of generated text.",
+            "oneOf": [
+              {
+                "const": "allowed",
+                "description": "Allowed.",
+                "type": "string"
+              },
+              {
+                "const": "disclose",
+                "description": "Allowed when it is said.",
+                "type": "string"
+              },
+              {
+                "const": "forbidden",
+                "description": "Refused.",
+                "type": "string"
+              }
+            ]
+          },
+          "Heard": {
+            "description": "A question with its answer.",
+            "properties": {
+              "answer": {
+                "$ref": "#/$defs/Result_of_AnyValue_or_CallError",
+                "description": "What came back."
+              },
+              "question": {
+                "$ref": "#/$defs/Question",
+                "description": "What the method asked."
+              }
+            },
+            "required": [
+              "question",
+              "answer"
+            ],
+            "type": "object"
+          },
+          "IssueTemplate": {
+            "description": "The text of an issue.",
+            "properties": {
+              "body": {
+                "description": "Its body.",
+                "type": "string"
+              },
+              "form": {
+                "description": "The issue form of the repository, a path.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "repository": {
+                "description": "`owner/name` on GitHub.",
+                "type": "string"
+              },
+              "title": {
+                "description": "Its title.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "repository",
+              "title",
+              "body"
+            ],
+            "type": "object"
+          },
+          "Launch": {
+            "description": "How a launch site gives its day.",
+            "properties": {
+              "cohort": {
+                "description": "`day` or `week`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "kind": {
+                "description": "`date` or `queue`.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          },
+          "Method": {
+            "description": "How a destination takes entries.",
+            "oneOf": [
+              {
+                "const": "github-pull-request",
+                "description": "A pull request on a GitHub repository.",
+                "type": "string"
+              },
+              {
+                "const": "github-issue",
+                "description": "An issue on a GitHub repository.",
+                "type": "string"
+              },
+              {
+                "const": "registry-api",
+                "description": "A registry with its own publishing route.",
+                "type": "string"
+              },
+              {
+                "const": "web-form",
+                "description": "A form on a site, sent by a person.",
+                "type": "string"
+              },
+              {
+                "const": "agent-api",
+                "description": "The site's own API, server for agents or skill file, called with the customer's own key.",
+                "type": "string"
+              },
+              {
+                "const": "none",
+                "description": "The destination finds products by itself.",
+                "type": "string"
+              }
+            ]
+          },
+          "OperationName": {
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "Operator": {
+            "description": "Who runs this site and others on the same template.",
+            "properties": {
+              "id": {
+                "description": "Its id, in kebab case.",
+                "type": "string"
+              },
+              "name": {
+                "description": "Its name.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "type": "object"
+          },
+          "Ordering": {
+            "description": "Where a new line goes in a list.",
+            "oneOf": [
+              {
+                "const": "alphabetical",
+                "description": "In the order of the letters.",
+                "type": "string"
+              },
+              {
+                "const": "append",
+                "description": "At the end.",
+                "type": "string"
+              }
+            ]
+          },
+          "Plan": {
+            "description": "A route in, with its price.",
+            "properties": {
+              "currency": {
+                "description": "`USD`, `EUR` or `GBP`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "from": {
+                "description": "The price is the lowest of several.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "linkKind": {
+                "description": "What the link to the product is worth on this plan.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "description": "Its name.",
+                "type": "string"
+              },
+              "period": {
+                "description": "`once`, `month`, `quarter` or `year`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "price": {
+                "description": "Its price.",
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          },
+          "Playbook": {
+            "description": "How one destination takes entries.",
+            "properties": {
+              "accepts": {
+                "description": "The kinds of product it takes.",
+                "items": {
+                  "$ref": "#/$defs/ProductKind"
+                },
+                "type": "array"
+              },
+              "agents": {
+                "description": "Ways for an agent to send the entry.",
+                "items": {
+                  "$ref": "#/$defs/AgentRoute"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "automation": {
+                "$ref": "#/$defs/Automation",
+                "description": "How much of sending Pinler may do."
+              },
+              "backlink": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Backlink"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "A badge or a link back it asks for."
+              },
+              "cost": {
+                "$ref": "#/$defs/Cost",
+                "default": "free",
+                "description": "What a listing costs."
+              },
+              "description": {
+                "description": "What it is.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "eligibility": {
+                "default": [],
+                "description": "The floors it publishes.",
+                "items": {
+                  "$ref": "#/$defs/EligibilityRule"
+                },
+                "type": "array"
+              },
+              "entry": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/EntryTemplate"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The line of a list."
+              },
+              "form": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/FormPage"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The form."
+              },
+              "id": {
+                "description": "`github:owner/name`, `registry:<name>`, `directory:<name>` or `platform:<name>`.",
+                "type": "string"
+              },
+              "issue": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/IssueTemplate"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The text of an issue."
+              },
+              "kind": {
+                "$ref": "#/$defs/DestinationKind",
+                "description": "What kind of place it is."
+              },
+              "launch": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Launch"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "How a launch site gives its day."
+              },
+              "linkKind": {
+                "description": "What the link to the product is worth: `followed`, `not-followed`, `sponsored` or `followed-if`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "method": {
+                "$ref": "#/$defs/Method",
+                "description": "How it takes entries."
+              },
+              "name": {
+                "description": "What people call it.",
+                "type": "string"
+              },
+              "operator": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Operator"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Who runs it and other sites like it."
+              },
+              "plans": {
+                "description": "The routes in with their prices.",
+                "items": {
+                  "$ref": "#/$defs/Plan"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "policy": {
+                "$ref": "#/$defs/Policy",
+                "description": "Its rules."
+              },
+              "pullRequest": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/PullRequestTemplate"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The text of a pull request."
+              },
+              "registry": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Registry"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Its registry API."
+              },
+              "requires": {
+                "default": [],
+                "description": "Other listings needed first.",
+                "items": {
+                  "$ref": "#/$defs/Requirement"
+                },
+                "type": "array"
+              },
+              "review": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Review"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The review time it publishes."
+              },
+              "revision": {
+                "description": "Rises with each change of the file.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "schemaVersion": {
+                "description": "Always 1.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "search": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Search"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Its own search."
+              },
+              "signIn": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/SignIn"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "How a person signs in."
+              },
+              "staleAfterDays": {
+                "default": 60,
+                "description": "After how many days a reading counts as old.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "steps": {
+                "description": "What the maker has to do first.",
+                "items": {
+                  "$ref": "#/$defs/EarnedStep"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "target": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Target"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The file an entry changes."
+              },
+              "throughput": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Throughput"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "How many pull requests it merged."
+              },
+              "topics": {
+                "description": "What it is about.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "url": {
+                "description": "Its page.",
+                "type": "string"
+              },
+              "verifiedAt": {
+                "description": "The day somebody last read its rules, or nothing.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "id",
+              "revision",
+              "kind",
+              "name",
+              "url",
+              "topics",
+              "accepts",
+              "method",
+              "automation",
+              "policy"
+            ],
+            "type": "object"
+          },
+          "Policy": {
+            "description": "The rules of the destination.",
+            "properties": {
+              "checklist": {
+                "default": [],
+                "description": "What a person has to do, one sentence each.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "generatedText": {
+                "$ref": "#/$defs/GeneratedText",
+                "description": "What it thinks of generated text."
+              },
+              "rulesUrl": {
+                "description": "The page of its rules.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "generatedText"
+            ],
+            "type": "object"
+          },
+          "ProductKind": {
+            "description": "What kind of product it is. Destinations say which kinds they take.",
+            "oneOf": [
+              {
+                "const": "mcp-server",
+                "description": "A server of the model context protocol.",
+                "type": "string"
+              },
+              {
+                "const": "ai-agent",
+                "description": "An agent.",
+                "type": "string"
+              },
+              {
+                "const": "library",
+                "description": "A library.",
+                "type": "string"
+              },
+              {
+                "const": "cli",
+                "description": "A command line tool.",
+                "type": "string"
+              },
+              {
+                "const": "developer-tool",
+                "description": "A tool for developers.",
+                "type": "string"
+              },
+              {
+                "const": "web-app",
+                "description": "An application in the browser.",
+                "type": "string"
+              },
+              {
+                "const": "saas",
+                "description": "A hosted service.",
+                "type": "string"
+              },
+              {
+                "const": "api",
+                "description": "An API.",
+                "type": "string"
+              },
+              {
+                "const": "dataset",
+                "description": "A dataset.",
+                "type": "string"
+              },
+              {
+                "const": "plugin",
+                "description": "A plugin of another program.",
+                "type": "string"
+              },
+              {
+                "const": "mobile-app",
+                "description": "An application for phones.",
+                "type": "string"
+              },
+              {
+                "const": "desktop-app",
+                "description": "An application for computers.",
+                "type": "string"
+              },
+              {
+                "const": "template",
+                "description": "A template.",
+                "type": "string"
+              },
+              {
+                "const": "other",
+                "description": "Anything else.",
+                "type": "string"
+              }
+            ]
+          },
+          "PullRequestTemplate": {
+            "description": "The text of a pull request.",
+            "properties": {
+              "body": {
+                "description": "Its body; `Adds <name>: <summary>` when left out.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "openLimitPerAuthor": {
+                "description": "How many open pull requests one author may have. No file uses it yet.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "title": {
+                "description": "Its title.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "type": "object"
+          },
+          "Question": {
+            "description": "One thing a method needs from outside.",
+            "oneOf": [
+              {
+                "description": "One operation of another contract, which the manifest of the plugin names under `uses`.",
+                "properties": {
+                  "contract": {
+                    "$ref": "#/$defs/ContractRef",
+                    "description": "The contract."
+                  },
+                  "input": {
+                    "description": "The input in its JSON form."
+                  },
+                  "kind": {
+                    "const": "call",
+                    "type": "string"
+                  },
+                  "operation": {
+                    "$ref": "#/$defs/OperationName",
+                    "description": "Its operation."
+                  }
+                },
+                "required": [
+                  "kind",
+                  "contract",
+                  "operation",
+                  "input"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "A public address to read. The manifest of the plugin names its host under `net.http`. The answer is a\n[`Fetched`].",
+                "properties": {
+                  "kind": {
+                    "const": "get",
+                    "type": "string"
+                  },
+                  "url": {
+                    "description": "The address.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "Registry": {
+            "description": "The registry API.",
+            "properties": {
+              "api": {
+                "description": "Always `mcp-registry`.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "api"
+            ],
+            "type": "object"
+          },
+          "Requirement": {
+            "description": "Another listing that is needed first.",
+            "properties": {
+              "destination": {
+                "description": "The destination.",
+                "type": "string"
+              },
+              "state": {
+                "description": "The state the entry there must have reached: `sent`, `accepted` or `listed`.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "destination",
+              "state"
+            ],
+            "type": "object"
+          },
+          "Result_of_AnyValue_or_CallError": {
+            "oneOf": [
+              {
+                "properties": {
+                  "Ok": true
+                },
+                "required": [
+                  "Ok"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "Err": {
+                    "$ref": "#/$defs/CallError"
+                  }
+                },
+                "required": [
+                  "Err"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "Review": {
+            "description": "The review time the destination publishes.",
+            "properties": {
+              "days": {
+                "description": "How many days.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "readAt": {
+                "description": "The day it was read.",
+                "type": "string"
+              },
+              "source": {
+                "description": "The page that says it.",
+                "type": "string"
+              },
+              "unit": {
+                "description": "`days` or `business-days`; left out, calendar days.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "days",
+              "source",
+              "readAt"
+            ],
+            "type": "object"
+          },
+          "Search": {
+            "description": "The destination's own search.",
+            "properties": {
+              "match": {
+                "description": "The text a result shows for the product, when results link only to the destination's own pages.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url": {
+                "description": "The address, with profile fields as `{{field|url}}`.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "type": "object"
+          },
+          "Sections": {
+            "description": "How a Markdown list is cut into sections.",
+            "oneOf": [
+              {
+                "const": "by-heading",
+                "description": "Under headings; the person picks one.",
+                "type": "string"
+              },
+              {
+                "const": "single",
+                "description": "One section, which the playbook names.",
+                "type": "string"
+              }
+            ]
+          },
+          "SignIn": {
+            "description": "How a person signs in on the site.",
+            "properties": {
+              "providers": {
+                "description": "The accounts the site takes.",
+                "items": {
+                  "type": "string"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "required": {
+                "description": "The form opens only after a sign-in.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "required"
+            ],
+            "type": "object"
+          },
+          "Target": {
+            "description": "The file an entry changes.",
+            "oneOf": [
+              {
+                "description": "One Markdown file with one line per product.",
+                "properties": {
+                  "file": {
+                    "description": "The file.",
+                    "type": "string"
+                  },
+                  "layout": {
+                    "const": "markdown-list",
+                    "type": "string"
+                  },
+                  "ordering": {
+                    "$ref": "#/$defs/Ordering",
+                    "description": "Where a new line goes."
+                  },
+                  "repository": {
+                    "description": "`owner/name` on GitHub.",
+                    "type": "string"
+                  },
+                  "section": {
+                    "description": "The one section of a list with one.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "sections": {
+                    "$ref": "#/$defs/Sections",
+                    "description": "How it is cut into sections."
+                  }
+                },
+                "required": [
+                  "layout",
+                  "repository",
+                  "file",
+                  "sections",
+                  "ordering"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "One file per product.",
+                "properties": {
+                  "content": {
+                    "description": "The template of its content.",
+                    "type": "string"
+                  },
+                  "layout": {
+                    "const": "file-per-entry",
+                    "type": "string"
+                  },
+                  "path": {
+                    "description": "The template of its path.",
+                    "type": "string"
+                  },
+                  "repository": {
+                    "description": "`owner/name` on GitHub.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "layout",
+                  "repository",
+                  "path",
+                  "content"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "Throughput": {
+            "description": "How many pull requests the list merged.",
+            "properties": {
+              "measuredAt": {
+                "description": "The day it was counted.",
+                "type": "string"
+              },
+              "mergedPullRequests90d": {
+                "description": "Merged in the last 90 days.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "openPullRequests": {
+                "description": "Open now.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "mergedPullRequests90d",
+              "measuredAt"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "The destination to read before an entry is placed.",
+        "properties": {
+          "approved": {
+            "description": "A person approved the entry before. What is there under the product's name may then be their own doing.",
+            "type": "boolean"
+          },
+          "heard": {
+            "default": [],
+            "description": "What was answered so far.",
+            "items": {
+              "$ref": "#/$defs/Heard"
+            },
+            "type": "array"
+          },
+          "playbook": {
+            "$ref": "#/$defs/Playbook",
+            "description": "The destination."
+          },
+          "product": {
+            "$ref": "#/$defs/EntryProfile",
+            "description": "The product."
+          },
+          "section": {
+            "description": "The section a person chose.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "playbook",
+          "product",
+          "approved"
+        ],
+        "title": "TargetAsked",
+        "type": "object"
+      },
+      "name": "read-target",
+      "output": {
+        "$defs": {
+          "ContractRef": {
+            "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*@[1-9][0-9]*$",
+            "type": "string"
+          },
+          "EarlierPull": {
+            "description": "An earlier pull request that names the product.",
+            "properties": {
+              "merged": {
+                "description": "Whether it was merged.",
+                "type": "boolean"
+              },
+              "state": {
+                "description": "`open` or `closed`.",
+                "type": "string"
+              },
+              "title": {
+                "description": "Its title.",
+                "type": "string"
+              },
+              "url": {
+                "description": "Its address.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url",
+              "state",
+              "merged",
+              "title"
+            ],
+            "type": "object"
+          },
+          "OperationName": {
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "Question": {
+            "description": "One thing a method needs from outside.",
+            "oneOf": [
+              {
+                "description": "One operation of another contract, which the manifest of the plugin names under `uses`.",
+                "properties": {
+                  "contract": {
+                    "$ref": "#/$defs/ContractRef",
+                    "description": "The contract."
+                  },
+                  "input": {
+                    "description": "The input in its JSON form."
+                  },
+                  "kind": {
+                    "const": "call",
+                    "type": "string"
+                  },
+                  "operation": {
+                    "$ref": "#/$defs/OperationName",
+                    "description": "Its operation."
+                  }
+                },
+                "required": [
+                  "kind",
+                  "contract",
+                  "operation",
+                  "input"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "A public address to read. The manifest of the plugin names its host under `net.http`. The answer is a\n[`Fetched`].",
+                "properties": {
+                  "kind": {
+                    "const": "get",
+                    "type": "string"
+                  },
+                  "url": {
+                    "description": "The address.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "TargetFile": {
+            "description": "A file as GitHub gave it.",
+            "properties": {
+              "branch": {
+                "description": "The branch it was read from.",
+                "type": "string"
+              },
+              "content": {
+                "description": "Its text.",
+                "type": "string"
+              },
+              "sha": {
+                "description": "The commit.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "branch",
+              "sha",
+              "content"
+            ],
+            "type": "object"
+          },
+          "TargetRead": {
+            "description": "What is there now.",
+            "properties": {
+              "earlier": {
+                "description": "Earlier pull requests that name the product. None when the host could not say, or nobody asks it.",
+                "items": {
+                  "$ref": "#/$defs/EarlierPull"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "exists": {
+                "description": "Whether the product is there already, under its own file or name.",
+                "type": "boolean"
+              },
+              "file": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/TargetFile"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The list with its branch and commit, or only those two where every entry has its own file."
+              },
+              "linkedLists": {
+                "description": "The other lists the list links to.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "exists",
+              "linkedLists"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What a method gives back for a task.",
+        "oneOf": [
+          {
+            "description": "It needs this answered first.",
+            "properties": {
+              "step": {
+                "const": "ask",
+                "type": "string"
+              },
+              "value": {
+                "$ref": "#/$defs/Question"
+              }
+            },
+            "required": [
+              "step",
+              "value"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "It is done.",
+            "properties": {
+              "step": {
+                "const": "done",
+                "type": "string"
+              },
+              "value": {
+                "$ref": "#/$defs/TargetRead"
+              }
+            },
+            "required": [
+              "step",
+              "value"
+            ],
+            "type": "object"
+          }
+        ],
+        "title": "Step"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "AgentEntry": {
+            "description": "The routes for an agent, on an entry for a destination that offers them.",
+            "properties": {
+              "routes": {
+                "description": "The routes, as the playbook names them: `rest`, `mcp` or `skill`, with their pages.",
+                "items": {
+                  "$ref": "#/$defs/AgentRouteEntry"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "routes"
+            ],
+            "type": "object"
+          },
+          "AgentRouteEntry": {
+            "description": "One route for an agent.",
+            "properties": {
+              "docs": {
+                "description": "The page that describes it.",
+                "type": "string"
+              },
+              "draftOnly": {
+                "description": "The route makes a draft the person confirms on the site.",
+                "type": "boolean"
+              },
+              "kind": {
+                "description": "`rest`, `mcp` or `skill`.",
+                "type": "string"
+              },
+              "url": {
+                "description": "The endpoint, or nothing.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "docs",
+              "draftOnly"
+            ],
+            "type": "object"
+          },
+          "Automation": {
+            "description": "How much of sending Pinler may do.",
+            "oneOf": [
+              {
+                "const": "automatic",
+                "description": "Pinler may send after the person approved the exact content.",
+                "type": "string"
+              },
+              {
+                "const": "prepared",
+                "description": "Pinler prepares the entry and the person sends it.",
+                "type": "string"
+              },
+              {
+                "const": "closed",
+                "description": "The destination takes nothing now.",
+                "type": "string"
+              }
+            ]
+          },
+          "Base": {
+            "description": "The branch and commit a change was made against.",
+            "properties": {
+              "branch": {
+                "description": "The branch.",
+                "type": "string"
+              },
+              "sha": {
+                "description": "The commit.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "branch",
+              "sha"
+            ],
+            "type": "object"
+          },
+          "FormAddress": {
+            "description": "A form.",
+            "properties": {
+              "fields": {
+                "description": "The fields whose length the site publishes, each with the words for it. Left out when the site publishes none,\nso earlier drafts keep their hash.",
+                "items": {
+                  "$ref": "#/$defs/FormText"
+                },
+                "type": "array"
+              },
+              "url": {
+                "description": "The page of the form.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "type": "object"
+          },
+          "FormText": {
+            "description": "A field of a form with the words a person pastes into it.",
+            "properties": {
+              "max": {
+                "description": "The most characters the site takes.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "min": {
+                "description": "The fewest characters the site takes.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "name": {
+                "description": "Which field: `name`, `tagline`, `short`, `description`, `feature`, `story`, `priceText` or `message`.",
+                "type": "string"
+              },
+              "text": {
+                "description": "The words for it, or nothing when the person writes them on the form.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          },
+          "IssueText": {
+            "description": "The text of an issue.",
+            "properties": {
+              "body": {
+                "description": "Its body.",
+                "type": "string"
+              },
+              "form": {
+                "description": "The issue form, a path, or nothing.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "repository": {
+                "description": "`owner/name` on GitHub.",
+                "type": "string"
+              },
+              "title": {
+                "description": "Its title.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "repository",
+              "title",
+              "body"
+            ],
+            "type": "object"
+          },
+          "Method": {
+            "description": "How a destination takes entries.",
+            "oneOf": [
+              {
+                "const": "github-pull-request",
+                "description": "A pull request on a GitHub repository.",
+                "type": "string"
+              },
+              {
+                "const": "github-issue",
+                "description": "An issue on a GitHub repository.",
+                "type": "string"
+              },
+              {
+                "const": "registry-api",
+                "description": "A registry with its own publishing route.",
+                "type": "string"
+              },
+              {
+                "const": "web-form",
+                "description": "A form on a site, sent by a person.",
+                "type": "string"
+              },
+              {
+                "const": "agent-api",
+                "description": "The site's own API, server for agents or skill file, called with the customer's own key.",
+                "type": "string"
+              },
+              {
+                "const": "none",
+                "description": "The destination finds products by itself.",
+                "type": "string"
+              }
+            ]
+          },
+          "PreparedChange": {
+            "description": "What a person approves.",
+            "properties": {
+              "after": {
+                "description": "The line after it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "agent": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AgentEntry"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Only on an entry for a destination with routes for agents."
+              },
+              "automation": {
+                "$ref": "#/$defs/Automation",
+                "description": "How much of sending Pinler may do, a stale playbook counted."
+              },
+              "base": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Base"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The branch and commit of the list as it was read."
+              },
+              "before": {
+                "description": "The line before it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "branch": {
+                "description": "The branch of the pull request.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "checklist": {
+                "description": "What the person checks before sending.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "content": {
+                "description": "The content of the entry's own file, or of `server.json`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "description": "The description written for this destination's form alone. Left out when the profile's is used.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "destinationId": {
+                "description": "The destination.",
+                "type": "string"
+              },
+              "destinationRevision": {
+                "description": "The revision of its playbook.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "entry": {
+                "description": "The line, the description or the summary.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "file": {
+                "description": "The file it changes.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "form": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/FormAddress"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The form."
+              },
+              "issue": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/IssueText"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The text of the issue."
+              },
+              "line": {
+                "description": "The number of the new line.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "$ref": "#/$defs/Method",
+                "description": "How it takes entries."
+              },
+              "pullRequest": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/PullRequestText"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The text of the pull request."
+              },
+              "registry": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/RegistryEntry"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Only on an entry for a registry with its own publishing route."
+              },
+              "repository": {
+                "description": "The repository of the target, or nothing.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "section": {
+                "description": "The section it goes in.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "summary": {
+                "description": "The summary written for this destination alone. Left out when the profile's is used, so earlier drafts keep their\nhash.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "destinationId",
+              "destinationRevision",
+              "method",
+              "automation",
+              "checklist"
+            ],
+            "type": "object"
+          },
+          "PullRequestText": {
+            "description": "The text of a pull request.",
+            "properties": {
+              "body": {
+                "description": "Its body.",
+                "type": "string"
+              },
+              "title": {
+                "description": "Its title.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "body"
+            ],
+            "type": "object"
+          },
+          "RegistryEntry": {
+            "description": "The registry an entry is published to.",
+            "properties": {
+              "api": {
+                "description": "Always `mcp-registry`.",
+                "type": "string"
+              },
+              "name": {
+                "description": "The name of the server there.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "api",
+              "name"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "An address a person brought back.",
+        "properties": {
+          "change": {
+            "$ref": "#/$defs/PreparedChange",
+            "description": "The approved entry."
+          },
+          "site": {
+            "description": "The destination's own site.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "description": "The address.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "change",
+          "url"
+        ],
+        "title": "ReceiptAsked",
+        "type": "object"
+      },
+      "name": "receipt",
+      "output": {
+        "$defs": {
+          "Receipt": {
+            "description": "What an address a person brought back is, or what a send opened.",
+            "properties": {
+              "kind": {
+                "description": "`pull-request`, `issue`, `form` or `listing`.",
+                "type": "string"
+              },
+              "number": {
+                "description": "The number of a pull request or an issue.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "url": {
+                "description": "The address, as Pinler keeps it.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "url"
+            ],
+            "type": "object"
+          },
+          "Refused": {
+            "description": "Why something is not taken, in a sentence a person reads.",
+            "properties": {
+              "sentence": {
+                "description": "The sentence. It says what to give instead.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "sentence"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "oneOf": [
+          {
+            "properties": {
+              "Ok": {
+                "$ref": "#/$defs/Receipt"
+              }
+            },
+            "required": [
+              "Ok"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "Err": {
+                "$ref": "#/$defs/Refused"
+              }
+            },
+            "required": [
+              "Err"
+            ],
+            "type": "object"
+          }
+        ],
+        "title": "Result_of_Receipt_or_Refused"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "AgentEntry": {
+            "description": "The routes for an agent, on an entry for a destination that offers them.",
+            "properties": {
+              "routes": {
+                "description": "The routes, as the playbook names them: `rest`, `mcp` or `skill`, with their pages.",
+                "items": {
+                  "$ref": "#/$defs/AgentRouteEntry"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "routes"
+            ],
+            "type": "object"
+          },
+          "AgentRouteEntry": {
+            "description": "One route for an agent.",
+            "properties": {
+              "docs": {
+                "description": "The page that describes it.",
+                "type": "string"
+              },
+              "draftOnly": {
+                "description": "The route makes a draft the person confirms on the site.",
+                "type": "boolean"
+              },
+              "kind": {
+                "description": "`rest`, `mcp` or `skill`.",
+                "type": "string"
+              },
+              "url": {
+                "description": "The endpoint, or nothing.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "docs",
+              "draftOnly"
+            ],
+            "type": "object"
+          },
+          "Automation": {
+            "description": "How much of sending Pinler may do.",
+            "oneOf": [
+              {
+                "const": "automatic",
+                "description": "Pinler may send after the person approved the exact content.",
+                "type": "string"
+              },
+              {
+                "const": "prepared",
+                "description": "Pinler prepares the entry and the person sends it.",
+                "type": "string"
+              },
+              {
+                "const": "closed",
+                "description": "The destination takes nothing now.",
+                "type": "string"
+              }
+            ]
+          },
+          "Base": {
+            "description": "The branch and commit a change was made against.",
+            "properties": {
+              "branch": {
+                "description": "The branch.",
+                "type": "string"
+              },
+              "sha": {
+                "description": "The commit.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "branch",
+              "sha"
+            ],
+            "type": "object"
+          },
+          "FormAddress": {
+            "description": "A form.",
+            "properties": {
+              "fields": {
+                "description": "The fields whose length the site publishes, each with the words for it. Left out when the site publishes none,\nso earlier drafts keep their hash.",
+                "items": {
+                  "$ref": "#/$defs/FormText"
+                },
+                "type": "array"
+              },
+              "url": {
+                "description": "The page of the form.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "type": "object"
+          },
+          "FormText": {
+            "description": "A field of a form with the words a person pastes into it.",
+            "properties": {
+              "max": {
+                "description": "The most characters the site takes.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "min": {
+                "description": "The fewest characters the site takes.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "name": {
+                "description": "Which field: `name`, `tagline`, `short`, `description`, `feature`, `story`, `priceText` or `message`.",
+                "type": "string"
+              },
+              "text": {
+                "description": "The words for it, or nothing when the person writes them on the form.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          },
+          "IssueText": {
+            "description": "The text of an issue.",
+            "properties": {
+              "body": {
+                "description": "Its body.",
+                "type": "string"
+              },
+              "form": {
+                "description": "The issue form, a path, or nothing.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "repository": {
+                "description": "`owner/name` on GitHub.",
+                "type": "string"
+              },
+              "title": {
+                "description": "Its title.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "repository",
+              "title",
+              "body"
+            ],
+            "type": "object"
+          },
+          "Method": {
+            "description": "How a destination takes entries.",
+            "oneOf": [
+              {
+                "const": "github-pull-request",
+                "description": "A pull request on a GitHub repository.",
+                "type": "string"
+              },
+              {
+                "const": "github-issue",
+                "description": "An issue on a GitHub repository.",
+                "type": "string"
+              },
+              {
+                "const": "registry-api",
+                "description": "A registry with its own publishing route.",
+                "type": "string"
+              },
+              {
+                "const": "web-form",
+                "description": "A form on a site, sent by a person.",
+                "type": "string"
+              },
+              {
+                "const": "agent-api",
+                "description": "The site's own API, server for agents or skill file, called with the customer's own key.",
+                "type": "string"
+              },
+              {
+                "const": "none",
+                "description": "The destination finds products by itself.",
+                "type": "string"
+              }
+            ]
+          },
+          "PreparedChange": {
+            "description": "What a person approves.",
+            "properties": {
+              "after": {
+                "description": "The line after it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "agent": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AgentEntry"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Only on an entry for a destination with routes for agents."
+              },
+              "automation": {
+                "$ref": "#/$defs/Automation",
+                "description": "How much of sending Pinler may do, a stale playbook counted."
+              },
+              "base": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Base"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The branch and commit of the list as it was read."
+              },
+              "before": {
+                "description": "The line before it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "branch": {
+                "description": "The branch of the pull request.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "checklist": {
+                "description": "What the person checks before sending.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "content": {
+                "description": "The content of the entry's own file, or of `server.json`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "description": "The description written for this destination's form alone. Left out when the profile's is used.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "destinationId": {
+                "description": "The destination.",
+                "type": "string"
+              },
+              "destinationRevision": {
+                "description": "The revision of its playbook.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "entry": {
+                "description": "The line, the description or the summary.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "file": {
+                "description": "The file it changes.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "form": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/FormAddress"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The form."
+              },
+              "issue": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/IssueText"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The text of the issue."
+              },
+              "line": {
+                "description": "The number of the new line.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "$ref": "#/$defs/Method",
+                "description": "How it takes entries."
+              },
+              "pullRequest": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/PullRequestText"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The text of the pull request."
+              },
+              "registry": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/RegistryEntry"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Only on an entry for a registry with its own publishing route."
+              },
+              "repository": {
+                "description": "The repository of the target, or nothing.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "section": {
+                "description": "The section it goes in.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "summary": {
+                "description": "The summary written for this destination alone. Left out when the profile's is used, so earlier drafts keep their\nhash.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "destinationId",
+              "destinationRevision",
+              "method",
+              "automation",
+              "checklist"
+            ],
+            "type": "object"
+          },
+          "PullRequestText": {
+            "description": "The text of a pull request.",
+            "properties": {
+              "body": {
+                "description": "Its body.",
+                "type": "string"
+              },
+              "title": {
+                "description": "Its title.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "body"
+            ],
+            "type": "object"
+          },
+          "RegistryEntry": {
+            "description": "The registry an entry is published to.",
+            "properties": {
+              "api": {
+                "description": "Always `mcp-registry`.",
+                "type": "string"
+              },
+              "name": {
+                "description": "The name of the server there.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "api",
+              "name"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "An approved entry to hand over.",
+        "properties": {
+          "change": {
+            "$ref": "#/$defs/PreparedChange",
+            "description": "The approved entry."
+          }
+        },
+        "required": [
+          "change"
+        ],
+        "title": "HandoffAsked",
+        "type": "object"
+      },
+      "name": "handoff",
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "How the entry goes out by hand.",
+        "properties": {
+          "link": {
+            "description": "The page where a person does it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "steps": {
+            "description": "What the person's own agent does, step by step.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "steps"
+        ],
+        "title": "Handoff",
+        "type": "object"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "AgentEntry": {
+            "description": "The routes for an agent, on an entry for a destination that offers them.",
+            "properties": {
+              "routes": {
+                "description": "The routes, as the playbook names them: `rest`, `mcp` or `skill`, with their pages.",
+                "items": {
+                  "$ref": "#/$defs/AgentRouteEntry"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "routes"
+            ],
+            "type": "object"
+          },
+          "AgentRouteEntry": {
+            "description": "One route for an agent.",
+            "properties": {
+              "docs": {
+                "description": "The page that describes it.",
+                "type": "string"
+              },
+              "draftOnly": {
+                "description": "The route makes a draft the person confirms on the site.",
+                "type": "boolean"
+              },
+              "kind": {
+                "description": "`rest`, `mcp` or `skill`.",
+                "type": "string"
+              },
+              "url": {
+                "description": "The endpoint, or nothing.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "docs",
+              "draftOnly"
+            ],
+            "type": "object"
+          },
+          "Automation": {
+            "description": "How much of sending Pinler may do.",
+            "oneOf": [
+              {
+                "const": "automatic",
+                "description": "Pinler may send after the person approved the exact content.",
+                "type": "string"
+              },
+              {
+                "const": "prepared",
+                "description": "Pinler prepares the entry and the person sends it.",
+                "type": "string"
+              },
+              {
+                "const": "closed",
+                "description": "The destination takes nothing now.",
+                "type": "string"
+              }
+            ]
+          },
+          "Base": {
+            "description": "The branch and commit a change was made against.",
+            "properties": {
+              "branch": {
+                "description": "The branch.",
+                "type": "string"
+              },
+              "sha": {
+                "description": "The commit.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "branch",
+              "sha"
+            ],
+            "type": "object"
+          },
+          "CallError": {
+            "description": "Why a call failed.",
+            "properties": {
+              "code": {
+                "description": "A stable word for programs.",
+                "type": "string"
+              },
+              "kind": {
+                "$ref": "#/$defs/Failure",
+                "description": "What the caller does now."
+              },
+              "log": {
+                "description": "What happened, for the log. Never a secret, never shown to a person.",
+                "type": "string"
+              },
+              "person": {
+                "description": "The sentence a person may read, when the contract allows one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "wait_seconds": {
+                "description": "How many seconds to wait before the next try, when the other side said so.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "code",
+              "log"
+            ],
+            "type": "object"
+          },
+          "ContractRef": {
+            "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*@[1-9][0-9]*$",
+            "type": "string"
+          },
+          "Failure": {
+            "description": "What the caller does after a failure.",
+            "oneOf": [
+              {
+                "const": "retry",
+                "description": "Try again later. Never for an operation marked [`Resend::Never`].",
+                "type": "string"
+              },
+              {
+                "const": "permanent",
+                "description": "This call will never work.",
+                "type": "string"
+              },
+              {
+                "const": "halt",
+                "description": "Nothing with this account or this plugin will work until a person changes something.",
+                "type": "string"
+              }
+            ]
+          },
+          "FileOver": {
+            "description": "The file a change writes, with the text it was placed in.",
+            "properties": {
+              "content": {
+                "description": "The new text.",
+                "type": "string"
+              },
+              "original": {
+                "description": "The text it replaces, as it was read for the approved entry. None for a new file.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "path": {
+                "description": "The path.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "content"
+            ],
+            "type": "object"
+          },
+          "FormAddress": {
+            "description": "A form.",
+            "properties": {
+              "fields": {
+                "description": "The fields whose length the site publishes, each with the words for it. Left out when the site publishes none,\nso earlier drafts keep their hash.",
+                "items": {
+                  "$ref": "#/$defs/FormText"
+                },
+                "type": "array"
+              },
+              "url": {
+                "description": "The page of the form.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "type": "object"
+          },
+          "FormText": {
+            "description": "A field of a form with the words a person pastes into it.",
+            "properties": {
+              "max": {
+                "description": "The most characters the site takes.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "min": {
+                "description": "The fewest characters the site takes.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "name": {
+                "description": "Which field: `name`, `tagline`, `short`, `description`, `feature`, `story`, `priceText` or `message`.",
+                "type": "string"
+              },
+              "text": {
+                "description": "The words for it, or nothing when the person writes them on the form.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          },
+          "Heard": {
+            "description": "A question with its answer.",
+            "properties": {
+              "answer": {
+                "$ref": "#/$defs/Result_of_AnyValue_or_CallError",
+                "description": "What came back."
+              },
+              "question": {
+                "$ref": "#/$defs/Question",
+                "description": "What the method asked."
+              }
+            },
+            "required": [
+              "question",
+              "answer"
+            ],
+            "type": "object"
+          },
+          "IssueText": {
+            "description": "The text of an issue.",
+            "properties": {
+              "body": {
+                "description": "Its body.",
+                "type": "string"
+              },
+              "form": {
+                "description": "The issue form, a path, or nothing.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "repository": {
+                "description": "`owner/name` on GitHub.",
+                "type": "string"
+              },
+              "title": {
+                "description": "Its title.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "repository",
+              "title",
+              "body"
+            ],
+            "type": "object"
+          },
+          "Method": {
+            "description": "How a destination takes entries.",
+            "oneOf": [
+              {
+                "const": "github-pull-request",
+                "description": "A pull request on a GitHub repository.",
+                "type": "string"
+              },
+              {
+                "const": "github-issue",
+                "description": "An issue on a GitHub repository.",
+                "type": "string"
+              },
+              {
+                "const": "registry-api",
+                "description": "A registry with its own publishing route.",
+                "type": "string"
+              },
+              {
+                "const": "web-form",
+                "description": "A form on a site, sent by a person.",
+                "type": "string"
+              },
+              {
+                "const": "agent-api",
+                "description": "The site's own API, server for agents or skill file, called with the customer's own key.",
+                "type": "string"
+              },
+              {
+                "const": "none",
+                "description": "The destination finds products by itself.",
+                "type": "string"
+              }
+            ]
+          },
+          "OperationName": {
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "PreparedChange": {
+            "description": "What a person approves.",
+            "properties": {
+              "after": {
+                "description": "The line after it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "agent": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AgentEntry"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Only on an entry for a destination with routes for agents."
+              },
+              "automation": {
+                "$ref": "#/$defs/Automation",
+                "description": "How much of sending Pinler may do, a stale playbook counted."
+              },
+              "base": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Base"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The branch and commit of the list as it was read."
+              },
+              "before": {
+                "description": "The line before it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "branch": {
+                "description": "The branch of the pull request.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "checklist": {
+                "description": "What the person checks before sending.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "content": {
+                "description": "The content of the entry's own file, or of `server.json`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "description": "The description written for this destination's form alone. Left out when the profile's is used.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "destinationId": {
+                "description": "The destination.",
+                "type": "string"
+              },
+              "destinationRevision": {
+                "description": "The revision of its playbook.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "entry": {
+                "description": "The line, the description or the summary.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "file": {
+                "description": "The file it changes.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "form": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/FormAddress"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The form."
+              },
+              "issue": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/IssueText"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The text of the issue."
+              },
+              "line": {
+                "description": "The number of the new line.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "$ref": "#/$defs/Method",
+                "description": "How it takes entries."
+              },
+              "pullRequest": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/PullRequestText"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The text of the pull request."
+              },
+              "registry": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/RegistryEntry"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Only on an entry for a registry with its own publishing route."
+              },
+              "repository": {
+                "description": "The repository of the target, or nothing.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "section": {
+                "description": "The section it goes in.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "summary": {
+                "description": "The summary written for this destination alone. Left out when the profile's is used, so earlier drafts keep their\nhash.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "destinationId",
+              "destinationRevision",
+              "method",
+              "automation",
+              "checklist"
+            ],
+            "type": "object"
+          },
+          "PullRequestText": {
+            "description": "The text of a pull request.",
+            "properties": {
+              "body": {
+                "description": "Its body.",
+                "type": "string"
+              },
+              "title": {
+                "description": "Its title.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "body"
+            ],
+            "type": "object"
+          },
+          "Question": {
+            "description": "One thing a method needs from outside.",
+            "oneOf": [
+              {
+                "description": "One operation of another contract, which the manifest of the plugin names under `uses`.",
+                "properties": {
+                  "contract": {
+                    "$ref": "#/$defs/ContractRef",
+                    "description": "The contract."
+                  },
+                  "input": {
+                    "description": "The input in its JSON form."
+                  },
+                  "kind": {
+                    "const": "call",
+                    "type": "string"
+                  },
+                  "operation": {
+                    "$ref": "#/$defs/OperationName",
+                    "description": "Its operation."
+                  }
+                },
+                "required": [
+                  "kind",
+                  "contract",
+                  "operation",
+                  "input"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "A public address to read. The manifest of the plugin names its host under `net.http`. The answer is a\n[`Fetched`].",
+                "properties": {
+                  "kind": {
+                    "const": "get",
+                    "type": "string"
+                  },
+                  "url": {
+                    "description": "The address.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "RegistryEntry": {
+            "description": "The registry an entry is published to.",
+            "properties": {
+              "api": {
+                "description": "Always `mcp-registry`.",
+                "type": "string"
+              },
+              "name": {
+                "description": "The name of the server there.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "api",
+              "name"
+            ],
+            "type": "object"
+          },
+          "Result_of_AnyValue_or_CallError": {
+            "oneOf": [
+              {
+                "properties": {
+                  "Ok": true
+                },
+                "required": [
+                  "Ok"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "Err": {
+                    "$ref": "#/$defs/CallError"
+                  }
+                },
+                "required": [
+                  "Err"
+                ],
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "An approved entry to send, or to look for after an earlier try.",
+        "properties": {
+          "branch": {
+            "description": "The branch of this send. Every entry has its own, so an earlier entry never answers for this one.",
+            "type": "string"
+          },
+          "change": {
+            "$ref": "#/$defs/PreparedChange",
+            "description": "The approved entry."
+          },
+          "file": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FileOver"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The file to write. None when the entry has none, or when the entry is only looked for."
+          },
+          "heard": {
+            "default": [],
+            "description": "What was answered so far.",
+            "items": {
+              "$ref": "#/$defs/Heard"
+            },
+            "type": "array"
+          },
+          "login": {
+            "description": "The account that sends.",
+            "type": "string"
+          },
+          "requestedAt": {
+            "description": "When the person asked for it, in RFC 3339.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "change",
+          "branch",
+          "login",
+          "requestedAt"
+        ],
+        "title": "SendAsked",
+        "type": "object"
+      },
+      "name": "find-sent",
+      "output": {
+        "$defs": {
+          "ContractRef": {
+            "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*@[1-9][0-9]*$",
+            "type": "string"
+          },
+          "OperationName": {
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "Question": {
+            "description": "One thing a method needs from outside.",
+            "oneOf": [
+              {
+                "description": "One operation of another contract, which the manifest of the plugin names under `uses`.",
+                "properties": {
+                  "contract": {
+                    "$ref": "#/$defs/ContractRef",
+                    "description": "The contract."
+                  },
+                  "input": {
+                    "description": "The input in its JSON form."
+                  },
+                  "kind": {
+                    "const": "call",
+                    "type": "string"
+                  },
+                  "operation": {
+                    "$ref": "#/$defs/OperationName",
+                    "description": "Its operation."
+                  }
+                },
+                "required": [
+                  "kind",
+                  "contract",
+                  "operation",
+                  "input"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "A public address to read. The manifest of the plugin names its host under `net.http`. The answer is a\n[`Fetched`].",
+                "properties": {
+                  "kind": {
+                    "const": "get",
+                    "type": "string"
+                  },
+                  "url": {
+                    "description": "The address.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "Receipt": {
+            "description": "What an address a person brought back is, or what a send opened.",
+            "properties": {
+              "kind": {
+                "description": "`pull-request`, `issue`, `form` or `listing`.",
+                "type": "string"
+              },
+              "number": {
+                "description": "The number of a pull request or an issue.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "url": {
+                "description": "The address, as Pinler keeps it.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "url"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What a method gives back for a task.",
+        "oneOf": [
+          {
+            "description": "It needs this answered first.",
+            "properties": {
+              "step": {
+                "const": "ask",
+                "type": "string"
+              },
+              "value": {
+                "$ref": "#/$defs/Question"
+              }
+            },
+            "required": [
+              "step",
+              "value"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "It is done.",
+            "properties": {
+              "step": {
+                "const": "done",
+                "type": "string"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Receipt"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "step",
+              "value"
+            ],
+            "type": "object"
+          }
+        ],
+        "title": "Step"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "AgentEntry": {
+            "description": "The routes for an agent, on an entry for a destination that offers them.",
+            "properties": {
+              "routes": {
+                "description": "The routes, as the playbook names them: `rest`, `mcp` or `skill`, with their pages.",
+                "items": {
+                  "$ref": "#/$defs/AgentRouteEntry"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "routes"
+            ],
+            "type": "object"
+          },
+          "AgentRouteEntry": {
+            "description": "One route for an agent.",
+            "properties": {
+              "docs": {
+                "description": "The page that describes it.",
+                "type": "string"
+              },
+              "draftOnly": {
+                "description": "The route makes a draft the person confirms on the site.",
+                "type": "boolean"
+              },
+              "kind": {
+                "description": "`rest`, `mcp` or `skill`.",
+                "type": "string"
+              },
+              "url": {
+                "description": "The endpoint, or nothing.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "docs",
+              "draftOnly"
+            ],
+            "type": "object"
+          },
+          "Automation": {
+            "description": "How much of sending Pinler may do.",
+            "oneOf": [
+              {
+                "const": "automatic",
+                "description": "Pinler may send after the person approved the exact content.",
+                "type": "string"
+              },
+              {
+                "const": "prepared",
+                "description": "Pinler prepares the entry and the person sends it.",
+                "type": "string"
+              },
+              {
+                "const": "closed",
+                "description": "The destination takes nothing now.",
+                "type": "string"
+              }
+            ]
+          },
+          "Base": {
+            "description": "The branch and commit a change was made against.",
+            "properties": {
+              "branch": {
+                "description": "The branch.",
+                "type": "string"
+              },
+              "sha": {
+                "description": "The commit.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "branch",
+              "sha"
+            ],
+            "type": "object"
+          },
+          "CallError": {
+            "description": "Why a call failed.",
+            "properties": {
+              "code": {
+                "description": "A stable word for programs.",
+                "type": "string"
+              },
+              "kind": {
+                "$ref": "#/$defs/Failure",
+                "description": "What the caller does now."
+              },
+              "log": {
+                "description": "What happened, for the log. Never a secret, never shown to a person.",
+                "type": "string"
+              },
+              "person": {
+                "description": "The sentence a person may read, when the contract allows one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "wait_seconds": {
+                "description": "How many seconds to wait before the next try, when the other side said so.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "code",
+              "log"
+            ],
+            "type": "object"
+          },
+          "ContractRef": {
+            "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*@[1-9][0-9]*$",
+            "type": "string"
+          },
+          "Failure": {
+            "description": "What the caller does after a failure.",
+            "oneOf": [
+              {
+                "const": "retry",
+                "description": "Try again later. Never for an operation marked [`Resend::Never`].",
+                "type": "string"
+              },
+              {
+                "const": "permanent",
+                "description": "This call will never work.",
+                "type": "string"
+              },
+              {
+                "const": "halt",
+                "description": "Nothing with this account or this plugin will work until a person changes something.",
+                "type": "string"
+              }
+            ]
+          },
+          "FileOver": {
+            "description": "The file a change writes, with the text it was placed in.",
+            "properties": {
+              "content": {
+                "description": "The new text.",
+                "type": "string"
+              },
+              "original": {
+                "description": "The text it replaces, as it was read for the approved entry. None for a new file.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "path": {
+                "description": "The path.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "content"
+            ],
+            "type": "object"
+          },
+          "FormAddress": {
+            "description": "A form.",
+            "properties": {
+              "fields": {
+                "description": "The fields whose length the site publishes, each with the words for it. Left out when the site publishes none,\nso earlier drafts keep their hash.",
+                "items": {
+                  "$ref": "#/$defs/FormText"
+                },
+                "type": "array"
+              },
+              "url": {
+                "description": "The page of the form.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "type": "object"
+          },
+          "FormText": {
+            "description": "A field of a form with the words a person pastes into it.",
+            "properties": {
+              "max": {
+                "description": "The most characters the site takes.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "min": {
+                "description": "The fewest characters the site takes.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "name": {
+                "description": "Which field: `name`, `tagline`, `short`, `description`, `feature`, `story`, `priceText` or `message`.",
+                "type": "string"
+              },
+              "text": {
+                "description": "The words for it, or nothing when the person writes them on the form.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          },
+          "Heard": {
+            "description": "A question with its answer.",
+            "properties": {
+              "answer": {
+                "$ref": "#/$defs/Result_of_AnyValue_or_CallError",
+                "description": "What came back."
+              },
+              "question": {
+                "$ref": "#/$defs/Question",
+                "description": "What the method asked."
+              }
+            },
+            "required": [
+              "question",
+              "answer"
+            ],
+            "type": "object"
+          },
+          "IssueText": {
+            "description": "The text of an issue.",
+            "properties": {
+              "body": {
+                "description": "Its body.",
+                "type": "string"
+              },
+              "form": {
+                "description": "The issue form, a path, or nothing.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "repository": {
+                "description": "`owner/name` on GitHub.",
+                "type": "string"
+              },
+              "title": {
+                "description": "Its title.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "repository",
+              "title",
+              "body"
+            ],
+            "type": "object"
+          },
+          "Method": {
+            "description": "How a destination takes entries.",
+            "oneOf": [
+              {
+                "const": "github-pull-request",
+                "description": "A pull request on a GitHub repository.",
+                "type": "string"
+              },
+              {
+                "const": "github-issue",
+                "description": "An issue on a GitHub repository.",
+                "type": "string"
+              },
+              {
+                "const": "registry-api",
+                "description": "A registry with its own publishing route.",
+                "type": "string"
+              },
+              {
+                "const": "web-form",
+                "description": "A form on a site, sent by a person.",
+                "type": "string"
+              },
+              {
+                "const": "agent-api",
+                "description": "The site's own API, server for agents or skill file, called with the customer's own key.",
+                "type": "string"
+              },
+              {
+                "const": "none",
+                "description": "The destination finds products by itself.",
+                "type": "string"
+              }
+            ]
+          },
+          "OperationName": {
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "PreparedChange": {
+            "description": "What a person approves.",
+            "properties": {
+              "after": {
+                "description": "The line after it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "agent": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AgentEntry"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Only on an entry for a destination with routes for agents."
+              },
+              "automation": {
+                "$ref": "#/$defs/Automation",
+                "description": "How much of sending Pinler may do, a stale playbook counted."
+              },
+              "base": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Base"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The branch and commit of the list as it was read."
+              },
+              "before": {
+                "description": "The line before it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "branch": {
+                "description": "The branch of the pull request.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "checklist": {
+                "description": "What the person checks before sending.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "content": {
+                "description": "The content of the entry's own file, or of `server.json`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "description": "The description written for this destination's form alone. Left out when the profile's is used.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "destinationId": {
+                "description": "The destination.",
+                "type": "string"
+              },
+              "destinationRevision": {
+                "description": "The revision of its playbook.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "entry": {
+                "description": "The line, the description or the summary.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "file": {
+                "description": "The file it changes.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "form": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/FormAddress"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The form."
+              },
+              "issue": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/IssueText"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The text of the issue."
+              },
+              "line": {
+                "description": "The number of the new line.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "$ref": "#/$defs/Method",
+                "description": "How it takes entries."
+              },
+              "pullRequest": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/PullRequestText"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The text of the pull request."
+              },
+              "registry": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/RegistryEntry"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Only on an entry for a registry with its own publishing route."
+              },
+              "repository": {
+                "description": "The repository of the target, or nothing.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "section": {
+                "description": "The section it goes in.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "summary": {
+                "description": "The summary written for this destination alone. Left out when the profile's is used, so earlier drafts keep their\nhash.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "destinationId",
+              "destinationRevision",
+              "method",
+              "automation",
+              "checklist"
+            ],
+            "type": "object"
+          },
+          "PullRequestText": {
+            "description": "The text of a pull request.",
+            "properties": {
+              "body": {
+                "description": "Its body.",
+                "type": "string"
+              },
+              "title": {
+                "description": "Its title.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "body"
+            ],
+            "type": "object"
+          },
+          "Question": {
+            "description": "One thing a method needs from outside.",
+            "oneOf": [
+              {
+                "description": "One operation of another contract, which the manifest of the plugin names under `uses`.",
+                "properties": {
+                  "contract": {
+                    "$ref": "#/$defs/ContractRef",
+                    "description": "The contract."
+                  },
+                  "input": {
+                    "description": "The input in its JSON form."
+                  },
+                  "kind": {
+                    "const": "call",
+                    "type": "string"
+                  },
+                  "operation": {
+                    "$ref": "#/$defs/OperationName",
+                    "description": "Its operation."
+                  }
+                },
+                "required": [
+                  "kind",
+                  "contract",
+                  "operation",
+                  "input"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "A public address to read. The manifest of the plugin names its host under `net.http`. The answer is a\n[`Fetched`].",
+                "properties": {
+                  "kind": {
+                    "const": "get",
+                    "type": "string"
+                  },
+                  "url": {
+                    "description": "The address.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "RegistryEntry": {
+            "description": "The registry an entry is published to.",
+            "properties": {
+              "api": {
+                "description": "Always `mcp-registry`.",
+                "type": "string"
+              },
+              "name": {
+                "description": "The name of the server there.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "api",
+              "name"
+            ],
+            "type": "object"
+          },
+          "Result_of_AnyValue_or_CallError": {
+            "oneOf": [
+              {
+                "properties": {
+                  "Ok": true
+                },
+                "required": [
+                  "Ok"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "Err": {
+                    "$ref": "#/$defs/CallError"
+                  }
+                },
+                "required": [
+                  "Err"
+                ],
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "An approved entry to send, or to look for after an earlier try.",
+        "properties": {
+          "branch": {
+            "description": "The branch of this send. Every entry has its own, so an earlier entry never answers for this one.",
+            "type": "string"
+          },
+          "change": {
+            "$ref": "#/$defs/PreparedChange",
+            "description": "The approved entry."
+          },
+          "file": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FileOver"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The file to write. None when the entry has none, or when the entry is only looked for."
+          },
+          "heard": {
+            "default": [],
+            "description": "What was answered so far.",
+            "items": {
+              "$ref": "#/$defs/Heard"
+            },
+            "type": "array"
+          },
+          "login": {
+            "description": "The account that sends.",
+            "type": "string"
+          },
+          "requestedAt": {
+            "description": "When the person asked for it, in RFC 3339.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "change",
+          "branch",
+          "login",
+          "requestedAt"
+        ],
+        "title": "SendAsked",
+        "type": "object"
+      },
+      "name": "send",
+      "output": {
+        "$defs": {
+          "ContractRef": {
+            "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*@[1-9][0-9]*$",
+            "type": "string"
+          },
+          "OperationName": {
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "Question": {
+            "description": "One thing a method needs from outside.",
+            "oneOf": [
+              {
+                "description": "One operation of another contract, which the manifest of the plugin names under `uses`.",
+                "properties": {
+                  "contract": {
+                    "$ref": "#/$defs/ContractRef",
+                    "description": "The contract."
+                  },
+                  "input": {
+                    "description": "The input in its JSON form."
+                  },
+                  "kind": {
+                    "const": "call",
+                    "type": "string"
+                  },
+                  "operation": {
+                    "$ref": "#/$defs/OperationName",
+                    "description": "Its operation."
+                  }
+                },
+                "required": [
+                  "kind",
+                  "contract",
+                  "operation",
+                  "input"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "A public address to read. The manifest of the plugin names its host under `net.http`. The answer is a\n[`Fetched`].",
+                "properties": {
+                  "kind": {
+                    "const": "get",
+                    "type": "string"
+                  },
+                  "url": {
+                    "description": "The address.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "Receipt": {
+            "description": "What an address a person brought back is, or what a send opened.",
+            "properties": {
+              "kind": {
+                "description": "`pull-request`, `issue`, `form` or `listing`.",
+                "type": "string"
+              },
+              "number": {
+                "description": "The number of a pull request or an issue.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "url": {
+                "description": "The address, as Pinler keeps it.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "url"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What a method gives back for a task.",
+        "oneOf": [
+          {
+            "description": "It needs this answered first.",
+            "properties": {
+              "step": {
+                "const": "ask",
+                "type": "string"
+              },
+              "value": {
+                "$ref": "#/$defs/Question"
+              }
+            },
+            "required": [
+              "step",
+              "value"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "It is done.",
+            "properties": {
+              "step": {
+                "const": "done",
+                "type": "string"
+              },
+              "value": {
+                "$ref": "#/$defs/Receipt"
+              }
+            },
+            "required": [
+              "step",
+              "value"
+            ],
+            "type": "object"
+          }
+        ],
+        "title": "Step"
+      },
+      "pieces": false,
+      "resend": "safe"
+    },
+    {
+      "in_transaction": false,
+      "input": {
+        "$defs": {
+          "AgentEntry": {
+            "description": "The routes for an agent, on an entry for a destination that offers them.",
+            "properties": {
+              "routes": {
+                "description": "The routes, as the playbook names them: `rest`, `mcp` or `skill`, with their pages.",
+                "items": {
+                  "$ref": "#/$defs/AgentRouteEntry"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "routes"
+            ],
+            "type": "object"
+          },
+          "AgentRouteEntry": {
+            "description": "One route for an agent.",
+            "properties": {
+              "docs": {
+                "description": "The page that describes it.",
+                "type": "string"
+              },
+              "draftOnly": {
+                "description": "The route makes a draft the person confirms on the site.",
+                "type": "boolean"
+              },
+              "kind": {
+                "description": "`rest`, `mcp` or `skill`.",
+                "type": "string"
+              },
+              "url": {
+                "description": "The endpoint, or nothing.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "docs",
+              "draftOnly"
+            ],
+            "type": "object"
+          },
+          "Automation": {
+            "description": "How much of sending Pinler may do.",
+            "oneOf": [
+              {
+                "const": "automatic",
+                "description": "Pinler may send after the person approved the exact content.",
+                "type": "string"
+              },
+              {
+                "const": "prepared",
+                "description": "Pinler prepares the entry and the person sends it.",
+                "type": "string"
+              },
+              {
+                "const": "closed",
+                "description": "The destination takes nothing now.",
+                "type": "string"
+              }
+            ]
+          },
+          "Base": {
+            "description": "The branch and commit a change was made against.",
+            "properties": {
+              "branch": {
+                "description": "The branch.",
+                "type": "string"
+              },
+              "sha": {
+                "description": "The commit.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "branch",
+              "sha"
+            ],
+            "type": "object"
+          },
+          "CallError": {
+            "description": "Why a call failed.",
+            "properties": {
+              "code": {
+                "description": "A stable word for programs.",
+                "type": "string"
+              },
+              "kind": {
+                "$ref": "#/$defs/Failure",
+                "description": "What the caller does now."
+              },
+              "log": {
+                "description": "What happened, for the log. Never a secret, never shown to a person.",
+                "type": "string"
+              },
+              "person": {
+                "description": "The sentence a person may read, when the contract allows one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "wait_seconds": {
+                "description": "How many seconds to wait before the next try, when the other side said so.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "code",
+              "log"
+            ],
+            "type": "object"
+          },
+          "ContractRef": {
+            "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*@[1-9][0-9]*$",
+            "type": "string"
+          },
+          "Failure": {
+            "description": "What the caller does after a failure.",
+            "oneOf": [
+              {
+                "const": "retry",
+                "description": "Try again later. Never for an operation marked [`Resend::Never`].",
+                "type": "string"
+              },
+              {
+                "const": "permanent",
+                "description": "This call will never work.",
+                "type": "string"
+              },
+              {
+                "const": "halt",
+                "description": "Nothing with this account or this plugin will work until a person changes something.",
+                "type": "string"
+              }
+            ]
+          },
+          "FormAddress": {
+            "description": "A form.",
+            "properties": {
+              "fields": {
+                "description": "The fields whose length the site publishes, each with the words for it. Left out when the site publishes none,\nso earlier drafts keep their hash.",
+                "items": {
+                  "$ref": "#/$defs/FormText"
+                },
+                "type": "array"
+              },
+              "url": {
+                "description": "The page of the form.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "type": "object"
+          },
+          "FormText": {
+            "description": "A field of a form with the words a person pastes into it.",
+            "properties": {
+              "max": {
+                "description": "The most characters the site takes.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "min": {
+                "description": "The fewest characters the site takes.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "name": {
+                "description": "Which field: `name`, `tagline`, `short`, `description`, `feature`, `story`, `priceText` or `message`.",
+                "type": "string"
+              },
+              "text": {
+                "description": "The words for it, or nothing when the person writes them on the form.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          },
+          "Heard": {
+            "description": "A question with its answer.",
+            "properties": {
+              "answer": {
+                "$ref": "#/$defs/Result_of_AnyValue_or_CallError",
+                "description": "What came back."
+              },
+              "question": {
+                "$ref": "#/$defs/Question",
+                "description": "What the method asked."
+              }
+            },
+            "required": [
+              "question",
+              "answer"
+            ],
+            "type": "object"
+          },
+          "IssueText": {
+            "description": "The text of an issue.",
+            "properties": {
+              "body": {
+                "description": "Its body.",
+                "type": "string"
+              },
+              "form": {
+                "description": "The issue form, a path, or nothing.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "repository": {
+                "description": "`owner/name` on GitHub.",
+                "type": "string"
+              },
+              "title": {
+                "description": "Its title.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "repository",
+              "title",
+              "body"
+            ],
+            "type": "object"
+          },
+          "ListingTerms": {
+            "description": "What a listing page shows when it lists the product.",
+            "properties": {
+              "addresses": {
+                "description": "The website by its host, and the repository without `https://`.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "name": {
+                "description": "The name of the product.",
+                "type": "string"
+              },
+              "terms": {
+                "description": "The name, then the addresses.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "name",
+              "terms",
+              "addresses"
+            ],
+            "type": "object"
+          },
+          "Method": {
+            "description": "How a destination takes entries.",
+            "oneOf": [
+              {
+                "const": "github-pull-request",
+                "description": "A pull request on a GitHub repository.",
+                "type": "string"
+              },
+              {
+                "const": "github-issue",
+                "description": "An issue on a GitHub repository.",
+                "type": "string"
+              },
+              {
+                "const": "registry-api",
+                "description": "A registry with its own publishing route.",
+                "type": "string"
+              },
+              {
+                "const": "web-form",
+                "description": "A form on a site, sent by a person.",
+                "type": "string"
+              },
+              {
+                "const": "agent-api",
+                "description": "The site's own API, server for agents or skill file, called with the customer's own key.",
+                "type": "string"
+              },
+              {
+                "const": "none",
+                "description": "The destination finds products by itself.",
+                "type": "string"
+              }
+            ]
+          },
+          "OperationName": {
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "PreparedChange": {
+            "description": "What a person approves.",
+            "properties": {
+              "after": {
+                "description": "The line after it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "agent": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AgentEntry"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Only on an entry for a destination with routes for agents."
+              },
+              "automation": {
+                "$ref": "#/$defs/Automation",
+                "description": "How much of sending Pinler may do, a stale playbook counted."
+              },
+              "base": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Base"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The branch and commit of the list as it was read."
+              },
+              "before": {
+                "description": "The line before it.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "branch": {
+                "description": "The branch of the pull request.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "checklist": {
+                "description": "What the person checks before sending.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "content": {
+                "description": "The content of the entry's own file, or of `server.json`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "description": "The description written for this destination's form alone. Left out when the profile's is used.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "destinationId": {
+                "description": "The destination.",
+                "type": "string"
+              },
+              "destinationRevision": {
+                "description": "The revision of its playbook.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "entry": {
+                "description": "The line, the description or the summary.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "file": {
+                "description": "The file it changes.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "form": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/FormAddress"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The form."
+              },
+              "issue": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/IssueText"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The text of the issue."
+              },
+              "line": {
+                "description": "The number of the new line.",
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "method": {
+                "$ref": "#/$defs/Method",
+                "description": "How it takes entries."
+              },
+              "pullRequest": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/PullRequestText"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The text of the pull request."
+              },
+              "registry": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/RegistryEntry"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Only on an entry for a registry with its own publishing route."
+              },
+              "repository": {
+                "description": "The repository of the target, or nothing.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "section": {
+                "description": "The section it goes in.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "summary": {
+                "description": "The summary written for this destination alone. Left out when the profile's is used, so earlier drafts keep their\nhash.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "destinationId",
+              "destinationRevision",
+              "method",
+              "automation",
+              "checklist"
+            ],
+            "type": "object"
+          },
+          "PullRequestText": {
+            "description": "The text of a pull request.",
+            "properties": {
+              "body": {
+                "description": "Its body.",
+                "type": "string"
+              },
+              "title": {
+                "description": "Its title.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "body"
+            ],
+            "type": "object"
+          },
+          "Question": {
+            "description": "One thing a method needs from outside.",
+            "oneOf": [
+              {
+                "description": "One operation of another contract, which the manifest of the plugin names under `uses`.",
+                "properties": {
+                  "contract": {
+                    "$ref": "#/$defs/ContractRef",
+                    "description": "The contract."
+                  },
+                  "input": {
+                    "description": "The input in its JSON form."
+                  },
+                  "kind": {
+                    "const": "call",
+                    "type": "string"
+                  },
+                  "operation": {
+                    "$ref": "#/$defs/OperationName",
+                    "description": "Its operation."
+                  }
+                },
+                "required": [
+                  "kind",
+                  "contract",
+                  "operation",
+                  "input"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "A public address to read. The manifest of the plugin names its host under `net.http`. The answer is a\n[`Fetched`].",
+                "properties": {
+                  "kind": {
+                    "const": "get",
+                    "type": "string"
+                  },
+                  "url": {
+                    "description": "The address.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "Receipt": {
+            "description": "What an address a person brought back is, or what a send opened.",
+            "properties": {
+              "kind": {
+                "description": "`pull-request`, `issue`, `form` or `listing`.",
+                "type": "string"
+              },
+              "number": {
+                "description": "The number of a pull request or an issue.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "url": {
+                "description": "The address, as Pinler keeps it.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "url"
+            ],
+            "type": "object"
+          },
+          "RegistryEntry": {
+            "description": "The registry an entry is published to.",
+            "properties": {
+              "api": {
+                "description": "Always `mcp-registry`.",
+                "type": "string"
+              },
+              "name": {
+                "description": "The name of the server there.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "api",
+              "name"
+            ],
+            "type": "object"
+          },
+          "Result_of_AnyValue_or_CallError": {
+            "oneOf": [
+              {
+                "properties": {
+                  "Ok": true
+                },
+                "required": [
+                  "Ok"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "Err": {
+                    "$ref": "#/$defs/CallError"
+                  }
+                },
+                "required": [
+                  "Err"
+                ],
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "A sent entry to look after.",
+        "properties": {
+          "change": {
+            "$ref": "#/$defs/PreparedChange",
+            "description": "The approved entry."
+          },
+          "heard": {
+            "default": [],
+            "description": "What was answered so far.",
+            "items": {
+              "$ref": "#/$defs/Heard"
+            },
+            "type": "array"
+          },
+          "product": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ListingTerms"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The words that name the product on a page. None when the project has no profile any more."
+          },
+          "receipt": {
+            "$ref": "#/$defs/Receipt",
+            "description": "What was sent."
+          },
+          "site": {
+            "description": "The destination's own site.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "change",
+          "receipt"
+        ],
+        "title": "CheckAsked",
+        "type": "object"
+      },
+      "name": "check",
+      "output": {
+        "$defs": {
+          "ContractRef": {
+            "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*@[1-9][0-9]*$",
+            "type": "string"
+          },
+          "OperationName": {
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "ProductLink": {
+            "description": "A link on a page to the product, with the rel words that decide whether search engines follow it.",
+            "properties": {
+              "href": {
+                "description": "The address the link names, as written.",
+                "type": "string"
+              },
+              "rel": {
+                "description": "Its rel words, in small letters.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "href",
+              "rel"
+            ],
+            "type": "object"
+          },
+          "Question": {
+            "description": "One thing a method needs from outside.",
+            "oneOf": [
+              {
+                "description": "One operation of another contract, which the manifest of the plugin names under `uses`.",
+                "properties": {
+                  "contract": {
+                    "$ref": "#/$defs/ContractRef",
+                    "description": "The contract."
+                  },
+                  "input": {
+                    "description": "The input in its JSON form."
+                  },
+                  "kind": {
+                    "const": "call",
+                    "type": "string"
+                  },
+                  "operation": {
+                    "$ref": "#/$defs/OperationName",
+                    "description": "Its operation."
+                  }
+                },
+                "required": [
+                  "kind",
+                  "contract",
+                  "operation",
+                  "input"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "A public address to read. The manifest of the plugin names its host under `net.http`. The answer is a\n[`Fetched`].",
+                "properties": {
+                  "kind": {
+                    "const": "get",
+                    "type": "string"
+                  },
+                  "url": {
+                    "description": "The address.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "Standing": {
+            "description": "What a look at a sent entry found.",
+            "properties": {
+              "indexable": {
+                "description": "Whether search engines may index the page. Read with the link.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "link": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ProductLink"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The link the page gives the product, or none. Absent when the page was not read for links."
+              },
+              "note": {
+                "description": "A sentence for the person where the entry is not shown or not read.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reason": {
+                "description": "Why, in one word the history keeps, such as `merged` or `comment`.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "stands": {
+                "$ref": "#/$defs/Stands",
+                "description": "Where it stands."
+              },
+              "url": {
+                "description": "The page to open.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "stands"
+            ],
+            "type": "object"
+          },
+          "Stands": {
+            "description": "Where a sent entry stands.",
+            "oneOf": [
+              {
+                "const": "waiting",
+                "description": "Nobody decided yet.",
+                "type": "string"
+              },
+              {
+                "const": "needs-you",
+                "description": "The other side waits for the person.",
+                "type": "string"
+              },
+              {
+                "const": "accepted",
+                "description": "Taken.",
+                "type": "string"
+              },
+              {
+                "const": "declined",
+                "description": "Turned down.",
+                "type": "string"
+              },
+              {
+                "const": "listed",
+                "description": "The destination shows the product.",
+                "type": "string"
+              },
+              {
+                "const": "missing",
+                "description": "The destination does not show it, or not any more.",
+                "type": "string"
+              },
+              {
+                "const": "unknown",
+                "description": "It could not be read this time. The note says why.",
+                "type": "string"
+              },
+              {
+                "const": "not-followed",
+                "description": "There is nothing to read. The note says why.",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What a method gives back for a task.",
+        "oneOf": [
+          {
+            "description": "It needs this answered first.",
+            "properties": {
+              "step": {
+                "const": "ask",
+                "type": "string"
+              },
+              "value": {
+                "$ref": "#/$defs/Question"
+              }
+            },
+            "required": [
+              "step",
+              "value"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "It is done.",
+            "properties": {
+              "step": {
+                "const": "done",
+                "type": "string"
+              },
+              "value": {
+                "$ref": "#/$defs/Standing"
+              }
+            },
+            "required": [
+              "step",
+              "value"
+            ],
+            "type": "object"
+          }
+        ],
+        "title": "Step"
+      },
+      "pieces": false,
+      "resend": "safe"
+    }
+  ],
+  "seam": "contribution"
+}

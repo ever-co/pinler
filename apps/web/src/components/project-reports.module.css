@@ -1,0 +1,11 @@
+.select { max-width: 32rem; }
+.coverage { padding-block: 1rem; }
+.coverage summary { cursor: pointer; font-weight: 600; }
+.coverage dl { display: grid; gap: .4rem; max-width: 34rem; padding-block: .5rem; }
+.coverage dl > div { display: flex; gap: 1rem; justify-content: space-between; }
+.coverage dd { margin: 0; font-variant-numeric: tabular-nums; }
+.topic { border-block-start: 1px solid var(--border); padding-block: 1rem; overflow-wrap: anywhere; }
+.topic h3 { margin-block: 0 .25rem; }
+.topic p { margin-block: .25rem .75rem; }
+.evidence { display: grid; gap: .75rem; padding: 0; list-style: none; }
+.evidence li > div { display: flex; flex-wrap: wrap; gap: .375rem 1rem; }

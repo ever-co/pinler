@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The endings of web addresses",
+  "type": "object",
+  "required": [
+    "source",
+    "version",
+    "read_on",
+    "reserved",
+    "legal_forms",
+    "other_alphabets",
+    "names"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "$ref": "#/$defs/page"
+    },
+    "version": {
+      "description": "The number in the first line of the page.",
+      "type": "integer",
+      "minimum": 2026010100
+    },
+    "read_on": {
+      "$ref": "#/$defs/day"
+    },
+    "reserved": {
+      "type": "object",
+      "required": [
+        "source",
+        "read_on",
+        "names"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/page"
+        },
+        "read_on": {
+          "$ref": "#/$defs/day"
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        }
+      }
+    },
+    "legal_forms": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]+\\.[a-z]+$"
+      }
+    },
+    "other_alphabets": {
+      "description": "The spelling for computers, and the letters a reader sees.",
+      "type": "object",
+      "minProperties": 100,
+      "propertyNames": {
+        "pattern": "^xn--[a-z0-9-]+$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[^ .A-Z]+$"
+      }
+    },
+    "names": {
+      "type": "array",
+      "minItems": 1000,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{2,63}$"
+      }
+    }
+  },
+  "$defs": {
+    "page": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "day": {
+      "type": "string",
+      "format": "date"
+    },
+    "names": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{2,63}$"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+"from": ["apps/web/src/lib/submissions.ts"],
+"cases": [
+{"test":"apps/web/tests/submissions.test.mjs: the draft says what the destination search showed when the entry was last prepared","input":["not-seen","Search Example"],"output":"Pinler searched Search Example and found no listing for this product."},
+{"test":"apps/web/tests/submissions.test.mjs: the draft says what the destination search showed when the entry was last prepared","input":["unreadable","Search Example"],"output":"Pinler could not read the search of Search Example. Check it before you send the entry."},
+{"test":"apps/web/tests/submissions.test.mjs: the draft says what the destination search showed when the entry was last prepared","input":["seen","Search Example"],"output":null}
+]
+}

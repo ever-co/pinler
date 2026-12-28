@@ -1,0 +1,268 @@
+{
+  "about": "Requests the old code sent in the old test or fixture apps/api/test/listing-reader.test.mjs, with the answers it gave (from-old-tests).",
+  "exchanges": [
+    {
+      "name": "a listing page is read on the destination's own site and only there / call 1 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/tools/pg-bridge"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html"
+        },
+        "text": "<h1>PG BRIDGE</h1><p>Query PostgreSQL.</p>"
+      },
+      "times": 1
+    },
+    {
+      "name": "a listing page is read on the destination's own site and only there / call 2 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/tools/other"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html"
+        },
+        "text": "<h1>Something else</h1>"
+      },
+      "times": 1
+    },
+    {
+      "name": "a listing page is read on the destination's own site and only there / call 3 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/tools/longer"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html"
+        },
+        "text": "<p>Pg Bridges</p><a href=\"https://pg-bridge.example.com.au\">x</a><a href=\"https://my-pg-bridge.example.com\">y</a>"
+      },
+      "times": 1
+    },
+    {
+      "name": "a listing page is read on the destination's own site and only there / call 4 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/tools/sentence"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html"
+        },
+        "text": "<p>See https://www.pg-bridge.example.com.</p>"
+      },
+      "times": 1
+    },
+    {
+      "name": "a listing page is read on the destination's own site and only there / call 5 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/tools/moved"
+      },
+      "answer": {
+        "status": 301,
+        "headers": {
+          "location": "/tools/pg-bridge"
+        },
+        "text": ""
+      },
+      "times": 1
+    },
+    {
+      "name": "a listing page is read on the destination's own site and only there / call 5 / request 2",
+      "request": {
+        "method": "GET",
+        "url": "/tools/pg-bridge"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html"
+        },
+        "text": "<h1>PG BRIDGE</h1><p>Query PostgreSQL.</p>"
+      },
+      "times": 1
+    },
+    {
+      "name": "a listing page is read on the destination's own site and only there / call 6 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/tools/missing"
+      },
+      "answer": {
+        "status": 404,
+        "text": "Not found"
+      },
+      "times": 1
+    },
+    {
+      "name": "a listing page is read on the destination's own site and only there / call 7 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/tools/gone"
+      },
+      "answer": {
+        "status": 410,
+        "text": ""
+      },
+      "times": 1
+    },
+    {
+      "name": "a listing page is read on the destination's own site and only there / call 8 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/tools/broken"
+      },
+      "answer": {
+        "status": 500,
+        "text": ""
+      },
+      "times": 1
+    },
+    {
+      "name": "a listing page is read on the destination's own site and only there / call 9 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/tools/loop"
+      },
+      "answer": {
+        "status": 302,
+        "headers": {
+          "location": "/tools/loop"
+        },
+        "text": ""
+      },
+      "times": 1
+    },
+    {
+      "name": "a listing page is read on the destination's own site and only there / call 9 / request 2",
+      "request": {
+        "method": "GET",
+        "url": "/tools/loop"
+      },
+      "answer": {
+        "status": 302,
+        "headers": {
+          "location": "/tools/loop"
+        },
+        "text": ""
+      },
+      "times": 1
+    },
+    {
+      "name": "a listing page is read on the destination's own site and only there / call 9 / request 3",
+      "request": {
+        "method": "GET",
+        "url": "/tools/loop"
+      },
+      "answer": {
+        "status": 302,
+        "headers": {
+          "location": "/tools/loop"
+        },
+        "text": ""
+      },
+      "times": 1
+    },
+    {
+      "name": "a listing page is read on the destination's own site and only there / call 9 / request 4",
+      "request": {
+        "method": "GET",
+        "url": "/tools/loop"
+      },
+      "answer": {
+        "status": 302,
+        "headers": {
+          "location": "/tools/loop"
+        },
+        "text": ""
+      },
+      "times": 1
+    },
+    {
+      "name": "a listing page is read on the destination's own site and only there / call 10 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/tools/malformed"
+      },
+      "answer": {
+        "status": 302,
+        "headers": {
+          "location": "http://["
+        },
+        "text": ""
+      },
+      "times": 1
+    },
+    {
+      "name": "a listing page is read on the destination's own site and only there / call 11 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/tools/away"
+      },
+      "answer": {
+        "status": 302,
+        "headers": {
+          "location": "https://elsewhere.example.org/tools/pg-bridge"
+        },
+        "text": ""
+      },
+      "times": 1
+    },
+    {
+      "name": "a listing page is read on the destination's own site and only there / call 13 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/tools/hidden"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html",
+          "x-robots-tag": "noindex"
+        },
+        "text": "<h1>Pg Bridge</h1>"
+      },
+      "times": 1
+    },
+    {
+      "name": "a listing page is read on the destination's own site and only there / call 14 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/tools/hidden"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html",
+          "x-robots-tag": "noindex"
+        },
+        "text": "<h1>Pg Bridge</h1>"
+      },
+      "times": 1
+    },
+    {
+      "name": "a listing page is read on the destination's own site and only there / call 15 / request 1",
+      "request": {
+        "method": "GET",
+        "url": "/tools/pg-bridge"
+      },
+      "answer": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html"
+        },
+        "text": "<h1>PG BRIDGE</h1><p>Query PostgreSQL.</p>"
+      },
+      "times": 1
+    }
+  ]
+}

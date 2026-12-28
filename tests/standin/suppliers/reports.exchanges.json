@@ -1,0 +1,385 @@
+{
+  "about": "One account with two reporting services, as the old browser tests had it. The consent page is the test's own: it returns with the code <service>.<how it went>.<challenge>. The search account is revoked after its last page, so the next research fails until somebody connects it again.",
+  "exchanges": [
+    {
+      "name": "consent to something else",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token",
+        "bodyIncludes": [
+          "grant_type=authorization_code",
+          ".wrong-scope."
+        ]
+      },
+      "answer": {
+        "json": {
+          "refresh_token": "made-up-nothing",
+          "scope": "https://www.googleapis.com/auth/openid"
+        }
+      }
+    },
+    {
+      "name": "consent to the visits",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token",
+        "bodyIncludes": [
+          "grant_type=authorization_code",
+          "code=ga4."
+        ]
+      },
+      "answer": {
+        "json": {
+          "refresh_token": "made-up-visits",
+          "scope": "https://www.googleapis.com/auth/analytics.readonly"
+        }
+      }
+    },
+    {
+      "name": "consent to the searches",
+      "times": 1,
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token",
+        "bodyIncludes": [
+          "grant_type=authorization_code",
+          "code=gsc."
+        ]
+      },
+      "answer": {
+        "json": {
+          "refresh_token": "made-up-search-1",
+          "scope": "https://www.googleapis.com/auth/webmasters.readonly"
+        }
+      }
+    },
+    {
+      "name": "consent to the searches again",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token",
+        "bodyIncludes": [
+          "grant_type=authorization_code",
+          "code=gsc."
+        ]
+      },
+      "answer": {
+        "json": {
+          "refresh_token": "made-up-search-2",
+          "scope": "https://www.googleapis.com/auth/webmasters.readonly"
+        }
+      }
+    },
+    {
+      "name": "the consent to the searches is gone",
+      "after": "the last page of searches",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token",
+        "bodyIncludes": [
+          "refresh_token=made-up-search-1"
+        ]
+      },
+      "answer": {
+        "status": 400,
+        "json": {
+          "error": "invalid_grant"
+        }
+      }
+    },
+    {
+      "name": "a fresh token of the visits",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token",
+        "bodyIncludes": [
+          "grant_type=refresh_token",
+          "refresh_token=made-up-visits"
+        ]
+      },
+      "answer": {
+        "json": {
+          "access_token": "made-up-visits-access"
+        }
+      }
+    },
+    {
+      "name": "a fresh token of the searches",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token",
+        "bodyIncludes": [
+          "grant_type=refresh_token",
+          "refresh_token=made-up-search-1"
+        ]
+      },
+      "answer": {
+        "json": {
+          "access_token": "made-up-search-access"
+        }
+      }
+    },
+    {
+      "name": "a fresh token of the searches, connected again",
+      "request": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token",
+        "bodyIncludes": [
+          "grant_type=refresh_token",
+          "refresh_token=made-up-search-2"
+        ]
+      },
+      "answer": {
+        "json": {
+          "access_token": "made-up-search-access"
+        }
+      }
+    },
+    {
+      "name": "the list of accounts is down once",
+      "times": 1,
+      "request": {
+        "url": "https://analyticsadmin.googleapis.com/v1beta/accountSummaries",
+        "headers": {
+          "authorization": "Bearer made-up-visits-access"
+        }
+      },
+      "answer": {
+        "status": 503,
+        "json": {}
+      }
+    },
+    {
+      "name": "the accounts, second page",
+      "request": {
+        "url": "https://analyticsadmin.googleapis.com/v1beta/accountSummaries",
+        "query": {
+          "pageSize": "200",
+          "pageToken": "second"
+        },
+        "headers": {
+          "authorization": "Bearer made-up-visits-access"
+        }
+      },
+      "answer": {
+        "json": {
+          "accountSummaries": [
+            {
+              "propertySummaries": [
+                {
+                  "property": "properties/101",
+                  "displayName": "First property"
+                },
+                {
+                  "property": "properties/202",
+                  "displayName": "Second property"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the accounts, first page",
+      "request": {
+        "url": "https://analyticsadmin.googleapis.com/v1beta/accountSummaries",
+        "query": {
+          "pageSize": "200"
+        },
+        "headers": {
+          "authorization": "Bearer made-up-visits-access"
+        }
+      },
+      "answer": {
+        "json": {
+          "accountSummaries": [
+            {
+              "propertySummaries": [
+                {
+                  "property": "properties/101",
+                  "displayName": "First property"
+                }
+              ]
+            }
+          ],
+          "nextPageToken": "second"
+        }
+      }
+    },
+    {
+      "name": "the first page of visits",
+      "request": {
+        "method": "POST",
+        "url": "https://analyticsdata.googleapis.com/v1beta/properties/202:runReport",
+        "headers": {
+          "authorization": "Bearer made-up-visits-access"
+        },
+        "body": {
+          "limit": "500",
+          "offset": "0",
+          "dimensionFilter": {
+            "filter": {
+              "fieldName": "hostName",
+              "stringFilter": {
+                "matchType": "FULL_REGEXP"
+              }
+            }
+          }
+        }
+      },
+      "answer": {
+        "headers": {
+          "content-type": "application/json"
+        },
+        "file": "files/visits.json"
+      }
+    },
+    {
+      "name": "the last page of visits",
+      "request": {
+        "method": "POST",
+        "url": "https://analyticsdata.googleapis.com/v1beta/properties/202:runReport",
+        "headers": {
+          "authorization": "Bearer made-up-visits-access"
+        },
+        "body": {
+          "limit": "500",
+          "offset": "500",
+          "dimensionFilter": {
+            "filter": {
+              "fieldName": "hostName",
+              "stringFilter": {
+                "matchType": "FULL_REGEXP"
+              }
+            }
+          }
+        }
+      },
+      "answer": {
+        "json": {
+          "rows": [
+            {
+              "dimensionValues": [
+                {
+                  "value": "/path-501"
+                }
+              ],
+              "metricValues": [
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "2"
+                }
+              ]
+            }
+          ],
+          "rowCount": 501
+        }
+      }
+    },
+    {
+      "name": "the sites",
+      "request": {
+        "url": "https://www.googleapis.com/webmasters/v3/sites",
+        "headers": {
+          "authorization": "Bearer made-up-search-access"
+        }
+      },
+      "answer": {
+        "json": {
+          "siteEntry": [
+            {
+              "siteUrl": "sc-domain:example.test",
+              "permissionLevel": "siteRestrictedUser"
+            },
+            {
+              "siteUrl": "https://unverified.example.test/",
+              "permissionLevel": "siteUnverifiedUser"
+            },
+            {
+              "siteUrl": "https://unknown.example.test/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the first page of searches",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain*example.test/searchAnalytics/query",
+        "headers": {
+          "authorization": "Bearer made-up-search-access"
+        },
+        "body": {
+          "rowLimit": 500,
+          "startRow": 0,
+          "dimensionFilterGroups": [
+            {
+              "filters": [
+                {
+                  "dimension": "page",
+                  "operator": "includingRegex"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "answer": {
+        "headers": {
+          "content-type": "application/json"
+        },
+        "file": "files/searches.json"
+      }
+    },
+    {
+      "name": "the last page of searches",
+      "request": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain*example.test/searchAnalytics/query",
+        "headers": {
+          "authorization": "Bearer made-up-search-access"
+        },
+        "body": {
+          "rowLimit": 500,
+          "startRow": 500,
+          "dimensionFilterGroups": [
+            {
+              "filters": [
+                {
+                  "dimension": "page",
+                  "operator": "includingRegex"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "answer": {
+        "json": {
+          "rows": [
+            {
+              "keys": [
+                "question-501",
+                "https://shop.example.test/path-501"
+              ],
+              "clicks": 2,
+              "impressions": 9
+            },
+            {
+              "keys": [
+                "outside-project",
+                "https://other.example.test/private"
+              ],
+              "clicks": 1,
+              "impressions": 2
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

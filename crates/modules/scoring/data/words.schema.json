@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The sentences of the lines of a score, in one language",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reasons"
+  ],
+  "properties": {
+    "reasons": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "did",
+        "facts",
+        "active_people",
+        "twice",
+        "times",
+        "dated",
+        "months"
+      ],
+      "properties": {
+        "did": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[a-z]+(-[a-z]+)*(\\.[a-z]+(-[a-z]+)*)?$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "The richest sentence first. The last one has no place."
+          },
+          "description": "By the name of what happened."
+        },
+        "facts": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[a-z]+(-[a-z]+)*(\\.[a-z]+(-[a-z]+)*)?$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "The richest sentence first. The last one has no place."
+          },
+          "description": "By the name of the fact."
+        },
+        "active_people": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "one",
+            "many"
+          ],
+          "properties": {
+            "one": {
+              "type": "string",
+              "minLength": 1,
+              "description": "One person was active."
+            },
+            "many": {
+              "type": "string",
+              "minLength": 1,
+              "description": "More than one. Place: times."
+            }
+          }
+        },
+        "twice": {
+          "type": "string",
+          "minLength": 1,
+          "description": "It happened two times. Place: what."
+        },
+        "times": {
+          "type": "string",
+          "minLength": 1,
+          "description": "It happened more often. Places: what, times."
+        },
+        "dated": {
+          "type": "string",
+          "minLength": 1,
+          "description": "With its day. Places: what, day, month."
+        },
+        "months": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 12,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The names of the months."
+        }
+      }
+    }
+  }
+}
