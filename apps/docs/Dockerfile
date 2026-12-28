@@ -19,7 +19,6 @@ COPY --from=build /tmp/ever-pinler-notices /usr/share/doc/ever-pinler
 COPY LICENSE NOTICE CREDITS.md /usr/share/doc/ever-pinler/
 COPY LICENSES/ /usr/share/doc/ever-pinler/LICENSES/
 COPY .specify/UPSTREAM-LICENSE /usr/share/doc/ever-pinler/.specify/UPSTREAM-LICENSE
-COPY packages/destinations/catalog/LICENSE /usr/share/doc/ever-pinler/packages/destinations/catalog/LICENSE
 COPY scripts/image-os-notices.sh /tmp/pinler-os-notices.sh
 RUN sh /tmp/pinler-os-notices.sh /usr/share/doc/ever-pinler
 USER 101

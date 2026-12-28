@@ -79,6 +79,26 @@ function git(source, ...args) {
   return execFileSync('git', ['-C', source, ...args], { encoding: 'utf8' }).trim();
 }
 
+// The released client and its recorded tests still need these IDs in the original order.
+export function checkSelection(rows, destinations) {
+  if (!Array.isArray(rows) || !rows.length) return ['missing destination selection'];
+  const remaining = new Set(destinations.map(entry => entry.id));
+  if (remaining.size !== destinations.length) return ['duplicate destination in the catalog'];
+  let previous = '';
+  for (const { id, path } of rows) {
+    if (typeof id !== 'string' || !remaining.delete(id)) return ['missing or repeated destination ' + id];
+    if (typeof path !== 'string' || path <= previous) return ['invalid destination order at ' + id];
+    previous = path;
+  }
+  return [];
+}
+
+function selectionProblems(packed, target) {
+  const file = join(target, 'legacy-destinations.json');
+  if (target !== folder && !existsSync(file)) return [];
+  return checkSelection(JSON.parse(readFileSync(file, 'utf8')), unpack(packed).destinations);
+}
+
 /** Packs the catalog of a clean checkout and puts the copy and its lock beside each other. */
 export function update(source, number, target = folder) {
   if (git(source, 'status', '--porcelain') !== '') throw new Error(`${source} has changes that are not committed`);
@@ -90,6 +110,8 @@ export function update(source, number, target = folder) {
     const packed = readFileSync(join(out, release.file));
     const lock = lockOf(packed, commit);
     if (lock.version !== release.version) throw new Error('the release file names another version than its bundle');
+    const problems = selectionProblems(packed, target);
+    if (problems.length) throw new Error(problems.join(', '));
     mkdirSync(target, { recursive: true });
     copyFileSync(join(out, release.file), join(target, bundleName));
     writeFileSync(join(target, lockName), `${JSON.stringify(lock, null, 2)}\n`);
@@ -104,7 +126,9 @@ export function check(target = folder) {
   const lockFile = join(target, lockName);
   if (!existsSync(lockFile)) return [`${lockFile} is missing`];
   const lock = JSON.parse(readFileSync(lockFile, 'utf8'));
-  return lockProblems(readFileSync(join(target, bundleName)), lock);
+  const packed = readFileSync(join(target, bundleName));
+  const problems = lockProblems(packed, lock);
+  return problems.length ? problems : selectionProblems(packed, target);
 }
 
 function main() {

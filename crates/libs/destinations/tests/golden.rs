@@ -7,12 +7,10 @@
 )]
 
 use std::collections::BTreeMap;
-use std::fs;
-use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 
 use ever_pinler_destination_api::{Ordering, Playbook, PreparedChange, TargetFile};
-use ever_pinler_destinations::check::{FACTS, Issue, METHODS, parse_playbook, read_playbook};
+use ever_pinler_destinations::check::{FACTS, Issue, METHODS, parse_playbook};
 use ever_pinler_destinations::handoff::{
     Receipt, agent_steps, manual_link, on_site, receipt_for, same_receipt,
 };
@@ -35,42 +33,19 @@ use ever_pinler_destinations::{
     effective_automation, entry_values, github_repository, in_load_order, is_playbook_file,
     is_stale, operator_files, prepare_submission, slugify,
 };
-use ever_pinler_golden_cases::{Cases, GoldenError, cases, check, check_refusals};
+use ever_pinler_golden_cases::{
+    Cases, GoldenError, cases, check, check_refusals, legacy_destinations,
+};
 use ever_pinler_submissions_api::ProductKind;
 use serde::Deserialize;
 use serde_json::{Value, json};
 use time::OffsetDateTime;
 use time::format_description::well_known::Rfc3339;
 
-fn catalog_folder() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../packages/destinations/catalog")
-}
-
-fn json_files(folder: &Path, found: &mut Vec<PathBuf>) {
-    let entries = fs::read_dir(folder).expect("the folder of the catalog");
-    for entry in entries {
-        let path = entry.expect("an entry").path();
-        if path.is_dir() {
-            json_files(&path, found);
-        } else if path.extension().is_some_and(|one| one == "json") {
-            found.push(path);
-        }
-    }
-}
-
-/// The 98 playbooks the old code shipped, which the golden files name by id.
-static SHIPPED: LazyLock<BTreeMap<String, Playbook>> = LazyLock::new(|| {
-    let mut paths = Vec::new();
-    json_files(&catalog_folder(), &mut paths);
-    let mut all = BTreeMap::new();
-    for path in paths {
-        let text = fs::read_to_string(&path).expect("a file");
-        let value: Value = serde_json::from_str(&text).expect("JSON");
-        let playbook =
-            read_playbook(&value).unwrap_or_else(|issues| panic!("{}: {issues:?}", path.display()));
-        all.insert(playbook.id.clone(), playbook);
-    }
-    all
+/// The playbooks named by the recordings, checked together as they are at startup.
+static SHIPPED: LazyLock<Catalogue> = LazyLock::new(|| {
+    let sources = legacy_destinations(Source::value).expect("the recorded destinations");
+    Catalogue::load(sources).expect("valid playbooks")
 });
 
 fn playbook_of(value: &Value) -> Playbook {

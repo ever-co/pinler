@@ -2110,6 +2110,7 @@ dependencies = [
 name = "ever-pinler-golden-cases"
 version = "0.1.0"
 dependencies = [
+ "ever-pinler-catalog-api",
  "serde",
  "serde_json",
  "sha2",

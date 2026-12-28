@@ -57,7 +57,7 @@ uuid.workspace = true
 ever-pinler-alerts-api = { workspace = true, features = ["testing"] }
 ever-pinler-db = { workspace = true, features = ["testing"] }
 ever-pinler-destination-api = { workspace = true, features = ["testing"] }
-ever-pinler-golden-cases.workspace = true
+ever-pinler-golden-cases = { workspace = true, features = ["destinations"] }
 ever-pinler-identity-api = { workspace = true, features = ["testing"] }
 ever-pinler-mentions-api = { workspace = true, features = ["testing"] }
 ever-pinler-module-api = { workspace = true, features = ["testing"] }

@@ -8,7 +8,6 @@
 !LICENSES
 !LICENSES/*.txt
 !.specify/UPSTREAM-LICENSE
-!packages/destinations/catalog/LICENSE
 !scripts
 !scripts/image-notices.mjs
 !scripts/readme-notices.mjs

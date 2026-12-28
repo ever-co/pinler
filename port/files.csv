@@ -756,8 +756,8 @@ packages/agent-skill/.mcp.json,config,11,,033,open,,
 packages/agent-skill/codex/config.toml,config,4,,033,open,,
 packages/agent-skill/cursor/mcp.json,config,10,,033,open,,
 packages/agent-skill/skills/pinler/SKILL.md,doc,95,,033,open,,
-packages/destinations/catalog/LICENSE,config,12,,032,open,,
-packages/destinations/catalog/README.md,doc,47,,036,open,,
+packages/destinations/catalog/LICENSE,config,12,,032,replaced,LICENSES/CC-BY-SA-4.0-destinations.txt;NOTICE,scripts/source-files.test.mjs | The source offer carries the playbook notice and links to the attribution table.
+packages/destinations/catalog/README.md,doc,47,,036,replaced,CONTRIBUTING.md;catalog/README.md,scripts/source-files.test.mjs | The contribution guide directs edits to the catalog where the playbooks live.
 packages/destinations/catalog/curated-lists/0xnyk--awesome-hermes-agent.json,data,42,,029,replaced,catalog/pinler-catalog.json.zst,"crates/modules/submissions/src/http/tests.rs::every_destination_of_the_kept_catalog_is_read | The playbooks live in ever-co/pinler-catalog, and this repository keeps one checked copy of it."
 packages/destinations/catalog/curated-lists/agamm--awesome-developer-first.json,data,51,,029,replaced,catalog/pinler-catalog.json.zst,"crates/modules/submissions/src/http/tests.rs::every_destination_of_the_kept_catalog_is_read | The playbooks live in ever-co/pinler-catalog, and this repository keeps one checked copy of it."
 packages/destinations/catalog/curated-lists/ai-for-developers--awesome-ai-coding-tools.json,data,58,,029,replaced,catalog/pinler-catalog.json.zst,"crates/modules/submissions/src/http/tests.rs::every_destination_of_the_kept_catalog_is_read | The playbooks live in ever-co/pinler-catalog, and this repository keeps one checked copy of it."

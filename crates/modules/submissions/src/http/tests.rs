@@ -525,7 +525,9 @@ const KEPT_CATALOG: &str = concat!(
 #[test]
 fn every_destination_of_the_kept_catalog_is_read() {
     let catalogue = crate::catalogue::load(KEPT_CATALOG, "").expect("the kept catalog");
-    assert!(catalogue.len() > 500, "{} destinations", catalogue.len());
+    let lock: Value = serde_json::from_str(include_str!("../../../../../catalog/lock.json"))
+        .expect("catalog lock");
+    assert_eq!(lock["counts"]["destinations"], catalogue.len());
     let found = catalogue.get("directory:example");
     assert!(
         found.is_none(),

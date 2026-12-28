@@ -74,7 +74,7 @@ export function citedTimes(count: number) {
   return 'cited ' + count + ' times';
 }
 // Where a person proposes a new destination for the catalog, with the steps and the validator to run.
-export const catalogGuide = 'https://github.com/ever-co/pinler/tree/develop/packages/destinations/catalog#proposing-a-change';
+export const catalogGuide = 'https://github.com/ever-co/pinler-catalog/tree/develop/destinations#proposing-a-change';
 export interface Recommendation {
   destination: DestinationSummary;
   score: number;

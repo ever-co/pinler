@@ -57,7 +57,6 @@ COPY --from=server /notices /usr/share/doc/ever-pinler
 COPY LICENSE NOTICE CREDITS.md /usr/share/doc/ever-pinler/
 COPY LICENSES/ /usr/share/doc/ever-pinler/LICENSES/
 COPY .specify/UPSTREAM-LICENSE /usr/share/doc/ever-pinler/.specify/UPSTREAM-LICENSE
-COPY packages/destinations/catalog/LICENSE /usr/share/doc/ever-pinler/packages/destinations/catalog/LICENSE
 COPY scripts/image-os-notices.sh /tmp/image-os-notices.sh
 RUN sh /tmp/image-os-notices.sh /usr/share/doc/ever-pinler && rm /tmp/image-os-notices.sh
 ENV PINLER_WEB_DIR=/usr/share/ever-pinler/web PINLER_DATA_DIR=/data \
