@@ -26,6 +26,9 @@ const WORKSPACE: HeaderName = HeaderName::from_static("x-pinler-workspace");
 const PAGE_WORKSPACE: HeaderName = HeaderName::from_static("x-pinler-page-workspace");
 /// The scheme of the header a shared page sends its token in.
 const BEARER: &str = "Bearer ";
+/// In which a proxy says whether the browser reached it over an encrypted connection. The first of a list is the proxy
+/// the browser itself talked to.
+const FORWARDED_SCHEME: HeaderName = HeaderName::from_static("x-forwarded-proto");
 
 /// The token of a kind of public link: what it starts with, and how many letters of an address follow.
 struct LinkShape {
@@ -103,7 +106,7 @@ pub struct AppAddress(pub Option<Url>);
 impl AppAddress {
     /// Whether a page of the app itself sent a request. A browser names the page with every change; a request that names
     /// none was not sent by one. Without an address from the operator the page must come from the name the request asks
-    /// for.
+    /// for, and over the kind of connection a proxy in front names.
     #[must_use]
     pub fn sent_it(&self, headers: &HeaderMap) -> bool {
         let text = |name| headers.get(name)?.to_str().ok();
@@ -113,9 +116,13 @@ impl AppAddress {
         if let Some(address) = &self.0 {
             return page == address.origin().ascii_serialization();
         }
+        let Some((scheme, name)) = page.split_once("://") else {
+            return false;
+        };
+        let reached = text(FORWARDED_SCHEME).and_then(|sent| sent.split(',').next());
+        let same_scheme = reached.is_none_or(|reached| reached.trim().eq_ignore_ascii_case(scheme));
         let asked = text(header::HOST);
-        let named = page.split_once("://").map(|(_, name)| name);
-        named.is_some_and(|named| asked.is_some_and(|asked| asked.eq_ignore_ascii_case(named)))
+        same_scheme && asked.is_some_and(|asked| asked.eq_ignore_ascii_case(name))
     }
 
     /// Whether a cookie may travel over an encrypted connection only. Nothing but the address of the app decides it: one
@@ -141,6 +148,12 @@ pub struct FromBrowser {
 }
 
 impl FromBrowser {
+    /// Whether a page of the app itself asked.
+    #[must_use]
+    pub const fn is_of_own_page(self) -> bool {
+        self.own_page
+    }
+
     /// Marks a request the web app passes on, and takes away the headers in which a program says who it is. The token
     /// of a shared link is kept apart, for a route of its kind; any other value of the header is gone.
     pub fn mark(parts: &mut Parts, address: &AppAddress) {
@@ -359,6 +372,30 @@ mod tests {
             let headers = headers(origin, host);
             assert_eq!(address.sent_it(&headers), own, "{origin:?} at {host}");
         }
+    }
+
+    #[test]
+    fn without_an_address_a_page_comes_over_the_connection_the_proxy_names() {
+        let sent = |page: &str, scheme: &str| {
+            let mut headers = headers(Some(page), "pinler.example.com");
+            headers.insert(FORWARDED_SCHEME, scheme.parse().expect("a scheme"));
+            headers
+        };
+        let unset = AppAddress::default();
+        for (page, scheme, own) in [
+            ("https://pinler.example.com", "https", true),
+            ("https://pinler.example.com", "HTTPS, http", true),
+            ("http://pinler.example.com", "https", false),
+            ("https://pinler.example.com", "http", false),
+        ] {
+            assert_eq!(
+                unset.sent_it(&sent(page, scheme)),
+                own,
+                "{page} over {scheme}"
+            );
+        }
+        let named = at("https://pinler.example.com");
+        assert!(named.sent_it(&sent("https://pinler.example.com", "http")));
     }
 
     #[test]

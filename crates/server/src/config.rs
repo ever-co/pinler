@@ -93,7 +93,7 @@ pub struct Addresses {
 /// The addresses people and programs use, where the operator named them.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct PublicAddresses {
-    /// Of the web app.
+    /// Of the web app. An operator who named only the address of sign-in named this one with it.
     pub web: Option<Url>,
     /// Of the API.
     pub api: Option<Url>,
@@ -251,7 +251,9 @@ impl Config {
             roles: roles.or(set).unwrap_or_else(Roles::all),
             listen: addresses(&mut reader, profile),
             public: PublicAddresses {
-                web: reader.url("PINLER_PUBLIC_URL"),
+                web: reader
+                    .url("PINLER_PUBLIC_URL")
+                    .or_else(|| reader.url("PINLER_AUTH_URL")),
                 api: reader.url("PINLER_API_PUBLIC_URL"),
                 mcp: reader.url("PINLER_MCP_PUBLIC_URL"),
             },
@@ -588,6 +590,21 @@ mod tests {
         assert_eq!(ports(&[service, ("PINLER_API_PORT", "8081")]).1, 8081);
         let unused = [("PORT", "tcp"), ("PINLER_API_PORT", "8081")];
         assert_eq!(ports(&unused).1, 8081);
+    }
+
+    #[test]
+    fn the_address_of_sign_in_alone_is_the_one_of_the_app() {
+        let web = |pairs: &[(&str, &str)]| {
+            let web = read(pairs).expect("a configuration").public.web;
+            web.map(String::from)
+        };
+        let sign_in = ("PINLER_AUTH_URL", "https://sign-in.example.test");
+        let app = ("PINLER_PUBLIC_URL", "https://app.example.test");
+        assert_eq!(web(&[]), None);
+        let alone = web(&[sign_in]);
+        assert_eq!(alone.as_deref(), Some("https://sign-in.example.test/"));
+        let both = web(&[sign_in, app]);
+        assert_eq!(both.as_deref(), Some("https://app.example.test/"));
     }
 
     #[test]

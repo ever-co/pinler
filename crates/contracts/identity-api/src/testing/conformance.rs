@@ -95,6 +95,8 @@ pub async fn sessions(bench: &impl Bench) {
     bench.add_session(digest(1), ada.id, start, end).await;
     bench.add_session(digest(2), guest.id, TEST_NOW, end).await;
     bench.add_session(digest(3), ada.id, start, TEST_NOW).await;
+    let before = TEST_NOW - Duration::SECOND;
+    bench.add_session(digest(5), ada.id, start, before).await;
 
     let find = async |one| sessions.find(&call(), one).await.expect("an answer");
     let found = find(digest(1)).await.expect("the session of a person");
@@ -104,9 +106,12 @@ pub async fn sessions(bench: &impl Bench) {
     let found = find(digest(2)).await.expect("the session of a visitor");
     assert_eq!(found.person, guest, "a visitor has a workspace and an end");
 
-    let ended = find(digest(3)).await;
-    let is_open = ended.is_some_and(|session| session.is_open(TEST_NOW));
-    assert!(!is_open, "a session does not hold at its end");
+    let is_open = async |one| {
+        let session = find(one).await;
+        session.is_some_and(|session| session.is_open(TEST_NOW))
+    };
+    assert!(is_open(digest(3)).await, "a session holds at its end");
+    assert!(!is_open(digest(5)).await, "and not a moment later");
     assert_eq!(find(digest(4)).await, None, "nobody has this digest");
 }
 
@@ -366,7 +371,7 @@ pub async fn accounts(bench: &impl Bench) {
             .await;
     }
     bench
-        .add_browser_session(&value('e'), ada.id, start, TEST_NOW)
+        .add_browser_session(&value('e'), ada.id, start, TEST_NOW - Duration::SECOND)
         .await;
     let header = |encrypted: bool, who: char| {
         let name = if encrypted {

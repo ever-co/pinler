@@ -5,7 +5,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use axum::Router;
-use axum::body::Body;
+use axum::body::{Body, to_bytes};
 use axum::extract::{DefaultBodyLimit, MatchedPath, Request, State};
 use axum::http::request::Parts;
 use axum::http::{HeaderMap, HeaderValue, Method, header};
@@ -20,6 +20,7 @@ use ever_pinler_http::{
     body_too_large, module_off, no_operation, read_request_key, took_too_long,
     unclaimed_request_key,
 };
+use ever_pinler_identity_api::{MOST_BODY_BYTES, body_too_long, foreign_origin};
 use http_body_util::Limited;
 
 use crate::approval::path_values;
@@ -123,17 +124,26 @@ impl Guard {
         let changes = !matches!(*request.method(), Method::GET | Method::HEAD);
         // A connection that is upgraded carries messages both ways, so its page is checked as for a change.
         let upgrades = request.headers().contains_key(header::UPGRADE);
+        let of_sign_in = operation.is_of_sign_in();
         if let Some(browser) = request.extensions().get::<FromBrowser>() {
+            if of_sign_in && changes && !browser.is_of_own_page() {
+                return Err(foreign_origin().into());
+            }
             browser.admit(operation, changes || upgrades)?;
         }
         permits.demo_refusal(rule)?;
-        let (mut parts, body) = request.into_parts();
+        let (mut parts, mut body) = request.into_parts();
         parts.extensions.insert(operation.clone());
         let browser = parts.extensions.get::<FromBrowser>().copied();
         match browser {
             Some(browser) => browser.tidy(operation, &mut parts),
             // Another site can make a browser send its cookies here, so they count for nothing.
-            None => drop(parts.headers.remove(header::COOKIE)),
+            None if !of_sign_in => drop(parts.headers.remove(header::COOKIE)),
+            None => {}
+        }
+        if of_sign_in && browser.is_some() {
+            let sent = to_bytes(body, MOST_BODY_BYTES).await;
+            body = Body::from(sent.map_err(|_| body_too_long())?);
         }
         let guessing = policy.rate == RateClass::Attempt;
         if guessing {

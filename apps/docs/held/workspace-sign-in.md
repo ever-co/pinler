@@ -49,7 +49,7 @@ The server reads these settings when it starts. Supply every secret through the 
 
 | Setting | Purpose |
 | --- | --- |
-| `PINLER_AUTH_URL` | The https origin of every sign-in address, such as `https://app.pinler.com`. Without it, the origin of `PINLER_PUBLIC_URL`. |
+| `PINLER_AUTH_URL` | The https origin of every sign-in address, such as `https://app.pinler.com`. Without it, the origin of `PINLER_PUBLIC_URL`. Set alone, it is the address of the app too. |
 | `PINLER_AUTH_SECRET` | At least 32 characters. The keys of sessions, mail links and sign-in attempts are derived from it. |
 | `PINLER_EVER_ID_ISSUER` | The https origin of the environment's Ever ID. |
 | `PINLER_EVER_ID_CLIENT_ID`, `PINLER_EVER_ID_CLIENT_SECRET` | The client of this server at Ever ID. |

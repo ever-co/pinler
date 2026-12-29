@@ -40,6 +40,8 @@ use crate::{cookies, refusals};
 const HOME: &str = "/";
 /// The page of the app that sets a new password with the token of a link.
 const NEW_PASSWORD_PAGE: &str = "/reset-password";
+/// The return address of a link the server itself made for whoever just proved their address. A link of a mail has one.
+const MADE_HERE: Option<String> = None;
 
 /// Opens an account and mails the link that proves its address. An address that has an account already gets the same
 /// answer, after the same hash; when it is not proven yet, a new link goes out (see `sign_up_again`).
@@ -234,7 +236,7 @@ async fn new_password_page(
         kind: LinkWord::Reset,
         person: Some(person.uuid()),
         address,
-        return_to: Some(String::new()),
+        return_to: MADE_HERE,
         lasts: RESET_LASTS,
     };
     let token = accounts::make_link(txn, cx, keys, made).await?;
@@ -312,8 +314,9 @@ pub(crate) async fn open_reset_form(
     Ok(found(form.as_str()))
 }
 
-/// Sets the new password with the token of the link, and ends every session of the person but the one of the browser
-/// that sent it.
+/// Sets the new password with the token of the link, and ends every session of the person. Somebody may have a copy of the
+/// cookie of this very browser, so it signs in again too. Only the session that began a moment ago with the proof of the
+/// address stays, whose person chooses their first password.
 pub(crate) async fn reset(cx: &ModuleContext, admitted: &Admitted) -> ApiResult<DoneView> {
     if !admitted.settings.offer.methods.email_password {
         return Err(passwords_are_off().into());
@@ -341,7 +344,8 @@ pub(crate) async fn reset(cx: &ModuleContext, admitted: &Admitted) -> ApiResult<
         return Err(reset_link_is_spent().into());
     }
     accounts::set_password(&txn, cx, PersonId(person), hash).await?;
-    let kept = admitted.sent_session.as_deref();
+    let sent = admitted.sent_session.as_deref();
+    let kept = sent.filter(|_| link.return_to == MADE_HERE);
     sessions::end_all_but(&txn, keys, PersonId(person), kept).await?;
     txn.commit().await?;
     Ok(DoneView::done())

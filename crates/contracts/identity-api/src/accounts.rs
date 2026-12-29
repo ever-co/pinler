@@ -73,6 +73,12 @@ pub fn unreadable_body() -> Problem {
     Problem::bad_request("Invalid sign-in request.")
 }
 
+/// A body over [`MOST_BODY_BYTES`] that a page of the app sent. A program hears [`unreadable_body`].
+#[must_use]
+pub fn body_too_long() -> Problem {
+    Problem::new(413, "request_too_large", "Sign-in request too large.")
+}
+
 /// The longest body of a request to the sign-in addresses.
 pub const MOST_BODY_BYTES: usize = 16_384;
 

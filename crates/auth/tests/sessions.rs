@@ -133,7 +133,10 @@ async fn a_session_holds_until_its_end_and_is_read_on_every_request() {
         found(check_at(&sessions, VALUE, at(-1)).await),
         Some(owner.id)
     );
-    assert_eq!(found(check_at(&sessions, VALUE, at(0)).await), None);
+    assert_eq!(
+        found(check_at(&sessions, VALUE, at(0)).await),
+        Some(owner.id)
+    );
     assert_eq!(found(check_at(&sessions, VALUE, at(1)).await), None);
     assert_eq!(store.reads(), 3);
 }

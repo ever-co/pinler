@@ -5,6 +5,7 @@ use std::collections::{BTreeSet, HashMap};
 use std::sync::Arc;
 
 use axum::http::Method;
+use ever_pinler_core::access::CredentialNeed;
 use ever_pinler_core::name::ModuleId;
 use ever_pinler_core::problem::{FieldProblem, Problem};
 use utoipa::openapi::path::ParameterIn;
@@ -31,7 +32,16 @@ pub struct Operation {
     pub query: BTreeSet<String>,
 }
 
+/// Where the operations of sign-in stand.
+const SIGN_IN: &str = "/api/auth/";
+
 impl Operation {
+    /// Whether it is one of sign-in, which reads the cookies of a browser and checks its page by itself.
+    #[must_use]
+    pub fn is_of_sign_in(&self) -> bool {
+        self.path.starts_with(SIGN_IN) && self.policy.access.credential == CredentialNeed::None
+    }
+
     /// Refuses a query with a name the operation does not know, because somebody who misspells a filter must not get the
     /// whole list. An operation that reads no query takes any, as a client may add one to get past a cache.
     pub fn check_query(&self, query: Option<&str>) -> ApiResult<()> {

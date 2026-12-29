@@ -122,11 +122,6 @@ pub(crate) async fn find(
     }))
 }
 
-/// Whether a session still holds. At the moment of its end it still does, as the old server read it.
-pub(crate) fn lives_at(session: &Session, now: OffsetDateTime) -> bool {
-    now <= session.ends_at
-}
-
 /// The id of the session with this cookie value.
 pub(crate) async fn id_of(
     txn: &Txn,
@@ -171,8 +166,7 @@ pub(crate) async fn end(txn: &Txn, keys: &DerivedKeys, value: &str) -> Result<()
     Ok(())
 }
 
-/// Ends every session of a person, as a new password does, but the one with this cookie value: the browser that chose
-/// the password stays signed in.
+/// Ends every session of a person, as a new password does, but the one with this cookie value, where one is kept.
 pub(crate) async fn end_all_but(
     txn: &Txn,
     keys: &DerivedKeys,

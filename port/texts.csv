@@ -3449,8 +3449,8 @@ web,Link discovery,apps/web/src/lib/audit-history.ts,80,027,open,,
 web,Sitemap discovery,apps/web/src/lib/audit-history.ts,80,027,open,,
 web,Not reported,apps/web/src/lib/authority.ts,22,024,ported,packages/features/research/src/texts/en.ts,apps/app/tests/e2e/figures.spec.ts::the overview says what the research of a project adds up to
 web,"{…}, measured on {…} by {…}.",apps/web/src/lib/authority.ts,47,024,ported,packages/features/research/src/texts/en.ts,apps/app/tests/e2e/figures.spec.ts::the overview says what the research of a project adds up to
-web,Invalid sign-in origin.,apps/web/src/lib/browser-auth.ts,61,025,ported,crates/contracts/identity-api/src/accounts.rs,crates/modules/identity/tests/sign_in.rs::the_surface_checks_in_its_order
-web,Sign-in request too large.,apps/web/src/lib/browser-auth.ts,81,025,ported,crates/web/src/key_session.rs,crates/web/tests/front/key_session.rs::a_key_from_another_page_or_in_a_long_body_is_not_read
+web,Invalid sign-in origin.,apps/web/src/lib/browser-auth.ts,61,025,ported,crates/contracts/identity-api/src/accounts.rs,crates/auth/tests/guard.rs::sign_in_keeps_its_cookie_and_has_its_own_sentences
+web,Sign-in request too large.,apps/web/src/lib/browser-auth.ts,81,025,ported,crates/contracts/identity-api/src/accounts.rs,crates/auth/tests/guard.rs::sign_in_keeps_its_cookie_and_has_its_own_sentences
 web,The sign-in service could not be reached.,apps/web/src/lib/browser-auth.ts,92,025,not needed,,"The app and its API are one server now, so no request on the way between them can fail."
 web,Start new research,apps/web/src/lib/chat-types.ts,2,024,ported,packages/features/research/src/index.ts,"apps/app/tests/e2e/own-questions.spec.ts::every question is offered ${model} a model, and answered in the conversation"
 web,Summarize visibility,apps/web/src/lib/chat-types.ts,3,024,ported,packages/features/research/src/index.ts,"apps/app/tests/e2e/own-questions.spec.ts::every question is offered ${model} a model, and answered in the conversation"
