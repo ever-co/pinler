@@ -108,6 +108,22 @@ function Refused(props: { error: unknown; onAgain: () => void }) {
   );
 }
 
+/** Nobody knows whether they joined. The server answers the person who used a link the same again. */
+function Unanswered(props: { error: unknown; onAgain: () => void }) {
+  const said = () => (props.error instanceof ApiError && props.error.status < 500 ? props.error.message : undefined);
+  return (
+    <Shell title={text('invitation')}>
+      <p role="alert">{said() ?? text('joiningUnanswered')}</p>
+      <div>
+        <button type="button" onClick={() => props.onAgain()}>
+          {text('tryAgain')}
+        </button>
+      </div>
+      <OpenWorkspace />
+    </Shell>
+  );
+}
+
 /** The offer was read for another account or workspace. It is read again before anybody joins. */
 function Elsewhere(props: { error: unknown; token: string }) {
   function loadAgain() {
@@ -206,16 +222,14 @@ function Invitation(props: { link: OpenedLink }) {
   // It stays so until the workspace opens: a second click would find the link spent.
   const isJoining = () => accept.working() || accept.succeeded();
   const isLeaving = () => changeAccount.working() || changeAccount.succeeded();
-  function readAgain() {
-    accept.reset();
-    preview.readAgain();
-  }
+  const unanswered = () => (isAboutTheLink(accept.error()) ? undefined : accept.error());
   return (
     <Switch fallback={<Reading />}>
       <Match when={isElsewhere(refusal())}>
         <Elsewhere error={refusal()} token={props.link.token} />
       </Match>
-      <Match when={refusal()}>{(error) => <Refused error={error()} onAgain={readAgain} />}</Match>
+      <Match when={unanswered()}>{(error) => <Unanswered error={error()} onAgain={() => accept.start()} />}</Match>
+      <Match when={refusal()}>{(error) => <Refused error={error()} onAgain={() => preview.readAgain()} />}</Match>
       <Match when={preview.data()}>
         {(offer) => (
           <Shell title={text('invitedYou', { name: inviterOf(offer()) })}>

@@ -142,6 +142,11 @@ struct Server {
 
 /// The ways to sign in of the recordings, or none of them.
 async fn server(on: bool) -> Server {
+    server_with(on, &[]).await
+}
+
+/// The same, with these settings beside its own.
+async fn server_with(on: bool, more: &[(&str, &str)]) -> Server {
     let database = TestDatabase::migrated(IdentityModule.migrations()).await;
     let mail = MailBox::default();
     let is_on = on.to_string();
@@ -153,8 +158,10 @@ async fn server(on: bool) -> Server {
         ("PINLER_AUTH_MAGIC_LINK", is_on.as_str()),
         ("PINLER_ANONYMOUS_PROOF_BITS", "6"),
     ];
-    let values = values.map(|(name, value)| (name.to_owned(), value.to_owned()));
-    let values: HashMap<String, String> = values.into_iter().collect();
+    let values = values.iter().chain(more);
+    let values: HashMap<String, String> = values
+        .map(|(name, value)| ((*name).to_owned(), (*value).to_owned()))
+        .collect();
     let env = Env::from_source(values);
     let env = env
         .declared(&IdentityModule.manifest().env)
@@ -733,12 +740,9 @@ async fn a_new_password_ends_every_session() {
         .post(reset, json!({"token": token, "newPassword": "nnnnnnnnnnn"}))
         .await;
     assert_eq!(code(&short), "PASSWORD_TOO_SHORT");
-    let done = server
-        .post(
-            reset,
-            json!({"token": token, "newPassword": "new password"}),
-        )
-        .await;
+    // The browser that sends it is signed in, and somebody may have a copy of its cookie.
+    let body = json!({"token": token, "newPassword": "new password"});
+    let done = server.post_with(reset, body, &before).await;
     assert_eq!(
         (done.status, done.body.clone()),
         (StatusCode::OK, json!({"status": true}))
@@ -928,6 +932,31 @@ async fn the_error_page_leads_to_the_start_with_a_mark() {
     let methods = server.get("/v1/auth/methods").await;
     let on = json!({"everId": false, "emailPassword": true, "magicLink": true, "social": []});
     assert_eq!(methods.body, on);
+}
+
+/// The links in mails name the address of sign-in, and the pages of the app may ask beside its own.
+#[tokio::test]
+async fn sign_in_may_have_an_address_of_its_own() {
+    let own = "http://localhost:3000";
+    let server = server_with(true, &[("PINLER_AUTH_URL", own)]).await;
+    let joined = server.sign_up("Ana Lima", "ana@example.test").await;
+    assert_eq!(joined.status, StatusCode::OK, "{joined:?}");
+    let link = server.mail.last_link().await;
+    assert!(
+        link.starts_with("http://localhost:3000/api/auth/"),
+        "{link}"
+    );
+    for (page, status) in [
+        (own, StatusCode::OK),
+        ("http://localhost:3001", StatusCode::FORBIDDEN),
+    ] {
+        let path = "/api/auth/request-password-reset";
+        let body = json!({"email": "ana@example.test", "redirectTo": "/reset-password"});
+        let asked = server
+            .send(Method::POST, path, Some(body), &[("origin", page)])
+            .await;
+        assert_eq!(asked.status, status, "{page}");
+    }
 }
 
 /// The recorded order of `identity/surface.json`: the origin, the body, the return address, then the limit of the

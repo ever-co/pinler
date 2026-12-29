@@ -10,6 +10,7 @@ import { createSignal, For, Show } from 'solid-js';
 import { Ask, AskButtons, type AskProps, AskToRun, priceOf } from './ask.tsx';
 import { findingId } from './findings.ts';
 import { keepFocus } from './focus.ts';
+import { chosenHour, HourFields } from './hour.tsx';
 import { intervalChoices, usualInterval } from './intervals.ts';
 import { watchId } from './keys.ts';
 import { subjectOf } from './labels.ts';
@@ -36,10 +37,11 @@ function AskToRepeat(props: AskProps & { base: string }) {
   const navigate = useNavigate();
   const price = priceOf(props);
   const [interval, setInterval] = createSignal(usualInterval);
+  const hour = chosenHour(interval);
   const keys = requestKeys();
   const schedule = mutation({
     run: () => {
-      const body = { intervalMinutes: Number(interval()) };
+      const body = { intervalMinutes: Number(interval()), ...hour.asked() };
       return scheduleWatch({ path: { id: props.project, itemId: props.item.id }, body, requestKey: keys.of(body) });
     },
     onDone: async () => {
@@ -49,9 +51,12 @@ function AskToRepeat(props: AskProps & { base: string }) {
   });
   return (
     <Ask label={text('costOfRepeating', { name: props.item.name })} onAgree={() => schedule.start()}>
-      <Field label={text('every')}>
-        {(control) => <NativeSelect id={control.id} value={interval()} choices={intervalChoices()} onPick={setInterval} />}
-      </Field>
+      <div class={styles.when}>
+        <Field label={text('every')}>
+          {(control) => <NativeSelect id={control.id} value={interval()} choices={intervalChoices()} onPick={setInterval} />}
+        </Field>
+        <HourFields hour={hour} project={props.project} />
+      </div>
       <div class={styles.figures}>
         <p>{text('price')}</p>
         <div role="status" class={styles.figures}>

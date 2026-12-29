@@ -4,7 +4,7 @@
 
 use axum::body::Bytes;
 use axum::extract::State;
-use axum::http::header::{AUTHORIZATION, CACHE_CONTROL, ORIGIN};
+use axum::http::header::{AUTHORIZATION, CACHE_CONTROL};
 use axum::http::{HeaderMap, StatusCode};
 use axum::response::{IntoResponse as _, Response};
 use axum::{Extension, Json};
@@ -126,7 +126,7 @@ async fn browser_workspace_member(
     let found = sessions::find(&txn, &settings.bindings, &digest).await;
     let found = found.map_err(store_is_down)?;
     let now = cx.now();
-    let found = found.filter(|session| sessions::lives_at(session, now));
+    let found = found.filter(|session| session.is_open(now));
     let view = found.and_then(|session| SessionView::of(&session));
     view.map(Json).ok_or_else(|| no_session().into())
 }
@@ -164,7 +164,7 @@ async fn start_anonymous_challenge(
     State(cx): State<ModuleContext>,
 ) -> ApiResult<Json<ChallengeView>> {
     let settings = IdentitySettings::of(&cx);
-    let Some(door) = VisitorDoor::of(&cx, &settings) else {
+    let Some(door) = VisitorDoor::of(&settings) else {
         return Err(visitors_are_off().into());
     };
     let mut random = [0_u8; 16];
@@ -200,11 +200,10 @@ async fn start_anonymous_workspace(
 ) -> ApiResult<Response> {
     surface::parsed_as_before(&headers, &sent)?;
     let settings = IdentitySettings::of(&cx);
-    let Some(door) = VisitorDoor::of(&cx, &settings) else {
+    let Some(door) = VisitorDoor::of(&settings) else {
         return Err(visitors_are_off().into());
     };
-    let origin = headers.get(ORIGIN).and_then(|value| value.to_str().ok());
-    if origin != Some(door.public.origin().ascii_serialization().as_str()) {
+    if !surface::sent_by_a_page(&headers, &[Some(door.public), cx.public_url()]) {
         return Err(foreign_origin().into());
     }
     let members = start::members(&headers, &sent)?;
@@ -229,18 +228,18 @@ async fn start_anonymous_workspace(
     Ok(with_cookies(cookies, (StatusCode::CREATED, Json(view))))
 }
 
-/// The keys and limits of a start, where visitors may start and the address of the app is known.
+/// The keys and limits of a start, where visitors may start and the address of sign-in is known.
 struct VisitorDoor<'a> {
     keys: &'a DerivedKeys,
     limits: VisitorLimits,
-    public: Url,
+    public: &'a Url,
 }
 
 impl<'a> VisitorDoor<'a> {
-    fn of(cx: &ModuleContext, settings: &'a IdentitySettings) -> Option<Self> {
+    fn of(settings: &'a IdentitySettings) -> Option<Self> {
         let keys = settings.keys.as_ref()?;
         let limits = settings.visitors?;
-        let public = cx.public_url()?.clone();
+        let public = settings.address.as_ref()?;
         Some(Self {
             keys,
             limits,
@@ -271,7 +270,7 @@ async fn has_a_session(
     let found = sessions::find(&txn, &settings.bindings, &digest).await;
     let now = cx.now();
     let found = found.ok().flatten();
-    let found = found.filter(|session| sessions::lives_at(session, now));
+    let found = found.filter(|session| session.is_open(now));
     found.is_some_and(|session| {
         let is_visitor = matches!(session.person.kind, PersonKind::Visitor { .. });
         session.person.is_proven() || is_visitor

@@ -95,6 +95,17 @@ pub(crate) async fn set_time_zone(
     Ok(())
 }
 
+pub(crate) async fn set_name(txn: &TenantTxn, id: ProjectId, name: &str) -> Result<(), DbErr> {
+    let workspace = txn.scope().workspace().uuid();
+    project::Entity::update_many()
+        .col_expr(project::Column::Name, Expr::value(name))
+        .filter(project::Column::WorkspaceId.eq(workspace))
+        .filter(project::Column::Id.eq(id.uuid()))
+        .exec(txn.conn())
+        .await?;
+    Ok(())
+}
+
 /// The newest first.
 pub(crate) async fn list(txn: &TenantTxn, page: ProjectPage) -> Result<Vec<Project>, DbErr> {
     let query = own(txn)
@@ -214,6 +225,9 @@ mod tests {
         };
         let chosen = probe.write("choose a time zone", choose).await;
         chosen.expect("no leak");
+        let rename = async |txn: &TenantTxn| set_name(txn, theirs, "Shop").await;
+        let renamed = probe.write("rename a project", rename).await;
+        renamed.expect("no leak");
         let number = async |txn: &TenantTxn| count(txn).await;
         probe.read("the number", number).await.expect("no leak");
         let shared = async |txn: &TenantTxn| hold_shared(txn, theirs).await;

@@ -5,7 +5,7 @@ description: Every operation of the API with who may call it and its agent tool.
 
 {/* Written by scripts/generate-reference.mjs from contracts/openapi/pinler-api.v1.json. Do not edit. */}
 
-The API has 497 operations. The full document, with every value and every answer, is at
+The API has 498 operations. The full document, with every value and every answer, is at
 [`/openapi.yaml`](pathname:///openapi.yaml) and on your server at `/openapi.yaml` and `/openapi.json`. See
 [Use the API and MCP](../api-and-mcp.md) for credentials and errors.
 
@@ -293,6 +293,7 @@ The sites a workspace works on, and the proof that they are its own.
 | `GET /v1/projects` | List accessible projects | key, browser | read-only or research | members | `list_projects` |
 | `POST /v1/projects` | Create a research project | key, browser | none | members | `create_project` |
 | `GET /v1/projects/{id}` | Read one project | key, browser | read-only or research | members | `get_project` |
+| `PATCH /v1/projects/{id}` | Rename a project | key, browser | none | members | `rename_project` |
 | `GET /v1/projects/{id}/ownership` | Read whether the site's owner proved they set it up in this project | key, browser | none | members | `get_site_ownership` |
 | `POST /v1/projects/{id}/ownership/check` | Look for the ownership record and tag again | key, browser | none | members | `check_site_ownership` |
 | `GET /v1/projects/{id}/time-zone` | Read the time zone of a project | key, browser | read-only or research | members | `get_project_time_zone` |

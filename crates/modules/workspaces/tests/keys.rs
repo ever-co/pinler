@@ -506,7 +506,7 @@ async fn no_session_is_refused() {
     let id = made.body["record"]["id"].clone();
     let key = made.body["key"].as_str().expect("the key").to_owned();
 
-    let ended = server.browser(&ada, -Duration::MINUTE, Duration::ZERO);
+    let ended = server.browser(&ada, -Duration::MINUTE, -Duration::SECOND);
     let bea = server.known(person(4)).await;
     let plain_name = format!("{SECURE_PREFIX}{SESSION_COOKIE}=");
     let without_encryption = server

@@ -21,6 +21,9 @@ const KEY: &str = "The tool takes the key with the length and characters of the 
 /// Why a schedule takes a request key now.
 const SCHEDULE_KEY: &str = "The old tool took no key, so a call repeated after a lost answer made a second schedule; with a key it answers the first one.";
 
+/// Why a schedule takes a time now.
+const SCHEDULE_TIME: &str = "The old schedule ran one interval after it was made; with a time it runs at that hour, on the clock of the project.";
+
 /// Why the names of a supplier and its operation have limits.
 const NAMES: &str = "The operation refuses a name outside 1 to 96 small letters, digits, dots and dashes, as the old check of the body did; the tool now says so.";
 /// Why the page of the old tool has a default now.
@@ -220,7 +223,7 @@ fn keeps() -> ToolHints {
 pub(crate) fn create_schedule() -> ToolNote {
     note(
         "create_schedule",
-        "Repeat a research operation every intervalMinutes (15 to 525600). Each scheduled run uses the provider like run_research and can incur usage charges.",
+        "Repeat a research operation every intervalMinutes (15 to 525600). With whole days, at.time (such as 08:00) runs it at that time in the project's time zone; with whole weeks, at.weekday picks the day. Each scheduled run uses the provider like run_research and can incur usage charges.",
         keeps(),
     )
         .undone_by(
@@ -231,6 +234,7 @@ pub(crate) fn create_schedule() -> ToolNote {
     .no_outside_text()
     .rename(Member::header("Idempotency-Key"), "requestKey")
     .differs("requestKey", SCHEDULE_KEY)
+    .differs("at", SCHEDULE_TIME)
 }
 
 pub(crate) fn list_schedules() -> ToolNote {
@@ -301,7 +305,7 @@ pub(crate) fn run_watch() -> ToolNote {
 pub(crate) fn schedule_watch() -> ToolNote {
     note(
         "schedule_watch",
-        "Repeat a saved Watchlist check every intervalMinutes (15 to 525600). Each scheduled run can incur usage charges.",
+        "Repeat a saved Watchlist check every intervalMinutes (15 to 525600). With whole days, at.time (such as 08:00) runs it at that time in the project's time zone; with whole weeks, at.weekday picks the day. Each scheduled run can incur usage charges.",
         keeps(),
     )
         .undone_by(
@@ -313,6 +317,7 @@ pub(crate) fn schedule_watch() -> ToolNote {
     .rename(Member::path("itemId"), "itemId")
     .rename(Member::header("Idempotency-Key"), "requestKey")
     .differs("requestKey", SCHEDULE_KEY)
+    .differs("at", SCHEDULE_TIME)
 }
 
 pub(crate) fn prepare_keyword_rank_watch() -> ToolNote {

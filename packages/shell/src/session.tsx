@@ -6,6 +6,7 @@ import {
   whenModuleIsOff,
   whenSessionEnds,
   whenWorkspaceChanges,
+  whenWorkspaceReturns,
 } from '@ever-pinler/runtime-api-client';
 import { type Boot, readBoot } from '@ever-pinler/runtime-web-client';
 import { createContext, createMemo, createSignal, onSettled, useContext } from 'solid-js';
@@ -99,6 +100,7 @@ export function createSession(first: Boot, everything: Composition): Session {
       whenSessionEnds(readAfterRefusal),
       whenModuleIsOff(readAfterRefusal),
       whenWorkspaceChanges(() => setElsewhere(true)),
+      whenWorkspaceReturns(() => setElsewhere(false)),
       // Nothing of the workspace can be read or saved any more. The app opens in the person's own.
       whenMembershipEnds(() => window.location.assign('/')),
     ];

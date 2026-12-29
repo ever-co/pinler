@@ -118,6 +118,7 @@ const notAMember = 'not_a_member';
 const sessionEnd = createNews();
 const moduleEnd = createNews();
 const workspaceChange = createNews();
+const workspaceReturn = createNews();
 const membershipEnd = createNews();
 
 /** Calls `listener` whenever an answer says that there is no session any more. Returns how to stop that. */
@@ -126,8 +127,22 @@ export const whenSessionEnds = sessionEnd.listen;
 export const whenModuleIsOff = moduleEnd.listen;
 /** Calls `listener` whenever a call is refused because this browser works in another workspace than the page. */
 export const whenWorkspaceChanges = workspaceChange.listen;
+/** Calls `listener` when the server takes calls of this page again, because another tab went back to its workspace. */
+export const whenWorkspaceReturns = workspaceReturn.listen;
 /** Calls `listener` whenever a call is refused because the person is no longer in this workspace. */
 export const whenMembershipEnds = membershipEnd.listen;
+
+/** Whether the server refused this page because the browser works in another workspace. */
+let isElsewhere = false;
+
+/** Notes, before a call to the API, that the page was refused. What the call says to that is up to its answer. */
+function noteReturn(address: string): () => void {
+  if (!isElsewhere || !address.startsWith(apiBase)) return () => undefined;
+  return () => {
+    isElsewhere = false;
+    workspaceReturn.tell();
+  };
+}
 
 const unreadable = Symbol('unreadable');
 
@@ -147,7 +162,10 @@ function refusalOf(address: string, response: Response, value: unknown): ApiErro
   const isOfApi = address.startsWith(apiBase);
   if (response.status === signedOut) sessionEnd.tell();
   if (code === moduleOff) moduleEnd.tell();
-  if (code === workspaceChanged) workspaceChange.tell();
+  if (code === workspaceChanged) {
+    isElsewhere = true;
+    workspaceChange.tell();
+  }
   // The choice of a workspace is refused with this word too, and says nothing about the one that is open.
   if (code === notAMember && isOfApi) membershipEnd.tell();
   return new ApiError(describeRefusal(value), response.status, { code, problems: problemsOf(value) });
@@ -155,9 +173,11 @@ function refusalOf(address: string, response: Response, value: unknown): ApiErro
 
 /** One call to this app's own server, with the session cookie the browser holds. */
 export async function call<Answer>(address: string, settings: Call = {}): Promise<Answer> {
+  const isTaken = noteReturn(address);
   const response = await send(address, settings);
   const value = await readJson(response);
   if (!response.ok) throw refusalOf(address, response, value);
+  isTaken();
   if (value === unreadable) throw new ApiError(sentences.notReadable, response.status);
   return value as Answer;
 }
@@ -168,8 +188,10 @@ export async function call<Answer>(address: string, settings: Call = {}): Promis
  */
 export async function streamApi(path: string, settings: Call, onText: (text: string) => void): Promise<void> {
   const address = apiBase + path;
+  const isTaken = noteReturn(address);
   const response = await send(address, { ...settings, accept: 'text/event-stream' });
   if (!response.ok || !response.body) throw refusalOf(address, response, await readJson(response));
+  isTaken();
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
   for (;;) {
     const { done, value } = await reader.read();

@@ -10,6 +10,7 @@ use ever_pinler_core::scope::TenantScope;
 use ever_pinler_identity_api::testing::visitor;
 use ever_pinler_jobs::{Job, JobEnd, JobError};
 use ever_pinler_module_api::Module as _;
+use ever_pinler_projects_api::ProjectId;
 use ever_pinler_test_utils::{TEST_NOW, operator_of, two_workspaces};
 use sea_orm::{ColumnTrait as _, EntityTrait as _, QueryFilter as _, QueryOrder as _};
 use serde_json::{Value, json};
@@ -350,6 +351,64 @@ async fn a_turn_that_failed_for_good_still_queues_the_next_one() {
     );
     assert_eq!(server.turns().len(), 2, "the next turn waits");
     assert_eq!(server.runs().await.len(), 0);
+}
+
+/// It is Monday, 09:00 in UTC.
+#[tokio::test]
+async fn a_schedule_at_a_chosen_hour_follows_the_clock_the_project_has_at_each_turn() {
+    let server = server().await;
+    let zone = |name| {
+        server
+            .projects
+            .choose_time_zone(ProjectId(PROJECT), Some(name));
+    };
+    zone("Europe/Berlin");
+    let mut body = every(1_440, measure(2, "espresso beans"));
+    body["at"] = json!({ "time": "08:00" });
+    let sent = |body: Value| server.schedule_keyed(SCHEDULES, body, "daily:espresso");
+    let (status, kept) = sent(body.clone()).await;
+    assert_eq!(status, StatusCode::CREATED, "{kept}");
+    assert_eq!(kept["at"], json!({ "time": "08:00" }));
+    assert_eq!(kept["nextRunAt"], "2026-03-03T07:00:00.000Z");
+    let (_, again) = sent(body.clone()).await;
+    assert_eq!(again, kept, "a repeated key");
+    body["at"]["time"] = json!("09:00");
+    let (status, other) = sent(body).await;
+    assert_eq!(status, StatusCode::CONFLICT, "another hour: {other}");
+
+    zone("Europe/Lisbon");
+    server.host.clock().advance(Duration::hours(23));
+    server.take_turn().await.expect("the turn is taken");
+    assert_eq!(server.runs().await.len(), 1);
+    let (_, schedules) = server.send(Method::GET, SCHEDULES, None).await;
+    assert_eq!(schedules[0]["nextRunAt"], "2026-03-04T08:00:00.000Z");
+}
+
+#[tokio::test]
+async fn a_chosen_time_needs_whole_days_and_a_chosen_day_whole_weeks() {
+    let server = server().await;
+    let refused = StatusCode::BAD_REQUEST;
+    let at = |minutes, at: Value| {
+        let mut body = every(minutes, measure(2, "espresso beans"));
+        body["at"] = at;
+        server.send(Method::POST, SCHEDULES, Some(body))
+    };
+    let (status, answer) = at(90, json!({ "time": "08:00" })).await;
+    let days = "Choose an interval of whole days to run at a chosen time.";
+    assert_eq!((status, &answer["message"]), (refused, &json!(days)));
+    let sunday = json!({ "time": "08:00", "weekday": "sunday" });
+    let (status, answer) = at(1_440, sunday.clone()).await;
+    let weeks = "Choose an interval of whole weeks to run on a chosen day.";
+    assert_eq!((status, &answer["message"]), (refused, &json!(weeks)));
+    let (status, _) = at(1_440, json!({ "time": "24:00" })).await;
+    assert_eq!(status, refused);
+    assert_eq!(server.schedules().await, 0);
+
+    // A project nobody chose a time zone for goes by UTC.
+    let (status, kept) = at(10_080, sunday.clone()).await;
+    assert_eq!(status, StatusCode::CREATED, "{kept}");
+    assert_eq!(kept["at"], sunday);
+    assert_eq!(kept["nextRunAt"], "2026-03-08T08:00:00.000Z");
 }
 
 #[tokio::test]

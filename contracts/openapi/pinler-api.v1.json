@@ -21315,6 +21315,23 @@
         ],
         "type": "object"
       },
+      "ProjectNameInput": {
+        "additionalProperties": false,
+        "description": "Another name for a project.",
+        "properties": {
+          "name": {
+            "description": "What people call it from now on.",
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string",
+            "x-trim": true
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
       "ProjectOverview": {
         "description": "How a project was found over a period, day by day, beside the period before.",
         "properties": {
@@ -23477,6 +23494,23 @@
         ],
         "type": "object"
       },
+      "RenamedProject": {
+        "description": "The name somebody just gave a project, and the one before it.",
+        "properties": {
+          "before": {
+            "description": "What people called it until now. Giving it again takes this change back.",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "before"
+        ],
+        "type": "object"
+      },
       "ReportList": {
         "description": "A page of the reports a project can be read with, by id.",
         "properties": {
@@ -25095,6 +25129,10 @@
       "Schedule": {
         "description": "A run a project repeats.",
         "properties": {
+          "at": {
+            "$ref": "#/components/schemas/ScheduleTime",
+            "description": "When it runs on the clock of the project, where somebody chose that."
+          },
           "capability": {
             "type": "string"
           },
@@ -25148,6 +25186,10 @@
         "additionalProperties": false,
         "description": "A run to repeat, and how many minutes lie between two runs.",
         "properties": {
+          "at": {
+            "$ref": "#/components/schemas/ScheduleTime",
+            "description": "When it runs, for an interval of whole days. Left out, the first run is one interval from now."
+          },
           "capability": {
             "maxLength": 96,
             "minLength": 1,
@@ -25176,6 +25218,25 @@
           "capability",
           "input",
           "intervalMinutes"
+        ],
+        "type": "object"
+      },
+      "ScheduleTime": {
+        "additionalProperties": false,
+        "description": "When a schedule runs on the days it runs on, on the clock of the project.",
+        "properties": {
+          "time": {
+            "description": "Hours and minutes, such as 08:00.",
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+            "type": "string"
+          },
+          "weekday": {
+            "$ref": "#/components/schemas/Weekday",
+            "description": "The day of the week, for an interval of whole weeks."
+          }
+        },
+        "required": [
+          "time"
         ],
         "type": "object"
       },
@@ -34311,6 +34372,10 @@
         "additionalProperties": false,
         "description": "How many minutes lie between two runs of a saved check.",
         "properties": {
+          "at": {
+            "$ref": "#/components/schemas/ScheduleTime",
+            "description": "When it runs, for an interval of whole days. Left out, the first run is one interval from now."
+          },
           "intervalMinutes": {
             "format": "int32",
             "maximum": 525600,
@@ -34322,6 +34387,19 @@
           "intervalMinutes"
         ],
         "type": "object"
+      },
+      "Weekday": {
+        "description": "A day of the week.",
+        "enum": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "type": "string"
       },
       "WithdrawnTemplateVersion": {
         "description": "A version after its approval was taken back.",
@@ -38913,7 +38991,7 @@
     },
     "/v1/invitations/accept": {
       "post": {
-        "description": "The signed-in person joins with the role of the invitation, and the link stops working. It also stops working when\nwhoever made it is no owner any more. Joining your own workspace, or one you already joined, is refused and leaves the\nlink usable.",
+        "description": "The signed-in person joins with the role of the invitation, and the link stops working. It also stops working when\nwhoever made it is no owner any more. The person who joined with it is answered the same when they ask again, also\nwhen they never got the first answer. Joining your own workspace, or one you already joined, is refused and leaves the\nlink usable.",
         "operationId": "acceptWorkspaceInvitation",
         "requestBody": {
           "content": {
@@ -40481,6 +40559,99 @@
           "name": "get_project",
           "outside_text": false,
           "refusal": "api"
+        }
+      },
+      "patch": {
+        "description": "Its site, its market and its language stay, because what was measured belongs to them.",
+        "operationId": "renameProject",
+        "parameters": [
+          {
+            "description": "The project.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectNameInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenamedProject"
+                }
+              }
+            },
+            "description": "The name as it is now, and the one before."
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "security": [
+          {
+            "tenantBearer": []
+          },
+          {
+            "browserCookie": []
+          }
+        ],
+        "summary": "Rename a project",
+        "tags": [
+          "Projects"
+        ],
+        "x-pinler-policy": {
+          "access": {
+            "audience": "members",
+            "browser": true,
+            "credential": "required",
+            "open_to_viewers": false
+          },
+          "origins": "own",
+          "rate": "standard",
+          "request_key": {
+            "on_repeat": "none"
+          }
+        },
+        "x-pinler-tool": {
+          "description": "Give a project another name. Its site, market and language stay.",
+          "hints": {
+            "destructive": false,
+            "idempotent": true,
+            "open_world": false,
+            "read_only": false
+          },
+          "input": {
+            "rename": {
+              "path.id": "projectId"
+            },
+            "trim": [
+              "name"
+            ]
+          },
+          "name": "rename_project",
+          "refusal": "api",
+          "undone_by": {
+            "tool": "rename_project",
+            "with": {
+              "name": {
+                "answer": "before"
+              }
+            }
+          }
         }
       }
     },
@@ -61144,7 +61315,7 @@
         }
       },
       "post": {
-        "description": "Repeats a run of the operation every so many minutes, the first one interval from now. Each run uses the supplier\nlike a run started by hand and can incur usage charges. Reuse a request key for the same action.",
+        "description": "Repeats a run of the operation every so many minutes, the first one interval from now. With an interval of whole days\nit can run at a chosen time, and with whole weeks on a chosen day, both on the clock of the project. Each run uses the\nsupplier like a run started by hand and can incur usage charges. Reuse a request key for the same action.",
         "operationId": "createSchedule",
         "parameters": [
           {
@@ -61223,7 +61394,7 @@
           }
         },
         "x-pinler-tool": {
-          "description": "Repeat a research operation every intervalMinutes (15 to 525600). Each scheduled run uses the provider like run_research and can incur usage charges.",
+          "description": "Repeat a research operation every intervalMinutes (15 to 525600). With whole days, at.time (such as 08:00) runs it at that time in the project's time zone; with whole weeks, at.weekday picks the day. Each scheduled run uses the provider like run_research and can incur usage charges.",
           "hints": {
             "destructive": false,
             "idempotent": false,
@@ -61232,6 +61403,7 @@
           },
           "input": {
             "differs": {
+              "at": "The old schedule ran one interval after it was made; with a time it runs at that hour, on the clock of the project.",
               "requestKey": "The old tool took no key, so a call repeated after a lost answer made a second schedule; with a key it answers the first one."
             },
             "rename": {
@@ -75101,7 +75273,7 @@
     },
     "/v1/projects/{id}/watchlist/{itemId}/schedules": {
       "post": {
-        "description": "Repeats a check of the watchlist every so many minutes. Each run can incur usage charges. Reuse a request key for\nthe same action.",
+        "description": "Repeats a check of the watchlist every so many minutes. With an interval of whole days it can run at a chosen time, and\nwith whole weeks on a chosen day, both on the clock of the project. Each run can incur usage charges. Reuse a request\nkey for the same action.",
         "operationId": "scheduleWatch",
         "parameters": [
           {
@@ -75200,7 +75372,7 @@
             ],
             "words": "Runs this watch on a schedule."
           },
-          "description": "Repeat a saved Watchlist check every intervalMinutes (15 to 525600). Each scheduled run can incur usage charges.",
+          "description": "Repeat a saved Watchlist check every intervalMinutes (15 to 525600). With whole days, at.time (such as 08:00) runs it at that time in the project's time zone; with whole weeks, at.weekday picks the day. Each scheduled run can incur usage charges.",
           "hints": {
             "destructive": false,
             "idempotent": false,
@@ -75209,6 +75381,7 @@
           },
           "input": {
             "differs": {
+              "at": "The old schedule ran one interval after it was made; with a time it runs at that hour, on the clock of the project.",
               "requestKey": "The old tool took no key, so a call repeated after a lost answer made a second schedule; with a key it answers the first one."
             },
             "rename": {

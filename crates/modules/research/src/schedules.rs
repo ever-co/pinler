@@ -13,6 +13,7 @@ use serde_json::{Map, Value};
 use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
+use crate::clock::ChosenTime;
 use crate::tables::schedule::{self, Column, Entity};
 
 /// A schedule to store.
@@ -24,17 +25,23 @@ pub(crate) struct NewSchedule {
     pub(crate) capability: String,
     pub(crate) input: Map<String, Value>,
     pub(crate) interval_minutes: i32,
+    /// The hour somebody chose for its runs.
+    pub(crate) chosen: Option<ChosenTime>,
+    pub(crate) first_run_at: OffsetDateTime,
     pub(crate) at: OffsetDateTime,
 }
 
-/// Stores an enabled schedule whose first run is one interval from now, as the old app did. Nothing is stored, and the
-/// answer is false, when a schedule with this id is there.
+/// The first run of a schedule nobody chose an hour for: one interval from now, as in the old app.
+pub(crate) fn one_interval_from(now: OffsetDateTime, interval_minutes: i32) -> OffsetDateTime {
+    now + Duration::minutes(interval_minutes.into())
+}
+
+/// Stores an enabled schedule. Nothing is stored, and the answer is false, when a schedule with this id is there.
 pub(crate) async fn insert(
     txn: &TenantTxn,
     workspace: Uuid,
     new: NewSchedule,
 ) -> Result<bool, DbErr> {
-    let first = new.at + Duration::minutes(new.interval_minutes.into());
     let row = schedule::ActiveModel {
         workspace_id: ActiveValue::Set(workspace),
         id: ActiveValue::Set(new.id),
@@ -43,7 +50,9 @@ pub(crate) async fn insert(
         capability: ActiveValue::Set(new.capability),
         input: ActiveValue::Set(Value::Object(new.input)),
         interval_minutes: ActiveValue::Set(new.interval_minutes),
-        next_run_at: ActiveValue::Set(first),
+        at_minute: ActiveValue::Set(new.chosen.map(ChosenTime::at_minute)),
+        on_weekday: ActiveValue::Set(new.chosen.and_then(ChosenTime::on_weekday)),
+        next_run_at: ActiveValue::Set(new.first_run_at),
         enabled: ActiveValue::Set(true),
         created_at: ActiveValue::Set(new.at),
     };

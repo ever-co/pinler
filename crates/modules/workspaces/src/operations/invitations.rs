@@ -146,7 +146,8 @@ async fn preview_workspace_invitation(
 /// Join a workspace with an invitation link
 ///
 /// The signed-in person joins with the role of the invitation, and the link stops working. It also stops working when
-/// whoever made it is no owner any more. Joining your own workspace, or one you already joined, is refused and leaves the
+/// whoever made it is no owner any more. The person who joined with it is answered the same when they ask again, also
+/// when they never got the first answer. Joining your own workspace, or one you already joined, is refused and leaves the
 /// link usable.
 #[utoipa::path(
     post,

@@ -33,7 +33,7 @@ pub(crate) struct Admitted {
     pub(crate) body: Map<String, Value>,
     /// What the operator set.
     pub(crate) settings: IdentitySettings,
-    /// The address of the app.
+    /// The origin of the sign-in addresses.
     pub(crate) public: Url,
     /// The value of the session cookie the browser sent, if any: a visitor's hands their work over at a sign-in.
     pub(crate) sent_session: Option<String>,
@@ -74,7 +74,7 @@ impl<'a> Asked<'a> {
     pub(crate) fn checked(&self, sent: &Bytes, members: &[&str]) -> ApiResult<Admitted> {
         parsed_as_before(self.headers, sent)?;
         let Open { settings, public } = open(self.cx)?;
-        if !self.sent_from(&public) {
+        if !sent_by_a_page(self.headers, &[Some(&public), self.cx.public_url()]) {
             return Err(foreign_origin().into());
         }
         let body = body_of(self.headers, sent, members)?;
@@ -111,13 +111,6 @@ impl<'a> Asked<'a> {
         let cookies = cookies::sent(self.headers);
         let value = cookies.session(settings.is_encrypted);
         value.map(str::to_owned)
-    }
-
-    /// A change counts only when a page of the app asked for it, written exactly as the app's own origin.
-    fn sent_from(&self, public: &Url) -> bool {
-        let app = public.origin().ascii_serialization();
-        let origin = self.headers.get(header::ORIGIN);
-        origin.and_then(|value| value.to_str().ok()) == Some(app.as_str())
     }
 
     async fn counted(&self, settings: &IdentitySettings) -> ApiResult<()> {
@@ -159,7 +152,7 @@ impl Admitted {
         let txn = cx.db().plain_txn().await?;
         let found = sessions::find(&txn, &self.settings.bindings, &digest).await?;
         let now = cx.now();
-        let found = found.filter(|session| sessions::lives_at(session, now));
+        let found = found.filter(|session| session.is_open(now));
         let found = found.filter(|session| session.person.is_proven());
         let Some(session) = found else {
             return Err(no_verified_account().into());
@@ -171,16 +164,27 @@ impl Admitted {
     }
 }
 
-/// The settings of an installation where some way to sign in is open, with the address of its app.
+/// Whether a page at one of these addresses asked, its origin written exactly as the one of the address. Sign-in may have
+/// an address of its own beside the one of the app.
+pub(crate) fn sent_by_a_page(headers: &HeaderMap, addresses: &[Option<&Url>]) -> bool {
+    let origin = headers.get(header::ORIGIN);
+    let Some(origin) = origin.and_then(|value| value.to_str().ok()) else {
+        return false;
+    };
+    let mut addresses = addresses.iter().flatten();
+    addresses.any(|address| address.origin().ascii_serialization() == origin)
+}
+
+/// The settings of an installation where some way to sign in is open, with the origin of its sign-in addresses.
 pub(crate) struct Open {
     pub(crate) settings: IdentitySettings,
     pub(crate) public: Url,
 }
 
-/// The settings, where some way to sign in is open and the address of the app is known.
+/// The settings, where some way to sign in is open and its address is known.
 pub(crate) fn open(cx: &ModuleContext) -> ApiResult<Open> {
     let settings = IdentitySettings::of(cx);
-    let public = cx.public_url().cloned();
+    let public = settings.address.clone();
     let public = public.filter(|_| settings.offer.methods.any());
     let Some(public) = public else {
         return Err(sign_in_is_off().into());

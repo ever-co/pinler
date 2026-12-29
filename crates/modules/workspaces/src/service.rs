@@ -26,7 +26,7 @@ pub(crate) struct WorkspacesService(pub(crate) ModuleContext);
 
 impl WorkspacesService {
     /// Who is who. Asked of `identity`, whose tables nobody else reads.
-    async fn people(&self) -> Answer<Arc<dyn People>> {
+    pub(crate) async fn people(&self) -> Answer<Arc<dyn People>> {
         let people = self.0.provider::<dyn People>().await;
         people.map_err(|why| CallError::retry("people", why.to_string()))
     }

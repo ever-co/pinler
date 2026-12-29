@@ -18,7 +18,7 @@ fn every_operation_is_declared_as_before() {
     assert_eq!(differences_to_old(&written, &old), Vec::<String>::new());
 
     let declared = Operations::of(&document, None);
-    let new = ["getProjectTimeZone", "setProjectTimeZone"];
+    let new = ["getProjectTimeZone", "renameProject", "setProjectTimeZone"];
     let as_before = declared
         .iter()
         .filter(|one| !new.contains(&one.id.as_str()));
@@ -38,6 +38,7 @@ fn every_operation_is_declared_as_before() {
         "get_project_time_zone",
         "get_site_ownership",
         "list_projects",
+        "rename_project",
         "set_project_time_zone",
     ];
     assert_eq!(tools, names);
@@ -51,15 +52,16 @@ fn the_module_fits_together() {
 }
 
 /// What a page of the web app may call: every operation a page of the old app reached, through the relay of the web
-/// app or one of its own routes (the table in the log of lane K), and the two about the time zone, which are new. A mark
-/// lost or added fails here.
-const OPEN_TO_A_PAGE: [&str; 7] = [
+/// app or one of its own routes (the table in the log of lane K), the two about the time zone
+/// and the new name, which are new. A mark lost or added fails here.
+const OPEN_TO_A_PAGE: [&str; 8] = [
     "checkProjectOwnership",
     "createProject",
     "getProject",
     "getProjectOwnership",
     "getProjectTimeZone",
     "listProjects",
+    "renameProject",
     "setProjectTimeZone",
 ];
 

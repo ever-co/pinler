@@ -190,6 +190,8 @@ impl Both {
                 capability: one.capability,
                 input: one.input,
                 interval_minutes: one.interval_minutes,
+                at_minute: None,
+                on_weekday: None,
                 next_run_at: one.next_run_at.expect("its next run"),
                 enabled: one.enabled,
                 created_at: one.created_at,

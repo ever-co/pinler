@@ -51,10 +51,10 @@ pub struct EndedKeySession {
 pub const FRESH_FOR: Duration = Duration::minutes(15);
 
 impl Session {
-    /// Whether it still holds. At its end it does not.
+    /// Whether it still holds. At the moment of its end it still does, as the old server read it.
     #[must_use]
     pub fn is_open(&self, now: OffsetDateTime) -> bool {
-        now < self.ends_at
+        now <= self.ends_at
     }
 
     /// Whether the person signed in less than [`FRESH_FOR`] ago.

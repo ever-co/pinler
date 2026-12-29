@@ -1,7 +1,7 @@
 {
   "operationId": "scheduleWatch",
   "name": "schedule_watch",
-  "description": "Repeat a saved Watchlist check every intervalMinutes (15 to 525600). Each scheduled run can incur usage charges.",
+  "description": "Repeat a saved Watchlist check every intervalMinutes (15 to 525600). With whole days, at.time (such as 08:00) runs it at that time in the project's time zone; with whole weeks, at.weekday picks the day. Each scheduled run can incur usage charges.",
   "inputSchema": {
     "$schema": "http://json-schema.org/draft-07/schema#",
     "type": "object",

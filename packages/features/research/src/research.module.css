@@ -506,6 +506,12 @@
     gap: 12px 32px;
     padding-top: 4px;
   }
+  .when {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    max-width: 40ch;
+  }
   .ask > .figures {
     flex: 1 1 280px;
     max-width: 64ch;

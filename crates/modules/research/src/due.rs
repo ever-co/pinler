@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 //! The turns of a schedule. Each schedule has one waiting job, due at its next time. A turn stores a queued run with
 //! the request key of the old worker, queues its collection, moves the next time on by whole intervals past now and
-//! queues the next turn, all in one transaction. A paused schedule ends its chain; resuming it starts the chain again.
+//! queues the next turn, all in one transaction. Where somebody chose an hour, the next turn is at that hour on the clock
+//! the project has now. A paused schedule ends its chain; resuming it starts the chain again.
 //!
 //! The key of a turn is its moment, so a chain started twice for the same time stays one, and the request key of the
 //! run keeps a turn that runs twice from storing two runs.
@@ -12,10 +13,12 @@ use ever_pinler_core::name::JobKind;
 use ever_pinler_core::scope::TenantScope;
 use ever_pinler_db::TenantTxn;
 use ever_pinler_jobs::{Job, JobDecl, JobEnd, JobError, JobHandler, NewJob};
+use ever_pinler_local_time::Zone;
 use ever_pinler_module_api::ModuleContext;
 use ever_pinler_projects_api::{ProjectId, Projects};
 use time::{Duration, OffsetDateTime};
 
+use crate::clock::ChosenTime;
 use crate::collect::COLLECT;
 use crate::runs::{self, NewRun};
 use crate::schedules;
@@ -63,9 +66,11 @@ impl JobHandler<ModuleContext> for Due {
         let Some(row) = found.filter(|row| row.enabled) else {
             return Ok(());
         };
-        let Some(series) = series(cx, &scope, &row).await? else {
+        let call = call_in(cx, &scope).await?;
+        let Some(series) = series(cx, &call, &scope, &row).await? else {
             return Ok(());
         };
+        let zone = zone_of(cx, &call, &scope, &row).await?;
         let txn = cx.txn(&scope).await?;
         let Some(row) = schedules::find_any(&txn, id)
             .await?
@@ -81,7 +86,9 @@ impl JobHandler<ModuleContext> for Due {
             txn.commit().await?;
             return Ok(());
         }
-        take_turn(cx, &txn, &scope, row, series, now).await?;
+        let next = next_time(&row, zone.as_ref(), now);
+        store_run(cx, &txn, &scope, &row, series, now).await?;
+        plan_next(cx, &txn, row, next, now).await?;
         txn.commit().await?;
         Ok(())
     }
@@ -89,6 +96,14 @@ impl JobHandler<ModuleContext> for Due {
     /// A turn that failed for good queues the next one all the same, so a schedule never stops on its own.
     async fn ended(&self, cx: &ModuleContext, job: &Job, _: &JobEnd) -> Result<(), JobError> {
         let (scope, id) = (job.scope()?, job.record()?);
+        let txn = cx.txn(&scope).await?;
+        let found = schedules::find_any(&txn, id).await?;
+        txn.rollback().await?;
+        let Some(row) = found.filter(|row| row.enabled) else {
+            return Ok(());
+        };
+        let call = call_in(cx, &scope).await?;
+        let zone = zone_of(cx, &call, &scope, &row).await?;
         let txn = cx.txn(&scope).await?;
         let Some(row) = schedules::find_any(&txn, id)
             .await?
@@ -98,20 +113,40 @@ impl JobHandler<ModuleContext> for Due {
             return Ok(());
         };
         let now = cx.now();
-        let next = schedules::next_after(row.next_run_at, row.interval_minutes, now);
-        let row = schedules::move_on(&txn, row, next).await?;
-        cx.jobs().add(&txn, turn(&row, now)).await?;
+        let next = next_time(&row, zone.as_ref(), now);
+        plan_next(cx, &txn, row, next, now).await?;
         txn.commit().await?;
         Ok(())
     }
 }
 
-/// Stores the run of a due schedule with its collection, and queues the next turn.
-async fn take_turn(
+/// The time of the turn after this one: at the hour somebody chose, or whole intervals on.
+fn next_time(row: &schedule::Model, zone: Option<&Zone>, now: OffsetDateTime) -> OffsetDateTime {
+    let chosen = ChosenTime::of(row).zip(zone);
+    let at_its_hour = chosen
+        .and_then(|(chosen, zone)| chosen.next(zone, row.next_run_at, row.interval_minutes, now));
+    at_its_hour.unwrap_or_else(|| schedules::next_after(row.next_run_at, row.interval_minutes, now))
+}
+
+/// Moves a schedule on to this time and queues its turn.
+async fn plan_next(
+    cx: &ModuleContext,
+    txn: &TenantTxn,
+    row: schedule::Model,
+    next: OffsetDateTime,
+    now: OffsetDateTime,
+) -> Result<(), JobError> {
+    let row = schedules::move_on(txn, row, next).await?;
+    cx.jobs().add(txn, turn(&row, now)).await?;
+    Ok(())
+}
+
+/// Stores the run of a due schedule with its collection.
+async fn store_run(
     cx: &ModuleContext,
     txn: &TenantTxn,
     scope: &TenantScope,
-    row: schedule::Model,
+    row: &schedule::Model,
     series: String,
     now: OffsetDateTime,
 ) -> Result<(), JobError> {
@@ -119,7 +154,7 @@ async fn take_turn(
         id: cx.ids().next(),
         project: row.project_id,
         schedule: Some(row.id),
-        request_key: Some(request_key(&row)?),
+        request_key: Some(request_key(row)?),
         provider: row.provider_id.clone(),
         capability: row.capability.clone(),
         input: row.input.as_object().cloned().unwrap_or_default(),
@@ -130,23 +165,40 @@ async fn take_turn(
     if runs::insert(txn, scope.workspace().0, new).await? {
         cx.jobs().add(txn, NewJob::about(COLLECT, run_id)).await?;
     }
-    let next = schedules::next_after(row.next_run_at, row.interval_minutes, now);
-    let row = schedules::move_on(txn, row, next).await?;
-    cx.jobs().add(txn, turn(&row, now)).await?;
     Ok(())
+}
+
+/// A call to the services of the other modules in the workspace of a turn.
+async fn call_in(cx: &ModuleContext, scope: &TenantScope) -> Result<Call, JobError> {
+    let workspace = cx.workspaces().get(scope.workspace()).await?;
+    let workspace = workspace.ok_or_else(|| JobError::Permanent("no such workspace".to_owned()))?;
+    Ok(cx.call(&workspace))
+}
+
+/// The clock the project of a schedule has now. Nothing is asked for a schedule nobody chose an hour for.
+async fn zone_of(
+    cx: &ModuleContext,
+    call: &Call,
+    scope: &TenantScope,
+    row: &schedule::Model,
+) -> Result<Option<Zone>, JobError> {
+    if row.at_minute.is_none() {
+        return Ok(None);
+    }
+    let projects = cx.service::<dyn Projects>(scope).await?;
+    let zone = projects.time_zone(call, ProjectId(row.project_id)).await?;
+    Ok(zone.ok().and_then(|zone| Zone::named(&zone.name)))
 }
 
 /// The series of the runs of a schedule, or nothing when its project is gone, which ends its chain.
 async fn series(
     cx: &ModuleContext,
+    call: &Call,
     scope: &TenantScope,
     row: &schedule::Model,
 ) -> Result<Option<String>, JobError> {
-    let workspace = cx.workspaces().get(scope.workspace()).await?;
-    let workspace = workspace.ok_or_else(|| JobError::Permanent("no such workspace".to_owned()))?;
-    let call: Call = cx.call(&workspace);
     let projects = cx.service::<dyn Projects>(scope).await?;
-    let Ok(project) = projects.find(&call, ProjectId(row.project_id)).await? else {
+    let Ok(project) = projects.find(call, ProjectId(row.project_id)).await? else {
         return Ok(None);
     };
     let supplier = Supplier::named(cx, scope, &row.provider_id).await?;

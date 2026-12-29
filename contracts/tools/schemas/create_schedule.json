@@ -1,7 +1,7 @@
 {
   "operationId": "createSchedule",
   "name": "create_schedule",
-  "description": "Repeat a research operation every intervalMinutes (15 to 525600). Each scheduled run uses the provider like run_research and can incur usage charges.",
+  "description": "Repeat a research operation every intervalMinutes (15 to 525600). With whole days, at.time (such as 08:00) runs it at that time in the project's time zone; with whole weeks, at.weekday picks the day. Each scheduled run uses the provider like run_research and can incur usage charges.",
   "inputSchema": {
     "$schema": "http://json-schema.org/draft-07/schema#",
     "type": "object",

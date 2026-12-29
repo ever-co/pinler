@@ -12,6 +12,7 @@ export {
   whenModuleIsOff,
   whenSessionEnds,
   whenWorkspaceChanges,
+  whenWorkspaceReturns,
 } from './call.ts';
 /** What a failed call says when the server gave no reason. */
 export { default as failureTexts } from './texts/en.ts';

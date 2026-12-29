@@ -13,7 +13,7 @@ use std::time::Duration;
 use axum::Router;
 use axum::body::{Body, Bytes, to_bytes};
 use axum::http::request::{Builder, Parts};
-use axum::http::{Method, Request, Response, StatusCode};
+use axum::http::{HeaderMap, Method, Request, Response, StatusCode};
 use ever_pinler_auth::{CredentialProvider, Grants, Guard, GuardParts, SignedIn, no_credential};
 use ever_pinler_core::access::{APPROVE, AccessRule, CredentialNeed};
 use ever_pinler_core::async_trait;
@@ -158,6 +158,18 @@ async fn sign_in() -> &'static str {
     "wrong"
 }
 
+#[utoipa::path(
+    post,
+    path = "/api/auth/leave",
+    operation_id = "leave",
+    request_body = String,
+    responses((status = 200))
+)]
+async fn leave(headers: HeaderMap, sent: Bytes) -> String {
+    let session = headers.get("cookie").and_then(|sent| sent.to_str().ok());
+    format!("{} {}", session.unwrap_or("no cookie"), sent.len())
+}
+
 fn tool() -> ToolPolicy {
     ToolPolicy::exempt("a test")
 }
@@ -172,6 +184,7 @@ fn notes() -> (Router, Operations) {
     let anyone = AccessRule::anyone().browser_too();
     let nobody = AccessRule::anyone().credential(CredentialNeed::None);
     let nobody = nobody.browser_too();
+    let leaving = OperationPolicy::new(nobody.clone(), tool());
     let in_public = read.clone().approves("/projects/{project}/notes/{note}");
     let approval = in_public.clone().approving_keys_too();
     let router = ModuleRouter::new()
@@ -199,7 +212,8 @@ fn notes() -> (Router, Operations) {
         .route(
             routes!(sign_in),
             OperationPolicy::new(nobody, tool()).rate(RateClass::Attempt),
-        );
+        )
+        .route(routes!(leave), leaving);
     let (router, document, problems) = router.into_parts();
     assert_eq!(problems, Vec::<String>::new());
     (router, Operations::of(&document, Some(&NOTES)))
@@ -679,6 +693,34 @@ async fn the_way_of_a_request_decides_which_credential_counts() {
         (alone(by_cookie()), 401),
     ] {
         assert_eq!(says(&router, asked).await.0, status);
+    }
+}
+
+/// Signing out ends the session wherever the request comes in, so its cookie stays there.
+#[tokio::test]
+async fn sign_in_keeps_its_cookie_and_has_its_own_sentences() {
+    const LONGEST: usize = 16_384;
+    let mut parts = parts();
+    parts.body_bytes = 2 * LONGEST;
+    let router = behind(parts);
+    let leave = |length: usize, page: Option<&str>| {
+        let asked = request("POST", "/api/auth/leave").header("cookie", "session=operator");
+        let Some(page) = page else {
+            return asked.body(Body::from("a".repeat(length)));
+        };
+        let (parts, _) = passed_on(asked, page).into_parts();
+        Ok(Request::from_parts(parts, Body::from("a".repeat(length))))
+    };
+    for (length, page, status, sentence) in [
+        (2, None, 200, "session=operator 2"),
+        (LONGEST + 1, None, 200, "session=operator 16385"),
+        (LONGEST, Some(OWN), 200, "session=operator 16384"),
+        (LONGEST + 1, Some(OWN), 413, "Sign-in request too large."),
+        (LONGEST + 1, Some(OTHER), 403, "Invalid sign-in origin."),
+    ] {
+        let asked = leave(length, page).expect("a request");
+        let said = says(&router, asked).await;
+        assert_eq!(said, (status, sentence.to_owned()), "{length} {page:?}");
     }
 }
 

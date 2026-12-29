@@ -10,7 +10,7 @@ mod projects;
 #[cfg(feature = "testing")]
 pub mod testing;
 
-pub use new_project::{DEFAULT_LANGUAGE, DEFAULT_MARKET, NewProject, ProjectDetails};
+pub use new_project::{DEFAULT_LANGUAGE, DEFAULT_MARKET, NewProject, ProjectDetails, project_name};
 pub use projects::{
     DEFAULT_PAGE, Hold, HoldProject, MAX_IDS, MAX_PAGE, Project, ProjectId, ProjectPage, Projects,
     TimeZone, UTC, check_count, project_not_found,

@@ -11,7 +11,7 @@ use ever_pinler_events::{AuditEntry, Door};
 use ever_pinler_http::ApiResult;
 use ever_pinler_workspaces_api::{Member, Membership};
 
-use crate::refusals::{NO_PERSON, no_member, not_an_owner};
+use crate::refusals::{NO_PERSON, last_owner, no_member, not_an_owner};
 use crate::service::{WorkspacesService, member_of};
 use crate::store;
 
@@ -60,6 +60,15 @@ impl WorkspacesService {
         Ok(txn)
     }
 
+    /// Whether the workspace came with a person, by sign-up or by the operator. That person owns it for good, so everybody
+    /// else may go. Asked before the transaction, because `identity` takes its connections from the same pool.
+    async fn has_founder(&self, caller: &Principal) -> ApiResult<bool> {
+        let call = self.0.call(&caller.workspace);
+        let people = self.people().await?;
+        let founders = people.owners_of(&call, vec![caller.workspace.id]).await?;
+        Ok(!founders.is_empty())
+    }
+
     async fn held(&self, workspace: WorkspaceId) -> ApiResult<TenantTxn> {
         let scope = TenantScope::for_workspace(workspace);
         let txn = self.0.txn(&scope).await?;
@@ -77,7 +86,7 @@ impl WorkspacesService {
         person: PersonId,
         role: Role,
     ) -> ApiResult<Member> {
-        owner(caller)?;
+        let steps_down = owner(caller)?.id == person && role != Role::Owner;
         let workspace = caller.workspace.id;
         let call = self.0.call(&caller.workspace);
         let card = self.cards(&call, &[person]).await?.remove(&person);
@@ -85,10 +94,14 @@ impl WorkspacesService {
         if card.own_workspace.id == workspace {
             return Err(no_member().into());
         }
+        let must_stay = steps_down && !self.has_founder(caller).await?;
         let asked = Membership { person, workspace };
         let txn = self.as_owner(caller).await?;
         let before = store::members::role(&txn, asked).await?;
         let before = before.ok_or_else(no_member)?;
+        if must_stay && !store::members::has_other_owner(&txn, asked).await? {
+            return Err(last_owner().into());
+        }
         let changed = store::members::change_role(&txn, asked, role.into()).await?;
         let changed = changed.ok_or_else(no_member)?;
         if role != Role::Owner {
@@ -105,7 +118,8 @@ impl WorkspacesService {
     }
 
     /// An owner removes anyone who joined, and anyone who joined may leave. The person whose own workspace it is does
-    /// neither, also when they had joined it before the operator gave it to them. The links the person made end too.
+    /// neither, also when they had joined it before the operator gave it to them. The only owner of a workspace that came
+    /// with nobody stays too. The links the person made end with them.
     pub(crate) async fn remove(&self, caller: &Principal, person: PersonId) -> ApiResult<()> {
         let is_leaving = caller.person_or(NO_PERSON)?.id == person;
         if !is_leaving {
@@ -117,15 +131,20 @@ impl WorkspacesService {
         if card.is_some_and(|card| card.own_workspace.id == workspace) {
             return Err(no_member().into());
         }
+        let must_stay = is_leaving && !self.has_founder(caller).await?;
         let (txn, entry_type) = if is_leaving {
             (self.held(workspace).await?, crate::LEFT)
         } else {
             (self.as_owner(caller).await?, crate::REMOVED)
         };
         let asked = Membership { person, workspace };
-        if !store::members::remove(&txn, asked).await? {
-            return Err(no_member().into());
+        let role = store::members::role(&txn, asked).await?;
+        let role = role.ok_or_else(no_member)?;
+        if must_stay && role == Role::Owner && !store::members::has_other_owner(&txn, asked).await?
+        {
+            return Err(last_owner().into());
         }
+        store::members::remove(&txn, asked).await?;
         store::invitations::revoke_of(&txn, asked, self.0.now()).await?;
         let entry = about(entry_type, caller, person);
         self.0.audit().write(&txn, entry).await?;

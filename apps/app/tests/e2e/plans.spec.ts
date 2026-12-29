@@ -148,6 +148,32 @@ test.describe('the watchlist', () => {
     await expect(made).toContainText('Every hour');
   });
 
+  test.describe('of somebody in Berlin', () => {
+    test.use({ timezoneId: 'Europe/Berlin' });
+
+    test('repeats every Monday at eight on their clock', async ({ page, openAs }, testInfo) => {
+      await openAs('key', `${project}/watchlist`);
+      const menu = watch(page, watchIds.menu);
+      await menu.getByRole('button', { name: 'Set schedule' }).click();
+      const question = menu.getByRole('form', { name: 'What repeating The menu page costs' });
+      await question.getByLabel('Check every').selectOption('Hour');
+      await expect(question.getByLabel('At', { exact: true })).toHaveCount(0);
+      await question.getByLabel('Check every').selectOption('Week');
+      const [week, day, hour] = ['Every week', 'Monday', '08:00'];
+      await question.getByLabel('At', { exact: true }).fill(hour);
+      await expect(question.getByLabel('On', { exact: true })).toHaveValue('monday');
+      await expect(question.getByText('Nobody chose a time zone for this project, so it goes by UTC.')).toBeVisible();
+      await question.getByRole('button', { name: 'Use Europe/Berlin for this project' }).click();
+      await expect(question.getByText('This project goes by the clock of Europe/Berlin.')).toBeVisible();
+      await expect(question.getByRole('button', { name: 'Use Europe/Berlin for this project' })).toHaveCount(0);
+      await inBothThemes(page, 'watchlist-schedule-hour', testInfo.project.name);
+      await question.getByRole('button', { name: 'Create schedule' }).click();
+      await expect(page).toHaveURL(`${project}/schedules`);
+      const made = page.getByRole('table', { name: 'Recurring checks' }).locator('tbody tr').nth(0);
+      await expect(made).toContainText(`${week} on ${day} at ${hour}`);
+    });
+  });
+
   test('makes one schedule for a check whose answer got lost', async ({ page, openAs }) => {
     await openAs('key', `${project}/watchlist`);
     const before = await countOf(page, 'harbor-cafe', 'schedules');

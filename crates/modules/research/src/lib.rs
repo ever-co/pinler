@@ -13,11 +13,13 @@
 //! runs through `research.runs@1`, and through nothing else.
 //!
 //! A schedule has one waiting job at its next time. Its turn stores a queued run as a person's run is stored, so the
-//! same job collects it, and queues the next turn.
+//! same job collects it, and queues the next turn. Somebody may choose the hour and the day of the week it runs at, which
+//! are read on the clock the project has at each turn.
 
 mod actions;
 mod alert_kinds;
 mod briefs;
+mod clock;
 mod collect;
 mod cost;
 mod data;

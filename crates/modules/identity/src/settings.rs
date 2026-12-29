@@ -68,6 +68,8 @@ pub(crate) struct IdentitySettings {
     pub(crate) keys: Option<DerivedKeys>,
     /// The workspaces the operator named as the own one of a person.
     pub(crate) bindings: BTreeMap<PersonId, WorkspaceName>,
+    /// The origin of every sign-in address, which the links in mails and the way back from an outside account name.
+    pub(crate) address: Option<Url>,
     /// Whether browsers reach this installation over an encrypted connection.
     pub(crate) is_encrypted: bool,
     /// How far visitors get, where they may start without an account.
@@ -109,7 +111,11 @@ impl IdentitySettings {
         Self {
             keys: read.secret.as_ref().and_then(DerivedKeys::new),
             bindings: read.bindings.into_iter().filter_map(bound).collect(),
-            is_encrypted: read.address.is_some_and(|url| url.scheme() == "https"),
+            is_encrypted: read
+                .address
+                .as_ref()
+                .is_some_and(|url| url.scheme() == "https"),
+            address: read.address,
             visitors: Some(read.visitors),
             offer: SignInOffer { methods, demo },
         }

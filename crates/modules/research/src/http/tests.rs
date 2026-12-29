@@ -57,6 +57,7 @@ struct Server {
     _statements: NamedWorkspaces,
     host: TestHost,
     supplier: Arc<OneSupplier>,
+    projects: FakeProjects,
     usage: FakeUsage,
     owner: Principal,
 }
@@ -105,7 +106,7 @@ async fn server_with(more: Vec<Project>) -> Server {
     let usage = FakeUsage::sample().expect("the made-up months");
     let (app, statements) = database.app_naming_workspaces().await;
     let host = TestHost::new(app)
-        .offer::<dyn Projects>(Arc::new(projects))
+        .offer::<dyn Projects>(Arc::new(projects.clone()))
         .offer::<dyn ResearchProvider>(Arc::new(MadeUpSerp))
         .offer::<dyn Usage>(Arc::new(usage.clone()))
         .offer::<dyn Visitors>(Arc::new(identity))
@@ -115,6 +116,7 @@ async fn server_with(more: Vec<Project>) -> Server {
         _statements: statements,
         host,
         supplier,
+        projects,
         usage,
         owner: operator_of(&acme),
     }

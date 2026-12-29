@@ -266,6 +266,41 @@ async fn a_page_of_the_app_lists_the_projects() {
 }
 
 #[tokio::test]
+async fn a_project_gets_another_name_and_keeps_its_site() {
+    let server = server(&FakeIdentity::new()).await;
+    let [acme, birch] = two_workspaces();
+    let caller = operator_of(&acme);
+    let input = json!({ "name": "Shop", "domain": "shop.example.com" });
+    let (_, made) = server.make(&caller, input).await;
+    let path = format!("/v1/projects/{}", made["id"].as_str().expect("an id"));
+    let rename = async |caller: &Principal, body: Value| {
+        let request = Request::patch(&path)
+            .header(header::CONTENT_TYPE, "application/json")
+            .body(Body::from(body.to_string()));
+        server.send(caller, request.expect("a request")).await
+    };
+    let renamed = rename(&caller, json!({ "name": "  Harbor Shop " })).await;
+    let answer = json!({ "name": "Harbor Shop", "before": "Shop" });
+    assert_eq!(renamed, (StatusCode::OK, answer));
+    for refused in [
+        json!({ "name": "   " }),
+        json!({ "name": "x".repeat(161) }),
+        json!({ "name": "Shop", "domain": "other.example.com" }),
+        json!({}),
+    ] {
+        let (status, _) = rename(&caller, refused.clone()).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "{refused}");
+    }
+    let (status, _) = rename(&operator_of(&birch), json!({ "name": "Mine" })).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    let (_, now) = server.get(&caller, &path).await;
+    assert_eq!(
+        (&now["name"], &now["domain"]),
+        (&json!("Harbor Shop"), &made["domain"])
+    );
+}
+
+#[tokio::test]
 async fn the_time_zone_of_a_project_is_a_name_the_list_has() {
     let server = server(&FakeIdentity::new()).await;
     let [acme, birch] = two_workspaces();

@@ -17,7 +17,7 @@ use ever_pinler_local_time::Zone;
 use ever_pinler_module_api::ModuleContext;
 use ever_pinler_projects_api::{
     Hold, HoldProject, NewProject, Project, ProjectId, ProjectPage, Projects, TimeZone,
-    check_count, project_not_found,
+    check_count, project_name, project_not_found,
 };
 
 use crate::store;
@@ -60,6 +60,23 @@ impl ProjectsService {
         store::set_time_zone(&txn, id, name.clone()).await?;
         txn.commit().await?;
         Ok((name.into(), before.into()))
+    }
+
+    /// Gives a project another name. The answer is its name now, and the one before.
+    pub(crate) async fn rename(
+        &self,
+        scope: &TenantScope,
+        id: ProjectId,
+        name: &str,
+    ) -> ApiResult<(String, String)> {
+        let name = project_name(name)?;
+        let txn = self.0.txn(scope).await?;
+        // Of two people who rename at once, each hears what the other one wrote.
+        let before = store::hold_alone(&txn, id).await?;
+        let before = before.ok_or_else(project_not_found)?;
+        store::set_name(&txn, id, &name).await?;
+        txn.commit().await?;
+        Ok((name, before.name))
     }
 
     /// The projects of one workspace among these, for a question that spans several.

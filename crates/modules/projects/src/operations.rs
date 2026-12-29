@@ -23,7 +23,10 @@ use crate::ownership::Ownership;
 use crate::proof::OwnershipView;
 use crate::reference::workspace_reference;
 use crate::service::ProjectsService;
-use crate::views::{ChosenTimeZoneView, ProjectInput, ProjectView, TimeZoneInput, TimeZoneView};
+use crate::views::{
+    ChosenTimeZoneView, ProjectInput, ProjectNameInput, ProjectView, RenamedProject, TimeZoneInput,
+    TimeZoneView,
+};
 
 /// Why the list tool takes two inputs the old one did not.
 const PAGES: &str =
@@ -52,6 +55,10 @@ pub(crate) fn router() -> ModuleRouter<ModuleContext> {
         .route(
             with_headers(routes!(get_project), never_kept),
             OperationPolicy::new(readers.clone(), get_tool()),
+        )
+        .route(
+            routes!(rename_project),
+            OperationPolicy::new(people.clone(), rename_tool()),
         )
         .route(
             routes!(get_project_time_zone),
@@ -102,6 +109,16 @@ fn get_tool() -> ToolNote {
         .no_outside_text()
         .description("Read one project with its domain, market and language.")
         .hints(ToolHints::reads())
+        .rename(Member::path("id"), "projectId")
+}
+
+fn rename_tool() -> ToolNote {
+    let hints = ToolHints::writes().destructive(false).idempotent(true);
+    ToolNote::new(ToolName::from_static("rename_project"))
+        .description("Give a project another name. Its site, market and language stay.")
+        .undone_by(Undo::by(ToolName::from_static("rename_project")).answer("name", "before"))
+        .hints(hints.open_world(false))
+        .trim(&["name"])
         .rename(Member::path("id"), "projectId")
 }
 
@@ -210,6 +227,31 @@ async fn get_project(
     }
     let reference = workspace_reference(&caller.workspace.name);
     Ok(Json(project.in_workspace(reference)))
+}
+
+/// Rename a project
+///
+/// Its site, its market and its language stay, because what was measured belongs to them.
+#[utoipa::path(
+    patch,
+    path = "/v1/projects/{id}",
+    operation_id = "renameProject",
+    params(("id" = Uuid, Path, description = "The project.")),
+    request_body = ProjectNameInput,
+    responses((status = 200, description = "The name as it is now, and the one before.", body = RenamedProject))
+)]
+async fn rename_project(
+    State(cx): State<ModuleContext>,
+    caller: SignedIn,
+    Path(id): Path<Uuid>,
+    Body(input): Body<ProjectNameInput>,
+) -> ApiResult<Json<RenamedProject>> {
+    let service = ProjectsService(cx);
+    let renamed = service
+        .rename(&caller.scope(), id.into(), &input.name)
+        .await?;
+    let (name, before) = renamed;
+    Ok(Json(RenamedProject { name, before }))
 }
 
 /// Read the time zone of a project

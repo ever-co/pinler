@@ -95,6 +95,7 @@ export default {
   openWorkspace: 'Open your workspace',
   invitationUnreadable: 'Pinler could not read this invitation. Try again in a moment.',
   invitationRefused: 'This invitation cannot be used',
+  joiningUnanswered: 'Pinler did not answer. You may have joined already. Try again in a moment.',
   invitedYou: '{name} invited you',
   someone: 'Someone',
   joinBefore: 'Join ',

@@ -1029,6 +1029,9 @@ export const removeVisibilityImport = /* @__PURE__ */ operation<operations['remo
 /** Remove someone from the current workspace, or leave it */
 export const removeWorkspaceMember = /* @__PURE__ */ operation<operations['removeWorkspaceMember']>('DELETE', '/v1/workspace/members/{userId}');
 
+/** Rename a project */
+export const renameProject = /* @__PURE__ */ operation<operations['renameProject']>('PATCH', '/v1/projects/{id}');
+
 /** Bring an earlier version of an article back */
 export const restoreContentArticleVersion = /* @__PURE__ */ operation<operations['restoreContentArticleVersion']>('POST', '/v1/projects/{id}/content/articles/{articleId}/restore');
 
