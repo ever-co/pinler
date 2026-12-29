@@ -2,7 +2,7 @@
 // The page the website opens with the request a person typed there. It makes them a workspace without an account, and
 // goes on to Ever SI with the request. A browser that has a session keeps its workspace.
 import { ApiError } from '@ever-pinler/runtime-api-client';
-import { Icon, LegalNotice, ProductLogo } from '@ever-pinler/kit-ui';
+import { Icon, LegalNotice, ProductLogo, ThemeToggle } from '@ever-pinler/kit-ui';
 import '@ever-pinler/kit-ui/entry.css';
 import { keepRequest, pendingRequest, readRequestFromAddress } from '@ever-pinler/runtime-start-request';
 import { type Boot, readBoot, SignInError } from '@ever-pinler/runtime-web-client';
@@ -69,14 +69,13 @@ export default function Start() {
   onSettled(() => void open());
 
   return (
-    <main id="content" class="login-shell">
+    <main id="content" class="login-shell welcome-page">
       <div class="login-brand">
         <ProductLogo />
       </div>
       <div class="login-grid">
         <div class="login-intro">
-          <span class="rule" />
-          <p>{text('eyebrow')}</p>
+          <span class="rule" aria-hidden="true" />
           <Show
             when={request}
             fallback={
@@ -132,6 +131,7 @@ export default function Start() {
           </Show>
         </section>
       </div>
+      <ThemeToggle />
     </main>
   );
 }

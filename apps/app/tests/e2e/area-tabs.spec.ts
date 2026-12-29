@@ -29,7 +29,9 @@ test('"More" holds the rarer pages, and the open one of them stands in the row',
   await more.focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('menuitem')).toHaveText(['Engines', 'Cost', 'Settings', 'Answer comparisons']);
+  await expect(page.getByRole('menuitem', { name: 'Engines' })).toBeFocused();
   await page.keyboard.press('ArrowDown');
+  await expect(page.getByRole('menuitem', { name: 'Cost' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(`${project}/visibility/cost`);
   await expect(page.getByRole('menu')).toBeHidden();

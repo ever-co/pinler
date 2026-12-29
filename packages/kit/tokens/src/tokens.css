@@ -40,6 +40,9 @@
   --color-good: var(--good);
   --color-sidebar: var(--sidebar);
   --color-ring: var(--ring);
+  --color-entry-ink: var(--entry-ink);
+  --color-entry-backdrop: var(--entry-backdrop);
+  --color-brand-ring: var(--brand-ring);
 }
 
 @layer tokens {
@@ -65,6 +68,9 @@
     /* Links and the one mark of a choice inside a part. */
     --accent: #2453c7;
     --ring: #18181b;
+    --brand-ring: #231645;
+    --entry-backdrop: #11102d;
+    --entry-ink: #fafaff;
     --error: #b91c1c;
     --good: #166534;
 
@@ -102,6 +108,9 @@
       --on-ink: #0a0a0a;
       --accent: #8ab4f8;
       --ring: #b8b8b8;
+      --brand-ring: #cc66ff;
+      --entry-backdrop: #11102d;
+      --entry-ink: #fafaff;
       --error: #f87171;
       --good: #4ade80;
     }
@@ -122,6 +131,9 @@
     --on-ink: #0a0a0a;
     --accent: #8ab4f8;
     --ring: #b8b8b8;
+    --brand-ring: #cc66ff;
+    --entry-backdrop: #11102d;
+    --entry-ink: #fafaff;
     --error: #f87171;
     --good: #4ade80;
   }
