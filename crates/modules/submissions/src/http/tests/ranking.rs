@@ -3,8 +3,6 @@
 //! the old code answered on the cases in `tests/golden/submissions`, and through the operations of the module.
 
 use std::collections::{BTreeMap, HashMap};
-use std::fs;
-use std::path::Path;
 use std::sync::{Arc, LazyLock};
 
 use axum::http::{Method, StatusCode};
@@ -12,9 +10,9 @@ use ever_pinler_core::id::IdGenerator;
 use ever_pinler_core::principal::{Role, Workspace};
 use ever_pinler_core::scope::TenantScope;
 use ever_pinler_destination_api::Playbook;
+use ever_pinler_destinations::FactSource;
 use ever_pinler_destinations::check::read_playbook;
 use ever_pinler_destinations::freshness::day;
-use ever_pinler_destinations::{FactSource, in_load_order};
 use ever_pinler_golden_cases::{GoldenError, cases, check_refusals};
 use ever_pinler_projects_api::ProjectId;
 use ever_pinler_research_data_api::testing::FakeResearchData;
@@ -31,6 +29,7 @@ use uuid::Uuid;
 
 use super::links::person_of;
 use super::{Server, Setup, built, the_profile};
+use crate::catalogue::golden::SHIPPED;
 use crate::http::ranking::{CandidateView, LinkedListView, RecommendationView};
 use crate::ranking::{
     Candidate, ListReading, NOT_REPLACEABLE, NoReplacements, OpenEntry, Product, Standing, Taken,
@@ -104,33 +103,9 @@ fn extra_playbooks() -> Vec<Value> {
     ]
 }
 
-fn json_files(root: &Path, folder: &Path, found: &mut BTreeMap<String, String>) {
-    let entries = fs::read_dir(folder).expect("the folder of the catalog");
-    for entry in entries {
-        let path = entry.expect("an entry").path();
-        if path.is_dir() {
-            json_files(root, &path, found);
-            continue;
-        }
-        if path.extension().is_some_and(|one| one == "json") {
-            let place = path.strip_prefix(root).expect("a path in the catalog");
-            let place = place.to_string_lossy().replace('\\', "/");
-            found.insert(place, fs::read_to_string(&path).expect("a file"));
-        }
-    }
-}
-
-/// The playbooks the old code shipped, in the order they load in, then the made-up ones of the cases.
+/// The playbooks in the original load order, then the made-up ones of the cases.
 static CATALOGUE: LazyLock<Vec<Playbook>> = LazyLock::new(|| {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../packages/destinations/catalog");
-    let mut files = BTreeMap::new();
-    json_files(&root, &root, &mut files);
-    let mut paths: Vec<String> = files.keys().cloned().collect();
-    in_load_order(&mut paths);
-    let shipped = paths.iter().map(|path| {
-        let value: Value = serde_json::from_str(&files[path]).expect("JSON");
-        read_playbook(&value).unwrap_or_else(|issues| panic!("{path}: {issues:?}"))
-    });
+    let shipped = SHIPPED.all().iter().cloned();
     let extra = extra_playbooks()
         .into_iter()
         .map(|value| read_playbook(&value).unwrap_or_else(|issues| panic!("{value}: {issues:?}")));

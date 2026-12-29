@@ -28,9 +28,9 @@ export function ProjectPicker(props: { workspace: Workspace }) {
 }
 
 /** Where a new project starts. */
-export function NewProjectLink() {
+export function NewProjectLink(props: { current: boolean }) {
   return (
-    <Link href="/projects/new" class="new-project">
+    <Link href="/projects/new" class="new-project" aria-current={props.current ? 'page' : undefined}>
       <Icon name="circle-plus" />
       <span class="frame-label">{text('newProject')}</span>
     </Link>

@@ -28,17 +28,20 @@ ever-pinler-projects-api.workspace = true
 ever-pinler-research-api.workspace = true
 ever-pinler-site-data-api.workspace = true
 ever-pinler-site-source-api.workspace = true
+ever-pinler-social-source-api.workspace = true
 ever-pinler-visit-channels.workspace = true
 ever-pinler-workspaces-api.workspace = true
 
 axum.workspace = true
 schemars.workspace = true
+scraper.workspace = true
 sea-orm.workspace = true
 sea-orm-migration.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 time.workspace = true
 utoipa.workspace = true
+url.workspace = true
 uuid.workspace = true
 
 [dev-dependencies]

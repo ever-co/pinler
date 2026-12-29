@@ -34,6 +34,6 @@ RUN node scripts/image-notices.mjs runtime /usr/share/doc/ever-pinler \
     && sh scripts/image-os-notices.sh /usr/share/doc/ever-pinler \
     && cp LICENSE NOTICE CREDITS.md /usr/share/doc/ever-pinler/ \
     && cp -R LICENSES /usr/share/doc/ever-pinler/ \
-    && cp --parents .specify/UPSTREAM-LICENSE packages/destinations/catalog/LICENSE /usr/share/doc/ever-pinler/
+    && cp --parents .specify/UPSTREAM-LICENSE /usr/share/doc/ever-pinler/
 USER node
 CMD ["node", "apps/api/dist/main.js"]

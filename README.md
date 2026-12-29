@@ -11,7 +11,7 @@ The Rust server and SolidJS app are under development. The [port ledger](docs/po
 | --- | --- |
 | Try a site audit or compare answers | [Run the TypeScript app](#the-typescript-app) and [create a research project](#first-research-project) |
 | Work on the new implementation | [Build the Rust server](#the-new-server) and read the [module guide](docs/modules.md) |
-| Add a provider or a destination | [Extensions](docs/extensions.md) and [destination playbooks](packages/destinations/catalog/README.md) |
+| Add a provider or a destination | [Extensions](docs/extensions.md) and [Pinler Catalog](https://github.com/ever-co/pinler-catalog/tree/develop/destinations#proposing-a-change) |
 | Contribute a fix | [Contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md) |
 
 People and audiences, campaigns, an inbox and automation are the next part of the platform. They are planned and not built yet: see [What is planned](#what-is-planned).
@@ -159,7 +159,7 @@ Every operation of the API is described in one document, and the agent tools are
 | `crates/api`, `crates/server`, `crates/worker`, `crates/web`, `crates/mcp` | the server: `crates/api/src/compose.rs` is the one file that names modules and plugins |
 | `crates/pinler` | the command line tool |
 | `apps/app`, `packages/{contract,features,kit,runtime,shell}` | the SolidJS web app: one feature package for each module, on one kit of parts ([guide](docs/web-kit.md)) |
-| `catalog/`, `packages/destinations` | the checked copy of the catalog of services, tools and destinations; the destinations of the TypeScript app |
+| `catalog/`, `packages/destinations` | the [offline bundle](catalog/README.md) from [Pinler Catalog](https://github.com/ever-co/pinler-catalog) and the TypeScript destination engine |
 | `apps/docs` | the documentation site |
 | `apps/web` | Next.js App Router and React, Tailwind, and TanStack Query for research state and polling |
 | `apps/api` | NestJS, tenant credentials, Drizzle schema and migrations, durable collection jobs, watchlists, action tracking and briefs |
@@ -188,5 +188,5 @@ $env:SPECIFY_FEATURE_DIRECTORY = 'specs/001-research-roadmap'
 Pinler code is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and [CREDITS.md](CREDITS.md)
 for attribution and the terms of third-party material.
 
-The [destination playbooks](packages/destinations/catalog/README.md) keep their
-[CC BY-SA 4.0 licence](packages/destinations/catalog/LICENSE). The code that reads them is Apache-2.0.
+The [98 original playbooks and guide](https://github.com/ever-co/pinler-catalog/tree/develop/destinations/ATTRIBUTION.md) retain their
+[CC BY-SA 4.0 license](LICENSES/CC-BY-SA-4.0-destinations.txt). The rest of the catalog and its software use Apache-2.0.

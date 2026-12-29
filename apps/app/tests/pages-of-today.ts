@@ -43,6 +43,7 @@ export const pagesOfToday: readonly (readonly [address: string, title: string])[
   ['/projects/:project/site-data', 'Search performance'],
   ['/projects/:project/site-data/indexing', 'Indexing'],
   ['/projects/:project/site-data/next', 'What to do next'],
+  ['/projects/:project/site-data/social', 'Social'],
   ['/projects/:project/site-data/sources', 'Sources'],
   ['/projects/:project/site-data/visits', 'Visits'],
   ['/projects/:project/submissions', 'Submissions'],

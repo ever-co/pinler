@@ -8,7 +8,7 @@
   }
   .request {
     max-width: 48ch;
-    margin: 0;
+    margin: 20px 0 0;
     padding: 16px 20px;
     border: 1px solid var(--border);
     border-radius: var(--panel-radius);

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { zstdCompressSync } from 'node:zlib';
-import { bundleName, check, contentHash, lockName, lockOf, lockProblems } from './catalog-update.mjs';
+import { bundleName, check, checkSelection, contentHash, lockName, lockOf, lockProblems } from './catalog-update.mjs';
 
 const commit = '0123456789abcdef0123456789abcdef01234567';
 
@@ -53,4 +53,15 @@ test('the check reads the copy and the lock of a folder', t => {
 
 test('the copy kept in the repository is the one its lock names', () => {
   assert.deepEqual(check(), []);
+});
+
+test('the released selection keeps stable IDs and order as the catalog grows', () => {
+  const rows = [{ path: 'a', id: 'first' }, { path: 'b', id: 'second' }];
+  const destinations = [{ id: 'second' }, { id: 'first' }, { id: 'new' }];
+  assert.deepEqual(checkSelection(rows, destinations), []);
+  assert.match(checkSelection([], destinations)[0], /missing/);
+  assert.match(checkSelection(rows, destinations.slice(1))[0], /missing or repeated destination second/);
+  assert.match(checkSelection([rows[0], rows[0]], destinations)[0], /repeated/);
+  assert.match(checkSelection(rows, [...destinations, destinations[0]])[0], /duplicate/);
+  assert.match(checkSelection(rows.toReversed(), destinations)[0], /order/);
 });

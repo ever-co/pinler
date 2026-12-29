@@ -1,7 +1,59 @@
 /* SPDX-License-Identifier: Apache-2.0 */
+@reference "@ever-pinler/kit-tokens/tokens.css";
 @layer parts {
-  /* Four short fields: at the width of the other settings forms their boxes ran far past what they hold. */
+  /* Give the title and form one reading width without narrowing reports on other pages. */
+  :global(.content):has(.form) {
+    max-width: 720px;
+    margin-inline: auto;
+  }
   .form {
-    max-width: 640px;
+    padding: clamp(20px, 3vw, 32px);
+    background: var(--surface);
+  }
+  .form > h2 {
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .purpose {
+    color: var(--secondary);
+    margin-bottom: 24px;
+  }
+  .form label {
+    gap: 8px;
+  }
+  .form input {
+    min-height: 42px;
+    border-radius: 8px;
+    min-width: 0;
+  }
+  .form button {
+    justify-self: end;
+    min-height: 40px;
+    border-radius: 8px;
+  }
+  .audience {
+    border: 0;
+    min-width: 0;
+    margin: 4px 0;
+    padding: 0;
+  }
+  .audience legend {
+    color: var(--secondary);
+    padding: 0 0 12px;
+  }
+  .audience small {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  @media (max-width: theme(--breakpoint-phone)) {
+    .form {
+      padding: 16px;
+    }
+    .form button {
+      width: 100%;
+      min-height: 44px;
+    }
   }
 }

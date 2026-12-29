@@ -101,6 +101,7 @@ pinler report overview --days 7            # how the project is found; `portfoli
 pinler report dashboard                   # actions, audits, estimates, usage
 pinler models choices                     # which model does what; `list` has every connected one, `choose` is for an owner
 pinler site-data search --group query     # your own search data, visits, index checks
+pinler site-data social --days 7 --sort views --limit 5   # most viewed public posts
 pinler do-not-write check ines@example.com   # may somebody be written to
 pinler do-not-write add example.org --level workspace --note "They asked us to stop."
 pinler visibility figures --days 30       # what answer engines say about your brand

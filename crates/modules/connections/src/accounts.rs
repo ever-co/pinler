@@ -28,17 +28,18 @@ pub(crate) enum Kind {
     Answers,
     /// It writes with a model.
     Writing,
-    /// It reads the site's own search and visit data.
+    /// It reads search, visit or social performance.
     SiteData,
     /// It reads and changes repositories.
     Code,
 }
 
-const KINDS: [(&str, Kind); 5] = [
+const KINDS: [(&str, Kind); 6] = [
     ("research.provider", Kind::Research),
     ("answer.engine", Kind::Answers),
     ("model.chat", Kind::Writing),
     ("site.source", Kind::SiteData),
+    ("social.source", Kind::SiteData),
     ("source.control", Kind::Code),
 ];
 

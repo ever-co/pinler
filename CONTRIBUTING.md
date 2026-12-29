@@ -19,7 +19,7 @@ contract. Update the matching tests and documentation when behavior changes.
 - Use `just openapi` when changing the API contract. Check generated files into the same branch.
 
 Use `SPDX-License-Identifier: Apache-2.0` on new Pinler source. Preserve existing upstream notices
-and add a [credit](CREDITS.md) for adapted material. The [destination catalog](packages/destinations/catalog/LICENSE)
-has its own licence. Keep keys, private project data and live provider responses out of commits.
+and add a [credit](CREDITS.md) for adapted material. Propose changes to destinations in [Pinler Catalog](https://github.com/ever-co/pinler-catalog/tree/develop/destinations#proposing-a-change).
+Check the [playbook credits](LICENSES/CC-BY-SA-4.0-destinations.txt) before adapting an entry. Keep keys, private project data and live provider responses out of commits.
 
 For security concerns, follow [the private reporting instructions](SECURITY.md).

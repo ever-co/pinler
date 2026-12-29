@@ -10,6 +10,21 @@ const chosen = (page: Page) => page.evaluate(() => document.documentElement.data
 const toDark = (page: Page) => page.getByRole('button', { name: 'Switch to the dark theme' });
 const toLight = (page: Page) => page.getByRole('button', { name: 'Switch to the light theme' });
 
+test('sign-in keeps the theme choice on reload and fits a narrow screen', async ({ page, openAs }) => {
+  await page.setViewportSize({ width: 360, height: 760 });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await openAs('providers');
+  await toDark(page).click();
+  await page.reload();
+  await expect(toLight(page)).toBeVisible();
+  expect(await chosen(page)).toBe('dark');
+  await expect(page.getByRole('heading', { name: 'Open Marketing Platform' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Sign in with Ever ID' })).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  await toLight(page).click();
+  expect(await chosen(page)).toBe('light');
+});
+
 test('the button switches the theme, and the choice is there again before the page draws', async ({ page, openAs }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await openAs('key', address);

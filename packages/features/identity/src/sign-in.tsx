@@ -2,7 +2,7 @@
 // The sign-in card at every address a person without a session opens: the providers, a password, a mail link, a new
 // account, a forgotten password, a workspace key and the roles of a demo, in the words of the old card.
 import type { SignInProps } from '@ever-pinler/contract-feature';
-import { LegalNotice, ProductLogo, SourceDownload } from '@ever-pinler/kit-ui';
+import { LegalNotice, ProductLogo, SourceDownload, ThemeToggle } from '@ever-pinler/kit-ui';
 import '@ever-pinler/kit-ui/entry.css';
 import { accountCall, openDemoSession, openKeySession, type SignIn, SignInError } from '@ever-pinler/runtime-web-client';
 import { useNavigate } from '@solidjs/router';
@@ -212,14 +212,13 @@ export default function SignInCard(props: SignInProps) {
   );
 
   return (
-    <main id="content" class="login-shell">
+    <main id="content" class="login-shell welcome-page">
       <div class="login-brand">
         <ProductLogo />
       </div>
       <div class="login-grid">
         <div class="login-intro">
-          <span class="rule" />
-          <p>{text('eyebrow')}</p>
+          <span class="rule" aria-hidden="true" />
           <h1>{text('intro')}</h1>
           <p>{text('introText')}</p>
         </div>
@@ -292,6 +291,7 @@ export default function SignInCard(props: SignInProps) {
           <SourceDownload offered={props.sourceOffer} />
         </section>
       </div>
+      <ThemeToggle />
     </main>
   );
 }

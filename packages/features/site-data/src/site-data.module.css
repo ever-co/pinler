@@ -267,12 +267,129 @@
     color: var(--text);
   }
 
+  .socialHead {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+  .costs {
+    margin: 0;
+    padding-block: 12px;
+  }
+  .costs summary {
+    flex-wrap: wrap;
+  }
+  .costs summary span {
+    display: inline-block;
+    margin-inline-start: 8px;
+    font-weight: 400;
+  }
+  .costs > .setting {
+    margin-top: 16px;
+  }
+  .setting,
+  .found {
+    display: grid;
+    min-width: 0;
+    gap: 12px;
+    overflow-wrap: anywhere;
+  }
+  .setting .heading {
+    margin: 0;
+  }
+  .found {
+    max-height: 180px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 0;
+  }
+  .prices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+    margin: 0;
+    gap: 12px;
+  }
+  .prices div {
+    padding-block: 12px;
+    border-block-start: 1px solid var(--border);
+  }
+  .prices dt {
+    color: var(--secondary);
+    font-size: 13px;
+  }
+  .prices dd {
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+    margin: 4px 0 0;
+  }
+  .limit,
+  .lookup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+  }
+  .lookup {
+    align-items: end;
+  }
+  .lookup > div {
+    flex: 1 1 200px;
+    min-width: 0;
+  }
+  .accountFilter {
+    max-width: min(320px, 100%);
+  }
+  .setting :is(input, select),
+  .accountFilter select {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .trends {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .trends .buttons:not(:empty) {
+    margin-bottom: 12px;
+  }
+  .calendar {
+    overflow-x: auto;
+  }
+  .calendar[data-wide] > * {
+    min-width: 480px;
+  }
+  .snippet {
+    display: block;
+    max-width: min(320px, 56vw);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  @media (width < 1320px) {
+    .trends {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   @media (width < 1050px) {
     .split {
       grid-template-columns: minmax(0, 1fr);
     }
   }
   @media (width < 600px) {
+    .accountFilter {
+      grid-column: 1 / -1;
+      max-width: 100%;
+    }
+    .costs summary span {
+      display: block;
+      margin: 4px 0 0;
+    }
     /* Two fields a line, each as wide as its half; a text with the way it matches takes the whole line. */
     .filters {
       display: grid;

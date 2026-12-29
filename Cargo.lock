@@ -1554,6 +1554,7 @@ dependencies = [
  "ever-pinler-plugin-site-source-plausible",
  "ever-pinler-plugin-site-source-posthog",
  "ever-pinler-plugin-site-source-umami",
+ "ever-pinler-plugin-social-treg",
  "ever-pinler-plugin-source-github",
  "ever-pinler-plugin-tools-http",
  "ever-pinler-plugin-tools-mcp",
@@ -2110,6 +2111,7 @@ dependencies = [
 name = "ever-pinler-golden-cases"
 version = "0.1.0"
 dependencies = [
+ "ever-pinler-catalog-api",
  "serde",
  "serde_json",
  "sha2",
@@ -3126,16 +3128,19 @@ dependencies = [
  "ever-pinler-research-api",
  "ever-pinler-site-data-api",
  "ever-pinler-site-source-api",
+ "ever-pinler-social-source-api",
  "ever-pinler-test-utils",
  "ever-pinler-visit-channels",
  "ever-pinler-workspaces-api",
  "schemars",
+ "scraper",
  "sea-orm",
  "sea-orm-migration",
  "serde",
  "serde_json",
  "time",
  "tokio",
+ "url",
  "utoipa",
  "uuid",
 ]
@@ -4636,6 +4641,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "ever-pinler-plugin-social-treg"
+version = "0.1.0"
+dependencies = [
+ "ever-pinler-core",
+ "ever-pinler-plugin-api",
+ "ever-pinler-social-source-api",
+ "ever-pinler-test-utils",
+ "serde_json",
+ "time",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "ever-pinler-plugin-source-fake"
 version = "0.1.0"
 dependencies = [
@@ -5112,6 +5131,17 @@ dependencies = [
  "ever-pinler-core",
  "ever-pinler-plugin-api",
  "tokio",
+]
+
+[[package]]
+name = "ever-pinler-social-source-api"
+version = "0.1.0"
+dependencies = [
+ "ever-pinler-core",
+ "schemars",
+ "serde",
+ "serde_json",
+ "time",
 ]
 
 [[package]]

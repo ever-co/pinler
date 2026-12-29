@@ -5,7 +5,7 @@ description: Every operation of the API with who may call it and its agent tool.
 
 {/* Written by scripts/generate-reference.mjs from contracts/openapi/pinler-api.v1.json. Do not edit. */}
 
-The API has 489 operations. The full document, with every value and every answer, is at
+The API has 497 operations. The full document, with every value and every answer, is at
 [`/openapi.yaml`](pathname:///openapi.yaml) and on your server at `/openapi.yaml` and `/openapi.json`. See
 [Use the API and MCP](../api-and-mcp.md) for credentials and errors.
 
@@ -452,7 +452,7 @@ How answer engines speak of your brand, beside whom, and from which pages.
 
 ## Site data
 
-Your own search and visit data, read every day from the accounts you connect.
+Daily search, visit and public social figures for your projects.
 
 | Operation | What it does | Credential | Key | For | Tool |
 | --- | --- | --- | --- | --- | --- |
@@ -467,6 +467,14 @@ Your own search and visit data, read every day from the accounts you connect.
 | `GET /v1/projects/{projectId}/site-data/search/movers` | List what won or lost clicks | key, browser | read-only or research | members | `list_search_movers` |
 | `GET /v1/projects/{projectId}/site-data/search/opportunities` | List what to do next | key, browser | read-only or research | members | `list_search_opportunities` |
 | `POST /v1/projects/{projectId}/site-data/search/opportunities/send` | Send rows of the opportunities | key, browser | research | members | `send_search_opportunities` |
+| `GET /v1/projects/{projectId}/site-data/social` | Read the social accounts, daily followers, post activity, latest post metrics and brand comparisons for a project. Filter by network or account and rank posts by engagement or views. | key, browser | read-only or research | members | `get_social_report` |
+| `POST /v1/projects/{projectId}/site-data/social` | Track a public profile for the project or a named competitor. Starts paid daily reads within the workspace limit. | key, browser | research | owners | `add_social_account` |
+| `POST /v1/projects/{projectId}/site-data/social/budget` | Set the workspace daily spending limit for public profile reads in US cents. Zero pauses collection. | key, browser | none | owners | none |
+| `POST /v1/projects/{projectId}/site-data/social/discover` | Find candidate social profiles on a public website without starting tracking. | key, browser | research | owners | `discover_social_accounts` |
+| `POST /v1/projects/{projectId}/site-data/social/refresh-due` | Read project accounts that have not had an attempt today | key, browser | none | owners | `refresh_due_social_accounts` |
+| `POST /v1/projects/{projectId}/site-data/social/{profileId}` | Edit a social profile or its competitor. Saving reactivates a paused account. A different handle has its own history. | key, browser | research | owners | `update_social_account` |
+| `POST /v1/projects/{projectId}/site-data/social/{profileId}/refresh` | Request new public figures for this account, at most once an hour and within the daily spending limit. | key, browser | research | owners | `refresh_social_account` |
+| `POST /v1/projects/{projectId}/site-data/social/{profileId}/remove` | Stop reading a social account and hide it in reports. Adding it again restores its history. | key, browser | research | owners | `remove_social_account` |
 | `GET /v1/projects/{projectId}/site-data/sources` | The sources of a project, by plugin | key, browser | read-only or research | members | `list_site_data_sources` |
 | `GET /v1/projects/{projectId}/site-data/sources/{pluginId}/properties` | The properties the account of a source can read | key, browser | none | members | none |
 | `GET /v1/projects/{projectId}/site-data/status` | Read how far each source of a project read | key, browser | read-only or research | members | `get_site_data_status` |

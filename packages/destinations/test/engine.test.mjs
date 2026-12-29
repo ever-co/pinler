@@ -351,3 +351,15 @@ test('a written summary takes the limit and the place each destination gives it'
   assert.equal(prepared.change.entry, '- ' + line);
   assert.deepEqual(prepared.problems.filter(problem => problem.code === 'entry-too-long'), []);
 });
+
+test('the offline catalog supplies the supported destinations in historical order', () => {
+  const rows = loadDestinations('');
+  assert.equal(rows.length, 98);
+  assert.equal(new Set(rows.map(({ id }) => id)).size, rows.length);
+  assert.equal(rows[0].id, 'github:0xnyk/awesome-hermes-agent');
+  for (const id of ['directory:ai-agents-list', 'directory:dang-ai', 'platform:twelve-tools']) {
+    const entry = rows.find(row => row.id === id);
+    assert.equal(entry?.revision, 2, id);
+    assert.equal(entry?.automation, 'prepared', id);
+  }
+});

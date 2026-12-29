@@ -1,0 +1,16 @@
+Pinler destination playbooks and guide
+Copyright (c) Ever Co. LTD and the catalog's contributors.
+
+The 98 original playbooks identified in catalog/legacy-destinations.json and the adapted destination
+guide are licensed under Creative Commons Attribution-ShareAlike 4.0 International.
+You may share and adapt them for any purpose. Give credit, link to the license, indicate changes
+and distribute your contributions under the same license.
+
+License https://creativecommons.org/licenses/by-sa/4.0/legalcode
+Source and changes https://github.com/ever-co/pinler-catalog/blob/2477334513e14acc5de66d403e4006f4376d8a31/destinations/ATTRIBUTION.md
+
+AI Agents List, Dang.ai and Twelve Tools use revised entries. The original 98 playbooks and the
+guide remain available in the initial Pinler commit at
+https://github.com/ever-co/pinler/tree/9852eba46c703952842dbfcc62efdd6c7f6560f9/packages/destinations/catalog
+
+Other catalog data and the software that reads it are under Apache License 2.0.

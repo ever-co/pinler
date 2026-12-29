@@ -11,6 +11,10 @@ test('the page is named after the product, and the source comes as a download', 
   const menu = await openFootMenu(page);
   await expect(menu.getByRole('link', { name: 'Download source code' })).toHaveAttribute('download', '');
   await expect(page).toHaveTitle('Ever Pinler');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    'See how people find you in search and AI answers. Find places to list your product and track the results.',
+  );
 });
 
 test('a section is built anew for another project or run, and only then', async ({ page, openAs }) => {
@@ -35,6 +39,18 @@ test('a section of the providers page gets the first project', async ({ page, op
 });
 
 test.describe('New project', () => {
+  test('an empty workspace explains who the site should reach on a phone', async ({ page, openAs }) => {
+    await page.setViewportSize({ width: 360, height: 760 });
+    await openAs('empty');
+    await expect(page.getByText('Add a site to see how it appears in search and AI answers.')).toBeVisible();
+    await expect(page.getByLabel('Market', { exact: true })).toHaveAccessibleDescription('Country code, such as US or DE');
+    await expect(page.getByLabel('Language', { exact: true })).toHaveAccessibleDescription('Language code, such as en or de');
+    const create = page.getByRole('button', { name: 'Create project' });
+    await create.scrollIntoViewIfNeeded();
+    await expect(create).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  });
+
   test('a refusal of the server says why and keeps what was typed', async ({ page, openAs }) => {
     await openAs('empty');
     await page.getByLabel('Project name').fill('Corner Bakery');
@@ -46,6 +62,7 @@ test.describe('New project', () => {
 
   test('the new project stands first in the picker before the list is read again', async ({ page, openAs }) => {
     await openAs('key', '/projects/new');
+    await expect(page.getByRole('link', { name: 'New project' })).toHaveAttribute('aria-current', 'page');
     const options = page.getByLabel('Project', { exact: true }).locator('option');
     await expect(options).toHaveText(['Select project', 'Harbor Cafe', 'Green Bikes']);
     const heldReads: Route[] = [];

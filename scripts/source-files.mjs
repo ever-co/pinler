@@ -6,14 +6,15 @@ export const archivePath = 'apps/web/public/source/ever-pinler-source.tar.gz';
 const rootFiles = [
   '.dockerignore', '.gitignore', '.nvmrc', 'Dockerfile', 'LICENSE', 'NOTICE', 'CREDITS.md',
   '.specify/UPSTREAM-LICENSE', 'README.md', 'compose.yaml',
-  'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'turbo.json'
+  'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'turbo.json',
+  'catalog/pinler-catalog.json.zst', 'catalog/lock.json', 'catalog/legacy-destinations.json'
 ];
 const directories = ['apps/api', 'apps/mcp', 'apps/web', 'docs', 'packages/plugin-sdk', 'packages/providers',
   'packages/destinations', 'packages/plugins', 'scripts', 'LICENSES', 'third-party/package-notices'];
 export const sourceRoots = [...rootFiles, ...directories];
 const required = [...rootFiles, 'apps/api/package.json', 'apps/mcp/package.json', 'apps/web/package.json',
   'apps/api/migrations/meta/_journal.json', 'packages/plugin-sdk/package.json', 'packages/providers/package.json',
-  'packages/destinations/package.json', 'packages/destinations/catalog/LICENSE',
+  'packages/destinations/package.json', 'LICENSES/CC-BY-SA-4.0-destinations.txt',
   'LICENSES/Apache-2.0.txt', 'LICENSES/MIT-validator.js.txt', 'LICENSES/MIT-micromark.txt', 'LICENSES/MIT-pulldown-cmark.txt',
   'scripts/redistribution-context.mjs', 'scripts/source-files.mjs', 'scripts/prepare-source-offer.mjs',
   'scripts/prepare-redistribution.sh', 'scripts/image-notices.mjs'];
