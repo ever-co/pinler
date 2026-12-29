@@ -10,7 +10,7 @@ use ever_pinler_module_api::{DataPlan as _, ExportSink, PlanError};
 use ever_pinler_test_utils::two_workspaces;
 use serde_json::{Value, json};
 
-use super::SiteDataPlan;
+use super::{BUDGET, SiteDataPlan};
 use crate::SiteDataModule;
 use crate::tables::declared;
 use crate::tables::tests::{add_rows, database};
@@ -66,12 +66,15 @@ async fn the_data_goes_with_its_workspace_and_only_its_own() {
 
     let rows = export(acme).await;
     let tables: Vec<String> = rows.iter().map(|(table, _)| table.to_string()).collect();
-    let twice: Vec<String> = plan
+    let expected: Vec<String> = plan
         .tables()
         .iter()
-        .flat_map(|table| [table.to_string(), table.to_string()])
+        .flat_map(|table| {
+            let count = if *table == BUDGET { 1 } else { 2 };
+            vec![table.to_string(); count]
+        })
         .collect();
-    assert_eq!(tables, twice);
+    assert_eq!(tables, expected);
     let only_acme = rows
         .iter()
         .all(|(_, row)| row["workspace_id"] == json!(acme.uuid()));
@@ -84,7 +87,14 @@ async fn the_data_goes_with_its_workspace_and_only_its_own() {
 
     plan.relocate(&cx, &txn, acme, birch).await.expect("moved");
     assert_eq!(export(acme).await.len(), 0);
-    assert_eq!(export(birch).await.len(), rows.len() * 3 / 2);
+    let moved = export(birch).await;
+    assert_eq!(moved.len(), (rows.len() - 1) * 3 / 2 + 1);
+    let budget = moved
+        .iter()
+        .find(|(table, _)| *table == BUDGET)
+        .expect("one budget");
+    assert_eq!(budget.1["daily_cents"], json!(5));
+    assert_eq!(budget.1["spent_micros"], json!(750));
     plan.erase(&cx, &txn, birch).await.expect("erased");
     assert_eq!(export(birch).await.len(), 0);
     txn.commit().await.expect("kept");

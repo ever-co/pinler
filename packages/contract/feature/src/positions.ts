@@ -26,7 +26,7 @@ export const tabOrder = {
   research: ['new', 'runs', 'briefs', 'watchlist', 'schedules', 'saved-views'],
   keywords: [],
   answers: ['overview', 'prompts', 'share', 'tone', 'answers', 'cited-pages', 'engines', 'cost', 'settings', 'comparisons'],
-  visits: ['performance', 'next', 'indexing', 'visits', 'sources'],
+  visits: ['performance', 'next', 'indexing', 'visits', 'social', 'sources'],
   health: ['summary', 'issues', 'pages', 'history'],
   competitors: [],
   local: [],

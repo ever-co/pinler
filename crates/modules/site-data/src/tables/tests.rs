@@ -5,6 +5,7 @@ use ever_pinler_core::scope::TenantScope;
 use ever_pinler_db::testing::{Probe, TestDatabase, broken_rule};
 use ever_pinler_db::{DbErr, TenantTxn};
 use ever_pinler_module_api::Module as _;
+use ever_pinler_social_source_api::Post;
 use ever_pinler_test_utils::{TEST_NOW, two_workspaces};
 use sea_orm::ActiveValue::Set;
 use sea_orm::entity::prelude::*;
@@ -18,6 +19,7 @@ use super::kinds::{
 use super::setup::{brand_term, connection};
 use super::work::{import, index_state, quota_day};
 use crate::SiteDataModule;
+use crate::social::store as social;
 
 pub(crate) async fn database() -> TestDatabase {
     TestDatabase::migrated(SiteDataModule.migrations()).await
@@ -121,7 +123,27 @@ pub(crate) async fn add_rows(txn: &TenantTxn) -> Result<Uuid, DbErr> {
     a_connection(&row()).insert(conn).await?;
     add_day_rows(txn, &row).await?;
     add_work_rows(txn, &row).await?;
+    add_social_rows(txn, project).await?;
     Ok(connection)
+}
+
+async fn add_social_rows(txn: &TenantTxn, project: Uuid) -> Result<(), DbErr> {
+    let profile = social::add(txn, &SystemIds, project, "x", "example", None, TEST_NOW)
+        .await?
+        .expect("a new project");
+    social::record(txn, &SystemIds, &profile, TEST_NOW).await?;
+    let post = Post {
+        id: "sample".to_owned(),
+        url: "https://example.com/sample".to_owned(),
+        text: "One public post".to_owned(),
+        published: TEST_NOW,
+        views: Some(5),
+        ..Post::default()
+    };
+    social::upsert(txn, &SystemIds, &profile, &post, None, TEST_NOW).await?;
+    social::set_daily_cents(txn, &SystemIds, TEST_NOW, 5).await?;
+    assert!(social::reserve(txn, &SystemIds, TEST_NOW, 250).await?);
+    Ok(())
 }
 
 /// One row of every table of days.

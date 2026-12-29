@@ -82,12 +82,16 @@ export const areaTexts: { readonly [Area in AreaId]: AreaTexts<Area> } = {
   },
   visits: {
     name: 'Search and visits',
-    purpose: 'Clicks, positions and visits, from your own accounts.',
+    purpose: 'Search positions, site visits and the reach of social posts.',
     tabs: {
       performance: { name: 'Search performance' },
       next: { name: 'What to do next' },
       indexing: { name: 'Indexing' },
       visits: { name: 'Visits' },
+      social: {
+        name: 'Social',
+        words: ['followers', 'social media', 'engagement', 'competitors', 'X', 'Instagram', 'TikTok', 'YouTube', 'Facebook', 'LinkedIn', 'Treg'],
+      },
       sources: { name: 'Sources' },
     },
   },

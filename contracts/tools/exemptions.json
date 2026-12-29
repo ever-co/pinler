@@ -1,4 +1,5 @@
 {
+  "setSocialBudget": "Only a workspace owner in the app can set the daily spending limit for social accounts. Agents can read it with get_social_report.",
   "browserSignInMethods": "A person signs in to the web workspace in a browser. An agent uses a workspace key instead.",
   "browserWorkspaceMember": "A person signs in to the web workspace in a browser. An agent uses a workspace key instead.",
   "startBrowserProvider": "A person signs in to the web workspace in a browser. An agent uses a workspace key instead.",

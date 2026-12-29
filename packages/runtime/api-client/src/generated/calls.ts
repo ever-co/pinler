@@ -39,6 +39,9 @@ export const addPluginAccount = /* @__PURE__ */ operation<operations['addPluginA
 /** Follow a page where a press release went live */
 export const addPressPickup = /* @__PURE__ */ operation<operations['addPressPickup']>('POST', '/v1/projects/{id}/press-releases/{releaseId}/pickups');
 
+/** Track a public profile for the project or a named competitor. Starts paid daily reads within the workspace limit. */
+export const addSocialAccount = /* @__PURE__ */ operation<operations['addSocialAccount']>('POST', '/v1/projects/{projectId}/site-data/social');
+
 /** Write a comment on a prompt or an answer */
 export const addVisibilityComment = /* @__PURE__ */ operation<operations['addVisibilityComment']>('POST', '/v1/projects/{id}/visibility/comments');
 
@@ -246,6 +249,9 @@ export const disconnectProvider = /* @__PURE__ */ operation<operations['disconne
 /** Disconnect a source from a project */
 export const disconnectSiteData = /* @__PURE__ */ operation<operations['disconnectSiteData']>('DELETE', '/v1/projects/{projectId}/site-data/connections/{pluginId}');
 
+/** Find candidate social profiles on a public website without starting tracking. */
+export const discoverSocialAccounts = /* @__PURE__ */ operation<operations['discoverSocialAccounts']>('POST', '/v1/projects/{projectId}/site-data/social/discover');
+
 /** Prepare an answer to a reply */
 export const draftOutreachReply = /* @__PURE__ */ operation<operations['draftOutreachReply']>('POST', '/v1/projects/{id}/outreach/{threadId}/reply-draft');
 
@@ -440,6 +446,9 @@ export const getSiteDataStatus = /* @__PURE__ */ operation<operations['getSiteDa
 
 /** Read the health of a project's site */
 export const getSiteHealth = /* @__PURE__ */ operation<operations['getSiteHealth']>('GET', '/v1/projects/{id}/site-health');
+
+/** Read the social accounts, daily followers, post activity, latest post metrics and brand comparisons for a project. Filter by network or account and rank posts by engagement or views. */
+export const getSocialReport = /* @__PURE__ */ operation<operations['getSocialReport']>('GET', '/v1/projects/{projectId}/site-data/social');
 
 /** Read one submission with its latest events */
 export const getSubmission = /* @__PURE__ */ operation<operations['getSubmission']>('GET', '/v1/projects/{id}/submissions/{submissionId}');
@@ -948,6 +957,9 @@ export const recordSubmissionResult = /* @__PURE__ */ operation<operations['reco
 /** Redirect a thread to another address */
 export const redirectOutreachThread = /* @__PURE__ */ operation<operations['redirectOutreachThread']>('POST', '/v1/projects/{id}/outreach/{threadId}/redirect');
 
+/** Read project accounts that have not had an attempt today */
+export const refreshDueSocialAccounts = /* @__PURE__ */ operation<operations['refreshDueSocialAccounts']>('POST', '/v1/projects/{projectId}/site-data/social/refresh-due');
+
 /** Read the contact points of a prospect */
 export const refreshProspectContacts = /* @__PURE__ */ operation<operations['refreshProspectContacts']>('POST', '/v1/projects/{id}/prospects/{prospectId}/contacts/refresh');
 
@@ -956,6 +968,9 @@ export const refreshProspects = /* @__PURE__ */ operation<operations['refreshPro
 
 /** Read public facts about the product's GitHub repository */
 export const refreshRepositoryFacts = /* @__PURE__ */ operation<operations['refreshRepositoryFacts']>('POST', '/v1/projects/{id}/profile/facts');
+
+/** Request new public figures for this account, at most once an hour and within the daily spending limit. */
+export const refreshSocialAccount = /* @__PURE__ */ operation<operations['refreshSocialAccount']>('POST', '/v1/projects/{projectId}/site-data/social/{profileId}/refresh');
 
 /** Prepare a draft again against the destination as it is now */
 export const refreshSubmission = /* @__PURE__ */ operation<operations['refreshSubmission']>('POST', '/v1/projects/{id}/submissions/{submissionId}/refresh');
@@ -995,6 +1010,9 @@ export const removePluginMoreAccount = /* @__PURE__ */ operation<operations['rem
 
 /** Stop following a page where a press release went live */
 export const removePressPickup = /* @__PURE__ */ operation<operations['removePressPickup']>('DELETE', '/v1/projects/{id}/press-releases/{releaseId}/pickups/{pickupId}');
+
+/** Stop reading a social account and hide it in reports. Adding it again restores its history. */
+export const removeSocialAccount = /* @__PURE__ */ operation<operations['removeSocialAccount']>('POST', '/v1/projects/{projectId}/site-data/social/{profileId}/remove');
 
 /** Remove the connection to a service */
 export const removeToolConnection = /* @__PURE__ */ operation<operations['removeToolConnection']>('DELETE', '/v1/toolbox/connections/{service}');
@@ -1188,6 +1206,9 @@ export const setProjectTimeZone = /* @__PURE__ */ operation<operations['setProje
 /** Say whether projects are separate clients */
 export const setSeparateClients = /* @__PURE__ */ operation<operations['setSeparateClients']>('PUT', '/v1/projects/{id}/delivery/separate-clients');
 
+/** Set the workspace daily spending limit for public profile reads in US cents. Zero pauses collection. */
+export const setSocialBudget = /* @__PURE__ */ operation<operations['setSocialBudget']>('POST', '/v1/projects/{projectId}/site-data/social/budget');
+
 /** Set the budget of tools */
 export const setToolBudget = /* @__PURE__ */ operation<operations['setToolBudget']>('PUT', '/v1/toolbox/budget');
 
@@ -1322,6 +1343,9 @@ export const updateSavedView = /* @__PURE__ */ operation<operations['updateSaved
 
 /** Pause or resume a schedule */
 export const updateSchedule = /* @__PURE__ */ operation<operations['updateSchedule']>('PATCH', '/v1/projects/{id}/schedules/{scheduleId}');
+
+/** Edit a social profile or its competitor. Saving reactivates a paused account. A different handle has its own history. */
+export const updateSocialAccount = /* @__PURE__ */ operation<operations['updateSocialAccount']>('POST', '/v1/projects/{projectId}/site-data/social/{profileId}');
 
 /** Choose the section or rewrite the entry of a draft */
 export const updateSubmissionDraft = /* @__PURE__ */ operation<operations['updateSubmissionDraft']>('PATCH', '/v1/projects/{id}/submissions/{submissionId}');

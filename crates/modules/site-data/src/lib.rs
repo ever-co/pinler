@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
-//! The customer's own search and visit data: read every day from the accounts a workspace connected, and kept.
+//! Daily search, visit and public social figures from the accounts a workspace connected.
 //!
-//! Each source is a plugin behind `site.source@1`, connected with the workspace's own account. The module asks a source
+//! Search and visit plugins use `site.source@1`. Public profiles use `social.source@1` with a workspace spending limit.
+//! The module asks a site source
 //! for one day at a time and replaces that day as a whole, so the stored days are always what the source last said.
 //! Other modules ask through the service of this module and never read these tables. A workspace can switch the module
 //! off: its routes then answer `module_off`, its jobs pass the workspace over, and no source is called.
@@ -16,6 +17,7 @@ mod index;
 mod migrations;
 mod reach;
 mod settings;
+mod social;
 mod store;
 mod tables;
 
@@ -39,6 +41,7 @@ use ever_pinler_research_api::Research;
 use ever_pinler_site_data_api::figures::SiteDataFigures;
 use ever_pinler_site_data_api::{ClicksFell, PageLeftIndex};
 use ever_pinler_site_source_api::SiteSource;
+use ever_pinler_social_source_api::SocialSource;
 
 const ID: ModuleId = ModuleId::from_static("site-data");
 
@@ -52,11 +55,11 @@ impl Module for SiteDataModule {
     }
 
     fn manifest(&self) -> Manifest {
-        let summary =
-            "Your own search and visit data, read every day from the accounts you connect.";
+        let summary = "Daily search, visit and public social figures for your projects.";
         let manifest = Manifest::module(ID, "Site data", summary, Version::new(0, 1, 0))
             .uses::<dyn Projects>()
             .uses::<dyn SiteSource>()
+            .uses::<dyn SocialSource>()
             .uses::<dyn Connections>()
             .uses::<dyn Research>()
             .uses::<dyn ContentPlan>()
@@ -83,6 +86,7 @@ impl Module for SiteDataModule {
     fn jobs(&self) -> Vec<JobDecl<ModuleContext>> {
         let mut jobs = import::declared();
         jobs.push(index::declared());
+        jobs.extend(social::jobs::declared());
         jobs
     }
 
