@@ -335,6 +335,7 @@ pub(crate) struct BeginAgain;
 #[async_trait]
 impl Resume for BeginAgain {
     async fn resume(&self, cx: &ModuleContext, txn: &TenantTxn) -> Result<(), JobError> {
+        crate::social::jobs::resume(cx, txn).await?;
         let now = cx.now();
         for connection in connections::read_daily(txn).await? {
             stop(cx, txn, &connection).await?;

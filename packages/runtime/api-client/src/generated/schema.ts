@@ -6999,6 +6999,126 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/projects/{projectId}/site-data/social": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read the social accounts, daily followers, post activity, latest post metrics and brand comparisons for a project. Filter by network or account and rank posts by engagement or views. */
+        get: operations["getSocialReport"];
+        put?: never;
+        /** Track a public profile for the project or a named competitor. Starts paid daily reads within the workspace limit. */
+        post: operations["addSocialAccount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/projects/{projectId}/site-data/social/{profileId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Edit a social profile or its competitor. Saving reactivates a paused account. A different handle has its own history. */
+        post: operations["updateSocialAccount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/projects/{projectId}/site-data/social/{profileId}/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Request new public figures for this account, at most once an hour and within the daily spending limit. */
+        post: operations["refreshSocialAccount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/projects/{projectId}/site-data/social/{profileId}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Stop reading a social account and hide it in reports. Adding it again restores its history. */
+        post: operations["removeSocialAccount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/projects/{projectId}/site-data/social/budget": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Set the workspace daily spending limit for public profile reads in US cents. Zero pauses collection. */
+        post: operations["setSocialBudget"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/projects/{projectId}/site-data/social/discover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Find candidate social profiles on a public website without starting tracking. */
+        post: operations["discoverSocialAccounts"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/projects/{projectId}/site-data/social/refresh-due": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Read project accounts that have not had an attempt today */
+        post: operations["refreshDueSocialAccounts"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/projects/{projectId}/site-data/sources": {
         parameters: {
             query?: never;
@@ -17321,8 +17441,147 @@ export interface components {
             /** Format: date-time */
             updatedAt: string;
         };
+        SocialAccount: {
+            competitor?: string | null;
+            error?: string | null;
+            handle: string;
+            /** Format: uuid */
+            id: string;
+            lastAttempt?: string | null;
+            lastSuccess?: string | null;
+            metrics: components["schemas"]["SocialMetrics"];
+            name?: string | null;
+            network: string;
+            paused: boolean;
+            previous: components["schemas"]["SocialMetrics"];
+            url: string;
+        };
+        SocialAccountInput: {
+            /** @description Leave empty for your brand. Use the same name for all accounts of a competitor. */
+            competitor?: string | null;
+            /** @description Public handle or profile URL. */
+            handle: string;
+            /** @description Network as listed in the social report. */
+            network: string;
+        };
+        SocialActivity: {
+            day: string;
+            /** Format: int32 */
+            posts?: number | null;
+            /** Format: uuid */
+            profileId: string;
+            /** Format: int32 */
+            replies?: number | null;
+        };
+        SocialBudget: {
+            /** Format: int32 */
+            dailyLimitMicros: number;
+        };
+        SocialBudgetInput: {
+            /** Format: int32 */
+            dailyCents: number;
+        };
+        SocialChange: {
+            /** Format: uuid */
+            id: string;
+        };
+        SocialDay: {
+            day: string;
+            /** Format: int64 */
+            followers?: number | null;
+            /** Format: uuid */
+            profileId: string;
+        };
+        SocialDiscovery: {
+            links: components["schemas"]["SocialLink"][];
+        };
+        SocialDiscoveryInput: {
+            website: string;
+        };
+        SocialGroup: {
+            competitor?: string | null;
+            label: string;
+            metrics: components["schemas"]["SocialMetrics"];
+            previous: components["schemas"]["SocialMetrics"];
+        };
+        SocialLink: {
+            handle: string;
+            network: string;
+            url: string;
+        };
+        SocialMetrics: {
+            /** Format: int64 */
+            comments?: number | null;
+            /** Format: double */
+            engagement?: number | null;
+            /** Format: int64 */
+            followers?: number | null;
+            /** Format: int64 */
+            growth?: number | null;
+            /** Format: int64 */
+            likes?: number | null;
+            /** Format: int32 */
+            posts?: number | null;
+            /** Format: int32 */
+            replies?: number | null;
+            /** Format: int64 */
+            shares?: number | null;
+            /** Format: int64 */
+            views?: number | null;
+            /** Format: double */
+            viewsPerPost?: number | null;
+        };
+        SocialNetwork: {
+            /** Format: int32 */
+            dailyMicros: number;
+            network: string;
+            title: string;
+        };
+        SocialPost: {
+            /** Format: int64 */
+            comments?: number | null;
+            /** Format: double */
+            engagement?: number | null;
+            id: string;
+            /** Format: int64 */
+            likes?: number | null;
+            /** Format: uuid */
+            profileId: string;
+            published: string;
+            /** Format: int64 */
+            shares?: number | null;
+            text: string;
+            url: string;
+            /** Format: int64 */
+            views?: number | null;
+        };
         /** @enum {string} */
         SocialProvider: "google" | "github" | "facebook" | "linkedin";
+        SocialQueue: {
+            /** Format: int32 */
+            queued: number;
+        };
+        SocialReport: {
+            accounts: components["schemas"]["SocialAccount"][];
+            activity: components["schemas"]["SocialActivity"][];
+            brands: components["schemas"]["SocialGroup"][];
+            canManage: boolean;
+            connected: boolean;
+            /** Format: int32 */
+            dailyLimitMicros: number;
+            from: string;
+            halted: boolean;
+            history: components["schemas"]["SocialDay"][];
+            networks: components["schemas"]["SocialNetwork"][];
+            platforms: components["schemas"]["SocialGroup"][];
+            posts: components["schemas"]["SocialPost"][];
+            /**
+             * Format: int64
+             * @description Maximum cost reserved so far this UTC day, including calls with no confirmed answer.
+             */
+            reservedMicros: number;
+            to: string;
+        };
         /** @description What is new and what is gone. */
         SourceChangesView: {
             /** @description Both periods have citations. Without, there is nothing to compare and the lists are empty. */
@@ -32433,6 +32692,231 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    getSocialReport: {
+        parameters: {
+            query?: {
+                /** @description Days ending today in UTC, from 1 to 90. Defaults to 30. */
+                days?: number;
+                /** @description Restrict the post list to the first 1 to 500 results. Totals include all posts. */
+                limit?: number;
+                /** @description One of x, instagram, tiktok, youtube, facebook, linkedin. */
+                network?: string;
+                /** @description Only this profile. */
+                profileId?: string;
+                /** @description Order posts by newest, views or engagement. */
+                sort?: string;
+            };
+            header?: never;
+            path: {
+                /** @description The project. */
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Read the social accounts, daily followers, post activity, latest post metrics and brand comparisons for a project. Filter by network or account and rank posts by engagement or views. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialReport"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    addSocialAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The project. */
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SocialAccountInput"];
+            };
+        };
+        responses: {
+            /** @description Track a public profile for the project or a named competitor. Starts paid daily reads within the workspace limit. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialChange"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    updateSocialAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The account. */
+                profileId: string;
+                /** @description The project. */
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SocialAccountInput"];
+            };
+        };
+        responses: {
+            /** @description Edit a social profile or its competitor. Saving reactivates a paused account. A different handle has its own history. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialChange"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    refreshSocialAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The account. */
+                profileId: string;
+                /** @description The project. */
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request new public figures for this account, at most once an hour and within the daily spending limit. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialChange"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    removeSocialAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The account. */
+                profileId: string;
+                /** @description The project. */
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Stop reading a social account and hide it in reports. Adding it again restores its history. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialChange"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    setSocialBudget: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The project. */
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SocialBudgetInput"];
+            };
+        };
+        responses: {
+            /** @description Set the workspace daily spending limit for public profile reads in US cents. Zero pauses collection. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialBudget"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    discoverSocialAccounts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The project. */
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SocialDiscoveryInput"];
+            };
+        };
+        responses: {
+            /** @description Find candidate social profiles on a public website without starting tracking. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialDiscovery"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    refreshDueSocialAccounts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The project. */
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The number queued within the daily schedule. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SocialQueue"];
+                };
             };
             default: components["responses"]["Problem"];
         };

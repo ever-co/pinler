@@ -11,13 +11,13 @@ use sea_orm::sea_query::{
     IndexCreateStatement, Table, TableCreateStatement,
 };
 use sea_orm_migration::schema::{
-    big_integer, big_integer_null, boolean, date, date_null, double, integer, pk_uuid, text,
-    text_null, timestamp_with_time_zone, timestamp_with_time_zone_null, uuid, uuid_null,
+    big_integer, big_integer_null, boolean, date, date_null, double, integer, json_binary, pk_uuid,
+    text, text_null, timestamp_with_time_zone, timestamp_with_time_zone_null, uuid, uuid_null,
 };
 use sea_orm_migration::{MigrationName, MigrationTrait, SchemaManager, async_trait};
 
 pub(crate) fn all() -> Vec<Box<dyn MigrationTrait>> {
-    vec![Box::new(CreateTables)]
+    vec![Box::new(CreateTables), Box::new(Social)]
 }
 
 /// A table being written: its name, and the statement so far.
@@ -409,4 +409,84 @@ fn brand_terms() -> NewTable {
         .rule("term", &length("term", 60))
         .rule("term_key", &length("term_key", 60))
         .unique("once", &["workspace_id", "project_id", "term_key"])
+}
+
+struct Social;
+
+impl MigrationName for Social {
+    fn name(&self) -> &'static str {
+        "m0002_social"
+    }
+}
+
+#[async_trait::async_trait]
+impl MigrationTrait for Social {
+    async fn up(&self, manager: &SchemaManager) -> Result<(), DbErr> {
+        social_profiles().make(manager).await?;
+        of_profile("site_data_social_readings")
+            .column(date(Alias::new("day")))
+            .measures(&["followers"])
+            .unique("once", &["workspace_id", "profile_id", "day"])
+            .index("period", &["workspace_id", "project_id", "day"])
+            .make(manager)
+            .await?;
+        of_profile("site_data_social_posts")
+            .column(text(Alias::new("external_id")))
+            .column(text(Alias::new("url")))
+            .column(text(Alias::new("text")))
+            .column(timestamp_with_time_zone(Alias::new("published")))
+            .measures(&["views", "likes", "comments", "shares"])
+            .column(boolean(Alias::new("reply")))
+            .column(text_null(Alias::new("thread")))
+            .rule("external_id", &length("external_id", 512))
+            .rule("url", "url ~ '^https://[^[:space:]]+$'")
+            .rule("thread", "reply = (thread IS NOT NULL)")
+            .unique("once", &["workspace_id", "profile_id", "external_id"])
+            .index("period", &["workspace_id", "project_id", "published"])
+            .make(manager)
+            .await?;
+        NewTable::new("site_data_social_budgets")
+            .big_counts(&["daily_cents", "spent_micros"])
+            .column(date(Alias::new("day")))
+            .column(boolean(Alias::new("halted")))
+            .unique("once", &["workspace_id"])
+            .make(manager)
+            .await
+    }
+}
+
+const SOCIAL_PROFILES: &str = "site_data_social_profiles";
+
+fn of_profile(table: &'static str) -> NewTable {
+    NewTable::of_project(table)
+        .column(uuid(Alias::new("profile_id")))
+        .refers("profile_id", SOCIAL_PROFILES, ForeignKeyAction::Cascade)
+}
+
+fn social_profiles() -> NewTable {
+    NewTable::of_project(SOCIAL_PROFILES)
+        .column(text(Alias::new("network")))
+        .column(text(Alias::new("handle")))
+        .column(text_null(Alias::new("competitor")))
+        .column(text_null(Alias::new("name")))
+        .measures(&["followers"])
+        .column(boolean(Alias::new("active")))
+        .column(boolean(Alias::new("paused")))
+        .column(timestamp_with_time_zone_null(Alias::new("last_attempt")))
+        .column(timestamp_with_time_zone_null(Alias::new("last_success")))
+        .column(text_null(Alias::new("error")))
+        .column(json_binary(Alias::new("progress")))
+        .one_of(
+            "network",
+            &[
+                "x",
+                "instagram",
+                "youtube",
+                "tiktok",
+                "facebook",
+                "linkedin",
+            ],
+        )
+        .rule("handle", &length("handle", 128))
+        .unique("once", &["workspace_id", "project_id", "network", "handle"])
 }

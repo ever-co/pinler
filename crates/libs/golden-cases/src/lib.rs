@@ -19,6 +19,8 @@
 //! }
 //! ```
 
+#[cfg(feature = "destinations")]
+mod destinations;
 mod long;
 
 use std::convert::Infallible;
@@ -28,6 +30,8 @@ use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+#[cfg(feature = "destinations")]
+pub use destinations::legacy_destinations;
 pub use long::{CaseText, json_digest, with_digests};
 
 const SHOWN: usize = 10;

@@ -135,6 +135,8 @@ fn plugins(registry: Registry) -> Registry {
     let registry = registry.plugin(ever_pinler_plugin_site_source_posthog::PostHog);
     #[cfg(feature = "site-source-umami")]
     let registry = registry.plugin(ever_pinler_plugin_site_source_umami::Umami);
+    #[cfg(feature = "social-treg")]
+    let registry = registry.plugin(ever_pinler_plugin_social_treg::Treg);
     #[cfg(feature = "source-github")]
     let registry = registry.plugin(ever_pinler_plugin_source_github::GitHub);
     #[cfg(feature = "cms-ghost")]

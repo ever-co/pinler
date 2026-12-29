@@ -31,4 +31,4 @@ unicode-normalization.workspace = true
 url.workspace = true
 
 [dev-dependencies]
-ever-pinler-golden-cases.workspace = true
+ever-pinler-golden-cases = { workspace = true, features = ["destinations"] }

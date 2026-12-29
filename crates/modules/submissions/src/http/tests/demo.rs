@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //! The founder of the demo finds the entries the old demo showed: the same destinations, states, words and days. The
-//! old answer is in `tests/golden/api/demo.jsonl`, and the playbooks of that day in `packages/destinations/catalog`.
+//! old answer is in `tests/golden/api/demo.jsonl`. The recorded set determines the first seven by name.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -21,7 +21,7 @@ use time::format_description::well_known::Rfc3339;
 
 use super::{Server, Setup, built};
 use crate::SubmissionsModule;
-use crate::catalogue::DESTINATION_FILES;
+use crate::catalogue::{CATALOG, golden};
 use crate::demo::FillDemo;
 
 const ROOT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../..");
@@ -41,24 +41,6 @@ const KEPT: [&str; 13] = [
     "receipt",
     "lastCheckedAt",
 ];
-
-/// Every playbook of the old catalogue, as the setting takes files.
-fn old_playbooks() -> String {
-    let mut files = Vec::new();
-    let mut folders = vec![Path::new(ROOT).join("packages/destinations/catalog")];
-    while let Some(folder) = folders.pop() {
-        for entry in fs::read_dir(folder).expect("the old catalogue") {
-            let path = entry.expect("a file").path();
-            if path.is_dir() {
-                folders.push(path);
-            } else if path.extension().is_some_and(|kind| kind == "json") {
-                files.push(path.display().to_string());
-            }
-        }
-    }
-    files.sort();
-    files.join(",")
-}
 
 /// The entries the old demo answered with, by their destination.
 fn recorded() -> BTreeMap<String, Value> {
@@ -93,7 +75,7 @@ fn days_ago(moment: &Value) -> Option<i64> {
 
 async fn demo_server() -> Server {
     built(Setup {
-        settings: vec![(DESTINATION_FILES, old_playbooks())],
+        settings: vec![(CATALOG, golden::for_demo())],
         ..Setup::default()
     })
     .await

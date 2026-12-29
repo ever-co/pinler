@@ -107,9 +107,9 @@ Over HTTP, save the profile with `PUT /v1/projects/{projectId}/profile` and prep
 
 ## The destination catalog
 
-Each destination is a JSON playbook in `packages/destinations/catalog`, licensed CC BY-SA 4.0. A playbook says how the destination takes entries, the file and format to use, its published requirements, its stance on generated text and the date someone last read its rules. A playbook whose rules were not read recently is treated as one you send yourself until someone checks it again.
+Each destination is a JSON playbook in [Pinler Catalog](https://github.com/ever-co/pinler-catalog/tree/develop/destinations). A playbook says how the destination takes entries, the file and format to use, its published requirements, its stance on generated text and the date someone last read its rules. A playbook whose rules were not read recently is treated as one you send yourself until someone checks it again.
 
-Is a destination missing, or are its rules out of date? [Tell us in the Ever community](https://discord.gg/msqRJ4w) and link the page with its rules. If you have access to the Pinler repository, propose the playbook yourself: read the destination's current contribution rules, edit or add its file, raise `revision` by one, set `verifiedAt` to the day you read the rules, run `pnpm --filter @ever-pinler/destinations test`, and open a pull request that links the rules.
+Is a destination missing, or are its rules out of date? [Propose a change in the catalog](https://github.com/ever-co/pinler-catalog/tree/develop/destinations#proposing-a-change) or [tell us in the Ever community](https://discord.gg/msqRJ4w). Link the published rules. To edit an entry, raise `revision` by one, set `verifiedAt` to the date you checked the rules, then run `pnpm check` in the catalog checkout. The [credits](https://github.com/ever-co/pinler-catalog/tree/develop/destinations/ATTRIBUTION.md) identify which playbooks retain CC BY-SA 4.0.
 
 ### What a playbook says
 

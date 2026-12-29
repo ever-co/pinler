@@ -13,7 +13,7 @@ test('one row of tabs stands above the pages of an area and stays while a person
   await openAs('all-modules', `${project}/site-data`);
   const row = rowOf(page);
   await expect(row).toHaveAccessibleName('Search and visits, pages');
-  await expect(row.getByRole('link')).toHaveText(['Search performance', 'What to do next', 'Indexing', 'Visits', 'Sources']);
+  await expect(row.getByRole('link')).toHaveText(['Search performance', 'What to do next', 'Indexing', 'Visits', 'Social', 'Sources']);
   await expect(openTab(page)).toHaveText('Search performance');
   await row.evaluate((element) => element.setAttribute('data-first', ''));
   await row.getByRole('link', { name: 'Visits' }).click();
@@ -29,7 +29,9 @@ test('"More" holds the rarer pages, and the open one of them stands in the row',
   await more.focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('menuitem')).toHaveText(['Engines', 'Cost', 'Settings', 'Answer comparisons']);
+  await expect(page.getByRole('menuitem', { name: 'Engines' })).toBeFocused();
   await page.keyboard.press('ArrowDown');
+  await expect(page.getByRole('menuitem', { name: 'Cost' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(`${project}/visibility/cost`);
   await expect(page.getByRole('menu')).toBeHidden();

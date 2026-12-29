@@ -31,7 +31,7 @@ export function SidebarContent(props: SidebarContentProps) {
         </Show>
       </div>
       <Show when={props.workspace.hasProjects() && mayChange(props.viewer)}>
-        <NewProjectLink />
+        <NewProjectLink current={props.workspace.creating()} />
       </Show>
       <Show when={props.workspace.project()}>
         <ProjectNavigation workspace={props.workspace}>{props.first}</ProjectNavigation>

@@ -85,7 +85,7 @@ test('a start that stumbles says so, and a reload still has the request', async 
 
 test('a full network is told in the words of the server, and may try again', async ({ page, openAs }) => {
   await openAs('start-full', '/start');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Research workspace');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Open Marketing Platform');
   await expect(panel(page).getByRole('alert')).toHaveText(
     'Too many new workspaces from this network. Sign in, or try again later.',
   );
