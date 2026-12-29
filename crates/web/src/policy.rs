@@ -28,9 +28,9 @@ pub(crate) async fn set_content_policy(mut request: Request, next: Next) -> Resp
         Ok(nonce) => nonce,
         Err(error) => return error.into_response(),
     };
-    // The app opens the same page whatever the case of its address, so the rules read it in small letters.
-    let path = request.uri().path().trim_end_matches('/');
-    let path = path.to_ascii_lowercase();
+    // The app opens the same page whatever the case of its address and with slashes to spare at both ends, so the rules
+    // read it in small letters with one slash in front.
+    let path = format!("/{}", request.uri().path().trim_matches('/')).to_ascii_lowercase();
     let frames = !NOT_IN_A_FRAME.contains(&path.as_str());
     let names_referrer = path != NAMES_NO_REFERRER && !path.starts_with(SHARED);
     let is_listed = !NOT_LISTED.iter().any(|start| path.starts_with(start));
