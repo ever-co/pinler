@@ -11,6 +11,7 @@ import {
   whenModuleIsOff,
   whenSessionEnds,
   whenWorkspaceChanges,
+  whenWorkspaceReturns,
 } from './index.ts';
 
 const answers = vi.fn<typeof fetch>();
@@ -59,6 +60,22 @@ test('tells when this browser works in another workspace, or the person is in it
   await expect(callApi('projects')).rejects.toThrow();
   expect(onEnd).toHaveBeenCalledOnce();
   for (const one of stop) one();
+});
+
+test('tells once when this browser is back in the workspace of the page', async () => {
+  const onReturn = vi.fn();
+  const stop = whenWorkspaceReturns(onReturn);
+  answer('{"code":"workspace_changed","message":"Load the page again."}', 409);
+  await expect(callApi('projects')).rejects.toThrow();
+  answer('{}');
+  await call('/api/boot');
+  expect(onReturn, 'only the API compares the workspaces').not.toHaveBeenCalled();
+  for (const _ of ['back', 'as before']) {
+    answer('[]');
+    await callApi('projects');
+  }
+  expect(onReturn).toHaveBeenCalledOnce();
+  stop();
 });
 
 test.each([

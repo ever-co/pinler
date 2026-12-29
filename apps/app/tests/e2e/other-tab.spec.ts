@@ -43,6 +43,22 @@ test('a form that was open before the choice of another tab saves nothing and ke
   await expect(page).toHaveURL(/\/projects\/night-market-example-com\//);
 });
 
+test('the page goes on when the other tab comes back to its workspace', async ({ page, openAs }) => {
+  await openAs('two-workspaces', '/projects/new');
+  await fillIn(page);
+  await chooseElsewhere(page);
+  await page.getByRole('button', { name: 'Create project' }).click();
+  await expect(notice(page)).toBeVisible();
+  const other = await page.context().newPage();
+  await other.goto('/projects/new');
+  await (await workspaceChoice(other)).selectOption('user:own');
+  await expect(other).toHaveURL('/');
+  await other.close();
+  await page.getByRole('button', { name: 'Create project' }).click();
+  await expect(page).toHaveURL(/\/projects\/night-market-example-com\//);
+  await expect(notice(page)).toHaveCount(0);
+});
+
 test('a page that only reads says it too', async ({ page, openAs }) => {
   await openAs('two-workspaces', '/projects/harbor-cafe/overview');
   await chooseElsewhere(page);
