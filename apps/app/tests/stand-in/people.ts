@@ -10,6 +10,8 @@ const letters = (letter: string) => letter.repeat(43);
 export const openInvitation = letters('o');
 export const ownInvitation = letters('w');
 export const lostInvitation = letters('l');
+/** Whoever joins with it joins, and never gets the first answer. */
+export const unansweredInvitation = letters('u');
 /** Made by Tom, whom Mara made an owner of her workspace. */
 export const coOwnerInvitation = letters('c');
 export const spentInvitation = letters('s');
@@ -127,9 +129,11 @@ export function answerInvitation(
     people.lost.push(token);
     return { status: 503, value: undefined };
   }
-  const isKnown = [openInvitation, ownInvitation, lostInvitation, coOwnerInvitation].includes(token);
-  if (!isKnown || people.used.includes(token)) return refusal(404, 'not_found', spent);
   const { tenant, role, ownerName, ownerEmail } = mara;
+  // Only the person of the scene uses a link here, and whoever used it is answered the same again.
+  if (people.used.includes(token) && path.endsWith('/accept')) return ok({ tenant, role });
+  const known = [openInvitation, ownInvitation, lostInvitation, coOwnerInvitation, unansweredInvitation];
+  if (!known.includes(token) || people.used.includes(token)) return refusal(404, 'not_found', spent);
   if (path.endsWith('/preview')) {
     const invitedBy = token === coOwnerInvitation ? named(tom) : { name: ownerName, email: ownerEmail };
     const joiningAs = named(self);
@@ -138,6 +142,7 @@ export function answerInvitation(
   if (token === ownInvitation) return refusal(409, 'conflict', 'You are already a member of this workspace.');
   people.used.push(token);
   state.workspaces = { userId: 'ines', current: ines.tenant, cleared: false, workspaces: [ines, mara] };
+  if (token === unansweredInvitation) return { status: 503, value: undefined };
   return ok({ tenant, role });
 }
 

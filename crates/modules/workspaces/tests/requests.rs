@@ -287,6 +287,9 @@ async fn an_editor_joins_by_link(server: &Server, team: &Team) {
     let joined = server.accept(&at_editor, &token).await;
     let expected = json!({ "tenant": shared.name.as_str(), "role": "editor" });
     assert_eq!((joined.status, &joined.body), (StatusCode::OK, &expected));
+    let answer_was_lost = server.accept(&at_editor, &token).await;
+    let found = (answer_was_lost.status, &answer_was_lost.body);
+    assert_eq!(found, (StatusCode::OK, &expected), "the same again");
     let used = server.accept(&at_home(stranger), &token).await;
     assert_eq!(used.status, StatusCode::NOT_FOUND);
     let spent =
@@ -976,6 +979,96 @@ async fn a_link_of_an_owner_the_operator_took_away_is_spent() {
         assert_eq!(found, (StatusCode::NOT_FOUND, &json!(SPENT)));
     }
     assert_eq!(server.role_of(&guest, &acme).await, None);
+}
+
+/// Somebody who joined with a link asks again. They are answered what holds now, and the link brings nobody back in.
+#[tokio::test]
+async fn a_used_link_answers_the_one_who_joined_and_lets_nobody_in_again() {
+    let server = server().await;
+    let owners = Owners::at(&server).await;
+    let at_owner = at_home(&owners.owner);
+    let at_guest = at_home(&owners.guest);
+    let (link, _) = server.link(&at_owner, "viewer").await;
+    let both = tokio::join!(
+        server.accept(&at_guest, &link),
+        server.accept(&at_guest, &link)
+    );
+    for joined in [both.0, both.1] {
+        let found = (joined.status, &joined.body["role"]);
+        assert_eq!(found, (StatusCode::OK, &json!("viewer")));
+    }
+    let written = server.host.audit();
+    let kinds = written.iter().map(|one| one.entry_type.as_str());
+    let joined = kinds.filter(|kind| *kind == "workspaces.member.joined");
+    assert_eq!(
+        joined.count(),
+        2,
+        "the second owner and the guest, once each"
+    );
+
+    let path = member_path(&owners.guest);
+    let role = Some(json!({ "role": "editor" }));
+    server.call(&at_owner, Method::PATCH, &path, role).await;
+    let again = server.accept(&at_guest, &link).await;
+    let expected = json!({ "tenant": owners.shared().name.as_str(), "role": "editor" });
+    assert_eq!((again.status, &again.body), (StatusCode::OK, &expected));
+
+    server.call(&at_owner, Method::DELETE, &path, None).await;
+    let removed = server.accept(&at_guest, &link).await;
+    let found = (removed.status, &removed.body["message"]);
+    assert_eq!(found, (StatusCode::NOT_FOUND, &json!(SPENT)));
+    let role = server.role_of(&owners.guest, owners.shared()).await;
+    assert_eq!(role, None);
+}
+
+/// The operator gave a workspace to a person, who made somebody else an owner, and then took it back. Whoever is the
+/// only owner now stays one until there is another.
+#[tokio::test]
+async fn the_last_owner_of_a_workspace_neither_leaves_nor_steps_down() {
+    let server = server().await;
+    let [acme, _] = two_workspaces();
+    let acme = Workspace {
+        kind: WorkspaceKind::Operator,
+        ..acme
+    };
+    server.add_workspace(&acme).await;
+    let bound = server.known(person_bound_to(5, &acme)).await;
+    let second = server.known(person(6)).await;
+    let third = server.known(person(7)).await;
+    let there = as_in(&second, &acme, Role::Owner);
+    let path = member_path(&second);
+    let lower = || Some(json!({ "role": "editor" }));
+    let join = async |maker: &Principal, guest: &PersonCard| {
+        let (link, _) = server.link(maker, "owner").await;
+        let joined = server.accept(&at_home(guest), &link).await;
+        assert_eq!(joined.status, StatusCode::OK, "{}", joined.body);
+    };
+    join(&at_home(&bound), &second).await;
+    // As long as the workspace is somebody's own, everybody else may go.
+    let lowered = server.call(&there, Method::PATCH, &path, lower()).await;
+    assert_eq!(lowered.status, StatusCode::OK, "{}", lowered.body);
+    let left = server.call(&there, Method::DELETE, &path, None).await;
+    assert_eq!(left.status, StatusCode::OK, "{}", left.body);
+    join(&at_home(&bound), &second).await;
+
+    server.known(person(5)).await;
+    let sentence = "You are the only owner of this workspace. Make somebody else an owner first.";
+    for refused in [
+        server.call(&there, Method::PATCH, &path, lower()).await,
+        server.call(&there, Method::DELETE, &path, None).await,
+    ] {
+        let found = (refused.status, &refused.body["message"]);
+        assert_eq!(found, (StatusCode::CONFLICT, &json!(sentence)));
+    }
+    assert_eq!(server.role_of(&second, &acme).await, Some(Role::Owner));
+    let same = Some(json!({ "role": "owner" }));
+    let kept = server.call(&there, Method::PATCH, &path, same).await;
+    assert_eq!(kept.status, StatusCode::OK, "{}", kept.body);
+
+    join(&there, &third).await;
+    let left = server.call(&there, Method::DELETE, &path, None).await;
+    assert_eq!(left.status, StatusCode::OK, "{}", left.body);
+    assert_eq!(server.role_of(&third, &acme).await, Some(Role::Owner));
 }
 
 /// Owners read who made a link and who used it.

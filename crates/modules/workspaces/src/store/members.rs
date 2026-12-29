@@ -25,6 +25,15 @@ pub(crate) async fn role(txn: &Txn, asked: Membership) -> Result<Option<Role>, D
     Ok(found.map(|row| row.role.into()))
 }
 
+/// Whether somebody else who joined the workspace is an owner of it.
+pub(crate) async fn has_other_owner(txn: &Txn, than: Membership) -> Result<bool, DbErr> {
+    let owners = Entity::find()
+        .filter(Column::WorkspaceId.eq(than.workspace.uuid()))
+        .filter(Column::PersonId.ne(than.person.uuid()))
+        .filter(Column::Role.eq(RoleWord::from(Role::Owner)));
+    Ok(owners.count(txn.conn()).await? > 0)
+}
+
 /// What this person joined, the oldest first.
 pub(crate) async fn joined_by(txn: &Txn, person: PersonId) -> Result<Vec<Model>, DbErr> {
     let query = Entity::find()

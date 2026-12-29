@@ -37,6 +37,12 @@ pub(crate) fn not_an_owner() -> Problem {
     Problem::forbidden("owner_required", message)
 }
 
+/// For an owner who would leave a workspace that nobody else owns.
+pub(crate) fn last_owner() -> Problem {
+    let message = "You are the only owner of this workspace. Make somebody else an owner first.";
+    Problem::conflict("last_owner", message)
+}
+
 pub(crate) fn unknown_member_id() -> Problem {
     Problem::bad_request("Unknown member id.")
 }

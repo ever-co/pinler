@@ -118,6 +118,18 @@ pub(crate) async fn behind(
     query.one(txn.conn()).await
 }
 
+/// The invitation behind a link that this person joined with.
+pub(crate) async fn used_by(
+    txn: &Txn,
+    digest: [u8; 32],
+    person: PersonId,
+) -> Result<Option<Model>, DbErr> {
+    let query = Entity::find()
+        .filter(Column::TokenDigest.eq(digest.to_vec()))
+        .filter(Column::AcceptedBy.eq(person.uuid()));
+    query.one(txn.conn()).await
+}
+
 /// False: somebody used it first, or it was taken back or ended meanwhile.
 pub(crate) async fn accept(
     txn: &Txn,

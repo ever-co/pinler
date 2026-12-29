@@ -3,7 +3,14 @@
 // that is open, spent, lost on the way or for a workspace the person is in already.
 import type { Page } from '@playwright/test';
 import { knownPassword } from '../stand-in/identity.ts';
-import { coOwnerInvitation, lostInvitation, openInvitation, ownInvitation, spentInvitation } from '../stand-in/people.ts';
+import {
+  coOwnerInvitation,
+  lostInvitation,
+  openInvitation,
+  ownInvitation,
+  spentInvitation,
+  unansweredInvitation,
+} from '../stand-in/people.ts';
 import { noSeriousFinding } from './accessibility.ts';
 import { expect, test } from './browser.ts';
 import { expectWorkspace, workspaceChoice } from './menu.ts';
@@ -157,6 +164,17 @@ test('an answer that was lost leaves the link, and trying again reads it', async
   await expect(panel(page).getByRole('alert')).toHaveText('Pinler could not read this invitation. Try again in a moment.');
   await panel(page).getByRole('button', { name: 'Try again' }).click();
   await expect(title(page)).toHaveText('Mara Lind invited you');
+});
+
+test('whoever joined and never got the answer tries again and is in', async ({ page, openAs }) => {
+  await openAs('account', linkOf(unansweredInvitation));
+  await joinButton(page).click();
+  await expect(panel(page).getByRole('alert')).toHaveText(
+    'Pinler did not answer. You may have joined already. Try again in a moment.',
+  );
+  await panel(page).getByRole('button', { name: 'Try again' }).click();
+  await expect(page).toHaveURL('/');
+  await expectWorkspace(page, 'user:mara');
 });
 
 test('a person who does not want to join now keeps nothing of the link', async ({ page, openAs }) => {

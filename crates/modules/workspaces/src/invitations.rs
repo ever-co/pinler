@@ -173,13 +173,49 @@ impl WorkspacesService {
         })
     }
 
-    /// The workspace joined and the role in it. Whoever is refused for another reason than the link can pass it on.
+    /// The workspace joined and the role in it. Whoever joined with this link before is answered that again, because the
+    /// first answer may have been lost on its way.
     pub(crate) async fn accept(
         &self,
         caller: &Principal,
         token: &str,
     ) -> ApiResult<(Workspace, Role)> {
         let person = caller.person_or(NO_PERSON)?;
+        let joined = self.accept_once(caller, person, token).await;
+        if joined.is_ok() {
+            return joined;
+        }
+        match self.joined_with(person.id, token).await? {
+            Some(before) => Ok(before),
+            None => joined,
+        }
+    }
+
+    /// What this person joined with this link, as far as they are still in it.
+    async fn joined_with(
+        &self,
+        person: PersonId,
+        token: &str,
+    ) -> Result<Option<(Workspace, Role)>, DbErr> {
+        let txn = self.0.db().plain_txn().await?;
+        let used = store::invitations::used_by(&txn, fingerprint(token), person).await?;
+        let Some(used) = used else {
+            return Ok(None);
+        };
+        let workspace = WorkspaceId(used.workspace_id);
+        let role = store::members::role(&txn, Membership { person, workspace }).await?;
+        let workspace = workspaces::by_id(&txn, workspace).await?;
+        txn.commit().await?;
+        Ok(workspace.zip(role))
+    }
+
+    /// Whoever is refused for another reason than the link can pass it on.
+    async fn accept_once(
+        &self,
+        caller: &Principal,
+        person: &Person,
+        token: &str,
+    ) -> ApiResult<(Workspace, Role)> {
         let Opened {
             invitation,
             workspace,
