@@ -13,6 +13,7 @@ Pinler starts where marketing starts, with the question where people look and wh
 | Research and visibility | Where do people find us, in search and in AI answers, and why not elsewhere? | works today |
 | Distribution | Where should we be listed, mentioned and quoted? | works today |
 | Content | What should we write, and does it get read? | works today |
+| [Public social reports](social.md) | How are our public accounts and posts doing compared with competitors? | in development |
 | Alerts, plans and reports | What changed, who does what about it, and did it help? | works today |
 | Toolbox | Which tool finds this fact, and what does it cost? | in development |
 | People, audiences and segments | Who do we know, how do we know them, and who fits this message? | planned |

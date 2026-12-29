@@ -13,7 +13,7 @@ test('one row of tabs stands above the pages of an area and stays while a person
   await openAs('all-modules', `${project}/site-data`);
   const row = rowOf(page);
   await expect(row).toHaveAccessibleName('Search and visits, pages');
-  await expect(row.getByRole('link')).toHaveText(['Search performance', 'What to do next', 'Indexing', 'Visits', 'Sources']);
+  await expect(row.getByRole('link')).toHaveText(['Search performance', 'What to do next', 'Indexing', 'Visits', 'Social', 'Sources']);
   await expect(openTab(page)).toHaveText('Search performance');
   await row.evaluate((element) => element.setAttribute('data-first', ''));
   await row.getByRole('link', { name: 'Visits' }).click();

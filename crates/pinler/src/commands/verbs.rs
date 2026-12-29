@@ -222,7 +222,7 @@ pub(crate) const REPORT: &[Verb] = &[
     verb("submissions", "getSubmissionReport"),
 ];
 
-/// `pinler site-data`: the project's own search and visit data, each verb the operation of one agent tool.
+/// `pinler site-data`: search, visits and public social accounts of a project.
 pub(crate) const SITE_DATA: &[Verb] = &[
     verb("search", "listSearchPerformance"),
     verb("movers", "listSearchMovers"),
@@ -240,6 +240,13 @@ pub(crate) const SITE_DATA: &[Verb] = &[
     verb("status", "getSiteDataStatus"),
     verb("brand-terms", "getSiteDataBrandTerms"),
     verb("save-brand-terms", "saveSiteDataBrandTerms"),
+    verb("social", "getSocialReport"),
+    verb("discover-social", "discoverSocialAccounts"),
+    verb("refresh-due-social", "refreshDueSocialAccounts"),
+    verb("add-social", "addSocialAccount"),
+    taking("edit-social", "updateSocialAccount", &["profileId"]),
+    taking("refresh-social", "refreshSocialAccount", &["profileId"]),
+    taking("remove-social", "removeSocialAccount", &["profileId"]),
 ];
 
 /// `pinler visibility`: what answer engines say about a brand. What only an owner may do in the app is not here.

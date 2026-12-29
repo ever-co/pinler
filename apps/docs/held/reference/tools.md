@@ -5,7 +5,7 @@ description: Every agent tool of the tool server, what it does to your data and 
 
 {/* Written by scripts/generate-reference.mjs from contracts/openapi/pinler-api.v1.json. Do not edit. */}
 
-The tool server offers 436 tools. An agent sees only the tools its credential may call, in the modules
+The tool server offers 443 tools. An agent sees only the tools its credential may call, in the modules
 its workspace has switched on. Each tool calls one operation of the [API](./api.md) with the same credential, so
 the permissions, limits and answers are those of the API.
 
@@ -380,6 +380,13 @@ the permissions, limits and answers are those of the API.
 | `list_search_movers` | List the queries or pages of a project that won or lost the most clicks between a range and the days before it, with the new and lost ones apart and a likely reason for each move: new, lost, another page took the query, position, demand or click rate. | reads | read-only or research | members | `listSearchMovers` |
 | `list_search_opportunities` | List what to do next from a project's own search rows of the last 28 settled days: queries almost on the first page, rows with a low click rate, queries two pages share, pages losing clicks, new queries and decaying pages, each with its numbers, the clicks it could gain and advice. | reads | read-only or research | members | `listSearchOpportunities` |
 | `send_search_opportunities` | Send up to 50 rows of a project's search opportunities to the action plan, to research as keywords to track, or to the content plan as headlines with a brief. | changes | research | members | `sendSearchOpportunities` |
+| `get_social_report` | Read the social accounts, daily followers, post activity, latest post metrics and brand comparisons for a project. Filter by network or account and rank posts by engagement or views. | reads | read-only or research | members | `getSocialReport` |
+| `add_social_account` | Track a public profile for the project or a named competitor. Starts paid daily reads within the workspace limit. | changes | research | owners | `addSocialAccount` |
+| `discover_social_accounts` | Find candidate social profiles on a public website without starting tracking. | reads | research | owners | `discoverSocialAccounts` |
+| `refresh_due_social_accounts` | Queue a paid read for each active account in this project with no attempt today, within the daily limit. | changes | none | owners | `refreshDueSocialAccounts` |
+| `update_social_account` | Edit a social profile or its competitor. Saving reactivates a paused account. A different handle has its own history. | changes | research | owners | `updateSocialAccount` |
+| `refresh_social_account` | Request new public figures for this account, at most once an hour and within the daily spending limit. | changes | research | owners | `refreshSocialAccount` |
+| `remove_social_account` | Stop reading a social account and hide it in reports. Adding it again restores its history. | removes or replaces | research | owners | `removeSocialAccount` |
 | `list_site_data_sources` | List the sources of a project's own search and visit data: what each gives, whether the workspace has an account for it, where to connect one, and what the project reads of it. | reads | read-only or research | members | `listSiteDataSources` |
 | `get_site_data_status` | Read how far each source of a project read: its state, the days read, cut, empty and failed, the oldest and newest day, and its newest import with its progress in days. | reads | read-only or research | members | `getSiteDataStatus` |
 | `list_visits` | Read a project's own visits from its connected analytics sources: sessions, users, key events and revenue over a range, compared with the days before or a year earlier, as points by day, week or month and as rows by date, landing page, channel or source, with filters on page, channel and source. A measure the sources do not give is null, never 0. | reads | read-only or research | members | `listVisits` |

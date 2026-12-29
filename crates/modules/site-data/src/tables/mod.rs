@@ -12,6 +12,7 @@ use ever_pinler_db::TableDecl;
 use self::days::{day_state, search_day, search_total, visit_day};
 use self::setup::{brand_term, connection};
 use self::work::{import, index_state, quota_day};
+use crate::social::tables::{budget, post, profile, reading};
 
 /// The tables in the order they are made: a table comes after every table it refers to.
 pub(crate) fn declared() -> Vec<TableDecl> {
@@ -26,6 +27,10 @@ pub(crate) fn declared() -> Vec<TableDecl> {
         table("site_data_quota_days").entity(quota_day::Entity),
         table("site_data_imports").entity(import::Entity),
         table("site_data_brand_terms").entity(brand_term::Entity),
+        table("site_data_social_profiles").entity(profile::Entity),
+        table("site_data_social_readings").entity(reading::Entity),
+        table("site_data_social_posts").entity(post::Entity),
+        table("site_data_social_budgets").entity(budget::Entity),
     ]
 }
 
