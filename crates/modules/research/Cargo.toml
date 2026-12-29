@@ -24,6 +24,7 @@ ever-pinler-host-rules.workspace = true
 ever-pinler-http.workspace = true
 ever-pinler-identity-api.workspace = true
 ever-pinler-jobs.workspace = true
+ever-pinler-local-time.workspace = true
 ever-pinler-module-api.workspace = true
 ever-pinler-plugin-api.workspace = true
 ever-pinler-projects-api.workspace = true

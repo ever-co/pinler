@@ -335,6 +335,7 @@
     "remove_visibility_comment",
     "remove_visibility_company",
     "remove_visibility_import",
+    "rename_project",
     "restore_content_article_version",
     "restore_press_release",
     "restore_templates",

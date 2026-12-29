@@ -5,13 +5,14 @@
 use ever_pinler_research_provider_api::{Cost, Observation, Recommendation};
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{Map, Value};
-use time::OffsetDateTime;
+use time::{OffsetDateTime, Time, Weekday};
 use utoipa::ToSchema;
 use utoipa::openapi::RefOr;
 use utoipa::openapi::schema::{AdditionalProperties, ObjectBuilder, Schema, SchemaType, Type};
 use uuid::Uuid;
 
 use crate::actions::Change;
+use crate::clock::ChosenTime;
 use crate::tables::{action, brief, estimate, run, schedule, watch};
 
 /// What a request of a run names: the supplier, its operation and the values of its form.
@@ -369,6 +370,85 @@ pub(crate) struct PriceView {
     pub(crate) cost: Option<HistoricalCost>,
 }
 
+/// A day of the week.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "lowercase")]
+#[schema(as = Weekday)]
+pub(crate) enum WeekdayView {
+    Monday,
+    Tuesday,
+    Wednesday,
+    Thursday,
+    Friday,
+    Saturday,
+    Sunday,
+}
+
+impl From<WeekdayView> for Weekday {
+    fn from(day: WeekdayView) -> Self {
+        match day {
+            WeekdayView::Monday => Self::Monday,
+            WeekdayView::Tuesday => Self::Tuesday,
+            WeekdayView::Wednesday => Self::Wednesday,
+            WeekdayView::Thursday => Self::Thursday,
+            WeekdayView::Friday => Self::Friday,
+            WeekdayView::Saturday => Self::Saturday,
+            WeekdayView::Sunday => Self::Sunday,
+        }
+    }
+}
+
+impl From<Weekday> for WeekdayView {
+    fn from(day: Weekday) -> Self {
+        match day {
+            Weekday::Monday => Self::Monday,
+            Weekday::Tuesday => Self::Tuesday,
+            Weekday::Wednesday => Self::Wednesday,
+            Weekday::Thursday => Self::Thursday,
+            Weekday::Friday => Self::Friday,
+            Weekday::Saturday => Self::Saturday,
+            Weekday::Sunday => Self::Sunday,
+        }
+    }
+}
+
+/// When a schedule runs on the days it runs on, on the clock of the project.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+#[schema(as = ScheduleTime)]
+pub(crate) struct ScheduleTime {
+    /// Hours and minutes, such as 08:00.
+    #[schema(pattern = "^([01][0-9]|2[0-3]):[0-5][0-9]$")]
+    pub(crate) time: String,
+    /// The day of the week, for an interval of whole weeks.
+    #[serde(
+        default,
+        deserialize_with = "given",
+        skip_serializing_if = "Option::is_none"
+    )]
+    #[schema(nullable = false)]
+    pub(crate) weekday: Option<WeekdayView>,
+}
+
+impl ScheduleTime {
+    /// None: it is no time of a day.
+    pub(crate) fn chosen(&self) -> Option<ChosenTime> {
+        let (hours, minutes) = self.time.split_once(':')?;
+        let time = Time::from_hms(hours.parse().ok()?, minutes.parse().ok()?, 0).ok()?;
+        let weekday = self.weekday.map(Into::into);
+        Some(ChosenTime { time, weekday })
+    }
+}
+
+impl From<ChosenTime> for ScheduleTime {
+    fn from(chosen: ChosenTime) -> Self {
+        Self {
+            time: format!("{:02}:{:02}", chosen.time.hour(), chosen.time.minute()),
+            weekday: chosen.weekday.map(Into::into),
+        }
+    }
+}
+
 /// A run to repeat, and how many minutes lie between two runs.
 #[derive(Debug, Clone, Deserialize, ToSchema)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
@@ -382,15 +462,23 @@ pub(crate) struct ScheduleRequest {
     pub(crate) input: Map<String, Value>,
     #[schema(minimum = 15, maximum = 525_600)]
     pub(crate) interval_minutes: i32,
+    /// When it runs, for an interval of whole days. Left out, the first run is one interval from now.
+    #[serde(default, deserialize_with = "given")]
+    #[schema(nullable = false)]
+    pub(crate) at: Option<ScheduleTime>,
 }
 
 /// How many minutes lie between two runs of a saved check.
-#[derive(Debug, Clone, Copy, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Deserialize, ToSchema)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 #[schema(as = WatchScheduleRequest)]
 pub(crate) struct WatchScheduleRequest {
     #[schema(minimum = 15, maximum = 525_600)]
     pub(crate) interval_minutes: i32,
+    /// When it runs, for an interval of whole days. Left out, the first run is one interval from now.
+    #[serde(default, deserialize_with = "given")]
+    #[schema(nullable = false)]
+    pub(crate) at: Option<ScheduleTime>,
 }
 
 /// Whether a schedule runs.
@@ -414,6 +502,10 @@ pub(crate) struct ScheduleView {
     pub(crate) input: Map<String, Value>,
     #[schema(minimum = 15, maximum = 525_600)]
     pub(crate) interval_minutes: i32,
+    /// When it runs on the clock of the project, where somebody chose that.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[schema(nullable = false)]
+    pub(crate) at: Option<ScheduleTime>,
     #[serde(with = "ever_pinler_core::moment")]
     pub(crate) next_run_at: OffsetDateTime,
     pub(crate) enabled: bool,
@@ -423,6 +515,7 @@ pub(crate) struct ScheduleView {
 
 impl From<schedule::Model> for ScheduleView {
     fn from(row: schedule::Model) -> Self {
+        let at = ChosenTime::of(&row).map(Into::into);
         Self {
             id: row.id,
             project_id: row.project_id,
@@ -430,6 +523,7 @@ impl From<schedule::Model> for ScheduleView {
             capability: row.capability,
             input: object_of(&row.input),
             interval_minutes: row.interval_minutes,
+            at,
             next_run_at: row.next_run_at,
             enabled: row.enabled,
             created_at: row.created_at,

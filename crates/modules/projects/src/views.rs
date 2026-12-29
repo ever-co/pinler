@@ -35,6 +35,23 @@ impl From<ProjectInput> for NewProject {
     }
 }
 
+/// Another name for a project.
+#[derive(Debug, Deserialize, ToSchema)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct ProjectNameInput {
+    /// What people call it from now on.
+    #[schema(min_length = 1, max_length = 160, extensions(("x-trim" = json!(true))))]
+    pub(crate) name: String,
+}
+
+/// The name somebody just gave a project, and the one before it.
+#[derive(Debug, Serialize, ToSchema)]
+pub(crate) struct RenamedProject {
+    pub(crate) name: String,
+    /// What people called it until now. Giving it again takes this change back.
+    pub(crate) before: String,
+}
+
 /// The time zone to go by.
 #[derive(Debug, Deserialize, ToSchema)]
 #[schema(as = ProjectTimeZoneInput)]

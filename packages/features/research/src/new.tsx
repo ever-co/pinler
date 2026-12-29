@@ -16,6 +16,7 @@ import { useNavigate, useSearchParams } from '@solidjs/router';
 import { createEffect, createSignal, For, Show } from 'solid-js';
 import { OperationFields } from './fields.tsx';
 import { researchForm } from './form.ts';
+import { chosenHour, HourFields } from './hour.tsx';
 import { intervalChoices, usualInterval } from './intervals.ts';
 import { watchId } from './keys.ts';
 import { isSnapshot, watchKindOf } from './labels.ts';
@@ -80,6 +81,7 @@ export default function NewResearch(props: SectionProps) {
   const { ready, supplier, capability, request } = form;
   const [outcome, setOutcome] = createSignal<Outcome>('once');
   const [interval, setInterval] = createSignal(usualInterval);
+  const hour = chosenHour(interval);
   const [watchName, setWatchName] = createSignal('');
   const [watchKind, setWatchKind] = createSignal<WatchKind>();
   const [notice, setNotice] = createSignal<string>();
@@ -134,7 +136,7 @@ export default function NewResearch(props: SectionProps) {
         return { list: sharedKeys.watchlist, page: `watchlist#${watchId(item.id)}` };
       }
       if (chosen() === 'repeat') {
-        const body = { ...asked, intervalMinutes: Number(interval()) };
+        const body = { ...asked, intervalMinutes: Number(interval()), ...hour.asked() };
         const repeated = [project(), body];
         await createSchedule({ path: { id: project() }, body, requestKey: keys.of(repeated) });
         keys.confirm(repeated);
@@ -261,6 +263,7 @@ export default function NewResearch(props: SectionProps) {
                           />
                         )}
                       </Field>
+                      <HourFields hour={hour} project={project()} />
                     </div>
                   </Show>
                   <label class="check">

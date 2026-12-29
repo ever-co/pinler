@@ -208,7 +208,7 @@ function briefOf(project: Project, run: Run, id: string): Brief {
 export function createResearch(projects: readonly Project[]): ResearchState {
   const first = projects.find((project) => project.id === 'harbor-cafe');
   const runs = first ? runsOf(first.id) : [];
-  return { runs, estimates: [], briefs: first ? runs.filter(({ id }) => id === runIds.audit).map((run) => briefOf(first, run, briefIds.audit)) : [], schedules: first ? schedulesOf(first.id) : [], watches: first ? watchesOf(first.id) : [], actions: actionsOf(runs), started: new Map(), made: 0 };
+  return { runs, estimates: [], briefs: first ? runs.filter(({ id }) => id === runIds.audit).map((run) => briefOf(first, run, briefIds.audit)) : [], schedules: first ? schedulesOf(first.id) : [], watches: first ? watchesOf(first.id) : [], actions: actionsOf(runs), zones: new Map(), started: new Map(), made: 0 };
 }
 
 /** Refuses what the server refuses: a supplier that is not set up, an operation it does not have, and an address that is no web page. */
@@ -294,9 +294,9 @@ function make(state: ResearchState, project: string, part: string, asked: Asked,
     return { status: 201, value: estimate };
   }
   if (part === 'schedules') {
-    const { intervalMinutes } = body as { intervalMinutes: number };
+    const { intervalMinutes, at } = body as Pick<Schedule, 'intervalMinutes' | 'at'>;
     const nextRunAt = new Date(Date.parse(now) + intervalMinutes * 60_000).toISOString();
-    const schedule: Schedule = { ...kept, enabled: true, intervalMinutes, nextRunAt };
+    const schedule: Schedule = { ...kept, enabled: true, intervalMinutes, ...(at && { at }), nextRunAt };
     state.schedules.unshift(schedule);
     return { status: 201, value: schedule };
   }

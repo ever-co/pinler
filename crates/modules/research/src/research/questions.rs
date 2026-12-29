@@ -306,6 +306,8 @@ impl Tracking<'_> {
             capability: ANSWERS.to_owned(),
             input: request.clone(),
             interval_minutes: interval,
+            chosen: None,
+            first_run_at: schedules::one_interval_from(self.cx.now(), interval),
             at: self.cx.now(),
         };
         let id = new.id;

@@ -1199,7 +1199,11 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        /**
+         * Rename a project
+         * @description Its site, its market and its language stay, because what was measured belongs to them.
+         */
+        patch: operations["renameProject"];
         trace?: never;
     };
     "/v1/projects/{id}/actions": {
@@ -4668,8 +4672,9 @@ export interface paths {
         put?: never;
         /**
          * Schedule a research operation
-         * @description Repeats a run of the operation every so many minutes, the first one interval from now. Each run uses the supplier
-         *     like a run started by hand and can incur usage charges. Reuse a request key for the same action.
+         * @description Repeats a run of the operation every so many minutes, the first one interval from now. With an interval of whole days
+         *     it can run at a chosen time, and with whole weeks on a chosen day, both on the clock of the project. Each run uses the
+         *     supplier like a run started by hand and can incur usage charges. Reuse a request key for the same action.
          */
         post: operations["createSchedule"];
         delete?: never;
@@ -6785,8 +6790,9 @@ export interface paths {
         put?: never;
         /**
          * Schedule a saved check
-         * @description Repeats a check of the watchlist every so many minutes. Each run can incur usage charges. Reuse a request key for
-         *     the same action.
+         * @description Repeats a check of the watchlist every so many minutes. With an interval of whole days it can run at a chosen time, and
+         *     with whole weeks on a chosen day, both on the clock of the project. Each run can incur usage charges. Reuse a request
+         *     key for the same action.
          */
         post: operations["scheduleWatch"];
         delete?: never;
@@ -15483,6 +15489,11 @@ export interface components {
             /** Format: int64 */
             samplesPerMonth: number;
         };
+        /** @description Another name for a project. */
+        ProjectNameInput: {
+            /** @description What people call it from now on. */
+            name: string;
+        };
         /** @description How a project was found over a period, day by day, beside the period before. */
         ProjectOverview: {
             /**
@@ -16218,6 +16229,12 @@ export interface components {
              */
             versions: number;
         };
+        /** @description The name somebody just gave a project, and the one before it. */
+        RenamedProject: {
+            /** @description What people called it until now. Giving it again takes this change back. */
+            before: string;
+            name: string;
+        };
         /** @description A page of the reports a project can be read with, by id. */
         ReportList: {
             /** Format: int64 */
@@ -16805,6 +16822,8 @@ export interface components {
         };
         /** @description A run a project repeats. */
         Schedule: {
+            /** @description When it runs on the clock of the project, where somebody chose that. */
+            at?: components["schemas"]["ScheduleTime"];
             capability: string;
             /** Format: date-time */
             createdAt: string;
@@ -16824,6 +16843,8 @@ export interface components {
         };
         /** @description A run to repeat, and how many minutes lie between two runs. */
         ScheduleRequest: {
+            /** @description When it runs, for an interval of whole days. Left out, the first run is one interval from now. */
+            at?: components["schemas"]["ScheduleTime"];
             capability: string;
             input: {
                 [key: string]: unknown;
@@ -16831,6 +16852,13 @@ export interface components {
             /** Format: int32 */
             intervalMinutes: number;
             providerId: string;
+        };
+        /** @description When a schedule runs on the days it runs on, on the clock of the project. */
+        ScheduleTime: {
+            /** @description Hours and minutes, such as 08:00. */
+            time: string;
+            /** @description The day of the week, for an interval of whole weeks. */
+            weekday?: components["schemas"]["Weekday"];
         };
         /** @description What a property covers. */
         ScopeView: {
@@ -19903,9 +19931,16 @@ export interface components {
         };
         /** @description How many minutes lie between two runs of a saved check. */
         WatchScheduleRequest: {
+            /** @description When it runs, for an interval of whole days. Left out, the first run is one interval from now. */
+            at?: components["schemas"]["ScheduleTime"];
             /** Format: int32 */
             intervalMinutes: number;
         };
+        /**
+         * @description A day of the week.
+         * @enum {string}
+         */
+        Weekday: "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday";
         /** @description A version after its approval was taken back. */
         WithdrawnTemplateVersion: {
             /** @description What to do to have a version in use again, in a sentence. */
@@ -22010,6 +22045,34 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Project"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    renameProject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The project. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProjectNameInput"];
+            };
+        };
+        responses: {
+            /** @description The name as it is now, and the one before. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RenamedProject"];
                 };
             };
             default: components["responses"]["Problem"];

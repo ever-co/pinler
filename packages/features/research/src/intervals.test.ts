@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { beforeAll, describe, expect, it } from 'vitest';
-import { intervalChoices, intervalName, usualInterval } from './intervals.ts';
+import { intervalChoices, intervalName, repeatName, usualInterval } from './intervals.ts';
 import { researchTexts } from './texts/texts.ts';
 
 beforeAll(() => researchTexts.load());
@@ -18,6 +18,13 @@ describe('how often a check repeats', () => {
       'Every week',
       'Every 30 days',
     ]);
+  });
+
+  it('says the hour and the day somebody chose', () => {
+    expect(repeatName({ intervalMinutes: 1440 })).toBe('Every day');
+    expect(repeatName({ intervalMinutes: 1440, at: { time: '08:00' } })).toBe('Every day at 08:00');
+    const monday = { intervalMinutes: 10_080, at: { time: '08:00', weekday: 'monday' } } as const;
+    expect(repeatName(monday)).toBe('Every week on Monday at 08:00');
   });
 
   it('is offered with a day chosen', () => {

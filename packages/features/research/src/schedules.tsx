@@ -9,7 +9,7 @@ import { mutation, query, useCache } from '@ever-pinler/runtime-data';
 import { displayTime } from '@ever-pinler/runtime-strings';
 import { Show } from 'solid-js';
 import { keepFocus } from './focus.ts';
-import { intervalName } from './intervals.ts';
+import { repeatName } from './intervals.ts';
 import { subjectOf } from './labels.ts';
 import { operationName } from './names.ts';
 import styles from './research.module.css';
@@ -39,7 +39,7 @@ export default function Schedules(props: SectionProps) {
   const columns: Column<Schedule>[] = [
     { id: 'what', label: text('what'), value: nameOf, always: true },
     { id: 'operation', label: text('operation'), value: (schedule) => `${operationName(schedule.capability)} · ${supplierName(schedule.providerId)}` },
-    { id: 'interval', label: text('interval'), value: (schedule) => intervalName(schedule.intervalMinutes) },
+    { id: 'interval', label: text('interval'), value: repeatName },
     {
       id: 'next',
       label: text('nextCheck'),

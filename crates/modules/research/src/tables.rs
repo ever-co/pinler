@@ -202,6 +202,10 @@ pub(crate) mod schedule {
         pub(crate) input: Json,
         /// How many minutes lie between two runs.
         pub(crate) interval_minutes: i32,
+        /// The minute of the day somebody chose, on the clock of the project.
+        pub(crate) at_minute: Option<i32>,
+        /// The day of the week somebody chose, 1 for Monday to 7 for Sunday.
+        pub(crate) on_weekday: Option<i32>,
         /// When the next run is due.
         #[serde(with = "ever_pinler_core::moment")]
         pub(crate) next_run_at: OffsetDateTime,
@@ -269,6 +273,7 @@ pub(crate) fn migrations() -> Vec<Box<dyn MigrationTrait>> {
         Box::new(figures::CreateFigures),
         Box::new(questions::AddQuestions),
         Box::new(held_results::HoldResults),
+        Box::new(ChooseTimes),
     ]
 }
 
@@ -483,6 +488,27 @@ async fn create_schedules(manager: &SchemaManager<'_>) -> Result<(), DbErr> {
         .col(S::Id)
         .to_owned();
     manager.create_index(newest).await
+}
+
+/// The hour and the day of the week somebody may choose for a schedule.
+struct ChooseTimes;
+
+impl MigrationName for ChooseTimes {
+    fn name(&self) -> &'static str {
+        "m0006_research_schedule_times"
+    }
+}
+
+#[async_trait::async_trait]
+impl MigrationTrait for ChooseTimes {
+    async fn up(&self, manager: &SchemaManager) -> Result<(), DbErr> {
+        let times = Table::alter()
+            .table(schedule::Entity)
+            .add_column(integer_null(schedule::Column::AtMinute))
+            .add_column(integer_null(schedule::Column::OnWeekday))
+            .to_owned();
+        manager.alter_table(times).await
+    }
 }
 
 async fn create_watchlist(manager: &SchemaManager<'_>) -> Result<(), DbErr> {

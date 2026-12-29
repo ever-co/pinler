@@ -46,6 +46,14 @@ pub struct ProjectDetails {
     pub language: String,
 }
 
+/// The name of a project as it is stored, or what is wrong with it.
+pub fn project_name(name: &str) -> Result<String, Problem> {
+    let name = name.trim_matches(is_space).to_owned();
+    let mut wrong = Wrong::default();
+    wrong.unless_length("name", &name, &NAME_LENGTH);
+    wrong.or(name)
+}
+
 impl NewProject {
     /// The details as they are stored, or everything that is wrong with them. Whoever implements
     /// [`Projects`](crate::Projects) asks this before anything else.

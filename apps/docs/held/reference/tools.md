@@ -5,7 +5,7 @@ description: Every agent tool of the tool server, what it does to your data and 
 
 {/* Written by scripts/generate-reference.mjs from contracts/openapi/pinler-api.v1.json. Do not edit. */}
 
-The tool server offers 443 tools. An agent sees only the tools its credential may call, in the modules
+The tool server offers 444 tools. An agent sees only the tools its credential may call, in the modules
 its workspace has switched on. Each tool calls one operation of the [API](./api.md) with the same credential, so
 the permissions, limits and answers are those of the API.
 
@@ -234,6 +234,7 @@ the permissions, limits and answers are those of the API.
 | `list_projects` | List accessible research projects. | reads | read-only or research | members | `listProjects` |
 | `create_project` | Create a research project for a domain. Market defaults to US and language to en. | changes | none | members | `createProject` |
 | `get_project` | Read one project with its domain, market and language. | reads | read-only or research | members | `getProject` |
+| `rename_project` | Give a project another name. Its site, market and language stay. | changes | none | members | `renameProject` |
 | `get_site_ownership` | Read whether the owner of the project's site proved it set the site up in this project, and how to prove it: a TXT record on the domain or a meta tag on the home page, both holding the project's token. Give the person the record or the tag to add. | reads | none | members | `getProjectOwnership` |
 | `check_site_ownership` | Look for the TXT record and the meta tag again, once the person says they added one. The answer says whether ownership is proven, by which, or what is missing. A record or tag taken away ends the proof at the next check. | changes | none | members | `checkProjectOwnership` |
 | `get_project_time_zone` | Read the time zone a project goes by: when its day begins and when planned work starts. UTC when nobody chose one. | reads | read-only or research | members | `getProjectTimeZone` |
@@ -560,7 +561,7 @@ the permissions, limits and answers are those of the API.
 | Tool | What it does | Effect | Key | For | Operation |
 | --- | --- | --- | --- | --- | --- |
 | `list_schedules` | List recurring measurements, newest first, with their interval, next run and enabled state. | reads | none | members | `listSchedules` |
-| `create_schedule` | Repeat a research operation every intervalMinutes (15 to 525600). Each scheduled run uses the provider like run_research and can incur usage charges. | changes | none | members | `createSchedule` |
+| `create_schedule` | Repeat a research operation every intervalMinutes (15 to 525600). With whole days, at.time (such as 08:00) runs it at that time in the project's time zone; with whole weeks, at.weekday picks the day. Each scheduled run uses the provider like run_research and can incur usage charges. | changes | none | members | `createSchedule` |
 | `update_schedule` | Pause or resume a recurring measurement. | changes | none | members | `updateSchedule` |
 
 ## Watchlist
@@ -570,4 +571,4 @@ the permissions, limits and answers are those of the API.
 | `list_watchlist` | Read saved keywords and buyer questions. | reads | read-only or research | members | `listWatch` |
 | `save_watch` | Save a keyword, buyer question, page, domain or custom check to the Watchlist so it can be run or scheduled again. | changes | none | members | `saveWatch` |
 | `run_watch` | Queue a saved Watchlist check now. External suppliers can incur usage charges. Reuse a request key for the same action. | changes | research | members | `runWatch` |
-| `schedule_watch` | Repeat a saved Watchlist check every intervalMinutes (15 to 525600). Each scheduled run can incur usage charges. | changes | none | members | `scheduleWatch` |
+| `schedule_watch` | Repeat a saved Watchlist check every intervalMinutes (15 to 525600). With whole days, at.time (such as 08:00) runs it at that time in the project's time zone; with whole weeks, at.weekday picks the day. Each scheduled run can incur usage charges. | changes | none | members | `scheduleWatch` |

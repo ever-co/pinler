@@ -9,6 +9,8 @@ export interface ResearchState {
   schedules: Schedule[];
   watches: WatchItem[];
   actions: Action[];
+  /** The time zone somebody chose for a project. */
+  zones: Map<string, string>;
   /** The run each request key started. */
   started: Map<string, string>;
   /** How many records were made, for their ids. */

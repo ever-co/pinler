@@ -7,9 +7,10 @@ import { changedCheck } from './research-packs.ts';
 import { type Found, idOf, nextId, notFound, now, problem, type ResearchState, start } from './research-state.ts';
 
 const listPath = /^\/api\/v1\/projects\/[^/]+\/(schedules|watchlist)(?:\/([^/]+)(?:\/(runs|schedules))?)?$/;
+const zonePath = /^\/api\/v1\/projects\/[^/]+\/time-zone$/;
 const rankPath = /^\/api\/v1\/projects\/[^/]+\/runs\/([^/]+)\/observations\/(\d+)\/rank-watch$/;
 
-export const isPlanAddress = (pathname: string) => listPath.test(pathname) || rankPath.test(pathname);
+export const isPlanAddress = (pathname: string) => listPath.test(pathname) || rankPath.test(pathname) || zonePath.test(pathname);
 
 const site = 'https://harbor-cafe.example.com/';
 
@@ -56,9 +57,10 @@ const membersOf = (body: unknown) => (typeof body === 'object' && body !== null 
 
 function repeat(state: ResearchState, project: string, item: Pick<WatchItem, 'providerId' | 'capability' | 'input'>, body: unknown): Found {
   const intervalMinutes = Number(membersOf(body).intervalMinutes);
+  const { at } = membersOf(body) as Pick<Schedule, 'at'>;
   const { providerId, capability, input } = item;
   const nextRunAt = new Date(Date.parse(now) + intervalMinutes * 60_000).toISOString();
-  const schedule: Schedule = { id: nextId(state), projectId: project, providerId, capability, input, intervalMinutes, nextRunAt, enabled: true, createdAt: now };
+  const schedule: Schedule = { id: nextId(state), projectId: project, providerId, capability, input, intervalMinutes, ...(at && { at }), nextRunAt, enabled: true, createdAt: now };
   state.schedules.unshift(schedule);
   return { status: 201, value: schedule };
 }
@@ -115,6 +117,15 @@ function rankWatch(state: ResearchState, project: Project, draft: RankWatchDraft
   return { status: 201, value: item };
 }
 
+/** The time zone a project goes by, after somebody chose it when they did. */
+function answerZone(state: ResearchState, project: string, method: string, body: unknown): Found {
+  const before = state.zones.get(project) ?? 'UTC';
+  if (method === 'GET') return { status: 200, value: { timeZone: before, isChosen: state.zones.has(project) } };
+  const timeZone = String(membersOf(body).timeZone);
+  state.zones.set(project, timeZone);
+  return { status: 200, value: { timeZone, isChosen: true, before } };
+}
+
 /** Answers a call about the plans of a project, or nothing when the address is not one of them. */
 export function answerPlans(
   state: ResearchState,
@@ -124,6 +135,7 @@ export function answerPlans(
   pathname: string,
   body: unknown,
 ): Found | undefined {
+  if (zonePath.test(pathname)) return answerZone(state, project.id, method, body);
   const [, run, place] = rankPath.exec(pathname) ?? [];
   if (run && place) {
     const draft = draftOf(state, project, providers, run, Number(place));
