@@ -11,13 +11,14 @@ const section = 'site-data';
 export const siteDataFeature = defineFeature({
   id: 'site-data',
   needs: ['site-data'],
-  labels: { en: { search: 'Search performance', next: 'What to do next', indexing: 'Indexing', visits: 'Visits', sources: 'Sources' } },
+  labels: { en: { search: 'Search performance', next: 'What to do next', indexing: 'Indexing', visits: 'Visits', social: 'Social', sources: 'Sources' } },
   texts: [siteDataTexts],
   routes: [
     { frame: 'workspace', section, path: '/projects/:project/site-data', title: 'search', screen: () => import('./search.tsx') },
     { frame: 'workspace', section, path: '/projects/:project/site-data/next', title: 'next', screen: () => import('./next.tsx') },
     { frame: 'workspace', section, path: '/projects/:project/site-data/indexing', title: 'indexing', screen: () => import('./indexing.tsx') },
     { frame: 'workspace', section, path: '/projects/:project/site-data/visits', title: 'visits', screen: () => import('./visits.tsx') },
+    { frame: 'workspace', section, path: '/projects/:project/site-data/social', title: 'social', screen: () => import('./social.tsx') },
     { frame: 'workspace', section, path: '/projects/:project/site-data/sources', title: 'sources', screen: () => import('./sources.tsx') },
   ],
   navigation: [
@@ -25,6 +26,7 @@ export const siteDataFeature = defineFeature({
     { area: 'visits', tab: 'next', section, path: '/next' },
     { area: 'visits', tab: 'indexing', section, path: '/indexing' },
     { area: 'visits', tab: 'visits', section, path: '/visits' },
+    { area: 'visits', tab: 'social', section, path: '/social' },
     { area: 'visits', tab: 'sources', section, path: '/sources' },
   ],
 });

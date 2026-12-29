@@ -2,6 +2,7 @@
 // The search figures of the stand-in: one project reads Search Console, the same made-up numbers on every run so that
 // captures stay the same, with two days not read yet, a day cut at the row limit and days that may still change.
 import type { Project } from '@ever-pinler/runtime-api-client';
+import { answerSocial, createSocial } from './social.ts';
 import type {
   IndexStateView,
   MeasuresView,
@@ -19,6 +20,7 @@ type Answer = { status: number; value: unknown };
 
 /** What a test changed: connections, saved brand terms, how far each first import got, and the pages people asked about. */
 export interface SiteDataState {
+  social: ReturnType<typeof createSocial>;
   connections: Record<string, SiteDataConnectionView[]>;
   terms: Record<string, string[]>;
   imported: Record<string, number>;
@@ -73,7 +75,7 @@ function connectionOf(project: Project, pluginId: string, property: string, stat
 export function createSiteData(projects: readonly Project[]): SiteDataState {
   const harbor = projects.find(({ id }) => id === 'harbor-cafe');
   const connections = harbor ? { [harbor.id]: [connectionOf(harbor, google, `sc-domain:${harbor.domain}`, 'ready'), connectionOf(harbor, umami, harbor.domain, 'ready')] } : {};
-  return { connections, terms: {}, imported: {}, asked: {} };
+  return { connections, terms: {}, imported: {}, asked: {}, social: createSocial() };
 }
 
 function sourcesOf(state: SiteDataState, project: Project): SiteDataSourceView[] {
@@ -519,7 +521,7 @@ function inspect(state: SiteDataState, project: Project, body: unknown): Answer 
   return { status: 200, value: { pages, nextDay, message } };
 }
 
-const projectPath = /^\/api\/v1\/projects\/([^/]+)\/site-data\/(search(?:\/movers|\/opportunities(?:\/send)?)?|index(?:\/inspections)?|visits(?:\/answer-engines)?|sources|status|brand-terms|connections\/[^/]+|sources\/[^/]+\/properties)$/;
+const projectPath = /^\/api\/v1\/projects\/([^/]+)\/site-data\/(search(?:\/movers|\/opportunities(?:\/send)?)?|index(?:\/inspections)?|visits(?:\/answer-engines)?|social(?:\/[^/]+(?:\/remove|\/refresh)?)?|sources|status|brand-terms|connections\/[^/]+|sources\/[^/]+\/properties)$/;
 
 export const isSiteDataAddress = (path: string) => projectPath.test(path);
 
@@ -563,6 +565,7 @@ export function answerSiteData(state: SiteDataState, projects: readonly Project[
   const [, projectId, part = ''] = projectPath.exec(url.pathname) ?? [];
   const project = projects.find(({ id }) => id === projectId);
   if (!project) return notFound('There is no such project here.');
+  if (part.startsWith('social')) return answerSocial(state.social, project, method, part, url, body);
   const changed = change(state, project, method, part, body);
   if (changed) return changed;
   const connected = (state.connections[project.id] ?? []).some(({ gives }) => gives.includes('search'));

@@ -15,10 +15,11 @@ const tabs = [
   ['What to do next', `${search}/next`],
   ['Indexing', `${search}/indexing`],
   ['Visits', `${search}/visits`],
+  ['Social', `${search}/social`],
   ['Sources', `${search}/sources`],
 ] as const;
 
-test('one row leads to the five pages and marks the open one', async ({ page, openAs }) => {
+test('one row leads to the six pages and marks the open one', async ({ page, openAs }) => {
   await openAs('site-data', search);
   const row = page.getByRole('main').getByRole('navigation').filter({ hasText: 'Indexing' });
   const links = row.getByRole('link');
