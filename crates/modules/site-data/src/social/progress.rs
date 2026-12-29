@@ -130,8 +130,15 @@ impl Progress {
         now: OffsetDateTime,
     ) {
         self.retries = 0;
-        if page.kind == Kind::Profile && n != Network::Instagram {
-            return;
+        if page.kind == Kind::Profile {
+            // Only Instagram embeds posts. A profile can have followers but no preview,
+            // which is different from the source explicitly reporting zero posts.
+            let missing_preview = answer.posts.is_empty()
+                && answer.next.is_none()
+                && answer.profile.as_ref().and_then(|p| p.post_count) != Some(0);
+            if n != Network::Instagram || missing_preview {
+                return;
+            }
         }
         let kind = if page.kind == Kind::Replies {
             Kind::Replies
@@ -175,12 +182,14 @@ impl Progress {
         if !recent || reached || mark.cursor.is_none() {
             if reached {
                 mark.complete = true;
-                mark.since = Some(cutoff);
+                // A new 90-day window must not forget days already read for comparisons.
+                mark.since = Some(mark.since.unwrap_or(cutoff).min(cutoff));
                 mark.cursor = None;
             } else if !mark.complete {
                 mark.cursor = next;
                 if let Some(t) = oldest {
-                    mark.since = Some(mark.since.unwrap_or(t).min(t));
+                    let start = t.max(cutoff);
+                    mark.since = Some(mark.since.unwrap_or(start).min(start));
                 }
             }
         }
@@ -215,7 +224,7 @@ impl Progress {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use ever_pinler_social_source_api::Post;
+    use ever_pinler_social_source_api::{Post, Profile};
     use ever_pinler_test_utils::TEST_NOW;
 
     fn answer(cursor: &str) -> Reading {
@@ -233,6 +242,39 @@ mod tests {
             next: Some(cursor.into()),
             ..Reading::default()
         }
+    }
+
+    #[test]
+    fn a_profile_without_an_instagram_preview_does_not_measure_a_quiet_period() {
+        let mut work = Progress::default();
+        let page = Page::first(Kind::Profile, None);
+        let reading = |post_count| Reading {
+            profile: Some(Profile {
+                followers: Some(12),
+                post_count,
+                ..Profile::default()
+            }),
+            ..Reading::default()
+        };
+        let day = TEST_NOW.date();
+        for count in [None, Some(12)] {
+            work.received(Network::Instagram, &page, &reading(count), TEST_NOW);
+            assert!(!work.covers(Kind::Posts, day, day));
+        }
+        work.received(Network::Instagram, &page, &reading(Some(0)), TEST_NOW);
+        assert!(work.covers(Kind::Posts, day - Duration::days(89), day));
+    }
+
+    #[test]
+    fn refreshing_an_empty_feed_preserves_earlier_measured_days() {
+        let mut work = Progress::default();
+        let page = Page::first(Kind::Posts, None);
+        let next = TEST_NOW + Duration::days(2);
+        for when in [TEST_NOW, next] {
+            work.received(Network::X, &page, &Reading::default(), when);
+        }
+        let first = TEST_NOW.date() - Duration::days(89);
+        assert!(work.covers(Kind::Posts, first, next.date()));
     }
 
     #[test]
